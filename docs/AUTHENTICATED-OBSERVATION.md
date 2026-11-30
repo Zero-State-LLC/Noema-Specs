@@ -1,34 +1,37 @@
 # Authenticated observation identity (candidate)
 
-**Proposal only:** [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) is Draft. No owner acceptance, released SDK or deployed behavior is asserted by this document.
+**Proposal only:** [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) is Draft, not Accepted. No owner acceptance, released SDK or deployed behavior is asserted.
 
 ## Read-only Controller workflow
 
-The proposed SDK entry point is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. Persistent Controllers should explicitly require identity before delivering a snapshot to their scoped stores. This operation sends only existing `OBSERVE`. It does not enroll, enter, resume by mutation, retry a gameplay action or invoke `ensure_in_world`. Existing `observe()` remains compatible and may enter the world.
+The proposed SDK entry point is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It always sends `OBSERVE` with `arguments.observation_schema="noema.hosted-observation/1"`, including when `require_identity=False`. Selection is request-local. The flag controls consumer strictness, not whether the new API requests the Candidate wire shape. Persistent Controllers should explicitly require identity before delivering snapshots to scoped stores.
+
+This operation does not enroll, enter, resume by mutation, retry a gameplay action or invoke `ensure_in_world`. Existing `observe()` remains unchanged, does not opt in and may enter the world. Existing mutating calls never opt in. Unsupported/nonstring selectors or any selector on non-`OBSERVE` return the existing `INVALID_REQUEST` before world apply. HTTP and WebSocket have identical selection and validation semantics, with frame selection in `body.arguments`.
 
 1. Use the already authenticated Controller transport and explicitly selected world. Never use public readiness as Player observation authority.
-2. Require `identity_schema: noema.observation-identity/1`, `profile: hosted` and `protocol: agent-protocol/v1` on the existing observation object, with canonical `world_id`, `genesis_id`, `player_id`, `controller_id` and existing `cycle`/`sequence`.
-3. Validate shape and compare against authenticated credential/session identity and selected world. Reject conflicting aliases. Keep display names separate. Treat expected genesis only as a comparison, never as missing server data.
-4. Abstain on missing, incomplete, unsupported or mismatched identity before session/observation replacement or adapter delivery. Do not silently attach pending outcomes or historical stores to a new genesis.
-5. Record coordinates as snapshot provenance, not a linearizable head or proof that the world advanced since a previous fetch. Include `revision` only if the server attributes it to that snapshot.
+2. Validate the full observation against the [complete hosted Candidate schema](../specs/hosted-observation.v1.schema.json), not just the [identity projection](../specs/observation-identity.v1.schema.json). Require `identity_schema: noema.observation-identity/1`, `profile: hosted`, `protocol: agent-protocol/v1` and canonical `world_id`, `genesis_id`, `player_id`, `controller_id`, `cycle` and `sequence`.
+3. Compare with authenticated credential/session identity and selected world. Reject conflicting aliases. Keep display names separate. Expected genesis is comparison only, never missing server data.
+4. With strict identity required, abstain on missing, incomplete, unsupported or mismatched evidence before session/observation replacement or adapter delivery. Never silently attach pending outcomes or historical stores to a new genesis.
+5. Coordinates are snapshot provenance, not a linearizable head or proof of world advancement. `revision` is optional and only attributable to that snapshot.
 
-Missing membership, expired/revoked authorization and protocol failures must surface. HTTP and WebSocket have the same validation and normalization semantics. Legacy observations still parse, but do not establish strict persistence scope.
+Missing membership, expired/revoked authorization and protocol failures surface. Older servers may ignore the selector and return legacy. New servers also return the full legacy unextended observation when canonical genesis or qualified binding is unavailable. Neither outcome satisfies strict identity requirements. `require_identity=False` may parse legacy without claiming authenticated persistence scope. No retry may fabricate identity or silently downgrade strictness.
+
+## Compatibility boundary
+
+The [generic Observation schema](../specs/observation.schema.json) is an existing Agent Protocol v1 contract, not offline-only. Its closed top-level object rejects unconditional new fields. It remains unchanged. Explicit negotiation selects a distinct complete hosted Candidate representation on the existing observation member, without changing the response envelope or default responses. Pre-existing hosted/generic representation differences are not evidence that the generic contract permits extension.
+
+The identity projection intentionally permits other properties because it checks identity shape only. That permission does not relax either complete observation schema. Identifiers are 1..256 characters with no surrounding whitespace or C0/C1 controls. Coordinates are nonnegative integers, never booleans.
 
 ## Shape is not authentication
 
-The [dedicated candidate schema](../specs/observation-identity.v1.schema.json) is additive and intentionally permits unrelated existing observation fields. It does not replace or modify the [generic offline Observation](../specs/observation.schema.json). Identifiers are 1..256 characters with no surrounding whitespace or C0/C1 controls. Coordinates are nonnegative integers, never booleans.
-
-A standalone parsed dictionary can pass this schema and still be attacker-supplied or refer to the wrong world/Player. The extension is authenticated by the existing authorized transport, not a portable signature or authorization grant. No configuration, display name, request argument or expected genesis can supply authoritative missing lineage. If canonical stored genesis is unavailable, the server omits the entire extension.
+A standalone dictionary can pass either Candidate schema and still be attacker-supplied or refer to the wrong world/Player. Existing authorized transport authenticates the response, not a portable signature or new authorization grant. No configuration, display name, request argument or expected genesis can supply missing authoritative lineage. Missing binding produces legacy, never a partial or fabricated extension. World/genesis memory binding still requires actual transport qualification.
 
 ## Reproducible source checks
 
-Run `python3 -m unittest validation.test_observation_identity -v` in an environment with the repository's validation dependencies installed. The [synthetic cases](../examples/observation-identity-v1/cases.json) include a shape-valid wrong-world/wrong-Player limitation control, not a binding acceptance case. Negative fixtures mean strict identity-shape rejection, not that legacy observation parsing is forbidden. Full repository checks run via `bash validation/run.sh`.
+Run `python3 -m unittest validation.test_observation_identity -v` with repository validation dependencies installed. [Full fixtures, source spans and exact RED receipt](../examples/observation-identity-v1/README.md) document full generic legacy, source-derived hosted legacy and negotiated shapes. Identity fragments remain separate shape tests. Full-wire tests reject missing required fields and malformed nested gameplay data, prove unextended payload equality, and demonstrate that complete wrong-world/wrong-Player shape is not authentication.
 
-The source conformance tests do not qualify mounted authentication, revocation enforcement, real snapshot freshness, independent security review, production compatibility or release/deployment. Those gates remain distinct.
+Full repository checks use `NOEMA_VALIDATION_VENV=/Users/appliedalchemylabs/Noema-Specs/.venv bash validation/run.sh`. These source checks do not qualify runtime invalid-request order, mounted authentication, revocation, cache isolation, immutable publication, real freshness, independent security review, release or deployment. Runtime and SDK owners supply those receipts separately. No live activity follows from this Draft.
 
-### Local evidence, 2026-11-30
+### Repair evidence, 2026-11-30
 
-- Assertion RED: `python3 -m unittest validation.test_observation_identity -v` produced 3 assertion failures (`dedicated candidate identity schema must exist`) before the schema was written, completed 15:23:16Z.
-- Focused GREEN: the same command ran 3 tests, `OK`, completed 15:24:33Z. Fixtures include 10 shape cases and the parameterized checks remove every required field and test malformed numeric/identifier inputs.
-- `python3 validation/validate_all.py` reported `PASS`, including internal Markdown links. `python3 validation/validate_gateb_traceability.py` passed 67 rows. `git diff --check` and `python3 .agents/machine.py check` passed.
-- Full `validation/run.sh` was attempted without network access. The isolated writable environment could not satisfy missing `PyYAML>=6.0` with `PIP_NO_INDEX=1`. Direct discovery and direction/freshness stages likewise encountered missing `yaml`. Full validation is therefore not claimed. Root-owned specification lifecycle status also needs reconciliation, as reported separately to the coordinator. No validator or existing fixture was weakened.
+The earlier three identity-fragment tests were insufficient to establish full wire compatibility. Before this repair, the exact old compatibility assertion failed at 15:52:05Z: `False is not true : old claim: unconditionally extended full wire remains generic-compatible` (1 test, 1 failure). The repaired regression preserves generic rejection instead of weakening it. Focused full-wire and identity suite: 7 tests, `OK`, completed 15:55:29Z. Full validation with the requested existing venv exited 0 at 15:56:49Z: 38 discovered tests `OK` (including the focused 7), validator `PASS`, internal links, direction/freshness and 67 Gate B rows passed. A final full replay follows the last source edits. This is source conformance only, not runtime qualification.

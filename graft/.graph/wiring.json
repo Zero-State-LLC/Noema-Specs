@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 399,
-    "edgeCount": 1269,
+    "nodeCount": 411,
+    "edgeCount": 1296,
     "languages": [
       "python"
     ],
@@ -682,6 +682,185 @@
       "summary": null,
       "crux": null,
       "owner": "LockedContractsSuiteTest"
+    },
+    {
+      "id": "validation/test_observation_identity.py",
+      "name": "test_observation_identity.py",
+      "kind": "file",
+      "path": "validation/test_observation_identity.py",
+      "span": "L1-L148",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5a2aaf8b606dea91b4381897ef39fd91096a1cb74246a9dab495c0d62d40305d",
+      "chars": 7761,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "name": "ObservationIdentityTests",
+      "kind": "class",
+      "path": "validation/test_observation_identity.py",
+      "span": "L14-L143",
+      "signature": "class ObservationIdentityTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3420305f7be4cfbef8b10c89923df82bf4b8790f0c75178efb6b10bbf13d2e4f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_candidate_schema_exists",
+      "name": "test_candidate_schema_exists",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L113-L114",
+      "signature": "def test_candidate_schema_exists(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "53339bc3880168e4737ab560f5bfa21ca398b71afdcf1848790aee34a41c5e22",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_closed_generic_full_wire_rejects_unconditional_extension",
+      "name": "test_closed_generic_full_wire_rejects_unconditional_extension",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L21-L32",
+      "signature": "def test_closed_generic_full_wire_rejects_unconditional_extension(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "626330002e1e1b80f708a3926eb72cc8a0af1587ba0710d63d8ce27d2025c427",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_complete_hosted_legacy_and_negotiated_observations",
+      "name": "test_complete_hosted_legacy_and_negotiated_observations",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L42-L67",
+      "signature": "def test_complete_hosted_legacy_and_negotiated_observations(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d5ca0856d05903e590b16a69ad82c8bbeefb3a04cd8d6aaf4553bd170ecf3d83",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_every_required_field_and_numeric_boolean_rejection",
+      "name": "test_every_required_field_and_numeric_boolean_rejection",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L125-L143",
+      "signature": "def test_every_required_field_and_numeric_boolean_rejection(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "44c27c1fd86d2cc24c6cf36ea9d24fa20bf9a0e934f6d128db6ef4f18b359e6a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_required_fields_and_nested_shape",
+      "name": "test_full_wire_required_fields_and_nested_shape",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L69-L104",
+      "signature": "def test_full_wire_required_fields_and_nested_shape(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "00b0cc2b9645a18175358290765475da2ed0de1e9622486a7656818f8e12f22a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_shape_does_not_authenticate_world",
+      "name": "test_full_wire_shape_does_not_authenticate_world",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L106-L111",
+      "signature": "def test_full_wire_shape_does_not_authenticate_world(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3787bb4d815e8d956ca5624a127b66e54bcb08e8162abcf11fe994592eaaf661",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_machine_cases",
+      "name": "test_machine_cases",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L116-L123",
+      "signature": "def test_machine_cases(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "86c294a241914d35c59b619f85a918ada3080fabe7fddab5c37151f4cb13337b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "name": "validator",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L15-L19",
+      "signature": "def validator(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "09ec6c2832f6def5c96ccf6ae9bcef9dea346db98f481bc573a75d3a8d38d5c2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.wire_response",
+      "name": "wire_response",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L39-L40",
+      "signature": "def wire_response(self, kind=\"negotiated\")",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1b76adc06c435ff30c737de2e762fa1ca93d18d6959a2b6d8ea83a91160399c2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.wire_schema",
+      "name": "wire_schema",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L34-L37",
+      "signature": "def wire_schema(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3253573bcca102df868523db428376ed6b7b769f72da8652127eed4be44481f0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
     },
     {
       "id": "validation/test_validate_all.py",
@@ -6306,6 +6485,168 @@
       "source": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest",
       "target": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_study_promotion_receipt",
       "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py",
+      "target": "copy",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_candidate_schema_exists",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_closed_generic_full_wire_rejects_unconditional_extension",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_complete_hosted_legacy_and_negotiated_observations",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_every_required_field_and_numeric_boolean_rejection",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_required_fields_and_nested_shape",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_shape_does_not_authenticate_world",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_machine_cases",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_response",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_schema",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_candidate_schema_exists",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_complete_hosted_legacy_and_negotiated_observations",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_complete_hosted_legacy_and_negotiated_observations",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_response",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_complete_hosted_legacy_and_negotiated_observations",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_schema",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_every_required_field_and_numeric_boolean_rejection",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_required_fields_and_nested_shape",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_required_fields_and_nested_shape",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_response",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_required_fields_and_nested_shape",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_schema",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_shape_does_not_authenticate_world",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_response",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_full_wire_shape_does_not_authenticate_world",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_schema",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_machine_cases",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {

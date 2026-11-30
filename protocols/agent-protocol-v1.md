@@ -12,6 +12,8 @@ Server → client: `HELLO_ACK`, `AUTH_ACK`, `REGISTER_ACK`, `ENTER_WORLD_ACK`, `
 
 The envelope schema is [`agent-protocol-message.schema.json`](../specs/agent-protocol-message.schema.json).
 
+**Draft candidate, not Accepted:** [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) proposes request-local `OBSERVE` selection via `arguments.observation_schema="noema.hosted-observation/1"` (frame `body.arguments`) and a distinct [complete hosted observation schema](../specs/hosted-observation.v1.schema.json). It does not extend the closed generic schema above or change default responses. Invalid selectors or selection on non-`OBSERVE` use existing `INVALID_REQUEST` before world apply. See the Draft for fallback and strict-consumer rules.
+
 ## Envelope
 
 All messages use JSON envelopes:

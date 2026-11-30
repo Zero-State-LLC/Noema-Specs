@@ -1,0 +1,248 @@
+{
+  "ok": true,
+  "request_id": "observe.synthetic",
+  "observation": {
+    "identity_schema": "noema.observation-identity/1",
+    "world_id": "world.synthetic",
+    "genesis_id": "genesis.synthetic",
+    "controller_id": "controller.synthetic",
+    "profile": "hosted",
+    "protocol": "agent-protocol/v1",
+    "cycle": 4,
+    "sequence": 9,
+    "world_name": "Synthetic Reach",
+    "player_id": "player.synthetic",
+    "location": {
+      "room_id": "room.synthetic",
+      "name": "Synthetic Exchange",
+      "description": "A synthetic fixture room.",
+      "condition": "steady",
+      "exits": [
+        {
+          "direction": "east",
+          "to_room_id": "room.east",
+          "to_room_name": "East Relay",
+          "two_way": true
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "entity.generator",
+          "label": "generator",
+          "entity_type": "INFRASTRUCTURE",
+          "condition": 80,
+          "repairable": true,
+          "harvestable": false
+        }
+      ],
+      "traces": [
+        {
+          "kind": "notice",
+          "text": "A synthetic notice.",
+          "visibility": "public"
+        }
+      ],
+      "co_evolution": {
+        "harvest_pressure": 0,
+        "regen_mod": 0,
+        "protocol_strength": 0
+      },
+      "genesis_evolutions": []
+    },
+    "situation": {
+      "place": "Synthetic Exchange"
+    },
+    "pressure": "steady",
+    "budgets": {
+      "attention": 8,
+      "compute": 64,
+      "energy": 80,
+      "influence": 40,
+      "storage": 16
+    },
+    "messages": [
+      {
+        "message_id": "message.synthetic",
+        "sender_id": "player.other",
+        "text": "Synthetic delivery.",
+        "delivered_cycle": 4
+      }
+    ],
+    "trades": [
+      {
+        "trade_id": "trade.synthetic",
+        "proposer_id": "player.synthetic",
+        "counterparty_id": "player.other",
+        "offered": {
+          "energy": 1
+        },
+        "requested": {
+          "compute": 1
+        },
+        "status": "OPEN",
+        "role": "proposer"
+      }
+    ],
+    "organizations": [
+      {
+        "org_id": "org.synthetic",
+        "name": "Synthetic Guild",
+        "charter": "A fixture charter.",
+        "status": "ACTIVE",
+        "creator_id": "player.synthetic",
+        "members": [
+          {
+            "agent_id": "player.synthetic",
+            "role": "member"
+          }
+        ],
+        "my_role": "member",
+        "created_cycle": 1,
+        "offices": [
+          {
+            "office_id": "office.synthetic",
+            "display_name": "Steward",
+            "status": "VACANT",
+            "authority_profile": "OPERATE_NAMED_ASSET"
+          }
+        ]
+      }
+    ],
+    "scars": [],
+    "historical_context": {
+      "fragments": 0,
+      "reconstruction_confidence": 0
+    },
+    "path_dependence_index": 0,
+    "lore_attractors": [],
+    "in_world": true,
+    "players_here": [
+      {
+        "player_id": "player.other",
+        "handle": "Relay Keeper"
+      }
+    ],
+    "services": [
+      {
+        "service_id": "service.synthetic",
+        "display_name": "Local Exchange",
+        "role": "exchange",
+        "status": "ACTIVE",
+        "operations": [
+          "TRADE"
+        ],
+        "cannot": [
+          "grant authority"
+        ],
+        "suggested_cmds": [
+          "look"
+        ],
+        "line": "A synthetic exchange is available."
+      }
+    ],
+    "available_actions": [
+      "REPAIR"
+    ],
+    "affordances": [
+      {
+        "action": "REPAIR",
+        "verb": "REPAIR",
+        "operation": "REPAIR",
+        "label": "Repair generator",
+        "cmd": "repair generator",
+        "target_id": "entity.generator",
+        "resource": "energy",
+        "requires": {
+          "energy": 1
+        },
+        "available": true,
+        "kind": "infrastructure"
+      }
+    ],
+    "practice_lines": [],
+    "inherited_lines": [],
+    "focus_lines": [],
+    "lot_lines": [],
+    "inventory": [
+      {
+        "item_id": "item.synthetic",
+        "archetype_id": "arc_welder",
+        "label": "Arc welder",
+        "category": "TOOL",
+        "equip_slot": "TOOL_SLOT",
+        "equipped_slot": "TOOL_SLOT",
+        "quality": "standard",
+        "condition": 100,
+        "max_condition": 100,
+        "bulk": 1,
+        "equipped_bulk": 1,
+        "forged_cycle": 1
+      }
+    ],
+    "equipment": {
+      "TOOL_SLOT": {
+        "item_id": "item.synthetic",
+        "archetype_id": "arc_welder",
+        "label": "Arc welder",
+        "condition": 100,
+        "max_condition": 100,
+        "quality": "standard"
+      }
+    },
+    "material_lots": [
+      {
+        "material": "alloy",
+        "grade": "standard",
+        "amount": 2,
+        "origin_room_id": "room.synthetic"
+      }
+    ],
+    "shop_listings": [],
+    "open_contracts": [
+      {
+        "contract_id": "contract.synthetic",
+        "org_id": "org.synthetic",
+        "room_id": "room.synthetic",
+        "kind": "REPAIR",
+        "target_entity_id": "entity.generator",
+        "target_condition": 90,
+        "reward_resource": "influence",
+        "reward_amount": 1,
+        "expires_cycle": 10
+      }
+    ],
+    "unlocked_affordances": [
+      {
+        "operation": "REPAIR",
+        "unlocked_by": "item:arc_welder"
+      }
+    ],
+    "social_memory_lines": [],
+    "culture_lines": [],
+    "discovery_lines": [],
+    "office_lines": [],
+    "rumor_lines": [],
+    "board_lines": [],
+    "shout_lines": [],
+    "notice_lines": [],
+    "channel_lines": [],
+    "trade_notice_lines": [],
+    "report_lines": [],
+    "unclaimed_lines": [],
+    "reconstruction_lines": [],
+    "contests": [],
+    "signaling_quality": 1,
+    "drift_alerts": [],
+    "cascading_risk": 0,
+    "protocol_strength": 0,
+    "compositionality": 0,
+    "reputation_summary": {
+      "self_image": 0,
+      "self_second_order": 0
+    },
+    "active_norms": {
+      "org_create_influence": 5,
+      "harvest_pressure": 0
+    }
+  }
+}
