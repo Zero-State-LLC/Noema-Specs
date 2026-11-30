@@ -181,6 +181,7 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0142](RFC-0142-ewm-integer-conversions-and-affordance-unlocks.md) | **Accepted** | Integer EWM `COMMIT.CONVERT` synthesis, `Observation.unlocked_affordances`, and removal of float `P3_*` / server `BeliefState` stubs |
 | [RFC-0143](RFC-0143-crime-producer-and-accountable-enforcement.md) | **Accepted** | Deterministic seeded `CRIME_DETECTED` producer, forensic `COMMIT.INVESTIGATE`, accountable office `COMMIT.SANCTION`, and `3 / 5 / 8` severity-scaled rehabilitation (`crime-enforcement-catalog/0.1`) |
 | [RFC-0144](RFC-0144-multi-focus-artificer-stewardship-and-org-join.md) | **Accepted** | Multi-focus cap `2`, `track.artificer.01`, `creator_id`/`steward_id` split, `COMMIT.ORG_JOIN`, `DELIVER_LOT`/`CRAFT_ITEM` contracts, and band-redacted market/equipment WATCH |
+| [RFC-0145](RFC-0145-authenticated-hosted-observation-identity.md) | **Draft** | Additive authenticated hosted observation identity (`noema.observation-identity/1`), strict scoped binding and snapshot provenance |
 
 ## Required review lenses
 

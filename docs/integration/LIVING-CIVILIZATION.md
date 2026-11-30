@@ -1,0 +1,80 @@
+# Living civilization: current source dependency record
+
+Recorded 2026-11-30, current investigation 15:16Z to 15:28Z. Labels refer to evidence scope, not acceptance or deployment.
+
+## Authority map
+
+| Concern | Owning implementation | Authority / boundary |
+|---|---|---|
+| Contracts and exposure | Noema-Specs | Accepted RFCs, versioned protocols, visibility and acceptance |
+| World truth | Noema Gateway, World DO and canonical ledger | Authenticated authorization, deterministic transition, settlement, durable recovery |
+| Controller interface | noema-client | Provider-neutral parsing, transport, identity comparison, controlled retry |
+| Private cognition | Noema-Orin | Persona, objectives, prediction, local projects and coordination, never canonical truth |
+| Public observation | Existing runtime WATCH | Bounded public deeds, roster, visible rooms and consequences only |
+| Research | Authorized STUDY | Separate controls and evidence promotion, not resident activity scores |
+
+## Observed default and candidate revisions
+
+| Repository / branch | Exact identity | State |
+|---|---|---|
+| Noema main | e02f49ef0700e9bb731f0e1cdc24d1ec424c9bbf | OBSERVED fetched default |
+| Noema-Specs main | d2e23e7b7ab8d094a87b91243000ab7e8ecab761 | OBSERVED fetched default |
+| noema-client main | 2dbe95394631b2eefb9a84fc10549f249d9a2ee3 | OBSERVED fetched default |
+| Orin main | 5c769c98317a807d22564b9a035b8db386734b2a | OBSERVED fetched default, does not include agency branches |
+| Orin PR297 | e47055df8eef04bd1472542ff1e90394e37c5cc1 | OPEN foundation |
+| Orin PR305 | 1c107edcd3e86586644891ffb56305563e77ac7e | OPEN, stacked on PR297, candidate base for new Orin compatibility |
+| agent-context main | 8cf82d516999543dffc692413046767becfe2e6a | OBSERVED fetched shared context, read-only for this work |
+
+Historical prior-turn tests are not newly executed evidence for this integration. New candidate heads will be recorded after exact qualification. A README version or proposed schema does not identify the deployed Worker.
+
+## Recovery DAG and current gates
+
+Fetched again 2026-11-30 15:28Z. No branch was merged or protection bypassed.
+
+| Runtime PR | Head | Relationship and gate |
+|---|---|---|
+| #1004 lossless snapshots | fb8cd1567347fd365d2a2e50e01809256e6fac02 | OPEN, REVIEW_REQUIRED, no reviews, build/Worker checks SUCCESS. Deployment independent. |
+| #999 receipt fencing | c1d4d560d451a8c0a08d0b0116142cdc6eec1fa8 | OPEN, APPROVED by galadriel-openclaw, DIRTY against main. Existing tests including PostgreSQL/workerd SUCCESS, not a reason to merge stale conflicts. |
+| #1000 follow-ups | 2c9192091a7a006e9503f9c80ee9d5c7def3e16a | OPEN, base #999 branch, only project notification check recorded. Not equivalent to independent runtime suite qualification. |
+| #989 replay acknowledgements | 24a87214f4517fd5bfcb171a4811fde551e585a4 | OPEN, DIRTY, REVIEW_REQUIRED. Existing build/Worker SUCCESS does not resolve conflict or review. |
+| #995 integration qualification | 2133e17b020904608a44126b46cb0b29e5dea150 | OPEN on test/next40-baseline-20261130. Notification check only, not main runtime integration. |
+| #998 recovery/browser | cf2da519db44745f225f0cad8f444ff91b834a31 | OPEN on #995 branch. Notification check only. |
+
+```mermaid
+flowchart TD
+  R999[PR999 receipt fencing, conflicts] --> R1000[PR1000 follow-ups]
+  B40[Next40 test baseline] --> R995[PR995 integration fixtures]
+  R995 --> R998[PR998 recovery and browser]
+  R989[PR989 replay, conflicts] --> Recovery[Independent qualified recovery candidate]
+  R1000 --> Recovery
+  R1004[PR1004 lossless snapshot, review required] --> Recovery
+  Specs[Specs481 and Draft RFC0145] --> Runtime[Noema1005 authenticated identity candidate]
+  Specs --> SDK[Client63 strict read-only identity]
+  Runtime --> Campaign[Noema1007 actual isolated campaign]
+  SDK --> Campaign
+  SDK --> Orin[Orin306/307 source compatibility]
+  P297[Orin297] --> P305[Orin305]
+  P305 --> Orin
+  ADR[Accepted WATCH ADR0012] --> UI[Noema1006 existing public fields only]
+  Recovery --> Rollout[Future explicit rollout decision]
+  Campaign --> Rollout
+  Orin --> Rollout
+  UI --> Rollout
+```
+
+## Compatibility matrix and interpretations
+
+| Combination | Result / required action |
+|---|---|
+| Current released SDK and existing runtime | OBSERVED source lacks typed authenticated genesis and public observe may auto-enter. Strict durable identity binding must abstain. |
+| Candidate SDK with legacy observation | Must retain compatible ordinary parsing, reject strict identity requirement. No fallback to readiness/configuration. |
+| Candidate runtime and candidate SDK | Proposed additive schema, requires exact isolated transport campaign and independent review. Not yet a release or deployed guarantee. |
+| Candidate SDK and new Orin source helper | Strict no-entry identity and existing PersistenceScope comparison only. CLI remains blocked, no fleet activation. |
+| WATCH and private Orin cognition | Prohibited public data path. Use only already accepted public projection fields. |
+| Source pass and live effectiveness | NOT_COMPUTABLE equivalence. Unit/integration evidence never proves live institutional or behavioral improvement. |
+
+## Current observations and limitations
+
+The public WATCH was actually opened and captured at 15:27Z. Existing planetary stage, NOW/Recently panels, room navigation and public activity row are present. Its displayed cycle23962/sequence106984 did not establish advancing world state. Recent successful refresh is not evidence of committed progress. This task has not inspected production database contents or issued a Player command.
+
+No new world mechanics are authorized by these candidate contracts. Existing office, succession, contracts, economy, infrastructure and history must first be exercised through their real supported interfaces. Missing capabilities become explicit proposals. Public exposure, research promotion, release, production deployment, live migration, resident installation, actor changes and named charter canary remain separately gated.
