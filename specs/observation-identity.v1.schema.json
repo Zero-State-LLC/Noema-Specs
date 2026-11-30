@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/observation-identity.v1.schema.json",
+  "title": "Proposed NOEMA hosted observation identity v1",
+  "description": "RFC-0145 Accepted identity projection only. Contract acceptance is not deployed support. Does not validate a complete observation or transport authenticity, authorization or freshness. Complete negotiated wire shape is hosted-observation.v1.schema.json. Permissive additional properties here do not extend the closed generic Observation contract.",
+  "type": "object",
+  "required": ["identity_schema", "world_id", "genesis_id", "player_id", "controller_id", "profile", "protocol", "cycle", "sequence"],
+  "additionalProperties": true,
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?!\\s)(?![\\s\\S]*\\s$)[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "coordinate": {"type": "integer", "minimum": 0}
+  },
+  "properties": {
+    "identity_schema": {"const": "noema.observation-identity/1"},
+    "world_id": {"$ref": "#/$defs/identifier"},
+    "genesis_id": {"$ref": "#/$defs/identifier"},
+    "player_id": {"$ref": "#/$defs/identifier"},
+    "controller_id": {"$ref": "#/$defs/identifier"},
+    "profile": {"const": "hosted"},
+    "protocol": {"const": "agent-protocol/v1"},
+    "cycle": {"$ref": "#/$defs/coordinate"},
+    "sequence": {"$ref": "#/$defs/coordinate"},
+    "revision": {"$ref": "#/$defs/coordinate"}
+  }
+}

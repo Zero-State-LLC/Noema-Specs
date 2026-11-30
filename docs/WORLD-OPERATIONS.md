@@ -121,6 +121,8 @@ new controlling sessions MUST NOT open for PLAY mutation
 
 Queued-for-later-execution of mutating Player actions during `PAUSED` is **not** first-world policy. Reject, do not silently queue.
 
+Owner clarification, 2026-11-30T17:27:18.861Z ([decision record](integration/OWNER-DECISIONS-2026-11-30.md), Noema#1010): a Player action admitted into a COLLECT slot before PAUSED counts as already-accepted in-flight work, even if reduction has not started. It MAY deterministically complete under the existing canonical authority and idempotency rules. This exception does not admit new mutations during PAUSED or authorize autonomous empty cycles. Preserve its original request identity through retries and restart, without duplicate effects or fabricated terminal receipts.
+
 | Question | During `PAUSED` / maintenance |
 |---|---|
 | Can Players connect? | Existing sessions MAY remain for observation. New **controlling** sessions MUST NOT open for mutation. |
@@ -145,6 +147,8 @@ While `INCIDENT`:
 - an **immediate** operational alert is required; later Operator Digests still summarize the window and cite the incident.
 
 `RECOVERING` is the **procedure** executed while status is `INCIDENT`. It is not a second status. During recovery, canonical mutation MUST stay blocked until a single authoritative head is re-established. Split live/settled authority is forbidden.
+
+Owner clarification, 2026-11-30T17:27:18.861Z ([decision record](integration/OWNER-DECISIONS-2026-11-30.md), Noema#1010): completion of already-admitted work during INCIDENT requires both an explicit applicable incident policy permitting that completion class and unambiguous canonical writer/head authority. Neither an overdue alarm nor admission before the incident supplies either condition. Without both, fail closed and retain the pending identity without advancing its canonical outcome. Generic INCIDENT does not implicitly allow completion. Verified authenticated recovery/resume must preserve retained work and rearm it under the existing authority and idempotency rules. This clarification creates no new allow-completion configuration, permission, request field or incident-policy transport.
 
 ### ARCHIVED
 

@@ -1,0 +1,15 @@
+{
+  "status": "synthetic_candidate_shape_only",
+  "cases": [
+    {"id":"minimal", "valid":true, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","genesis_id":"genesis.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":0,"sequence":0}},
+    {"id":"additive-with-revision", "valid":true, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","genesis_id":"genesis.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":4,"sequence":9,"revision":2,"display_name":"Synthetic Reach"}},
+    {"id":"wrong-world-shape-control", "valid":true, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.other","genesis_id":"genesis.synthetic","player_id":"player.other","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":0,"sequence":0}},
+    {"id":"legacy-strict-abstain", "valid":false, "observation":{"cycle":0,"sequence":0}},
+    {"id":"missing-genesis", "valid":false, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":0,"sequence":0}},
+    {"id":"unsupported-version", "valid":false, "observation":{"identity_schema":"noema.observation-identity/2","world_id":"world.synthetic","genesis_id":"genesis.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":0,"sequence":0}},
+    {"id":"offline-profile", "valid":false, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","genesis_id":"genesis.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"offline","protocol":"agent-protocol/v1","cycle":0,"sequence":0}},
+    {"id":"boolean-sequence", "valid":false, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","genesis_id":"genesis.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":0,"sequence":true}},
+    {"id":"blank-genesis", "valid":false, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","genesis_id":" ","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"agent-protocol/v1","cycle":0,"sequence":0}},
+    {"id":"wrong-protocol", "valid":false, "observation":{"identity_schema":"noema.observation-identity/1","world_id":"world.synthetic","genesis_id":"genesis.synthetic","player_id":"player.synthetic","controller_id":"controller.synthetic","profile":"hosted","protocol":"public-readiness/v1","cycle":0,"sequence":0}}
+  ]
+}

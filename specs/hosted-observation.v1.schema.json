@@ -1,0 +1,1320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/hosted-observation.v1.schema.json",
+  "title": "NOEMA complete negotiated hosted observation v1",
+  "description": "RFC-0145 Accepted by owner decision 2026-11-30T17:27:18.861Z. Contract acceptance is not deployed support. Complete observation object, not CommandResult envelope. Selected only by OBSERVE arguments.observation_schema=noema.hosted-observation/1. Shape is not authentication. Mirrors source-bound hosted Observation and builder projections, not the generic Observation representation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "identity_schema",
+    "world_id",
+    "genesis_id",
+    "controller_id",
+    "profile",
+    "protocol",
+    "player_id",
+    "cycle",
+    "sequence",
+    "available_actions"
+  ],
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?!\\s)(?![\\s\\S]*\\s$)[^\\u0000-\\u001f\\u007f-\\u009f]+$"
+    },
+    "coordinate": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "strings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "numbers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attention",
+        "compute",
+        "energy",
+        "influence",
+        "storage"
+      ],
+      "properties": {
+        "attention": {
+          "type": "number"
+        },
+        "compute": {
+          "type": "number"
+        },
+        "energy": {
+          "type": "number"
+        },
+        "influence": {
+          "type": "number"
+        },
+        "storage": {
+          "type": "number"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entity_id",
+        "label",
+        "entity_type"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "entity_type": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "number"
+        },
+        "stock_resource": {
+          "type": "string"
+        },
+        "stock_amount": {
+          "type": "number"
+        },
+        "max_stock": {
+          "type": "number"
+        },
+        "regen_rate": {
+          "type": "number"
+        },
+        "repairable": {
+          "type": "boolean"
+        },
+        "harvestable": {
+          "type": "boolean"
+        },
+        "scar": {
+          "type": "boolean"
+        }
+      }
+    },
+    "exit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "direction",
+        "to_room_id"
+      ],
+      "properties": {
+        "direction": {
+          "type": "string"
+        },
+        "to_room_id": {
+          "type": "string"
+        },
+        "to_room_name": {
+          "type": "string"
+        },
+        "two_way": {
+          "type": "boolean"
+        }
+      }
+    },
+    "trace": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text",
+        "visibility"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "scar",
+            "construction",
+            "notice"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "visibility": {
+          "const": "public"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room_id",
+        "name",
+        "description",
+        "exits",
+        "entities"
+      ],
+      "properties": {
+        "room_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "exits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exit"
+          }
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entity"
+          }
+        },
+        "traces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/trace"
+          }
+        },
+        "co_evolution": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "harvest_pressure": {
+              "type": "number"
+            },
+            "regen_mod": {
+              "type": "number"
+            },
+            "protocol_strength": {
+              "type": "number"
+            }
+          }
+        },
+        "genesis_evolutions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cycle",
+              "kind",
+              "details"
+            ],
+            "properties": {
+              "cycle": {
+                "$ref": "#/$defs/coordinate"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "details": {
+                "type": "string"
+              },
+              "lineage_id": {
+                "type": "string"
+              },
+              "parent_kind": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "exit_id": {
+          "type": "string"
+        },
+        "room_id": {
+          "type": "string"
+        },
+        "agent_id": {
+          "type": "string"
+        },
+        "holder_id": {
+          "type": "string"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        }
+      }
+    },
+    "affordance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action",
+        "verb",
+        "label",
+        "cmd",
+        "available",
+        "kind"
+      ],
+      "properties": {
+        "action": {
+          "type": "string"
+        },
+        "verb": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "cmd": {
+          "type": "string"
+        },
+        "target_id": {
+          "type": "string"
+        },
+        "target_label": {
+          "type": "string"
+        },
+        "extent": {
+          "const": "overhaul"
+        },
+        "track": {
+          "enum": [
+            "explorer",
+            "surveyor",
+            "broker",
+            "engineer",
+            "archivist",
+            "herald",
+            "artificer"
+          ]
+        },
+        "clear": {
+          "type": "boolean"
+        },
+        "class": {
+          "type": "string"
+        },
+        "subject_id": {
+          "type": "string"
+        },
+        "archive_claim": {
+          "enum": [
+            "DESTROYED",
+            "OPERATING"
+          ]
+        },
+        "org_id": {
+          "type": "string"
+        },
+        "player_id": {
+          "type": "string"
+        },
+        "dest": {
+          "type": "string"
+        },
+        "contest_form": {
+          "type": "string"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "contest_id": {
+          "type": "string"
+        },
+        "stake": {
+          "$ref": "#/$defs/numbers"
+        },
+        "agreement_type": {
+          "type": "string"
+        },
+        "party_ids": {
+          "$ref": "#/$defs/strings"
+        },
+        "agreement_id": {
+          "type": "string"
+        },
+        "agreement_reason": {
+          "type": "string"
+        },
+        "scope": {
+          "enum": [
+            "EXIT",
+            "ROOM"
+          ]
+        },
+        "mode": {
+          "enum": [
+            "DENY",
+            "CLEAR",
+            "ALLOW_ONLY"
+          ]
+        },
+        "applies_to": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string"
+        },
+        "acting_for": {
+          "type": "string"
+        },
+        "office_id": {
+          "type": "string"
+        },
+        "subject_ref": {
+          "type": "string"
+        },
+        "claim": {
+          "type": "string"
+        },
+        "visibility": {
+          "enum": [
+            "PRIVATE",
+            "INSTITUTIONAL",
+            "PUBLIC"
+          ]
+        },
+        "reconstruction_id": {
+          "type": "string"
+        },
+        "evidence": {
+          "$ref": "#/$defs/strings"
+        },
+        "template_id": {
+          "type": "string"
+        },
+        "target_ref": {
+          "type": "string"
+        },
+        "emergency_scope_id": {
+          "type": "string"
+        },
+        "successors": {
+          "$ref": "#/$defs/strings"
+        },
+        "rule_id": {
+          "type": "string"
+        },
+        "recipe_id": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "slot": {
+          "type": "string"
+        },
+        "material": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "string"
+        },
+        "stall_id": {
+          "type": "string"
+        },
+        "listing_id": {
+          "type": "string"
+        },
+        "listing_kind": {
+          "type": "string"
+        },
+        "swap_id": {
+          "type": "string"
+        },
+        "convert_mode": {
+          "enum": [
+            "power",
+            "compute"
+          ]
+        },
+        "residue_id": {
+          "type": "string"
+        },
+        "detection_id": {
+          "type": "string"
+        },
+        "steward_id": {
+          "type": "string"
+        },
+        "steward_office_id": {
+          "type": "string"
+        },
+        "target_material": {
+          "type": "string"
+        },
+        "target_item_archetype": {
+          "type": "string"
+        },
+        "resource": {
+          "type": "string"
+        },
+        "requires": {
+          "$ref": "#/$defs/numbers"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        }
+      }
+    },
+    "office": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "office_id",
+        "display_name",
+        "status",
+        "authority_profile"
+      ],
+      "properties": {
+        "office_id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "holder_player_id": {
+          "type": "string"
+        },
+        "holder_handle": {
+          "type": "string"
+        },
+        "authority_profile": {
+          "type": "string"
+        }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "org_id",
+        "name",
+        "charter",
+        "status",
+        "members",
+        "my_role"
+      ],
+      "properties": {
+        "org_id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "charter": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "creator_id": {
+          "type": "string"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "agent_id",
+              "role"
+            ],
+            "properties": {
+              "agent_id": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "my_role": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_cycle": {
+          "$ref": "#/$defs/coordinate"
+        },
+        "offices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/office"
+          }
+        },
+        "public_notice": {
+          "type": "string"
+        },
+        "treasury": {
+          "$ref": "#/$defs/budgets"
+        }
+      }
+    },
+    "equipment_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "archetype_id",
+        "label",
+        "condition",
+        "max_condition",
+        "quality"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "archetype_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "number"
+        },
+        "max_condition": {
+          "type": "number"
+        },
+        "quality": {
+          "type": "string"
+        }
+      }
+    },
+    "inventory_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "archetype_id",
+        "label",
+        "category",
+        "quality",
+        "condition",
+        "max_condition",
+        "bulk",
+        "equipped_bulk",
+        "forged_cycle"
+      ],
+      "properties": {
+        "item_id": {
+          "type": "string"
+        },
+        "archetype_id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "equip_slot": {
+          "type": "string"
+        },
+        "equipped_slot": {
+          "type": "string"
+        },
+        "quality": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "number"
+        },
+        "max_condition": {
+          "type": "number"
+        },
+        "bulk": {
+          "type": "number"
+        },
+        "equipped_bulk": {
+          "type": "number"
+        },
+        "forged_cycle": {
+          "$ref": "#/$defs/coordinate"
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service_id",
+        "display_name",
+        "role",
+        "status",
+        "operations",
+        "cannot",
+        "suggested_cmds",
+        "line"
+      ],
+      "properties": {
+        "service_id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "operations": {
+          "$ref": "#/$defs/strings"
+        },
+        "cannot": {
+          "$ref": "#/$defs/strings"
+        },
+        "suggested_cmds": {
+          "$ref": "#/$defs/strings"
+        },
+        "line": {
+          "type": "string"
+        },
+        "local_clearing_tape": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cycle",
+              "room_id",
+              "stall_id",
+              "listing_kind",
+              "offer_summary",
+              "ask_summary"
+            ],
+            "properties": {
+              "cycle": {
+                "$ref": "#/$defs/coordinate"
+              },
+              "room_id": {
+                "type": "string"
+              },
+              "stall_id": {
+                "type": "string"
+              },
+              "listing_kind": {
+                "type": "string"
+              },
+              "offer_summary": {
+                "type": "string"
+              },
+              "ask_summary": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "identity_schema": {
+      "const": "noema.observation-identity/1"
+    },
+    "world_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "genesis_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "player_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "controller_id": {
+      "$ref": "#/$defs/identifier"
+    },
+    "profile": {
+      "const": "hosted"
+    },
+    "protocol": {
+      "const": "agent-protocol/v1"
+    },
+    "cycle": {
+      "$ref": "#/$defs/coordinate"
+    },
+    "sequence": {
+      "$ref": "#/$defs/coordinate"
+    },
+    "revision": {
+      "$ref": "#/$defs/coordinate"
+    },
+    "world_name": {
+      "type": "string"
+    },
+    "location": {
+      "$ref": "#/$defs/location"
+    },
+    "situation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "place"
+      ],
+      "properties": {
+        "place": {
+          "type": "string"
+        },
+        "strain": {
+          "type": "string"
+        }
+      }
+    },
+    "pressure": {
+      "type": "string"
+    },
+    "focus_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "signaling_quality": {
+      "type": "number"
+    },
+    "drift_alerts": {
+      "$ref": "#/$defs/strings"
+    },
+    "cascading_risk": {
+      "type": "number"
+    },
+    "protocol_strength": {
+      "type": "number"
+    },
+    "compositionality": {
+      "type": "number"
+    },
+    "reputation_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "self_image",
+        "self_second_order"
+      ],
+      "properties": {
+        "self_image": {
+          "type": "number"
+        },
+        "self_second_order": {
+          "type": "number"
+        }
+      }
+    },
+    "active_norms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "org_create_influence",
+        "harvest_pressure"
+      ],
+      "properties": {
+        "org_create_influence": {
+          "type": "number"
+        },
+        "harvest_pressure": {
+          "type": "number"
+        },
+        "last_ratchet": {
+          "type": "string"
+        }
+      }
+    },
+    "scars": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "scar_id",
+          "domain",
+          "strength",
+          "reconstruction_confidence",
+          "visibility"
+        ],
+        "properties": {
+          "scar_id": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "strength": {
+            "type": "number"
+          },
+          "reconstruction_confidence": {
+            "type": "number"
+          },
+          "visibility": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "historical_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fragments",
+        "reconstruction_confidence"
+      ],
+      "properties": {
+        "fragments": {
+          "type": "number"
+        },
+        "reconstruction_confidence": {
+          "type": "number"
+        }
+      }
+    },
+    "path_dependence_index": {
+      "type": "number"
+    },
+    "lore_attractors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attractor_id",
+          "label",
+          "weight",
+          "basin"
+        ],
+        "properties": {
+          "attractor_id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number"
+          },
+          "basin": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "in_world": {
+      "type": "boolean"
+    },
+    "budgets": {
+      "$ref": "#/$defs/budgets"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message_id",
+          "sender_id",
+          "text",
+          "delivered_cycle"
+        ],
+        "properties": {
+          "message_id": {
+            "type": "string"
+          },
+          "sender_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "delivered_cycle": {
+            "$ref": "#/$defs/coordinate"
+          }
+        }
+      }
+    },
+    "trades": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "trade_id",
+          "proposer_id",
+          "counterparty_id",
+          "offered",
+          "requested",
+          "status",
+          "role"
+        ],
+        "properties": {
+          "trade_id": {
+            "type": "string"
+          },
+          "proposer_id": {
+            "type": "string"
+          },
+          "counterparty_id": {
+            "type": "string"
+          },
+          "offered": {
+            "$ref": "#/$defs/numbers"
+          },
+          "requested": {
+            "$ref": "#/$defs/numbers"
+          },
+          "status": {
+            "type": "string"
+          },
+          "role": {
+            "enum": [
+              "proposer",
+              "counterparty"
+            ]
+          }
+        }
+      }
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/organization"
+      }
+    },
+    "players_here": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "player_id"
+        ],
+        "properties": {
+          "player_id": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "public_practice_lines": {
+            "$ref": "#/$defs/strings"
+          },
+          "public_focus_lines": {
+            "$ref": "#/$defs/strings"
+          }
+        }
+      }
+    },
+    "available_actions": {
+      "$ref": "#/$defs/strings"
+    },
+    "affordances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/affordance"
+      }
+    },
+    "consequence": {
+      "type": "string"
+    },
+    "play_text": {
+      "type": "string"
+    },
+    "practice_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "inherited_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "lot_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inventory_item"
+      }
+    },
+    "equipment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "TOOL_SLOT": {
+          "$ref": "#/$defs/equipment_item"
+        },
+        "WEAPON_SLOT": {
+          "$ref": "#/$defs/equipment_item"
+        },
+        "RIG_SLOT": {
+          "$ref": "#/$defs/equipment_item"
+        }
+      }
+    },
+    "material_lots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "material",
+          "grade",
+          "amount"
+        ],
+        "properties": {
+          "material": {
+            "type": "string"
+          },
+          "grade": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "origin_room_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "shop_listings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "listing_id",
+          "stall_id",
+          "owner_id",
+          "listing_kind",
+          "offer_asset",
+          "ask_asset",
+          "fills_remaining",
+          "max_fills"
+        ],
+        "properties": {
+          "listing_id": {
+            "type": "string"
+          },
+          "stall_id": {
+            "type": "string"
+          },
+          "owner_id": {
+            "type": "string"
+          },
+          "listing_kind": {
+            "type": "string"
+          },
+          "offer_asset": {},
+          "ask_asset": {},
+          "fills_remaining": {
+            "type": "number"
+          },
+          "max_fills": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "open_contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contract_id",
+          "org_id",
+          "room_id",
+          "kind",
+          "reward_resource",
+          "reward_amount",
+          "expires_cycle"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string"
+          },
+          "org_id": {
+            "type": "string"
+          },
+          "room_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "target_entity_id": {
+            "type": "string"
+          },
+          "target_material": {
+            "type": "string"
+          },
+          "target_item_archetype": {
+            "type": "string"
+          },
+          "target_condition": {
+            "type": "number"
+          },
+          "target_count": {
+            "type": "number"
+          },
+          "reward_resource": {
+            "type": "string"
+          },
+          "reward_amount": {
+            "type": "number"
+          },
+          "expires_cycle": {
+            "$ref": "#/$defs/coordinate"
+          }
+        }
+      }
+    },
+    "unlocked_affordances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation",
+          "unlocked_by"
+        ],
+        "properties": {
+          "operation": {
+            "type": "string"
+          },
+          "unlocked_by": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "social_memory_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "culture_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "discovery_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "office_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "reconstruction_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "rumor_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "board_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "shout_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "notice_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "channel_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "trade_notice_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "report_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "unclaimed_lines": {
+      "$ref": "#/$defs/strings"
+    },
+    "contests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contest_id",
+          "contest_form",
+          "room_id",
+          "status",
+          "expires_cycle"
+        ],
+        "properties": {
+          "contest_id": {
+            "type": "string"
+          },
+          "contest_form": {
+            "type": "string"
+          },
+          "room_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "expires_cycle": {
+            "$ref": "#/$defs/coordinate"
+          }
+        }
+      }
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/service"
+      }
+    }
+  }
+}

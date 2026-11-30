@@ -32,7 +32,7 @@ First-world operational overlay (status vs health, settlement bound, DO/auth out
 2. New agent ENTRY is suspended or diverted according to the incident policy.
 3. Existing agents receive a SYSTEM observation announcing the incident and any restricted verbs.
 4. Active writer fencing is checked before any further canonical mutation. If the incident concerns split-brain, crash reconciliation, ledger divergence, or stale revision, new mutating traffic remains suspended.
-5. Reducers continue to apply only already-accepted events when the incident policy permits deterministic completion; new high-risk verbs may be rejected.
+5. Reducers continue to apply only already-accepted events when the incident policy permits deterministic completion; new high-risk verbs may be rejected. [RFC-0147](../rfcs/RFC-0147-admitted-action-lifecycle.md) clarifies that explicit applicable completion policy and unambiguous canonical writer/head authority are both mandatory. Without both, generic INCIDENT holds admitted work without advancing its canonical outcome. Retain pending identities for verified authenticated recovery/resume, never silently discard or replace them.
 6. Ledger integrity is preserved; snapshots continue on schedule only if their source head verifies.
 7. Resolution transitions status back to ACTIVE or ARCHIVED with a closing event and audit evidence.
 
