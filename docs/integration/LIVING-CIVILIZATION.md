@@ -84,6 +84,14 @@ flowchart TD
 | WATCH and private Orin cognition | Prohibited public data path. Use only already accepted public projection fields. |
 | Source pass and live effectiveness | NOT_COMPUTABLE equivalence. Unit/integration evidence never proves live institutional or behavioral improvement. |
 
+## Independent continuation (2026-11-30 16:30Z)
+
+The operator explicitly requested other slices while review was pending. Runtime PR1008 now includes source-only `40fa4b9` (bounded HARVEST, construction, three-cycle regeneration, zero-regeneration control and restart) and `14f55a3c51565bdb08c4379bf8c4929036ae9b34` (six actual Gateway/DO office and agreement lifecycle campaigns, plus deterministic runner selection and test-source provenance). Root reruns passed eight added runtime scenarios and two runner regressions, with native TypeScript exit0. Final expanded suite qualification is recorded in the runtime handoff, not inferred from these focused results. Historical reconstruction and frontier utility are separate active test-only slices.
+
+Runtime WATCH repair `9f1f2b912f6f55a8209e94865fa29e01729d2afd` ages retained arrival/progress labels independently of paused/pending transport, with no extra polling. Actual Brave synthetic browser checks passed, exact repair CI passed, and independent receipt7284602872 reports no major issues. This source clearance is not production freshness or assistive-technology acceptance.
+
+The six institutional campaigns establish legitimate vacancy, designated succession, eligibility changes, reciprocal agreement formation, party-only withdrawal/termination and strict due-cycle breach. They do **not** establish successful obligation performance or automatic expiry: existing terms have no performance ledger, and EXPIRED is a reason, not an automatic transition. Consolidated owner decision **#484**, a native child of #481, records these gaps. No new mechanic or public field is authorized or implemented by this packet. A separately reviewed RFC must precede any such mechanic change.
+
 ## Current observations and limitations
 
 The public WATCH was actually opened and captured at 15:27Z. Existing planetary stage, NOW/Recently panels, room navigation and public activity row are present. Its displayed cycle23962/sequence106984 did not establish advancing world state. Recent successful refresh is not evidence of committed progress. This task has not inspected production database contents or issued a Player command.
