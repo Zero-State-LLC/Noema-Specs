@@ -13,7 +13,7 @@ evidence_commits:
   production_specs_baseline: 492ccc9
   production_implements_specs: 81ca8c1
   production_successor_runtime: 61234cc
-  live_worker_version_id: 0d3f69a5-fb18-4062-93ed-5661e9f50427
+  live_worker_version_id: ab2fa321-7f17-4d7d-893e-4c6a0e52a0de
   advanced_worker_runtime: 61234cc
   lca1_delta_report: f6ce6d2
   lca1_integrated_acceptance: a6b7e4b
@@ -55,9 +55,9 @@ runtimes:
     world: world.perihelion-reach-3
     genesis_id: genesis.94d0961984b2b4f8
     required_endpoints: [/ready, /version]
-    live_worker_version_id: 0d3f69a5-fb18-4062-93ed-5661e9f50427
-    live_deployed_at: 2026-11-27T14:25:29.225235Z
-    live_source_commit: c13d58064a1ff0c1204984a094b6b9107369aab1
+    live_worker_version_id: ab2fa321-7f17-4d7d-893e-4c6a0e52a0de
+    live_deployed_at: 2026-11-30T08:31:31.582635Z
+    live_source_commit: c8fe41828ff119e484f440d5a638293dbf1e37cb
     # OBSERVED 2026-11-24 (#418): Noema spec-compat.json hosted_live.official_client on main
     # pinned by Noema#895 and Noema#896; guarded by Noema client-pin.test.ts.
     official_client_pin: noema-client==0.1.24
@@ -66,7 +66,16 @@ runtimes:
     players_present: 3
     pin_note: >-
       GET /version is the running Worker and is the only authority for this field.
-      Current live is 86978241-3983-4075-b289-fa28f9e75c46, deployed
+      Current live is ab2fa321-7f17-4d7d-893e-4c6a0e52a0de, deployed
+      2026-11-30T08:31:31.582635Z from Noema source
+      c8fe41828ff119e484f440d5a638293dbf1e37cb through deploy run 46382287547
+      (SUCCESS), pinned by Noema#1002 (merge e02f49ef0700e9bb731f0e1cdc24d1ec424c9bbf).
+      OBSERVED 2026-11-30T08:38Z: /version matches this Worker and /ready is
+      ACTIVE/HEALTHY, ready true and play_blocked false. This is live-pin reconciliation,
+      not new acceptance, promotion, STUDY authority or a second deployment.
+      Built Specs 81ca8c1 and official client noema-client==0.1.24 remain unchanged.
+      Historical retained evidence follows. The previously recorded live was
+      86978241-3983-4075-b289-fa28f9e75c46, deployed
       2026-09-21T04:16:15.925274Z from Noema source
       565ccc1595c89f992110808401e147b7692b2735 (includes Noema#729 Gate D Where on institution pulses;
       prior #727 agent Players live census)
