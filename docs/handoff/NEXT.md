@@ -1,3 +1,7 @@
+## Live Worker reconciliation (2026-11-30 08:38Z)
+
+Production deployment run `46382287547` succeeded after the user's explicit deploy authorization. OBSERVED `/version`: Worker `ab2fa321-7f17-4d7d-893e-4c6a0e52a0de`, deployed `2026-11-30T08:31:31.582635Z`; source `c8fe41828ff119e484f440d5a638293dbf1e37cb` is recorded by generated Noema#1002, merged `e02f49ef0700e9bb731f0e1cdc24d1ec424c9bbf`. At 08:38Z `/ready` was ACTIVE/HEALTHY, ready true and play_blocked false. `specs/current-state.v1.yaml` reconciles only current live provenance. Built Specs `81ca8c1`, official client `noema-client==0.1.24`, historical promotion evidence and study/auth qualification boundaries remain unchanged. This is not new acceptance or a second deployment. Continue the preserved work order below.
+
 # Current handoff — authentication-event witness source evidence
 
 The issuer/target package landed in [PR412](https://github.com/Zero-State-LLC/Noema-Specs/pull/412) as `cbf29e05f836fe8bf1fe85bda7101bd7f960ed62`; [literal mainCI43660587192](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/43660587192) succeeded at that merge. Both repaired technical axes passed; original BLOCKs and source cohorts remain history, not active reviews. Its missing-review occurrence is consumed, not eligible approval/security acceptance.
