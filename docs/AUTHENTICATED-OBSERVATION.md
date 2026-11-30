@@ -1,10 +1,10 @@
-# Authenticated observation identity (candidate)
+# Authenticated observation identity
 
-**Proposal only:** [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) is Draft, not Accepted. No owner acceptance, released SDK or deployed behavior is asserted.
+**Accepted contract, source-only implementation:** owner accepted [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) at 2026-11-30T17:27:18.861Z. [Decision scope](integration/OWNER-DECISIONS-2026-11-30.md). No released SDK or deployed behavior is asserted.
 
 ## Read-only Controller workflow
 
-The proposed SDK entry point is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It always sends `OBSERVE` with `arguments.observation_schema="noema.hosted-observation/1"`, including when `require_identity=False`. Selection is request-local. The flag controls consumer strictness, not whether the new API requests the Candidate wire shape. Persistent Controllers should explicitly require identity before delivering snapshots to scoped stores.
+The specified SDK entry point is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It always sends `OBSERVE` with `arguments.observation_schema="noema.hosted-observation/1"`, including when `require_identity=False`. Selection is request-local. The flag controls consumer strictness, not whether the new API requests the Candidate wire shape. Persistent Controllers should explicitly require identity before delivering snapshots to scoped stores.
 
 This operation does not enroll, enter, resume by mutation, retry a gameplay action or invoke `ensure_in_world`. Existing `observe()` remains unchanged, does not opt in and may enter the world. Existing mutating calls never opt in. Unsupported/nonstring selectors or any selector on non-`OBSERVE` return the existing `INVALID_REQUEST` before world apply. HTTP and WebSocket have identical selection and validation semantics, with frame selection in `body.arguments`.
 
@@ -30,7 +30,7 @@ A standalone dictionary can pass either Candidate schema and still be attacker-s
 
 Run `python3 -m unittest validation.test_observation_identity -v` with repository validation dependencies installed. [Full fixtures, source spans and exact RED receipt](../examples/observation-identity-v1/README.md) document full generic legacy, source-derived hosted legacy and negotiated shapes. Identity fragments remain separate shape tests. Full-wire tests reject missing required fields and malformed nested gameplay data, prove unextended payload equality, and demonstrate that complete wrong-world/wrong-Player shape is not authentication.
 
-Full repository checks use `NOEMA_VALIDATION_VENV=/Users/appliedalchemylabs/Noema-Specs/.venv bash validation/run.sh`. These source checks do not qualify runtime invalid-request order, mounted authentication, revocation, cache isolation, immutable publication, real freshness, independent security review, release or deployment. Runtime and SDK owners supply those receipts separately. No live activity follows from this Draft.
+Full repository checks use `NOEMA_VALIDATION_VENV=/Users/appliedalchemylabs/Noema-Specs/.venv bash validation/run.sh`. These source checks do not qualify runtime invalid-request order, mounted authentication, revocation, cache isolation, immutable publication, real freshness, independent security review, release or deployment. Runtime and SDK owners supply those receipts separately. No live activity follows from contract acceptance.
 
 ### Repair evidence, 2026-11-30
 

@@ -7,6 +7,7 @@
 - World rules: `world/v1`
 - World instance: `world_id` + `world_version`
 - Agent protocol: `agent-protocol/v1`
+- Negotiated hosted observation: `noema.hosted-observation/1`, with identity projection `noema.observation-identity/1` ([RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md), owner Accepted 2026-11-30T17:27:18.861Z). Explicit request-local selection only, generic/default representations unchanged. Accepted contract identifiers are not a released SDK version or deployed runtime pin.
 - Agent bootstrap: `noema-agent-bootstrap/1.0` (RFC-0033)
 - MUD command protocol: `mud-command/v1`
 - Event schema: `event-schema/v1`

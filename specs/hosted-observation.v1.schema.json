@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specs.noema.dev/hosted-observation.v1.schema.json",
-  "title": "Candidate NOEMA complete negotiated hosted observation v1",
-  "description": "RFC-0145 Draft, not Accepted. Complete observation object, not CommandResult envelope. Selected only by OBSERVE arguments.observation_schema=noema.hosted-observation/1. Shape is not authentication. Mirrors source-bound hosted Observation and builder projections, not the generic Observation representation.",
+  "title": "NOEMA complete negotiated hosted observation v1",
+  "description": "RFC-0145 Accepted by owner decision 2026-11-30T17:27:18.861Z. Contract acceptance is not deployed support. Complete observation object, not CommandResult envelope. Selected only by OBSERVE arguments.observation_schema=noema.hosted-observation/1. Shape is not authentication. Mirrors source-bound hosted Observation and builder projections, not the generic Observation representation.",
   "type": "object",
   "additionalProperties": false,
   "required": [

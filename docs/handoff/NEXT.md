@@ -1,4 +1,8 @@
-# Living civilization candidate handoff (2026-11-30 16:48Z)
+# Owner-accepted civilization continuation (2026-11-30 17:27Z)
+
+Owner accepted the four recommendations at 2026-11-30T17:27:18.861Z. See [decision record](../integration/OWNER-DECISIONS-2026-11-30.md). RFC0145 now Accepted, explicit opt-in only and legacy/default unchanged. Accepted RFC0147 clarifies admitted PAUSED completion, generic INCIDENT fail-closed unless explicit policy and unambiguous authority, pending identity retention and verified resume. Separate agreement RFC preparation is authorized as Draft only, no new mechanic accepted. Root and isolated runtime worker are qualifying source changes, not deploying. Fresh source review/protected landing, recovery dependency integration, release, installation and canary remain gated. Keep historical proposal bytes and old receipts unchanged.
+
+## Historical candidate handoff (2026-11-30 16:48Z)
 
 - Latest operator work order: evolve existing runtime/official client/private Orin cognition and the existing WATCH door, retaining canonical authority, privacy and separate acceptance/rollout decisions. Spec #481 and child #482, runtime #1005/#1006/#1007, SDK #63, Orin #306/#307 track this isolated source work. Native dependency edges are published.
 - Specs PR #483 source `25ee4ae5599539817df26639b230fefd2054222e` remains **Draft**, not accepted. Independent compatibility P1 `4741427079` is repaired with explicit OBSERVE `observation_schema=noema.hosted-observation/1`, complete closed hosted schema, full-wire fixtures and unchanged generic/default responses. Seven focused tests are included in38 full validation tests, not45 distinct tests. Validator/links/67 traceability rows and pinned graft rebuild/check pass. Exact build CI and independent no-major-issues receipt7284193058 are verified.

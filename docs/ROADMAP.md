@@ -14,6 +14,10 @@ Near-term rule:
 
 The version roadmap below remains the architecture and research sequence. It does not outrank the active integration campaign for near-term implementation order.
 
+### Owner-accepted civilization source integration
+
+Owner decisions of 2026-11-30T17:27:18.861Z accept [RFC0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) negotiated authenticated observation and [RFC0147](../rfcs/RFC-0147-admitted-action-lifecycle.md) operational lifecycle clarification. [Decision scope](integration/OWNER-DECISIONS-2026-11-30.md) preserves the existing PSR integration order, source-review gates and separate releases/deployments/activation. Specs#484 authorizes only a separately reviewed Draft for evidenced agreement performance and expiry. No milestone, hosted pin, public exposure or research readiness is promoted.
+
 ### Study administration Draft preparation
 
 [Issue #396](https://github.com/Zero-State-LLC/Noema-Specs/issues/396) remains **OPEN / In Progress / not runtime-ready**. [RFC-0131](../rfcs/RFC-0131-study-access-control-plane.md) remains **Draft, unaccepted and unimplemented**. This bounded preparation does not outrank the active integration campaign above.

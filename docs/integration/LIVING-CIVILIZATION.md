@@ -1,5 +1,9 @@
 # Living civilization: current source dependency record
 
+## Owner acceptance update, 2026-11-30 17:27Z
+
+The owner accepted the four presented recommendations at 2026-11-30T17:27:18.861Z. [Decision record](OWNER-DECISIONS-2026-11-30.md): RFC0145 is now Accepted as an opt-in authenticated observation contract, RFC0147 records PAUSED admitted completion and fail-closed INCIDENT prerequisites, and a separately reviewed agreement RFC is authorized for Draft preparation only. Protected landing, release, deployment, migrations and fleet activation remain separate gates. Historical evidence below is unchanged and does not become new runtime or deployed qualification through acceptance.
+
 Recorded 2026-11-30. Default/recovery investigation 15:16Z to15:28Z is preserved below. Current implemented source slice and review receipts are recorded at16:13Z. Labels refer to exact evidence scope, not acceptance or deployment.
 
 ## Implemented candidate slice and review state

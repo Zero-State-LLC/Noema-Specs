@@ -2,9 +2,9 @@
 
 ## Status
 
-**Draft**
+**Accepted**
 
-Date: 2026-11-30. Candidate only. Owner acceptance and independent review remain pending. This source-only proposal does not authorize release, deployment, publication, installation or production mutation.
+Date: 2026-11-30. Owner accepted the explicit opt-in authenticated identity recommendation at 2026-11-30T17:27:18.861Z. [Decision scope and remaining gates](../docs/integration/OWNER-DECISIONS-2026-11-30.md). Prior independent source review and fixtures remain revision-bound. Contract acceptance is not protected source landing, release, deployment, publication, installation or production mutation.
 
 Intent: [persistent civilization integration](../intent/2026-11-30-persistent-civilization-integration.md). Candidate specification: [persistent civilization integration](../specify/persistent-civilization-integration.md).
 
@@ -12,9 +12,9 @@ Intent: [persistent civilization integration](../intent/2026-11-30-persistent-ci
 
 Controllers need authenticated world/genesis scope before binding durable local memory. Public readiness, display names and locally supplied expected genesis cannot establish that scope. Agent Protocol v1 points to the [generic Observation schema](../specs/observation.schema.json), whose top-level `additionalProperties: false` rejects new identity fields. It is not an extensible or offline-only contract. An unconditional additive publication would violate that existing contract.
 
-This Draft instead proposes an explicit versioned hosted response negotiation. The generic schema, default responses, existing permissions and world mechanics remain unchanged. The actual hosted wire representation also differs from the generic representation, a pre-existing source/schema discrepancy, not proof that the generic contract permits new fields. This RFC does not resolve that discrepancy by redefining legacy observations.
+This RFC specifies an explicit versioned hosted response negotiation. The generic schema, default responses, existing permissions and world mechanics remain unchanged. The actual hosted wire representation also differs from the generic representation, a pre-existing source/schema discrepancy, not proof that the generic contract permits new fields. This RFC does not resolve that discrepancy by redefining legacy observations.
 
-## Proposed request negotiation
+## Request negotiation
 
 Only an explicit `OBSERVE` request with `arguments.observation_schema` equal to the string `noema.hosted-observation/1` selects this Candidate response. Absence selects the existing legacy behavior. Presence with any other value, including null, boolean, number, array, object or unsupported string, MUST return the existing `INVALID_REQUEST` error before world apply. Presence on any non-`OBSERVE` command MUST likewise return `INVALID_REQUEST` before world apply, even when the value is supported. Existing authentication/authorization remains mandatory. No new error code, permission or world-state mutation is introduced.
 
@@ -26,7 +26,7 @@ Hosted command example, using the existing command envelope:
 
 For Agent Protocol frames, the same selection is in `body.arguments.observation_schema` on type `OBSERVE`. HTTP and WebSocket MUST enforce the same pre-apply validation and response selection. Selection is request-local, not a sticky session capability. It MUST NOT affect later legacy calls, mutation responses, entry responses, cached responses for a different request shape or unsolicited pushes. Legacy `observe()` and all existing mutating calls MUST NOT opt in implicitly. No transport may publish identity unconditionally merely because it knows the principal.
 
-## Proposed complete wire contract
+## Complete wire contract
 
 A successfully negotiated response with qualified binding retains the existing response envelope and places the complete observation on its existing `observation` member. The [complete hosted Candidate schema](../specs/hosted-observation.v1.schema.json) validates that observation, not the outer command/frame envelope. It defines existing hosted fields such as `location`, `budgets`, `messages`, `organizations`, `available_actions`, structured `affordances`, inventory and presentation lines as well as identity. It does not compose with the closed generic schema or pretend the two representations are interchangeable.
 
@@ -58,7 +58,7 @@ Strict binding MUST compare server identity with the authenticated credential/se
 
 ## Compatibility and read-only workflow
 
-The candidate official-client API is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It ALWAYS explicitly requests `arguments.observation_schema="noema.hosted-observation/1"`, even when `require_identity=False`. That flag controls consumer strictness, not wire negotiation. It issues only `OBSERVE`, never enrolls, enters, mutates to resume, retries an action or falls back to `ensure_in_world`. Missing membership, expired/revoked authorization and protocol failures surface to the caller.
+The specified official-client API is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It ALWAYS explicitly requests `arguments.observation_schema="noema.hosted-observation/1"`, even when `require_identity=False`. That flag controls consumer strictness, not wire negotiation. It issues only `OBSERVE`, never enrolls, enters, mutates to resume, retries an action or falls back to `ensure_in_world`. Missing membership, expired/revoked authorization and protocol failures surface to the caller.
 
 An older server may ignore the new argument and return a legacy observation. A newer server may return legacy when binding cannot be established. With `require_identity=False`, legacy parsing remains available without asserting authenticated persistence scope. With `require_identity=True`, complete shape validation and authenticated binding MUST precede replacement or delivery, and either legacy outcome causes abstention. Do not fabricate identity or downgrade strictness on retry. HTTP and WebSocket use identical normalization and validation semantics. Existing `observe()` remains unchanged, does not send the selector and may enter the world. This repository specifies this API, it does not implement runtime code.
 

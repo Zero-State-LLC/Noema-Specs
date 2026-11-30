@@ -1,6 +1,6 @@
 # Persistent civilization integration: candidate behavior specification
 
-**Status:** Draft. Proposed source-only development under the operator instruction of 2026-11-30. New protocol clauses require RFC acceptance before promotion. Existing world mechanics and WATCH exposure authority are unchanged.
+**Status:** Draft. Proposed source-only development under the operator instruction of 2026-11-30. RFC-0145 authenticated identity was owner-accepted at 2026-11-30T17:27:18.861Z; [decision scope](../docs/integration/OWNER-DECISIONS-2026-11-30.md). The broader program remains Draft and implementation/release qualification stays separate. Other new protocol clauses require their own RFC acceptance before promotion. Existing world mechanics and WATCH exposure authority are unchanged.
 
 ## Goal and ownership
 

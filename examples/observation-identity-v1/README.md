@@ -1,4 +1,10 @@
-# Draft hosted observation wire fixtures
+# Hosted observation wire fixtures
+
+## Current authority, 2026-11-30 17:27Z
+
+The owner accepted RFC0145 at 2026-11-30T17:27:18.861Z. [Decision record](../../docs/integration/OWNER-DECISIONS-2026-11-30.md). The historical fixture provenance and labels below describe their original Draft execution, not current acceptance or deployed support. No historical result or data is rewritten.
+
+## Historical Draft fixture record
 
 **Candidate, not Accepted. Synthetic, source-only, no live data.** These are representative full hosted command response shapes, not captures of production traffic and not proof of runtime behavior. [RFC-0145](../../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) owns negotiation and binding. [Complete schema](../../specs/hosted-observation.v1.schema.json) applies to the `observation` member, not the command response envelope.
 

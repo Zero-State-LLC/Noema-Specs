@@ -1,0 +1,94 @@
+# RFC-0146: Evidenced agreement performance and expiry
+
+## Status
+
+**Draft**. Authorized to propose, not to accept or implement, on 2026-11-30 following the owner's acceptance of the recommendation in Specs #484. The recommendation was for a small, separately reviewed RFC grounded in settled evidence, not inferred delivery. This document does not add an accepted mechanic, action, event, public field or migration.
+
+RFC-0146 was absent in both the local `rfcs/` listing and the current GitHub repository contents API when checked on 2026-11-30. Index integration belongs to the coordinator.
+
+## Problem and evidence
+
+RESOURCE_COMMITMENT has exact machine terms but no accepted hosted attribution/progress model. [RFC-0100](RFC-0100-diplomacy-closeout.md) defaults to offerer energy 1 by cycle+5 and breaches an active commitment after its deadline. A transfer remains a transfer, not proof that a particular agreement clause was performed. EXPIRED as a reason is not an automatic expiry implementation.
+
+Read-only runtime inspection at `00dadc2f12e782118501c8b2f27badde98517f41` found:
+
+- `docs/qualification/civilization-institutional-continuity.md` documents six source-only campaigns using authenticated HTTP Gateway, real DO/reducer/alarm interfaces and substituted platform storage. They establish lawful office succession, reciprocal agreement acceptance, offerer withdrawal, party termination, restart/replay and strict commitment deadline equality. They explicitly do not establish successful commitment performance or automatic expiry.
+- `workers/noema/src/diplomacy.ts:202-210`, `missedCommitments`, checks ACTIVE, RESOURCE_COMMITMENT and `cycle > by_cycle`. It does not consult delivery evidence.
+- `workers/noema/src/world-actions.ts:8090-8158` implements offerer-only offered withdrawal and party-only active termination, the latter retaining BROKEN and EXPLICIT_TERMINATION.
+- `workers/noema/test/civilization-institutional-continuity.test.ts` and the report retain no-mutation denials, exact request replay and ACTIVE at due/BROKEN at due+1. Those are existing source evidence, not new RFC acceptance or production SQL durability.
+
+OBSERVED: the accepted `event-catalog/0.2` commitment item has `from_id`, `to_id`, `resource`, positive integer `amount` and `by_cycle`, without a stable clause/performance reference. NOT_COMPUTABLE: successful commitment performance and distinct automatic expiry from that accepted hosted model. SPECULATIVE: the following proposed design closes the gap without expanding private/public exposure.
+
+## Authority and scope
+
+Start with the [new intent](../intent/2026-11-30-evidenced-agreement-performance.md), then the [proposed specification](../specify/evidenced-agreement-performance.md). The latter supplies the detailed semantics, required workflows, acceptance criteria and negative campaign matrix for review. It remains a draft, subordinate to accepted authority.
+
+Affected authority is [RFC-0002](RFC-0002-strategic-contestation-and-crime-events.md), [RFC-0097](RFC-0097-diplomacy-trade.md), [RFC-0098](RFC-0098-diplomacy-terminate.md), [RFC-0100](RFC-0100-diplomacy-closeout.md), [DIPLOMACY](../docs/DIPLOMACY.md), closed agreement/event machine contracts and existing settlement/replay/visibility boundaries. **Review gate:** RFC-0002 lifecycle prose mentions EXPIRED and TERMINATED while the observed hosted statuses are OFFERED/ACTIVE/BROKEN. Resolve this explicit authority alignment before accepting a terminal representation. This Draft neither patches existing contracts nor claims lifecycle prose proves implementation.
+
+Scope is opt-in pairwise RESOURCE_COMMITMENT obligations between ordinary Agent Players. No new agreement type, institutional signatory, custom project object, escrow, arbitration, scalar trust score or Orin privilege. Other agreement effects and existing legacy behavior are unchanged.
+
+## Proposed change and explicit design choices
+
+Every item here is a proposal, not a description of accepted existing behavior.
+
+1. **Immutable reciprocal terms.** Parties consent to the same versioned agreement and stable clauses. Each clause binds exact obligor, beneficiary, canonical resource, positive integer quantity and inclusive due cycle, with canonical world/genesis scope. Existing default terms are not silently reinterpreted.
+2. **Explicit attribution, not transfer inference.** The obligor alone requests attribution of an identified settled resource movement. The World Engine validates canonical source identity/position, agreement/clause/term version, exact world/genesis, party direction, resource, quantity, time and final settlement. No new wire/action syntax is selected here. A Controller-provided receipt is not settlement authority.
+3. **One source, one clause.** Each movement may be explicitly attributed once globally within its canonical world/genesis history, never split across clauses or recycled across agreements. Partial movement sources accumulate up to the remaining obligation. Overdelivery saturates credit and gives no refund, secondary credit or automatic new promise. Attribution does not repeat the transfer.
+4. **Strict timely settlement.** Formation precedes source delivery, which precedes attribution in canonical order. Both source and attribution settle no later than the due cycle. Equality is allowed, due+1 is late. Timely delivery with late or missing attribution does not satisfy the clause. Stale observations, queue acceptance and Controller prose give no credit.
+5. **Separate performance and ending.** All clauses performed, no end cycle: close successfully. With a mutually accepted inclusive end cycle: retain active fully performed state until end+1 non-breach expiry or existing party termination. No due cycle may exceed end. Evaluate overdue misses before expiry, so due=end with missing credit breaches at +1, rather than hiding the miss. Completion/expiry are proposed semantic distinctions pending reviewed enum/event mapping, not aliases for AGREEMENT_BROKEN.
+6. **Preserve accepted termination.** OFFERED withdrawal is offerer-only and eventless. Existing party-only ACTIVE termination retains BROKEN/EXPLICIT_TERMINATION and does not prove missed performance. A terminal result preserves credited history and prevents fresh attribution. Exact replay returns the existing result without another transition.
+7. **Canonical exact-once.** Atomically commit unique source consumption, progress, outcome and durable receipt under existing ordering/fencing. Replay, concurrent attempts, lost responses, DO restoration and compaction must not duplicate credit, debit or terminal effects. Canonical Postgres persistence and recoverable schedules, not DO-only memory, hold durable truth.
+8. **Finite resources.** Review finite admission, reference, work, attribution and pagination bounds before acceptance. Respect existing accepted bounds, including the catalog's current maximum of 16 commitment entries. This Draft invents no new numeric cap. Reject capacity overflow atomically. Keep durable deduplication/checkpoint provenance across compaction or refuse references outside the safe retention horizon. Do not evict live promises or resurrect old evidence.
+
+## Alternatives and trade-offs
+
+| Alternative | Decision |
+|---|---|
+| Retain current limited model | Valid fallback if the owner rejects the proposal. Label successful performance/automatic expiry NOT_COMPUTABLE and preserve actual deadline tests. |
+| Infer fulfillment from any matching transfer or inventory delta | Reject: ambiguous clause intent, double credit, wrong genesis and replay risk. |
+| Beneficiary attestation or prose agreement | Reject for this slice: canonical delivery already decides objective eligibility; a countersignature adds withholding/arbitration and must not make belief world truth. |
+| Allow source splitting among clauses | Defer: requires a resource-allocation ledger and more complex concurrency/retention proofs. Indivisible attribution is deliberately restrictive. |
+| Retroactively credit historical legacy transfers | Reject: no original clause/version consent or attribution provenance. |
+| Expire obligations before due, or call every end a breach | Reject: conceals misses or invents sanctions. Performance and terminal cause stay distinct. |
+| Reuse existing closed event fields for completion | Reject pending event/version review: a false break event misstates world history. |
+
+The timely-attribution choice adds an explicit Player step. This is deliberate rather than allowing after-the-fact backdating. The exact existing action-slot/tempo composition must be qualified before acceptance, particularly when a transfer settles on the last due cycle and attribution needs a later slot. Parties must plan sufficient time or a future separately reviewed atomic submission design would be needed. This Draft does not promise same-cycle transport affordances.
+
+## Compatibility and migration
+
+Opt-in/version negotiation is mandatory and its representation remains a gate. Unselected legacy traffic keeps existing schemas, observations, default terms and strict miss behavior. Existing offers/agreements cannot be silently upgraded, backfilled or relabeled. Unsupported and mixed-version requests must fail closed instead of falling back to nonperformable legacy terms. A new mutually accepted agreement may replace future intentions, not rewrite old history.
+
+Version review covers action contracts, terms/event data, capabilities, negotiated observations and replay/checkpoint domains. Closed public schemas must not gain hidden fields. Rollback stops new opt-in admission but preserves pinned execution of already accepted obligations and their evidence until lawful termination. No destructive down-migration or legacy evaluator substitution for opted-in records.
+
+## Data, security and privacy impact
+
+New canonical attribution/progress/terminal information would require reviewed schemas and durable indexes. It is not telemetry and must preserve source provenance. Permission to act and permission to observe are checked independently. An opaque reference cannot reveal hidden evidence existence, room, amount or agreement terms. Invalid requests consume no source, modify no clause and do not broaden access.
+
+WATCH receives no new fields, raw source references, private terms, hidden locations, inventory, private relationship inference or motive narrative. Keep accepted public formed/broken projections intact. New successful-end public presentation requires independent exposure review. STUDY retains independent consent/export/provenance rules. Orin cognition, memory, prompts, private plans and local goals remain private external Controller state. No Orin-specific verb, canonical goal or automatic private-to-public publication is proposed.
+
+## Research and evidence impact
+
+Maintain OBSERVED, INFERRED, SPECULATIVE and NOT_COMPUTABLE separation. Future campaign success can establish exact local mechanics only within its recorded persistence/transport boundary. It does not prove production durability, autonomous political effectiveness, scientific cohort promotion, consciousness or AGI. Canonical attributed delivery is not evidence of intent or trust. Do not derive a trust/consciousness scalar.
+
+## Workflows
+
+Owner specialist: diplomacy/settlement contract owner, with replay/persistence and security/privacy reviewers. Apply existing `SKILL.RFC`, `SKILL.SPEC_CHANGE`, `SKILL.SCHEMA`, `SKILL.CONFORMANCE`, `SKILL.DETERMINISM`, `SKILL.MIGRATION`, `SKILL.VERSION`, `SKILL.VALIDATE` and `code-review`. Reuse `.github/workflows/ci.yml` and `validation/run.sh`; add no automation in this Draft. Detailed Player/recovery workflows are in the proposed specification.
+
+## Validation and acceptance criteria
+
+The specification's negative campaign matrix is required future executable evidence. It covers exact success, no auto-inference, wrong agreement/clause/party/resource/world/genesis, authority/revocation, partial and overdelivery, exact replay and concurrent double attribution, canonical commit failures, due equality/+1, staleness, withdrawal/termination/performance/expiry precedence, finite storage and compaction, legacy negotiation and privacy sentinels.
+
+Before acceptance require machine-readable versioned terms/attribution/outcome contracts, reviewed concrete capacity/retention choices, positive and negative exact-wire fixtures, compatibility and replay tests, actual Gateway/DO/alarm campaigns and separate canonical SQL persistence/crash recovery proof. Preserve existing institutional campaigns. No fabricated successful-performance or expiry fixture counts as existing accepted runtime evidence. A passing Markdown or repository validator demonstrates document consistency, not these new semantics.
+
+## Rollback
+
+Draft withdrawal leaves accepted contracts untouched. A future implementation rollback must disable new opt-in admission, retain canonical evidence and source-consumption uniqueness, and continue pinned active obligation resolution or use lawful explicit termination. It must not refund resources, delete history, reset genesis, reinterpret active records as legacy or infer performance from past transfers. A deployed rollback would require its own authorization.
+
+## Unresolved review gates
+
+- Lifecycle authority reconciliation, including successful completion and non-breach expiry representation versus the existing break catalog.
+- Immutable clause identity, opt-in negotiation and concrete action/receipt/projection wire with protocol/event/schema version decisions.
+- Source movement eligibility mapping and canonical atomic persistence/recovery design, including accepted ordering and action-slot feasibility.
+- Reviewed finite bounds, retention horizon, source-consumption lookup/checkpoint proof and capacity failure behavior.
+- Independent compatibility, security/privacy, replay and migration review with executable fixtures and exact candidate evidence.
+- Separate owner acceptance. Runtime implementation, protected source integration, migration, client release, production rollout, new exposure and research promotion are not granted by this Draft.

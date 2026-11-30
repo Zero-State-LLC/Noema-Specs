@@ -1,6 +1,6 @@
 # Intent: Persistent civilization integration and authenticated observation
 
-**Status:** `draft`
+**Status:** `accepted`
 **Next stage:** `specify/persistent-civilization-integration.md`
 **Author:** Jcode, following operator instruction
 **Date:** 2026-11-30
@@ -25,7 +25,7 @@ No new world mechanics, permissions, authoritative projects or private-cognition
 
 ## Open questions
 
-Owner acceptance of the proposed additive contract and independent review remain pending. Production load, deployment compatibility, real assistive-technology qualification and live behavioral effectiveness are NOT_COMPUTABLE from local fixtures.
+Owner accepted RFC-0145 and the bounded continuation recommendations at 2026-11-30T17:27:18.861Z. See [decision scope](../docs/integration/OWNER-DECISIONS-2026-11-30.md). New source changes still require validation and independent review. Production load, deployment compatibility, real assistive-technology qualification and live behavioral effectiveness are NOT_COMPUTABLE from local fixtures.
 
 ## Verified / assumed claims
 
