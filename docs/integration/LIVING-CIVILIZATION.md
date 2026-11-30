@@ -1,6 +1,17 @@
 # Living civilization: current source dependency record
 
-Recorded 2026-11-30, current investigation 15:16Z to 15:28Z. Labels refer to evidence scope, not acceptance or deployment.
+Recorded 2026-11-30. Default/recovery investigation 15:16Z to15:28Z is preserved below. Current implemented source slice and review receipts are recorded at16:13Z. Labels refer to exact evidence scope, not acceptance or deployment.
+
+## Implemented candidate slice and review state
+
+- Specs PR483 complete Draft contract source `25ee4ae5599539817df26639b230fefd2054222e`: explicit OBSERVE `observation_schema=noema.hosted-observation/1`, complete hosted schema and full-wire fixtures, generic/default compatibility retained.38 validation tests, validator, links,67 traceability rows and pinned graft build/check pass. Build CI succeeded; independent receipt7284193058 found no major issues on that exact head. Draft acceptance is still an owner gate.
+- Runtime PR1008 product source `732d3b089fe164393bb59a9bb9cbe5c469f93b79`, test follow-up `ec1f6c751e86c2ade71eff1ffcea3fe8e3c0bee2`, publication `3e87bbbb18443dca93989bf75a6057152c2d9de9`: negotiated authenticated identity, bounded existing-public-field WATCH follow/history and in-flight read coalescing. Complete native3272 pass/23 conditional skips, TypeScript pass, final Python REVIEW612 pass/46 skips. Exact-head CI and independent runtime review are pending, not inferred from local receipts.
+- SDK PR64 repaired source `5ee1dc4cc59243e6dc50f4ce21d0c1e759bf3bd6`:331 full tests pass, CI test passes. Independent P1 socket-binding rollback finding was reproduced tests-first and repaired; fresh independent receipt7284318287 found no major issues on exact5ee1dc4. New source capability is unreleased.
+- Orin PR308 `e688e9734776664707da256dbb85d89c8ad3eaa1`, stacked on305→297: all11 CI checks successful; independent summary7284157428 completed with no findings. Exact repaired SDK5ee1dc4 paired with Orin e688e97 passes892 archived-source tests on physical Orin, zero skips,135.162 s, no installation or world calls. CLI remains blocked before credentials/cognition.
+- Actual local HTTP Gateway/DO/SDK/Orin campaign:7 files/29 tests, no skips with selected candidates. Raw negotiated runtime response validates against the complete Draft hosted schema. Missing-identity and malformed-gameplay controls reject. Without a selected Specs checkout conformance reports NOT_RUN. Existing canonical office/treasury/supply/repair/contract/idempotency/privacy paths are exercised, not mocked success.
+- Existing WATCH candidate was actually browser-tested with explicitly synthetic local projection, including public follow/history, hidden/removed/stale state, hostile text, responsive widths and no-WebGL/reduced-motion TEXT fallback. Real assistive technology, physical mobile and sustained production spectator impact remain unqualified.
+
+Consolidated implementation/authority map, gap coverage, compatibility windows, staged rollout/rollback and owner decisions are in runtime `docs/qualification/living-civilization-delivery.md`. No new mechanics/public exposure, release, deployment, migration, fleet install or live canary occurred. All reviewer findings remain attributable; independent automation is not an owner RFC acceptance or deployment grant.
 
 ## Authority map
 
@@ -68,7 +79,7 @@ flowchart TD
 |---|---|
 | Current released SDK and existing runtime | OBSERVED source lacks typed authenticated genesis and public observe may auto-enter. Strict durable identity binding must abstain. |
 | Candidate SDK with legacy observation | Must retain compatible ordinary parsing, reject strict identity requirement. No fallback to readiness/configuration. |
-| Candidate runtime and candidate SDK | Proposed additive schema, requires exact isolated transport campaign and independent review. Not yet a release or deployed guarantee. |
+| Candidate runtime and candidate SDK | Explicitly negotiated complete hosted schema, actual isolated HTTP campaign passed. Legacy/default responses unchanged. Independent source review and owner contract acceptance remain separate from release/deployment. |
 | Candidate SDK and new Orin source helper | Strict no-entry identity and existing PersistenceScope comparison only. CLI remains blocked, no fleet activation. |
 | WATCH and private Orin cognition | Prohibited public data path. Use only already accepted public projection fields. |
 | Source pass and live effectiveness | NOT_COMPUTABLE equivalence. Unit/integration evidence never proves live institutional or behavioral improvement. |
