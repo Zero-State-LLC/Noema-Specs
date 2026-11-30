@@ -8,7 +8,9 @@ Orin chooses intentions, NOEMA authorizes and settles, the official client trans
 
 ## Candidate authenticated observation contract
 
-The hosted authenticated command response may add the following fields to an existing observation, only from the server-bound PlayerPrincipal, loaded WorldRuntime and WorldMeta:
+The hosted authenticated command response may add the following fields only when the Controller explicitly selects `arguments.observation_schema="noema.hosted-observation/1"` on `OBSERVE`, and only from the server-bound PlayerPrincipal, loaded WorldRuntime and WorldMeta. Unselected OBSERVE, LOOK, INSPECT and action observations retain the complete legacy response shape. The complete negotiated response is covered by the dedicated hosted schema, not an additive extension of the closed generic Observation schema. An explicitly present invalid, unsupported or non-string selector, including null, false, zero, arrays and objects, rejects before world application. Selecting this schema on any command other than OBSERVE also rejects. Missing canonical binding withholds the extension rather than inventing evidence.
+
+The selected fields are:
 
 - `identity_schema`: literal `noema.observation-identity/1`.
 - `world_id`: canonical stored world identifier, never the display name or requested default.
@@ -25,7 +27,7 @@ Older observations remain parseable. A Controller requiring scoped persistence m
 
 ## Strict read-only official-client operation
 
-Add `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It issues only the existing `OBSERVE` command. It never enrolls, enters, resumes by mutation, retries an action or falls back to `ensure_in_world`. Missing membership, expired/revoked authorization and protocol failure are surfaced. With `require_identity=True`, incomplete, unsupported or mismatched identity is a typed failure before observation/session replacement or adapter delivery. Existing `observe()` behavior remains compatible and is documented as potentially entering the world.
+Add `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It issues only the existing `OBSERVE` command and always explicitly selects `observation_schema="noema.hosted-observation/1"`, including non-strict calls. It never enrolls, enters, resumes by mutation, retries an action or falls back to `ensure_in_world`. Missing membership, expired/revoked authorization and protocol failure are surfaced. With `require_identity=True`, incomplete, unsupported or mismatched identity is a typed failure before observation/session replacement or adapter delivery. Existing `observe()` behavior remains compatible and is documented as potentially entering the world.
 
 All HTTP and WebSocket responses use the same normalization and validation semantics. No Orin persona, goal, memory or model dependency enters the SDK. Candidate release is not published by this work.
 
