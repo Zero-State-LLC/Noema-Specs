@@ -1,6 +1,6 @@
 # Persistent civilization integration: candidate behavior specification
 
-Status: proposed source-only development under the operator instruction of 2026-11-30. New protocol clauses require RFC acceptance before promotion. Existing world mechanics and WATCH exposure authority are unchanged.
+**Status:** Draft. Proposed source-only development under the operator instruction of 2026-11-30. New protocol clauses require RFC acceptance before promotion. Existing world mechanics and WATCH exposure authority are unchanged.
 
 ## Goal and ownership
 
