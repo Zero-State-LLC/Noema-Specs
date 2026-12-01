@@ -139,6 +139,8 @@ Crash reconciliation MUST NOT synthesize replacement events, reuse skipped event
 | `/ready` | DB reachable, schema current enough to serve, world loadable |
 | `/version` | Product, spec, protocol, and world pins (aligned with runtime manifest fields) |
 
+Hosted `GET /version` (the live Worker) is a slim build-identity surface, not the full offline runtime manifest. It reports `product`, `stage`, `env`, `protocol_version`, `world_id`, plus `worker_version_id` and `deployed_at` from Cloudflare `version_metadata`. It also reports `official_client` and `specs_git`, baked at build time from the deployed source's `spec-compat.json` `hosted_live` pins. Those two fields are additive; existing keys stay. A later pin-only change does not appear on the live endpoint until that source is deployed. Offline Python `/version` remains the C17 runtime-manifest lineage in [VERSIONING.md](VERSIONING.md) and [runtime-manifest.schema.json](../specs/runtime-manifest.schema.json). `/health` stays liveness-only and MUST NOT carry build pins.
+
 ## Persistence invariant (BRE-like continuity)
 
 NOEMA is a persistent strategic world. Structural continuity is inspired by long-running BBS strategy games such as Barren Realms Elite:
