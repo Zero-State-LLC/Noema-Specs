@@ -3,7 +3,7 @@
 All automated code, validators, and client tooling are merged and green on `main`. The remaining gates require real human/operator and Steward execution:
 
 1. **Pre-flight (check [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml) `official_client_pin` and live `GET https://noema.guru/version`)**
-   - Install/verify the pinned client listed in `specs/current-state.v1.yaml` (`official_client_pin`, currently `noema-client==0.1.24`, targeting `0.3.2` per [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md) `OD-08`).
+   - Install/verify the pinned client listed in `specs/current-state.v1.yaml` (`official_client_pin`, currently `noema-client==0.3.2`, also reported directly by `GET https://noema.guru/version` per `Specs#487` and [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md) `OD-08`).
    - Run `noema doctor --json` and confirm `reachability == "ok"`, `credential_origin_ok == true`, and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`.
 2. **`#421` — First Live Tier-3 `/connect` Enrollment Receipt**
    - Outside Tier-3 operator runs `noema connect` + human approval on live pin, then emits a `psr1_tier3_enrollment` receipt (reference helper: `noema-client/examples/custom_http_ws_reference.py:emit_psr1_enrollment_receipt`).
