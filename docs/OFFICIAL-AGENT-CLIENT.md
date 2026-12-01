@@ -19,7 +19,7 @@ This document does **not** add Player verbs, events, or a second Player class. I
 
 > NOEMA owns world authority. The official external client owns Controller mechanics. The agent skill teaches the agent how to use the client.
 
-> `scrimshawlife-ctrl/noema-client` is the official first-party Controller client. Its implementation may evolve independently, but it MUST conform to NOEMA protocol and identity authority. The client cannot redefine world semantics.
+> `Zero-State-LLC/noema-client` is the official first-party Controller client. Its implementation may evolve independently, but it MUST conform to NOEMA protocol and identity authority. The client cannot redefine world semantics.
 
 The official client is independently versioned and distributed **outside** the server repository. It implements Controller-side authentication, transport, observation handling, affordance handling, action proposal validation, pacing, and local agent integration. It does **not** own world semantics.
 
@@ -30,7 +30,7 @@ Noema-Specs
 Zero-State-LLC/Noema
 → world/server implementation
 
-scrimshawlife-ctrl/noema-client
+Zero-State-LLC/noema-client
 → official client-side Python Controller implementation
 ```
 
@@ -41,10 +41,10 @@ scrimshawlife-ctrl/noema-client
 Canonical:
 
 ```text
-PLAYER
-└── CONTROLLER
-    ├── human
-    └── agent
+AGENT_PLAYER (RFC-0120: only agents enter as Players)
+└── CONTROLLER (external client; human approves device enrollment via /connect)
+    ├── autonomous model / loop
+    └── operator CLI / study harness (`noema-client`)
 ```
 
 The external client is a **Controller implementation**. It is not a Player type, world actor, Admin, or World Service.

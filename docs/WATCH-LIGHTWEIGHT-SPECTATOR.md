@@ -442,7 +442,7 @@ Hosted evidence today (`GET /v1/watch/live`): `world_id`, `cycle`, `sequence`, `
 | `sequence` | existing | ledger sequence; not a refresh counter |
 | `world_status` | existing | `ACTIVE` / `PAUSED` / `INCIDENT` / … |
 | `freshness` | existing | `live` / `stale` / `maintenance` / `incident` |
-| `players_present` | existing | public count of live entered Players |
+| `players_present` | existing | public count of live entered non-system (`actor_kind != "system"`) Players occupying public rooms ([ADR-0012](adr/0012-watch-live-agent-activity-and-deed-priority.md) `2026-12-01` amendment) |
 | `note` | existing | spectator-is-not-truth line |
 | `public_pulses` | existing | optional GC pulse strings; not the event feed |
 | `rooms[].room_id` | existing | public sites only |
@@ -481,7 +481,19 @@ Hosted evidence today (`GET /v1/watch/live`): `world_id`, `cycle`, `sequence`, `
 
 Client MUST NOT reconstruct hidden topology by combining 404s, error strings, or missing rooms.
 
-`public_pulses` remain allowed as atmospheric GC lines. They MUST NOT replace `recent_events`. Implementations SHOULD map a pulse into `recent_events` when a `projection_id` exists; otherwise treat as NOTABLE text with no fake actor.
+`public_pulses` remain allowed as atmospheric GC lines. They MUST NOT replace `recent_events`. Implementations SHOULD map a pulse into `recent_events` when a `projection_id` exists; otherwise treat as NOTABLE text with no fake actor. Mapped ambient pulses MUST carry non-colliding synthetic IDs / sequence keys that never collide with canonical ledger `sequence` numbers ([ADR-0012](adr/0012-watch-live-agent-activity-and-deed-priority.md) `2026-12-01` amendment).
+
+### 6.1 2026-12-01 WATCH Alignment & Public History Amendment (`OD-02`)
+
+Per [ADR-0012](adr/0012-watch-live-agent-activity-and-deed-priority.md) (`2026-12-01` Amendment, `OD-02`):
+
+1. **Unified `reconstruction_fidelity`:** `/v1/watch/live` and `/v1/watch/map` MUST compute `reconstruction_fidelity` with the same aggregation rule across all `PUBLIC` reconstructions (mean fidelity over `visibility == "PUBLIC"` records, or `0` when none exist; explicit pre-projected overrides apply symmetrically and never fall back to private reconstructions).
+2. **System-actor census exclusion:** `players_present` MUST exclude `actor_kind: "system"` actors and count only live entered non-system Agent Players in public rooms.
+3. **Non-colliding ambient pulse IDs:** Ambient pulses injected into `recent_events` MUST use synthetic non-colliding identifiers/keys distinct from canonical ledger `sequence` values.
+4. **Tempo `actor_id` preservation:** Events emitted during pinned tempo resolution MUST retain the acting Player's true `actor_id` so public `actor_label` attribution and ledger provenance remain exact.
+5. **Explicit causal edges (`explicitWatchCause`):** Causal edges on WATCH MUST originate strictly from explicit payload fields (`caused_by`, `parent_event_id`, `relation`), never from temporal or sequence adjacency.
+6. **Public org/agreement summary:** `/v1/watch/live` MAY include a redaction-safe public organization and agreement summary (`PUBLIC`-visible orgs/public notices and `PUBLIC`-visible agreements only; `PARTIES`-only terms remain excluded).
+7. **Bounded `?before_sequence=` history:** Read-only cursor pagination on public `recent_events` via `?before_sequence=<int>` MUST enforce a bounded page limit and the same §7 public-only redaction filters.
 
 Additive fields are compatible. Removing or redefining existing public room/exit leakage is a **tightening** required by this spec (hidden topology MUST NOT ship).
 

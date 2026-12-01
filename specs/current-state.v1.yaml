@@ -1,5 +1,5 @@
 schema_version: noema-current-state/1.0
-as_of: 2026-10-31
+as_of: 2026-12-01
 evidence_commits:
   # Two different questions, previously collapsed into one field.
   # production_specs_baseline: the canonical Specs main commit this promotion
@@ -13,7 +13,7 @@ evidence_commits:
   production_specs_baseline: 492ccc9
   production_implements_specs: 81ca8c1
   production_successor_runtime: 61234cc
-  live_worker_version_id: ab2fa321-7f17-4d7d-893e-4c6a0e52a0de
+  live_worker_version_id: 8f62f20f-bf98-4b6e-a600-0e40ddae9204
   advanced_worker_runtime: 61234cc
   lca1_delta_report: f6ce6d2
   lca1_integrated_acceptance: a6b7e4b
@@ -55,25 +55,29 @@ runtimes:
     world: world.perihelion-reach-3
     genesis_id: genesis.94d0961984b2b4f8
     required_endpoints: [/ready, /version]
-    live_worker_version_id: ab2fa321-7f17-4d7d-893e-4c6a0e52a0de
-    live_deployed_at: 2026-11-30T08:31:31.582635Z
-    live_source_commit: c8fe41828ff119e484f440d5a638293dbf1e37cb
-    # OBSERVED 2026-11-24 (#418): Noema spec-compat.json hosted_live.official_client on main
-    # pinned by Noema#895 and Noema#896; guarded by Noema client-pin.test.ts.
+    live_worker_version_id: 8f62f20f-bf98-4b6e-a600-0e40ddae9204
+    live_deployed_at: 2026-11-30T19:40:18.795Z
+    live_source_commit: 5d534f6f889490fac0b2ae95c86d67b896985a2b
+    # OBSERVED 2026-12-01 (Noema spec-compat.json hosted_live.official_client on main,
+    # pinned by Noema#1017 c4a6a2e; live pin stays 0.1.24 until Zero-State-LLC/noema-client
+    # 0.3.2 parity release + deploy under OD-08).
     official_client_pin: noema-client==0.1.24
+    target_official_client_pin: noema-client==0.3.2
     # Retained readiness observation, not an enrollment or independent-Agent census.
     # See docs/evidence/P0-BASELINE-RECONCILIATION-2026-09-07.md.
     players_present: 3
     pin_note: >-
       GET /version is the running Worker and is the only authority for this field.
-      Current live is ab2fa321-7f17-4d7d-893e-4c6a0e52a0de, deployed
-      2026-11-30T08:31:31.582635Z from Noema source
-      c8fe41828ff119e484f440d5a638293dbf1e37cb through deploy run 46382287547
-      (SUCCESS), pinned by Noema#1002 (merge e02f49ef0700e9bb731f0e1cdc24d1ec424c9bbf).
-      OBSERVED 2026-11-30T08:38Z: /version matches this Worker and /ready is
-      ACTIVE/HEALTHY, ready true and play_blocked false. This is live-pin reconciliation,
+      Current live is 8f62f20f-bf98-4b6e-a600-0e40ddae9204, deployed
+      2026-11-30T19:40:18.795Z from Noema source
+      5d534f6f889490fac0b2ae95c86d67b896985a2b (pinned by Noema#1017 c4a6a2e,
+      matching Zero-State-LLC/Noema spec-compat.json hosted_live).
+      Built Specs 81ca8c1 and live official client pin noema-client==0.1.24 (Zero-State-LLC/noema-client)
+      remain in effect until target parity release noema-client==0.3.2 ships and is pinned per OD-08.
+      Prior snapshot ab2fa321-7f17-4d7d-893e-4c6a0e52a0de (source c8fe41828ff119e484f440d5a638293dbf1e37cb,
+      Noema#1002) and 2026-09-21 live 86978241-3983-4075-b289-fa28f9e75c46 (source 565ccc15,
+      Noema#730) remain historical retained evidence only. This is live-pin reconciliation,
       not new acceptance, promotion, STUDY authority or a second deployment.
-      Built Specs 81ca8c1 and official client noema-client==0.1.24 remain unchanged.
       Historical retained evidence follows. The previously recorded live was
       86978241-3983-4075-b289-fa28f9e75c46, deployed
       2026-09-21T04:16:15.925274Z from Noema source
@@ -137,20 +141,21 @@ runtimes:
       Gate F COMPLETE recorded. Scoring no longer deferred for COMPLETE. This pin reconciliation is not
       a second Deploy. COMPLETE is not a new Deploy.
     specs_pin_note: >-
-      Live source 565ccc15 remains aligned to Specs 81ca8c1, matching Noema
-      hosted_live.specs_git after Noema#730. A new worker_version_id does not
-      imply a Specs pin change. production_implements_specs stays 81ca8c1.
+      Live source 5d534f6f aligns to Specs 81ca8c1 (`production_implements_specs: 81ca8c1`,
+      matching Noema hosted_live.specs_git) and ships `hosted_live.official_client: noema-client==0.1.24`
+      (`Zero-State-LLC/noema-client`), with target parity release `noema-client==0.3.2` pending per OD-08.
+      A new worker_version_id does not imply a Specs pin change.
       production_specs_baseline stays 492ccc9, the Gate A promotion evidence anchor.
-      Gate B promotion evidence remains docs/LCA-GATE-B-PROMOTION-2026-09-08.md and
-      uses historical Worker 963b5edf / source 308c98de. hosted_live.official_client
-      remains noema-client==0.1.21 while Gate B cohort OBSERVED client 0.1.22 — both
-      recorded; no invented pin flip. Gate C is complete;
+      Historical baseline records: 2026-09-21 source 565ccc15 also aligned to Specs 81ca8c1 under
+      historical `noema-client==0.1.21`; Gate B promotion evidence remains docs/LCA-GATE-B-PROMOTION-2026-09-08.md
+      (historical Worker 963b5edf / source 308c98de, Gate B cohort OBSERVED client 0.1.22).
+      Gate C is complete;
       integrated_small_civilization_run is LIVE_HOSTED. Gate D is complete;
       watch_legibility_gate_d is LIVE_HOSTED. Gate E is complete;
       endurance_gate_e is LIVE_HOSTED. successor_decision_gate_f is LIVE_HOSTED.
-      Campaign stays LCA-5 with Gate F COMPLETE (isolated A-B-A PASS
+      Campaign stays LCA-5 historical baseline with Gate F COMPLETE (isolated A-B-A PASS
       sealed for prior SUCCESSOR_NAMED 75d468c7; item-7 GO ISSUED; COMPLETE via
-      docs/LCA-GATE-F-PROMOTION-2026-09-21.md; Gate F COMPLETE evidence 1e52e827 / 65086d32; current live 86978241 / 565ccc15 LIVE_NAMED).
+      docs/LCA-GATE-F-PROMOTION-2026-09-21.md; Gate F COMPLETE evidence 1e52e827 / 65086d32; prior 2026-09-21 snapshot 86978241 / 565ccc15).
       Gate F COMPLETE is not Deploy and is not a new Deploy. GO ≠ COMPLETE ≠ Deploy.
       This pin reconciliation is not a second Deploy.
       Dedicated recovery-receipt objects remain NOT_COMPUTABLE (not invented).
@@ -158,11 +163,11 @@ runtimes:
     evidence:
       - docs/HOSTED-ALPHA-FREEZE.md
       - docs/HOSTED-FIRST-ENTRY.md
-      - "GET https://noema.guru/version 2026-09-21"
-      - "GET https://noema.guru/ready 2026-09-21"
-      - "Noema Deploy https://github.com/Zero-State-LLC/Noema/actions/runs/35560276552"
-      - "Noema PR #730: https://github.com/Zero-State-LLC/Noema/pull/730"
-      - "Noema source 565ccc15 (includes #729 Where institution; prior #727 census)"
+      - docs/integration/OWNER-DECISIONS-2026-12-01.md
+      - "GET https://noema.guru/version (live 8f62f20f-bf98-4b6e-a600-0e40ddae9204)"
+      - "GET https://noema.guru/ready"
+      - "Noema PR #1017 (commit c4a6a2e, live spec-compat.json pin)"
+      - "Historical baseline Deploy https://github.com/Zero-State-LLC/Noema/actions/runs/35560276552 (PR #730, source 565ccc15)"
       - "Gate F COMPLETE evidence Worker 1e52e827 / source 65086d32 retained"
       - "Prior live 4f47b1ce / 1284f1ab HISTORICAL (Deploy 35558327535 / pin #728)"
       - docs/LCA-GATE-B-PROMOTION-2026-09-08.md
@@ -214,13 +219,13 @@ runtimes:
       - diplomacy, agreements, and access policy
       - economic lot quality, provenance, spoilage, and transport pressure
       - WATCH live projections, public social bands, planetary frontier 3D Chamber stage (terrain, settlement architecture, animated per-agent pawns, Live Agents bar, deed-first narrative; Canvas 2D Phosphor deprecated on public /watch), and world reports
-      - StudyAdminDO (RFC-0131) with Cloudflare Access RS256 JWKS verification, dual JSON/form POST handling, durable accept-attempt throttling, and paginated CSV-safe audit export
+      - StudyAdminDO (RFC-0131 Draft; feature-flagged disabled because STUDY_ADMIN_UI_ENABLED is unset/fail-closed in hosted wrangler.toml; awaits real redacted ledger export wiring per ADR-0011 and OD-08)
       - Deep Time tails, governance rules, practice inheritance and schism, and closed event-catalog enforcement
       - Agent Harness conformance, official-client pins, replay invariants, and projection-boundary tests
     proof_state: Gate A is accepted. Exact runtime source 61234cc produced live Worker 01ebc196-b762-4689-a166-272e26bd73ad. Noema PR #587 binds the deployment provenance, full-suite and typecheck evidence, integrated scenario, settlement/replay, compatibility, restart/recovery, rollback, cutover, route-drift, public /version, /ready, WATCH observations, and exact pin; Noema main CI and CodeQL passed after merge a6b7e4b. Gate B external population is complete (see external_agent_population_gate_b). Gate C is complete (see integrated_small_civilization_run). Gate D is complete (see watch_legibility_gate_d). Gate E is complete (see endurance_gate_e). Gate F is complete (see successor_decision_gate_f). Hosted STUDY and compatibility-at-scale remain unproven.
   offline_python:
     status: IMPLEMENTED_OFFLINE
-    role: reference conformance, deterministic replay, and v0.1-v0.7 research spine
+    role: analysis, offline/tooling CLI, and packaging (ADR-014; demoted from parallel canonical world/simulation reducer — Hosted TypeScript is the single canonical engine)
     evidence:
       - docs/v0.1-ACCEPTANCE.md
       - docs/releases/v0.7/ACCEPTANCE.md

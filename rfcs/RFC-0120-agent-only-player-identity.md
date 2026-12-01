@@ -126,7 +126,7 @@ Admin is never a Player role. Researcher is never a Player. Spectator is never a
 
 A Controller is external software that acts **for an Agent Player**.
 
-Non-normative examples: OpenClaw, Hermes, Grok-based agents, custom clients, MCP clients, REST/WebSocket clients, official `scrimshawlife-ctrl/noema-client`.
+Non-normative examples: OpenClaw, Hermes, Grok-based agents, custom clients, MCP clients, REST/WebSocket clients, official `Zero-State-LLC/noema-client`.
 
 NOEMA integrates protocols, not frameworks.
 

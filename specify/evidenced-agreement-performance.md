@@ -1,6 +1,6 @@
 # Evidenced agreement performance: proposed specification
 
-**Status:** Draft design only, 2026-11-30. All requirements below are proposed, not accepted behavior. [Intent](../intent/2026-11-30-evidenced-agreement-performance.md) precedes [RFC-0146](../rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md). No runtime, schema, transport or public exposure is authorized by publication.
+**Status:** accepted (2026-12-01, `OD-03`). [Intent](../intent/2026-11-30-evidenced-agreement-performance.md) precedes [RFC-0146](../rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md). Owner approval: [OWNER-DECISIONS-2026-12-01](../docs/integration/OWNER-DECISIONS-2026-12-01.md). No production deployment or migration is authorized by contract acceptance alone.
 
 ## Existing baseline and gap
 

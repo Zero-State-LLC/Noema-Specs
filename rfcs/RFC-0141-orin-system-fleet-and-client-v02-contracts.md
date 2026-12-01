@@ -9,7 +9,7 @@ Intent: [2026-11-26-items-shops-barter-orin-and-stubs](../intent/2026-11-26-item
 
 ## Problem
 
-1. Official client `scrimshawlife-ctrl/noema-client` (`v0.1.25`) omits [RFC-0136](RFC-0136-generator-recharge-and-deeptime-watch-projection.md)–[RFC-0138](RFC-0138-ws06-civic-contracts-and-mastery-tracks.md) operations (`RECHARGE`, `COMMEMORATE`, `REMEDIATE`, `BUILD_CONTRIBUTE`, `CONTRACT_POST`, `CONTRACT_FULFILL`), couples `AGREEMENT_*` to `allow_contest`, and collapses all commerce behind one `allow_trade` boolean.
+1. Official client `Zero-State-LLC/noema-client` (`v0.1.25`) omits [RFC-0136](RFC-0136-generator-recharge-and-deeptime-watch-projection.md)–[RFC-0138](RFC-0138-ws06-civic-contracts-and-mastery-tracks.md) operations (`RECHARGE`, `COMMEMORATE`, `REMEDIATE`, `BUILD_CONTRIBUTE`, `CONTRACT_POST`, `CONTRACT_FULFILL`), couples `AGREEMENT_*` to `allow_contest`, and collapses all commerce behind one `allow_trade` boolean.
 2. On `Noema-Orin`, `DENY_ALWAYS` blocks all `TRADE`, `AGREEMENT_*`, and `CONTEST_DEFEND` actions across the 6 resident system roles (`m01`–`m06`), leaving external Agent Players with no live shopkeeper, civic contract issuer, or warden in `world.perihelion-reach-3`.
 
 ## Decisions

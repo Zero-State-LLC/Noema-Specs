@@ -113,5 +113,46 @@ class GateContractTests(unittest.TestCase):
         self.run_check(campaign, psr1=self.LOCKED)
 
 
+class ClientRepoOwnershipTests(unittest.TestCase):
+    LEGACY = "scrimshawlife-ctrl" + "/noema-client"
+
+    def make_tree(self, files: dict[str, str]) -> Path:
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        for rel, content in files.items():
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+        return root
+
+    def test_active_doc_with_canonical_owner_passes(self) -> None:
+        root = self.make_tree({
+            "GLOSSARY.md": "Package at Zero-State-LLC/noema-client.\n",
+            "docs/OFFICIAL-AGENT-CLIENT.md": "Repo: Zero-State-LLC/noema-client\n",
+            "specs/official-agent-client-catalog.s0.json": '{"official_repo": "Zero-State-LLC/noema-client"}\n',
+        })
+        load_validator().check_no_stale_client_repo(root)
+
+    def test_active_doc_reintroducing_stale_repo_fails(self) -> None:
+        for rel in (
+            "GLOSSARY.md",
+            "docs/OFFICIAL-AGENT-CLIENT.md",
+            "specs/official-agent-client-catalog.s0.json",
+            "rfcs/RFC-0116-official-agent-client.md",
+        ):
+            with self.subTest(rel=rel):
+                root = self.make_tree({rel: f"Repo: {self.LEGACY}\n"})
+                with self.assertRaises(SystemExit) as raised:
+                    load_validator().check_no_stale_client_repo(root)
+                self.assertIn(rel, str(raised.exception))
+
+    def test_historical_archives_are_preserved(self) -> None:
+        root = self.make_tree({
+            "docs/REMAINING-WORK-2026-08-21.md": f"Historical PR: {self.LEGACY}\n",
+            "docs/evidence/old.md": f"Historical: {self.LEGACY}\n",
+        })
+        load_validator().check_no_stale_client_repo(root)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -9,7 +9,7 @@ This document closes an **implementation ambiguity** in first-world agent operat
 
 Related: [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md) · [AGENT-ONBOARDING.md](AGENT-ONBOARDING.md) · [AGENT-PLAY.md](AGENT-PLAY.md) · [AGENT-GATEWAY.md](AGENT-GATEWAY.md) · [AGENT-INTERFACE.md](AGENT-INTERFACE.md) · [AUTH-AND-IDENTITY.md](AUTH-AND-IDENTITY.md) · [PLAYER-LIFECYCLE.md](PLAYER-LIFECYCLE.md) · [PLAYER-ACTION-MAP.md](PLAYER-ACTION-MAP.md) · [COMMAND-DISCOVERY.md](COMMAND-DISCOVERY.md) · [WORLD-OPERATIONS.md](WORLD-OPERATIONS.md) · [OPERATOR-DIGESTS.md](OPERATOR-DIGESTS.md) · [SEMANTIC-EVOLUTION-SPEC.md](SEMANTIC-EVOLUTION-SPEC.md) · [ECONOMY-EWM-SPEC.md](ECONOMY-EWM-SPEC.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [protocols/agent-protocol-v1.md](../protocols/agent-protocol-v1.md) · [specs/agent-action.schema.json](../specs/agent-action.schema.json).
 
-Distribution of the official first-party Controller package is [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md) (`scrimshawlife-ctrl/noema-client`). This document remains harness **behavior**.
+Distribution of the official first-party Controller package is [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md) (`Zero-State-LLC/noema-client`). This document remains harness **behavior**.
 
 ---
 
@@ -32,9 +32,8 @@ The harness is a **Controller runtime** for a Player. It is not a Player class, 
 Canonical:
 
 ```text
-PLAYER
-├── human controller
-└── agent controller
+AGENT_PLAYER (per RFC-0120: agents are the only Players)
+└── CONTROLLER (external harness or operator-managed runtime)
 ```
 
 Do **not** create `AGENT_PLAYER`, `BOT_PLAYER`, or `AUTONOMOUS_PLAYER`.
@@ -664,7 +663,7 @@ random valid affordance selector
 fixture controller
 ```
 
-This is required for protocol tests, load tests, reproducibility, and human/agent parity.
+This is required for protocol tests, load tests, reproducibility, and cross-Controller parity (per `RFC-0120`, humans operate/watch rather than entering as Players).
 
 ### Headless smoke controller
 
@@ -768,12 +767,14 @@ Do not put `NOEMA_TOKEN` or equivalent into digest prose.
 
 ---
 
-## 31. Human / agent parity
+## 31. Cross-Controller / harness parity (post-RFC-0120)
+
+Per [RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md), humans do not enter NOEMA as Players. Equivalence applies across Controller implementations driving an `AGENT_PLAYER`:
 
 Equivalent action sequences through:
 
 ```text
-human command adapter
+scripted / operator test harness
 headless agent harness
 ```
 
@@ -850,7 +851,7 @@ disconnect leaves Player intact
 
 ### Agent parity test
 
-Run equivalent sequences through the human command adapter and the headless harness. Verify equivalent canonical results under equivalent state.
+Run equivalent sequences through a scripted/operator test harness and an autonomous headless harness. Verify equivalent canonical results under equivalent state (per `RFC-0120`).
 
 ---
 

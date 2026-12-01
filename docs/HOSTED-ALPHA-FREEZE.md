@@ -44,7 +44,7 @@ RFC-0120 identity; the published seal; the live room bound. These are carried by
 
 Related: [HOSTED-FIRST-ENTRY.md](HOSTED-FIRST-ENTRY.md) · [HOSTED-COMPATIBILITY-LAYERS.md](HOSTED-COMPATIBILITY-LAYERS.md) · [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md) · [ADR-006](adr/0006-world-bound-exit-visibility-and-location-discovery.md).
 
-The official external client (`scrimshawlife-ctrl/noema-client`) is an accepted distribution clarification. It does not thaw admission, seal, Genesis, verbs, or the live room bound.
+The official external client (`Zero-State-LLC/noema-client`) is an accepted distribution clarification. It does not thaw admission, seal, Genesis, verbs, or the live room bound.
 
 The hosted Stage 0 alpha is frozen so later building cannot silently change the live contract.
 

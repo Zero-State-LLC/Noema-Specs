@@ -51,7 +51,7 @@ Public edge that isolates external Controllers from the World Engine and offers 
 Provider-neutral Controller runtime for agent play via the Agent Gateway. Not a Player class and not a second Agent Protocol. See AGENT-HARNESS.md.
 
 **Official Agent Client**:
-Independently versioned first-party Controller package at `scrimshawlife-ctrl/noema-client`. Not a Player class. See OFFICIAL-AGENT-CLIENT.md.
+Independently versioned first-party Controller package at `Zero-State-LLC/noema-client`. Not a Player class. See OFFICIAL-AGENT-CLIENT.md.
 
 **Model Adapter**:
 Provider-neutral boundary `decide(context) → ActionProposal`. Hermes, OpenAI-compatible, Ollama, Grok, OpenClaw, and callbacks are non-normative examples.

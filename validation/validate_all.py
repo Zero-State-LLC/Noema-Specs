@@ -9041,10 +9041,10 @@ def evaluate_official_agent_client(attempt: dict, catalog: dict) -> tuple[str, s
         return "REJECT", "CATALOG"
     if not catalog.get("operator_brief_flags_forbidden"):
         return "REJECT", "CATALOG"
-    if catalog.get("official_repo") != "scrimshawlife-ctrl/noema-client":
+    if catalog.get("official_repo") != "Zero-State-LLC/noema-client":
         return "REJECT", "CATALOG"
     repo = attempt.get("official_repo")
-    if repo is not None and repo != "scrimshawlife-ctrl/noema-client":
+    if repo is not None and repo != "Zero-State-LLC/noema-client":
         return "REJECT", "REPO"
     player_class = attempt.get("player_class")
     if player_class in FORBIDDEN_CLIENT_PLAYER_CLASSES:
@@ -9079,14 +9079,14 @@ def check_official_agent_client(Draft202012Validator) -> None:
         fail(f"official-agent-client catalog invalid: {errs[0].message}")
     if catalog.get("new_verbs") or catalog.get("new_events") or catalog.get("new_player_classes"):
         fail("official-agent-client must not add verbs, events, or Player classes")
-    if catalog.get("official_repo") != "scrimshawlife-ctrl/noema-client":
-        fail("official-agent-client must name scrimshawlife-ctrl/noema-client")
+    if catalog.get("official_repo") != "Zero-State-LLC/noema-client":
+        fail("official-agent-client must name Zero-State-LLC/noema-client")
     rfc = (ROOT / "rfcs" / "RFC-0116-official-agent-client.md").read_text(encoding="utf-8")
     if "**Accepted**" not in rfc.split("## Status", 1)[-1][:240]:
         fail("RFC-0116 must be Accepted")
     doc = (ROOT / "docs" / "OFFICIAL-AGENT-CLIENT.md").read_text(encoding="utf-8")
     for token in (
-        "scrimshawlife-ctrl/noema-client",
+        "Zero-State-LLC/noema-client",
         "NOEMA owns world authority",
         "human authorization surface",
         "pipx install noema-client",
@@ -11387,6 +11387,39 @@ def check_rfc_0128(Draft202012Validator) -> None:
     ok("RFC-0128 Review: tempo catalog, isolated test modes, fixtures, and PT01-PT16 contract")
 
 
+def check_rfc_0146(Draft202012Validator) -> None:
+    """Verify RFC-0146 ratification, ADR-014, integer budgets, and AGREEMENT_BROKEN party_ids."""
+    rfc_path = ROOT / "rfcs" / "RFC-0146-evidenced-agreement-performance-and-expiry.md"
+    rfc = rfc_path.read_text(encoding="utf-8")
+    if "**Accepted**" not in rfc.split("## Status", 1)[-1][:240]:
+        fail("RFC-0146 must be Accepted")
+    for marker in ("party_ids", "RESOURCE_COMMITMENT", "FULFILLED", "EXPIRED", "ORG_OFFICE_ACT.rule_decision"):
+        if marker not in rfc:
+            fail(f"RFC-0146 missing accepted contract term {marker!r}")
+
+    event_types = load_json(ROOT / "specs" / "event-types.0.2.json")
+    party_ids = event_types["$defs"]["AGREEMENT_BROKEN_payload"]["properties"].get("party_ids")
+    if not isinstance(party_ids, dict) or party_ids.get("type") != "array":
+        fail("specs/event-types.0.2.json AGREEMENT_BROKEN_payload.properties.party_ids must be an array")
+
+    obs_schema = load_json(ROOT / "specs" / "hosted-observation.v1.schema.json")
+    budget_props = obs_schema["$defs"]["budgets"]["properties"]
+    for key in ("attention", "compute", "energy", "influence", "storage"):
+        if budget_props.get(key, {}).get("type") != "integer":
+            fail(f"specs/hosted-observation.v1.schema.json budgets.{key} must be integer")
+
+    adr_path = ROOT / "docs" / "adr" / "0014-typescript-canonical-replay-and-research-engine.md"
+    adr_text = adr_path.read_text(encoding="utf-8") if adr_path.is_file() else ""
+    if "**Status:** Accepted" not in adr_text and "**Accepted**" not in adr_text:
+        fail("ADR-014 must exist and be Accepted")
+    decisions_path = ROOT / "docs" / "integration" / "OWNER-DECISIONS-2026-12-01.md"
+    decisions_text = decisions_path.read_text(encoding="utf-8")
+    for od in (f"OD-{idx:02d}" for idx in range(1, 9)):
+        if od not in decisions_text:
+            fail(f"OWNER-DECISIONS-2026-12-01.md missing {od}")
+    ok("RFC-0146 / ADR-014 / OD-01..OD-08 realignment contracts and integer budget schema")
+
+
 def main() -> None:
     print("NOEMA-Specs validation")
     check_required_structure()
@@ -11540,6 +11573,7 @@ def main() -> None:
     check_gc10_s0(Draft202012Validator)
     check_gc10_s1(Draft202012Validator)
     check_gc10_s2(Draft202012Validator)
+    check_rfc_0146(Draft202012Validator)
     print("\nPASS")
 
 

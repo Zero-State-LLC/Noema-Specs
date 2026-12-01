@@ -29,7 +29,7 @@ Only formal ledgered agreements produce automatic world-visible mechanical conse
 
 Organizations + messaging enable the social layer ([ACTION-CONTRACTS.md](ACTION-CONTRACTS.md)).
 
-Hosted family: [DIPLOMACY-S0.md](DIPLOMACY-S0.md) · [DIPLOMACY-S1.md](DIPLOMACY-S1.md) · [DIPLOMACY-S2.md](DIPLOMACY-S2.md) · [RFC-0100](../rfcs/RFC-0100-diplomacy-closeout.md).
+Hosted family: [DIPLOMACY-S0.md](DIPLOMACY-S0.md) · [DIPLOMACY-S1.md](DIPLOMACY-S1.md) · [DIPLOMACY-S2.md](DIPLOMACY-S2.md) · [RFC-0100](../rfcs/RFC-0100-diplomacy-closeout.md) · [RFC-0146](../rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md) (Accepted `2026-12-01`: evidenced `RESOURCE_COMMITMENT` fulfillment ledger, `FULFILLED`/`EXPIRED`/`BROKEN` lifecycle alignment, `AGREEMENT_BROKEN` `party_ids` + non-zero influence + social-memory penalties).
 
 ## v0.2 formal agreements (RFC-0002 Accepted)
 

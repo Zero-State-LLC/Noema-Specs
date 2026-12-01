@@ -72,6 +72,8 @@ Positive and negative fixtures in `examples/gc4-governance/` — one accepting
 case and one per rejection reason — are evaluated by `check_gc4_s8` in
 `validation/validate_all.py`.
 
+**Affordance projection rule (`RFC-0146` / `OD-03`, `2026-12-01`):** Until `ORG_OFFICE_ACT.rule_decision` is execution-bound to the named `enforcement.operation`, advisory-only `rule_decision` MUST be pruned from advertised agent `affordances` / `available_actions` so agents are not offered an unexecuted `compute` sink.
+
 ## Extension Points
 
 Non-normative guidance; this section does not change the accepted contract or claim runtime completion.

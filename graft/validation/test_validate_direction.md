@@ -19,3 +19,8 @@
 - test_unblocked_active_gate_with_to_lock_fails · method · L103-L105 — def test_unblocked_active_gate_with_to_lock_fails(self) -> None
 - test_unblocked_active_gate_with_to_name_fails · method · L107-L109 — def test_unblocked_active_gate_with_to_name_fails(self) -> None
 - test_unblocked_active_gate_fully_locked_passes · method · L111-L113 — def test_unblocked_active_gate_fully_locked_passes(self) -> None
+- ClientRepoOwnershipTests · class · L116-L154 — class ClientRepoOwnershipTests(unittest.TestCase)
+- make_tree · method · L119-L126 — def make_tree(self, files: dict[str, str]) -> Path
+- test_active_doc_with_canonical_owner_passes · method · L128-L134 — def test_active_doc_with_canonical_owner_passes(self) -> None
+- test_active_doc_reintroducing_stale_repo_fails · method · L136-L147 — def test_active_doc_reintroducing_stale_repo_fails(self) -> None
+- test_historical_archives_are_preserved · method · L149-L154 — def test_historical_archives_are_preserved(self) -> None

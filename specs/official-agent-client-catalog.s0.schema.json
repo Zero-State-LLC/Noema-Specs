@@ -29,7 +29,7 @@
     "slice_id": { "const": "official-agent-client-s0" },
     "authority": { "type": "string", "minLength": 1 },
     "rfc": { "type": "string" },
-    "official_repo": { "const": "scrimshawlife-ctrl/noema-client" },
+    "official_repo": { "const": "Zero-State-LLC/noema-client" },
     "new_verbs": { "type": "array", "maxItems": 0 },
     "new_events": { "type": "array", "maxItems": 0 },
     "new_player_classes": { "type": "array", "maxItems": 0 },
