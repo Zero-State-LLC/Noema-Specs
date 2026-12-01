@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 411,
-    "edgeCount": 1296,
+    "nodeCount": 422,
+    "edgeCount": 1321,
     "languages": [
       "python"
     ],
@@ -688,12 +688,12 @@
       "name": "test_observation_identity.py",
       "kind": "file",
       "path": "validation/test_observation_identity.py",
-      "span": "L1-L148",
+      "span": "L1-L153",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "5a2aaf8b606dea91b4381897ef39fd91096a1cb74246a9dab495c0d62d40305d",
-      "chars": 7761,
+      "body_hash": "9a547973a6961f376bdaa0929acdf6ac113783ce6ac6a031920112d613f4342f",
+      "chars": 7983,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -703,11 +703,11 @@
       "name": "ObservationIdentityTests",
       "kind": "class",
       "path": "validation/test_observation_identity.py",
-      "span": "L14-L143",
+      "span": "L14-L148",
       "signature": "class ObservationIdentityTests(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "3420305f7be4cfbef8b10c89923df82bf4b8790f0c75178efb6b10bbf13d2e4f",
+      "body_hash": "482ec3659ea301f531b26fca993edcaafecb7924d723e624040f4818ddde20f4",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -717,7 +717,7 @@
       "name": "test_candidate_schema_exists",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L113-L114",
+      "span": "L118-L119",
       "signature": "def test_candidate_schema_exists(self)",
       "exported": true,
       "origin": "ast",
@@ -762,7 +762,7 @@
       "name": "test_every_required_field_and_numeric_boolean_rejection",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L125-L143",
+      "span": "L130-L148",
       "signature": "def test_every_required_field_and_numeric_boolean_rejection(self)",
       "exported": true,
       "origin": "ast",
@@ -777,11 +777,11 @@
       "name": "test_full_wire_required_fields_and_nested_shape",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L69-L104",
+      "span": "L69-L109",
       "signature": "def test_full_wire_required_fields_and_nested_shape(self)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "00b0cc2b9645a18175358290765475da2ed0de1e9622486a7656818f8e12f22a",
+      "body_hash": "451edd03f52c802c7d0753089164870cb6cb4932e06366972a765d90ed972f32",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
@@ -792,7 +792,7 @@
       "name": "test_full_wire_shape_does_not_authenticate_world",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L106-L111",
+      "span": "L111-L116",
       "signature": "def test_full_wire_shape_does_not_authenticate_world(self)",
       "exported": true,
       "origin": "ast",
@@ -807,7 +807,7 @@
       "name": "test_machine_cases",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L116-L123",
+      "span": "L121-L128",
       "signature": "def test_machine_cases(self)",
       "exported": true,
       "origin": "ast",
@@ -867,12 +867,12 @@
       "name": "test_validate_all.py",
       "kind": "file",
       "path": "validation/test_validate_all.py",
-      "span": "L1-L153",
+      "span": "L1-L178",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "6eccd7f5303fbcc274d7edb5fa0dd67c1e4b94bc9657e53fd9b6309fa7cc7e4d",
-      "chars": 5991,
+      "body_hash": "11828fd45f3eccdfc1585a5e5436afcd7fbb55e554d80f926a5a1858010d7644",
+      "chars": 7145,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1173,16 +1173,74 @@
       "owner": "MarkdownLinkValidationTests"
     },
     {
+      "id": "validation/test_validate_all.py#RealignmentContractTests",
+      "name": "RealignmentContractTests",
+      "kind": "class",
+      "path": "validation/test_validate_all.py",
+      "span": "L151-L173",
+      "signature": "class RealignmentContractTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "78523ed206ace37a69054c1bd5650bfb3d0b63d497467e111a769b58f30c4775",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_passes_on_repo",
+      "name": "test_check_rfc_0146_passes_on_repo",
+      "kind": "method",
+      "path": "validation/test_validate_all.py",
+      "span": "L152-L156",
+      "signature": "def test_check_rfc_0146_passes_on_repo(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5a3f22ca6185b8aaec406f044907d025d5032cafdac0de40e0353fa794e123d2",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "RealignmentContractTests"
+    },
+    {
+      "id": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression",
+      "name": "test_check_rfc_0146_rejects_float_budget_regression",
+      "kind": "method",
+      "path": "validation/test_validate_all.py",
+      "span": "L158-L173",
+      "signature": "def test_check_rfc_0146_rejects_float_budget_regression(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "61577f7ea7b2c133b153188018a7f5962afcdff5c404a99cc28d52af4decab8a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "RealignmentContractTests"
+    },
+    {
+      "id": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression.fake_load_json",
+      "name": "fake_load_json",
+      "kind": "function",
+      "path": "validation/test_validate_all.py",
+      "span": "L163-L167",
+      "signature": "def fake_load_json(path: Path)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b70db5aff1f0b7fd21ebc7a1c4e44bd4e371d45ad081172ed8e6a622456c890d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
       "id": "validation/test_validate_direction.py",
       "name": "test_validate_direction.py",
       "kind": "file",
       "path": "validation/test_validate_direction.py",
-      "span": "L1-L118",
+      "span": "L1-L159",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "2e105f66be06504ad29094c2a98ae1a6f9547f36a980678f2e9295821362c967",
-      "chars": 4969,
+      "body_hash": "b102e81f1213f83431eadb48708b23c030b285c305ea929656a33d11c6732a24",
+      "chars": 6814,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1305,6 +1363,80 @@
       "summary": null,
       "crux": null,
       "owner": "CampaignInvariantTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#ClientRepoOwnershipTests",
+      "name": "ClientRepoOwnershipTests",
+      "kind": "class",
+      "path": "validation/test_validate_direction.py",
+      "span": "L116-L154",
+      "signature": "class ClientRepoOwnershipTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5aa32624fd59911a376a15cb8ca4ed3a929cf2afa9b3ff0f62aa8c7756c2d8ef",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_validate_direction.py#ClientRepoOwnershipTests.make_tree",
+      "name": "make_tree",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L119-L126",
+      "signature": "def make_tree(self, files: dict[str, str]) -> Path",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c7053ac4ab66b733e400d15c7aacb0ade951867961e17e97dcc028f3a84a0ed1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ClientRepoOwnershipTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_reintroducing_stale_repo_fails",
+      "name": "test_active_doc_reintroducing_stale_repo_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L136-L147",
+      "signature": "def test_active_doc_reintroducing_stale_repo_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7c8c8944f234c91e9a1d842c6a92790067e94df148181f2d1320e7fcc2951be8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ClientRepoOwnershipTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_with_canonical_owner_passes",
+      "name": "test_active_doc_with_canonical_owner_passes",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L128-L134",
+      "signature": "def test_active_doc_with_canonical_owner_passes(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "50480d0d5861badfaa76f0b5eba0f7648c53b224723c94d5272bb7695008349c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ClientRepoOwnershipTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_historical_archives_are_preserved",
+      "name": "test_historical_archives_are_preserved",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L149-L154",
+      "signature": "def test_historical_archives_are_preserved(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "00edf13717835ed348334b7278025d5ac6a8888dd4b2de7c886e61b0c49cd26b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ClientRepoOwnershipTests"
     },
     {
       "id": "validation/test_validate_direction.py#GateContractTests",
@@ -1622,12 +1754,12 @@
       "name": "validate_all.py",
       "kind": "file",
       "path": "validation/validate_all.py",
-      "span": "L1-L11550",
+      "span": "L1-L11584",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "99ab489080bdfb53be1f85b59c330cc9bd50518156a911fa29af3190d7f00616",
-      "chars": 575193,
+      "body_hash": "b060e7f708e5946d98f1df0df7637ffbad54a3e82d7e886692a06ea50f719dde",
+      "chars": 577255,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -3531,7 +3663,7 @@
       "signature": "def check_official_agent_client(Draft202012Validator) -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "c69e83a4ce1fdd273951944671fba9db49043d174c5cb5238645a15e2d3b9b58",
+      "body_hash": "cd8039cc1d9e0c12264d3cc5bba0138764d8b54470a635abedcba3d8be435264",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -3770,6 +3902,20 @@
       "exported": true,
       "origin": "ast",
       "body_hash": "dd6f7de50e016a4a0051c2f6b5fc6f733f1c449f58d105ae040469688798802a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/validate_all.py#check_rfc_0146",
+      "name": "check_rfc_0146",
+      "kind": "function",
+      "path": "validation/validate_all.py",
+      "span": "L11390-L11420",
+      "signature": "def check_rfc_0146(Draft202012Validator) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4146e4d831bf7887411f211a24b2489cd5ed4b8ae5acd8e521bc2609a9609285",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -5211,7 +5357,7 @@
       "signature": "def evaluate_official_agent_client(attempt: dict, catalog: dict) -> tuple[str, str | None]",
       "exported": true,
       "origin": "ast",
-      "body_hash": "9306eda52de2310f8c1ba46fc6b4b6bfbee880df86f4df8057ae744916097ec9",
+      "body_hash": "c5507435eea05cd35bba8d081bf8ed19c2a3c7cfe10608d958f13bb79c7f66bc",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -5431,11 +5577,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11390-L11543",
+      "span": "L11423-L11577",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "f6e98c1f33573b96e5bdc49cb1eb0e18dca3580e25c78678df568e7d39494426",
+      "body_hash": "5656221acf01c274b29ff9781d9934d6fbba89836b0c395ffd5b7e45808c0c75",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -5697,12 +5843,12 @@
       "name": "validate_direction.py",
       "kind": "file",
       "path": "validation/validate_direction.py",
-      "span": "L1-L370",
+      "span": "L1-L400",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "84fdf2f89fd7643a13b039c637e67cdaee0e9507653fd8b2711abf1a4938214b",
-      "chars": 19179,
+      "body_hash": "22cda71fc45ee76fc23ac1f4cb3f20cacdee9b42a3c14d6e6d2e99a5bb20a9a8",
+      "chars": 20674,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -5726,11 +5872,25 @@
       "name": "check_gate_contracts",
       "kind": "function",
       "path": "validation/validate_direction.py",
-      "span": "L85-L104",
+      "span": "L114-L133",
       "signature": "def check_gate_contracts(campaign: dict, root: Path, campaign_doc: str) -> None",
       "exported": true,
       "origin": "ast",
       "body_hash": "34112b126aead7d8450d40f0aef38c9b9ff55489b6f7f8eb390d7ef2f6cbd175",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/validate_direction.py#check_no_stale_client_repo",
+      "name": "check_no_stale_client_repo",
+      "kind": "function",
+      "path": "validation/validate_direction.py",
+      "span": "L96-L111",
+      "signature": "def check_no_stale_client_repo(root: Path) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "307b8100586139a53087ab06a2d40af6898003ba5ed013349af0222906b7910f",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -5754,11 +5914,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_direction.py",
-      "span": "L107-L365",
+      "span": "L136-L395",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "cf266f28849b55976b8f3bee161608e25b68df88024f8b8ae5676221dca91fa6",
+      "body_hash": "08359b29bd2c24e2acbc67674da9ad80e23a229338220e3a01f3f4e8bc55e9fb",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -6681,6 +6841,12 @@
     },
     {
       "source": "validation/test_validate_all.py",
+      "target": "validation/test_validate_all.py#RealignmentContractTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_all.py",
       "target": "importlib.util",
       "relation": "imports",
       "confidence": "extracted"
@@ -6890,8 +7056,44 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/test_validate_all.py#RealignmentContractTests",
+      "target": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_passes_on_repo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_all.py#RealignmentContractTests",
+      "target": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_passes_on_repo",
+      "target": "validation/test_validate_all.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression",
+      "target": "validation/test_validate_all.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression",
+      "target": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression.fake_load_json",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/test_validate_direction.py",
       "target": "validation/test_validate_direction.py#CampaignInvariantTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -7035,6 +7237,66 @@
     },
     {
       "source": "validation/test_validate_direction.py#CampaignInvariantTests.test_paused_campaign_without_unproven_gates_passes",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.make_tree",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_reintroducing_stale_repo_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_with_canonical_owner_passes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_historical_archives_are_preserved",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_reintroducing_stale_repo_fails",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_reintroducing_stale_repo_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_with_canonical_owner_passes",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_active_doc_with_canonical_owner_passes",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_historical_archives_are_preserved",
+      "target": "validation/test_validate_direction.py#ClientRepoOwnershipTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#ClientRepoOwnershipTests.test_historical_archives_are_preserved",
       "target": "validation/test_validate_direction.py#load_validator",
       "relation": "calls",
       "confidence": "extracted"
@@ -8170,6 +8432,12 @@
     {
       "source": "validation/validate_all.py",
       "target": "validation/validate_all.py#check_rfc_0133",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py",
+      "target": "validation/validate_all.py#check_rfc_0146",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -12188,6 +12456,24 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/validate_all.py#check_rfc_0146",
+      "target": "validation/validate_all.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_rfc_0146",
+      "target": "validation/validate_all.py#load_json",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_rfc_0146",
+      "target": "validation/validate_all.py#ok",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/validate_all.py#check_schema_validated_fixtures",
       "target": "validation/validate_all.py#fail",
       "relation": "calls",
@@ -13305,6 +13591,12 @@
     },
     {
       "source": "validation/validate_all.py#main",
+      "target": "validation/validate_all.py#check_rfc_0146",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#main",
       "target": "validation/validate_all.py#check_schema_validated_fixtures",
       "relation": "calls",
       "confidence": "extracted"
@@ -13479,6 +13771,12 @@
     },
     {
       "source": "validation/validate_direction.py",
+      "target": "validation/validate_direction.py#check_no_stale_client_repo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_direction.py",
       "target": "validation/validate_direction.py#fail",
       "relation": "contains",
       "confidence": "extracted"
@@ -13520,6 +13818,12 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/validate_direction.py#check_no_stale_client_repo",
+      "target": "validation/validate_direction.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/validate_direction.py#main",
       "target": "validation/validate_direction.py#check_campaign_invariant",
       "relation": "calls",
@@ -13528,6 +13832,12 @@
     {
       "source": "validation/validate_direction.py#main",
       "target": "validation/validate_direction.py#check_gate_contracts",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_direction.py#main",
+      "target": "validation/validate_direction.py#check_no_stale_client_repo",
       "relation": "calls",
       "confidence": "extracted"
     },

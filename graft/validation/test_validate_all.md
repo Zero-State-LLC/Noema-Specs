@@ -20,3 +20,7 @@
 - test_ignoring_whole_graft_dir_fails · method · L137-L142 — def test_ignoring_whole_graft_dir_fails(self) -> None
 - DependencySmokeTests · class · L145-L148 — class DependencySmokeTests(unittest.TestCase)
 - test_dependency_preflight_returns_validator_when_installed · method · L146-L148 — def test_dependency_preflight_returns_validator_when_installed(self) -> None
+- RealignmentContractTests · class · L151-L173 — class RealignmentContractTests(unittest.TestCase)
+- test_check_rfc_0146_passes_on_repo · method · L152-L156 — def test_check_rfc_0146_passes_on_repo(self) -> None
+- test_check_rfc_0146_rejects_float_budget_regression · method · L158-L173 — def test_check_rfc_0146_rejects_float_budget_regression(self) -> None
+- fake_load_json · function · L163-L167 — def fake_load_json(path: Path)

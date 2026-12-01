@@ -48,7 +48,7 @@ Required by [DIRECTION-AUTHORITY.md](DIRECTION-AUTHORITY.md#required-metadata-fo
 
 | Field | Value |
 |---|---|
-| Existing implementation and evidence commit | Advanced Worker evidence `61234cc`; live Worker `86978241-3983-4075-b289-fa28f9e75c46` from source `565ccc1595c89f992110808401e147b7692b2735`; Gate F COMPLETE evidence Worker `1e52e827` / `65086d32` ([LCA-GATE-F-PROMOTION-2026-09-21.md](LCA-GATE-F-PROMOTION-2026-09-21.md)) |
+| Existing implementation and evidence commit | Advanced Worker evidence `61234cc`; live Worker tracked in [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml) / `GET https://noema.guru/version` (historical 2026-10-31 baseline: `86978241-3983-4075-b289-fa28f9e75c46` from source `565ccc1595c89f992110808401e147b7692b2735`); Gate F COMPLETE evidence Worker `1e52e827` / `65086d32` ([LCA-GATE-F-PROMOTION-2026-09-21.md](LCA-GATE-F-PROMOTION-2026-09-21.md)) |
 | Status and scope | ACTIVE_INTEGRATION. Integration and evidence only. No new semantics. |
 | Authorities it depends on | Accepted RFCs and ADRs (including RFC-0120 agent-only identity); [CONTEXT.md](../CONTEXT.md) Platform; [DIRECTION-AUTHORITY.md](DIRECTION-AUTHORITY.md); the frozen hosted alpha boundary; Gate B and Gate E evidence-pack shapes |
 | Authorities it does not replace | All of the above. Planning chooses when work occurs; it does not change normative semantics. |
@@ -74,6 +74,15 @@ Unchanged from Living Alpha. Opening this Campaign does not admit:
 ## Speculative directions
 
 [Spec 014: Spark + Orin Nano NVIDIA stack](../specs/014-spark-orin-nvidia-stack/spec.md) is SPECULATIVE: direction without implementation authority, scoped to a local or offline research topology. It does not change the hosted Platform and is not part of this Campaign.
+
+## Hard Semantic Freeze Reinforcement (2026-12-01, OD-07)
+
+By explicit owner decision (`OD-07`, [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md)) on `2026-12-01`:
+
+- **No new Player verbs or industries post-`RFC-0147`:** No new canonical Player verbs, industries, Genesis Profiles, or mechanics extensions may be admitted, implemented, or merged while `PSR-1` and a non-mocked `STUDY` (`ADR-014`, `OD-02`) remain open.
+- **Closure condition:** This semantic freeze lifts **only** after both `PSR-1` and a genuine non-mocked `STUDY` (`OD-02` / `PSR-2`) close cleanly.
+- **Exceptional override:** Any exception before closure MUST carry an explicit owner-authorized `freeze-exception-approved` label / sign-off in writing.
+- **Permitted within freeze:** P0 settlement reliability fixes, `RFC-0146` break/commitment/influence integrity fixes, `RFC-0115` Amendment 1 operator attestation, `WATCH` projection integrity (`ADR-0012`), `noema-client 0.3.2` parity, and dead/stale artifact cleanup (`OD-01`–`OD-08`).
 
 ## Work admission
 

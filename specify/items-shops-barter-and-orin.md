@@ -13,7 +13,7 @@
 - **SKILL.SCHEMA** & **SKILL.DETERMINISM** — pure integer fixed-point quantities and millipoints (`noema-jcs/1`), seeded `SHA256` crime detection draws, and closed `event-catalog/0.2` event payloads.
 - **SKILL.GAME_SYSTEM** — couples regional extraction, workshop fabrication, energy battery logistics, strategic contestation, forensic investigation, institutional enforcement, and asynchronous barter storefronts without fiat currency or hit points.
 - **SKILL.REVIEW** & **SKILL.VALIDATE** — `bash validation/run.sh`, `python3 tools/check_gc_proposals.py`, and `npx -y @nanonets/graft@0.26.0 --dir graft build --check`.
-- **SKILL.HANDOFF_RUNTIME** — 5-wave runtime build order across `scrimshawlife-ctrl/noema-client` (`v0.2.0`), `Zero-State-LLC/Noema`, and `Zero-State-LLC/Noema-Orin`.
+- **SKILL.HANDOFF_RUNTIME** — 5-wave runtime build order across `Zero-State-LLC/noema-client` (`v0.2.0`), `Zero-State-LLC/Noema`, and `Zero-State-LLC/Noema-Orin`.
 - **Existing skills (when installed):** `grill-with-docs`, `to-spec`, `to-tickets`, `code-review`, `google-developer-style`.
 - **Owner specialist:** World Engine economy, strategic conflict, and Controller integration.
 - **Existing Action:** repository CI (`.github/workflows/ci.yml`); no new workflow required.

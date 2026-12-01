@@ -80,6 +80,35 @@ def check_campaign_invariant(campaign: dict) -> None:
 
 GATE_ID = re.compile(r"\bPSR-\d+\b")
 UNLOCKED_MARKERS = ("TO LOCK", "TO NAME")
+LEGACY_CLIENT_REPO = "scrimshawlife-ctrl" + "/noema-client"
+ACTIVE_REPO_SCAN_ROOT_FILES = ("CONTEXT.md", "GLOSSARY.md", "SPEC-CHECKLIST.md", "validation/validate_all.py")
+ACTIVE_REPO_SCAN_DIRS = ("docs", "specs", "rfcs", "specify", "intent", "examples", "protocols", "conformance", "research", "tools")
+ACTIVE_REPO_SCAN_EXTS = {".md", ".json", ".yaml", ".yml", ".py"}
+HISTORICAL_CLIENT_REPO_ALLOW_PREFIXES = (
+    "docs/evidence/",
+    "docs/superpowers/",
+    "docs/REMAINING-WORK-",
+    "docs/RESEARCH-ASSIMILATION-",
+    "docs/MUD-PLAY-CRAFT-CLOSEOUT.md",
+)
+
+
+def check_no_stale_client_repo(root: Path) -> None:
+    """Fail if any active spec, doc, schema, example, or validator re-introduces the stale client repo."""
+    candidates: list[Path] = [root / rel for rel in ACTIVE_REPO_SCAN_ROOT_FILES]
+    for dirname in ACTIVE_REPO_SCAN_DIRS:
+        base = root / dirname
+        if base.is_dir():
+            candidates.extend(sorted(p for p in base.rglob("*") if p.is_file() and p.suffix in ACTIVE_REPO_SCAN_EXTS))
+    for path in candidates:
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root).as_posix()
+        if any(rel.startswith(prefix) for prefix in HISTORICAL_CLIENT_REPO_ALLOW_PREFIXES):
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        if LEGACY_CLIENT_REPO in text:
+            fail(f"stale official client repo {LEGACY_CLIENT_REPO!r} in active file: {rel}")
 
 
 def check_gate_contracts(campaign: dict, root: Path, campaign_doc: str) -> None:
@@ -362,6 +391,7 @@ def main() -> None:
         if "current-state.v1.yaml" not in text and rel != "docs/LIVING-ALPHA-ACCEPTANCE.md":
             fail(f"direction artifact lacks current-state link: {rel}")
 
+    check_no_stale_client_repo(ROOT)
     print("OK: direction package is complete, implementation-aware, and status-disciplined")
 
 

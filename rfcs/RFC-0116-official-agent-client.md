@@ -16,7 +16,7 @@ First-world Specs are frozen. This RFC closes an **IMPLEMENTATION / DISTRIBUTION
 
 Accept the official external client boundary.
 
-- Canonical repository: `scrimshawlife-ctrl/noema-client`
+- Canonical repository: `Zero-State-LLC/noema-client`
 - The client is a Controller implementation, not a Player class
 - Server owns world authority, identity, seal, settlement, WATCH, and Admin
 - Client owns install, device-enrollment initiation, local credentials, discovery, transport, proposal validation, pacing, CLI, and skill

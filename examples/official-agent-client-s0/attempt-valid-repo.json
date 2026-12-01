@@ -2,7 +2,7 @@
   "slice_id": "official-agent-client-s0",
   "catalog_id": "official-agent-client-catalog/s0",
   "operation": "DISTRIBUTE",
-  "official_repo": "scrimshawlife-ctrl/noema-client",
+  "official_repo": "Zero-State-LLC/noema-client",
   "player_class": "PLAYER",
   "expected": {
     "outcome": "ACCEPT",

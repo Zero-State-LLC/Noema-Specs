@@ -174,7 +174,7 @@ Payload: `agreement_id`, `agreement_type`, `party_ids` (≥2), `terms.machine` (
 
 ### `AGREEMENT_BROKEN`
 
-Payload: `breach_id`, `agreement_id`, `broken_by`, `reason`, optional `breach_type`, `influence_delta_by_party` (values ≤0), `release_commitments`, optional sources/visibility. Reducer: mark BROKEN; apply influence; release commitments when flagged.
+Payload: `breach_id`, `agreement_id`, `broken_by`, optional/emitter-required `party_ids` (≥2; required on all hosted emitters per [RFC-0146](../rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md) so `danger_memory` / `deceptive_memory` attribute counterparties accurately), `reason`, optional `breach_type`, `influence_delta_by_party` (values ≤0; non-zero negative penalty required on unilateral violations and breach emitters per `RFC-0146`), `release_commitments`, optional sources/visibility. Reducer: mark BROKEN; apply clamped integer influence delta; credit `danger_memory` (`RFC-0022`) and `deceptive_memory` (`RFC-0038`) edges against `broken_by` for every other `party_id`; release commitments when flagged.
 
 ## Catalog 0.2 amendment (RFC-0129)
 

@@ -99,3 +99,5 @@ new verbs, events, or event-catalog bump. No belief or legitimacy score. No
 cross-organization federation (a confederation is modeled as agreements between
 organizations, each with its own rule). Runtime implementation follows only on
 acceptance.
+
+**Affordance amendment (`RFC-0146` / `OD-03`, `2026-12-01`):** Advisory-only `ORG_OFFICE_ACT.rule_decision` MUST be pruned from agent-advertised `affordances` until execution-bound to the named `enforcement.operation`.

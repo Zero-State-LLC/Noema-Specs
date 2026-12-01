@@ -148,5 +148,30 @@ class DependencySmokeTests(unittest.TestCase):
         self.assertIsNotNone(validator.try_import_jsonschema())
 
 
+class RealignmentContractTests(unittest.TestCase):
+    def test_check_rfc_0146_passes_on_repo(self) -> None:
+        validator = load_validator()
+        schema_validator = validator.try_import_jsonschema()
+        self.assertIsNotNone(schema_validator)
+        validator.check_rfc_0146(schema_validator)
+
+    def test_check_rfc_0146_rejects_float_budget_regression(self) -> None:
+        validator = load_validator()
+        schema_validator = validator.try_import_jsonschema()
+        real_load_json = validator.load_json
+
+        def fake_load_json(path: Path):
+            data = real_load_json(path)
+            if path.name == "hosted-observation.v1.schema.json":
+                data["$defs"]["budgets"]["properties"]["influence"]["type"] = "number"
+            return data
+
+        with patch.object(validator, "load_json", side_effect=fake_load_json):
+            with patch.object(validator, "fail", side_effect=SystemExit(1)) as fail:
+                with self.assertRaises(SystemExit):
+                    validator.check_rfc_0146(schema_validator)
+                self.assertIn("budgets.influence must be integer", fail.call_args.args[0])
+
+
 if __name__ == "__main__":
     unittest.main()

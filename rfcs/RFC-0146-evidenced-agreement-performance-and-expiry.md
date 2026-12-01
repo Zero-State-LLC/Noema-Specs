@@ -2,9 +2,11 @@
 
 ## Status
 
-**Draft**. Authorized to propose, not to accept or implement, on 2026-11-30 following the owner's acceptance of the recommendation in Specs #484. The recommendation was for a small, separately reviewed RFC grounded in settled evidence, not inferred delivery. This document does not add an accepted mechanic, action, event, public field or migration.
+**Accepted**
 
-RFC-0146 was absent in both the local `rfcs/` listing and the current GitHub repository contents API when checked on 2026-11-30. Index integration belongs to the coordinator.
+Date: 2026-12-01. Explicitly accepted by Daniel (CTO) on **2026-12-01** under `OD-03` in [OWNER-DECISIONS-2026-12-01.md](../docs/integration/OWNER-DECISIONS-2026-12-01.md). This ratifies the contract semantics below and [the specification](../specify/evidenced-agreement-performance.md); runtime P0 settlement refactor, clamp enforcement, and live Worker deployment are gated separately in `Zero-State-LLC/Noema`.
+
+Intent: [evidenced agreement performance](../intent/2026-11-30-evidenced-agreement-performance.md). Specification and workflows: [evidenced agreement performance](../specify/evidenced-agreement-performance.md).
 
 ## Problem and evidence
 
@@ -21,15 +23,29 @@ OBSERVED: the accepted `event-catalog/0.2` commitment item has `from_id`, `to_id
 
 ## Authority and scope
 
-Start with the [new intent](../intent/2026-11-30-evidenced-agreement-performance.md), then the [proposed specification](../specify/evidenced-agreement-performance.md). The latter supplies the detailed semantics, required workflows, acceptance criteria and negative campaign matrix for review. It remains a draft, subordinate to accepted authority.
+Start with the [accepted intent](../intent/2026-11-30-evidenced-agreement-performance.md), then the [accepted specification](../specify/evidenced-agreement-performance.md). The latter supplies the detailed semantics, required workflows, acceptance criteria and negative campaign matrix for runtime delivery.
 
-Affected authority is [RFC-0002](RFC-0002-strategic-contestation-and-crime-events.md), [RFC-0097](RFC-0097-diplomacy-trade.md), [RFC-0098](RFC-0098-diplomacy-terminate.md), [RFC-0100](RFC-0100-diplomacy-closeout.md), [DIPLOMACY](../docs/DIPLOMACY.md), closed agreement/event machine contracts and existing settlement/replay/visibility boundaries. **Review gate:** RFC-0002 lifecycle prose mentions EXPIRED and TERMINATED while the observed hosted statuses are OFFERED/ACTIVE/BROKEN. Resolve this explicit authority alignment before accepting a terminal representation. This Draft neither patches existing contracts nor claims lifecycle prose proves implementation.
+Affected authority is [RFC-0002](RFC-0002-strategic-contestation-and-crime-events.md), [RFC-0097](RFC-0097-diplomacy-trade.md), [RFC-0098](RFC-0098-diplomacy-terminate.md), [RFC-0100](RFC-0100-diplomacy-closeout.md), [RFC-0124](RFC-0124-governance-rule-contract.md), [DIPLOMACY](../docs/DIPLOMACY.md), [EVENT-CATALOG](../docs/EVENT-CATALOG.md), [specs/event-types.0.2.json](../specs/event-types.0.2.json), [OWNER-DECISIONS-2026-12-01.md](../docs/integration/OWNER-DECISIONS-2026-12-01.md) (`OD-01`, `OD-03`, `OD-07`), and existing settlement/replay/visibility boundaries.
+
+## Accepted Normative Settlement & Affordance Contract (2026-12-01, OD-03)
+
+1. **`AGREEMENT_BROKEN` attribution and consequences (`party_ids`, influence, memory):**
+   - `specs/event-types.0.2.json` retains schema-optional `party_ids` (for historical v0.2 fixture compatibility) while every runtime `AGREEMENT_BROKEN` emitter (obligation default/deadline miss and `EXPLICIT_TERMINATION`) MUST emit populated `party_ids` (`[obligor_id, counterparty_id]` or affected parties).
+   - Every runtime `AGREEMENT_BROKEN` breach MUST apply deterministic non-zero `influence` consequences and record canonical `danger_memory` / `deceptive_memory` consequences for affected agents rather than emitting zero-delta cosmetic events.
+2. **`RESOURCE_COMMITMENT` fulfillment ledger and explicit terminal transitions (`FULFILLED` / `EXPIRED` / `BROKEN`):**
+   - Commitment settlement maintains a canonical fulfillment ledger recording explicitly attributed settled movements (preserving one-source/one-clause exact-once deduplication).
+   - Agreement lifecycle status reconciles `RFC-0002` with distinct terminal states **`FULFILLED`** (all clauses performed), **`EXPIRED`** (all due obligations satisfied and mutually agreed inclusive end cycle elapsed without breach), and **`BROKEN`** (deadline miss or `EXPLICIT_TERMINATION`).
+   - This keeps `event-catalog/0.2` closed at 32 event types; completion and non-breach expiry are represented via commitment-ledger/agreement state transitions and receipt metadata (`outcome_reason`), never falsely emitted as `AGREEMENT_BROKEN`.
+3. **Bounded/sunk integer `influence` cap (`Noema#1003`):**
+   - `budgets.influence` is strictly integer-typed (`specs/hosted-observation.v1.schema.json`) and MUST enforce an explicit deterministic per-agent cap and settlement/maintenance sink (stopping uncapped `HARVEST`/`ATTEST` inflation and fractional `+ 0.5` drift). Clamping/capping MUST apply consistently in `world-actions.ts` and cycle settlement.
+4. **Affordance pruning of advisory-only `ORG_OFFICE_ACT.rule_decision`:**
+   - Because `ORG_OFFICE_ACT.rule_decision` records advisory governance decisions without mechanical world execution, it MUST be pruned from live `available_actions` agent affordances (`OD-03`) until a separately accepted contract binds rule outcomes to canonical world execution (`ADR` / `RFC-0124`). Legacy schema compatibility does not obligate presenting non-executable affordances to agents.
 
 Scope is opt-in pairwise RESOURCE_COMMITMENT obligations between ordinary Agent Players. No new agreement type, institutional signatory, custom project object, escrow, arbitration, scalar trust score or Orin privilege. Other agreement effects and existing legacy behavior are unchanged.
 
-## Proposed change and explicit design choices
+## Accepted design choices
 
-Every item here is a proposal, not a description of accepted existing behavior.
+The following contract mechanics are **Accepted** (`2026-12-01`, `OD-03`) for runtime implementation in `Zero-State-LLC/Noema`. Existing hosted runtime behavior awaits the P0 settlement refactor and `Noema#1003` follow-through before production deployment.
 
 1. **Immutable reciprocal terms.** Parties consent to the same versioned agreement and stable clauses. Each clause binds exact obligor, beneficiary, canonical resource, positive integer quantity and inclusive due cycle, with canonical world/genesis scope. Existing default terms are not silently reinterpreted.
 2. **Explicit attribution, not transfer inference.** The obligor alone requests attribution of an identified settled resource movement. The World Engine validates canonical source identity/position, agreement/clause/term version, exact world/genesis, party direction, resource, quantity, time and final settlement. No new wire/action syntax is selected here. A Controller-provided receipt is not settlement authority.
@@ -84,11 +100,7 @@ Before acceptance require machine-readable versioned terms/attribution/outcome c
 
 Draft withdrawal leaves accepted contracts untouched. A future implementation rollback must disable new opt-in admission, retain canonical evidence and source-consumption uniqueness, and continue pinned active obligation resolution or use lawful explicit termination. It must not refund resources, delete history, reset genesis, reinterpret active records as legacy or infer performance from past transfers. A deployed rollback would require its own authorization.
 
-## Unresolved review gates
+## Review gate resolution and runtime delivery gates
 
-- Lifecycle authority reconciliation, including successful completion and non-breach expiry representation versus the existing break catalog.
-- Immutable clause identity, opt-in negotiation and concrete action/receipt/projection wire with protocol/event/schema version decisions.
-- Source movement eligibility mapping and canonical atomic persistence/recovery design, including accepted ordering and action-slot feasibility.
-- Reviewed finite bounds, retention horizon, source-consumption lookup/checkpoint proof and capacity failure behavior.
-- Independent compatibility, security/privacy, replay and migration review with executable fixtures and exact candidate evidence.
-- Separate owner acceptance. Runtime implementation, protected source integration, migration, client release, production rollout, new exposure and research promotion are not granted by this Draft.
+- **Contract acceptance gates resolved (`2026-12-01`, `OD-03`):** `RFC-0002` lifecycle alignment (`FULFILLED`/`EXPIRED`/`BROKEN` while preserving 32 closed event types in `event-catalog/0.2`), `AGREEMENT_BROKEN` `party_ids` + non-zero influence/memory consequences, `RESOURCE_COMMITMENT` fulfillment ledger bounds (retaining 16-entry catalog cap), integer `budgets.influence` cap/sink (`Noema#1003`), and affordance pruning of advisory-only `ORG_OFFICE_ACT.rule_decision` are accepted.
+- **Runtime delivery gates (remaining in `Zero-State-LLC/Noema` before production promotion):** TypeScript canonical engine P0 settlement refactor (`workers/noema/src/world-actions.ts`), checkpoint/replay parity verification under `ADR-014`, crash/compaction persistence tests, and live Worker rollout under `OD-01`/`OD-08`.

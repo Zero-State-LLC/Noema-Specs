@@ -52,19 +52,19 @@
       ],
       "properties": {
         "attention": {
-          "type": "number"
+          "type": "integer"
         },
         "compute": {
-          "type": "number"
+          "type": "integer"
         },
         "energy": {
-          "type": "number"
+          "type": "integer"
         },
         "influence": {
-          "type": "number"
+          "type": "integer"
         },
         "storage": {
-          "type": "number"
+          "type": "integer"
         }
       }
     },

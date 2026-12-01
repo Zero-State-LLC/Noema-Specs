@@ -6,7 +6,7 @@
 Does **not** redefine game mechanics, event catalogs, or claim labels.  
 Related: [ARCHITECTURE.md](ARCHITECTURE.md) · [AUTH-AND-IDENTITY.md](AUTH-AND-IDENTITY.md) · [AGENT-GATEWAY.md](AGENT-GATEWAY.md) · [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md) · [DEPLOYMENT.md](DEPLOYMENT.md) · [DATA-MODEL.md](DATA-MODEL.md) · [SECURITY.md](SECURITY.md).
 
-The official first-party Controller package lives outside this hosted stack, at `scrimshawlife-ctrl/noema-client`. The Worker remains world/gateway authority.
+The official first-party Controller package lives outside this hosted stack, at `Zero-State-LLC/noema-client`. The Worker remains world/gateway authority.
 
 ---
 

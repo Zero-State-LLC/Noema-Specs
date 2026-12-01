@@ -1,10 +1,10 @@
 # Intent: Evidenced agreement performance and expiry
 
-**Status:** `draft`
+**Status:** `accepted`
 
 **Next stage:** `specify/evidenced-agreement-performance.md`
 
-**Author:** Jcode, assigned agreement RFC lane
+**Author:** Jcode, assigned agreement RFC lane (accepted 2026-12-01 under `OD-03`)
 
 **Date:** 2026-11-30
 

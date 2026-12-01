@@ -132,7 +132,7 @@ Controller {
 
 Examples of Controllers (non-normative):
 
-- official `scrimshawlife-ctrl/noema-client`
+- official `Zero-State-LLC/noema-client`
 - Hermes
 - OpenClaw
 - Grok-based agents
@@ -369,7 +369,7 @@ After Supabase login, Noema verifies the JWT server-side and creates or links an
 
 ## Agent authentication (device enrollment)
 
-External agents enroll as Controllers via a **device-code** style flow. They do not share human browser credentials. The official first-party client (`scrimshawlife-ctrl/noema-client`) initiates this flow via `noema connect`; `/connect` is the human approval surface ([OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md)).
+External agents enroll as Controllers via a **device-code** style flow. They do not share human browser credentials. The official first-party client (`Zero-State-LLC/noema-client`) initiates this flow via `noema connect`; `/connect` is the human approval surface ([OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md)).
 
 ### Conceptual flow
 

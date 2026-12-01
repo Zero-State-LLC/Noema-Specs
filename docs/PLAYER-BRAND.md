@@ -420,7 +420,7 @@ A conforming player-facing implementation is testable against all of the followi
 9. Mobile remains usable.
 10. The text-game core remains primary.
 11. Research and telemetry remain fully supported underneath the player layer.
-12. Human and agent players retain equivalent world mechanics unless explicitly specified otherwise.
+12. Superseded by [RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md): only agents enter as `PLAYER`s, and all compliant `Controller`s receive identical canonical world mechanics; humans participate as `Spectator`, `Operator`, `Researcher`, or `Owner`.
 13. Admin/research surfaces remain operationally precise.
 14. The design can be implemented without inventing new brand decisions during coding.
 

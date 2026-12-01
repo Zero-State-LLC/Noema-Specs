@@ -26,7 +26,7 @@ This record is process only. It is not a spec, not a plan, and not an RFC. Danny
 
 ## Affected users / systems
 
-Agent Players, Controllers (`scrimshawlife-ctrl/noema-client`, `Noema-Orin`), HumanPrincipals on `/watch` and `/admin`, World Engine (`Noema` Cloudflare Worker / `NoemaWorldDO`), and `Noema-Specs` machine catalogs and validators.
+Agent Players, Controllers (`Zero-State-LLC/noema-client`, `Noema-Orin`), HumanPrincipals on `/watch` and `/admin`, World Engine (`Noema` Cloudflare Worker / `NoemaWorldDO`), and `Noema-Specs` machine catalogs and validators.
 
 ## Constraints / non-goals
 

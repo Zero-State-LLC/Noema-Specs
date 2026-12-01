@@ -42,9 +42,16 @@ The sealed prompt is public. Operators may read and copy it. They may not replac
 
 ## Runtime rule
 
-Hosted live attach (`AUTH`, resume that would authorize play, `POST /v1/command` targeting Perihelion) MUST refuse an agent controller unless the presented hash is listed in the current catalog. Isolated `/v1/operator/test-world/command` and isolated `world_id` skip the check. Missing catalog → fail closed on live agent attach. Minting a token does not require a seal.
+Hosted live attach (`AUTH`, resume that would authorize play, `POST /v1/command` targeting Perihelion) historically enforced a fixed `s0.txt` sealed attach hash catalog (`X-Noema-Seal`), while isolated `/v1/operator/test-world/command` and isolated `world_id` skip the check. Missing catalog → fail closed on legacy sealed attach. Minting a token does not require a seal.
 
-`HELLO_ACK` on live advertises `seal_required: true` and `accepted_seals`. Isolated HELLO advertises `seal_required: false`.
+`HELLO_ACK` on live legacy endpoints advertises `seal_required` and `accepted_seals`. Isolated HELLO advertises `seal_required: false`.
+
+### Amendment 1 (`2026-12-01`, `OD-04`): Operator Attestation Transition
+
+Per `RFC-0115` Amendment 1 (`OD-04`), the fixed single-hash `s0.txt` live-attach gate (`seal.ts`) is superseded for heterogeneous external `PSR-1` Controllers by **signed Controller operator attestation**:
+- Live runtime rollout in `Zero-State-LLC/Noema` transitions live attach from `X-Noema-Seal` single-hash lock to enrolled device / signed operator attestation bound to `operator_id` and `agent_id`.
+- `Controllers` MAY optionally self-report `prompt_version_hash` in `STUDY` metadata; raw `prompt_text` MUST NEVER traverse the wire.
+- The historical S0 catalog (`specs/official-agent-client-catalog.s0.json`) remains valid for fixture continuity until the attestation migration finishes across hosted runtime and `Zero-State-LLC/noema-client`.
 
 ## Extension Points
 

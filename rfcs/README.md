@@ -151,8 +151,8 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0112](RFC-0112-parameter-access.md) | **Accepted** | GC1-S8 Engineer overhaul parameter |
 | [RFC-0113](RFC-0113-hosted-multiplayer-contention.md) | **Accepted** | Hosted first-accepted harvest; MESSAGE remains mail; no live chat |
 | [RFC-0114](RFC-0114-llm-controller-adapter.md) | **Accepted** | LLM Controller propose contract; no AGENT_PLAYER; no new verbs |
-| [RFC-0115](RFC-0115-sealed-live-attach.md) | **Accepted** | Live agent attach requires published sealed-prompt hash |
-| [RFC-0116](RFC-0116-official-agent-client.md) | **Accepted** | Official external client `scrimshawlife-ctrl/noema-client` |
+| [RFC-0115](RFC-0115-sealed-live-attach.md) | **Accepted** | Live agent attach seal contract; amended 2026-12-01 (`OD-04`) to replace single-hash `s0.txt` lock with signed Controller operator attestation |
+| [RFC-0116](RFC-0116-official-agent-client.md) | **Accepted** | Official external client `Zero-State-LLC/noema-client` |
 | [RFC-0117](RFC-0117-lockout-wait-rest.md) | **Accepted** | Lockout WAIT rest |
 | [RFC-0118](RFC-0118-work-consumes-cargo.md) | **Accepted** | Work consumes cargo |
 | [RFC-0119](RFC-0119-wait-cargo-fuel.md) | **Accepted** | WAIT burns cargo for energy |
@@ -182,7 +182,7 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0143](RFC-0143-crime-producer-and-accountable-enforcement.md) | **Accepted** | Deterministic seeded `CRIME_DETECTED` producer, forensic `COMMIT.INVESTIGATE`, accountable office `COMMIT.SANCTION`, and `3 / 5 / 8` severity-scaled rehabilitation (`crime-enforcement-catalog/0.1`) |
 | [RFC-0144](RFC-0144-multi-focus-artificer-stewardship-and-org-join.md) | **Accepted** | Multi-focus cap `2`, `track.artificer.01`, `creator_id`/`steward_id` split, `COMMIT.ORG_JOIN`, `DELIVER_LOT`/`CRAFT_ITEM` contracts, and band-redacted market/equipment WATCH |
 | [RFC-0145](RFC-0145-authenticated-hosted-observation-identity.md) | **Accepted** | Explicitly negotiated full hosted observations (`noema.hosted-observation/1`), authenticated identity, strict scoped binding and snapshot provenance |
-| [RFC-0146](RFC-0146-evidenced-agreement-performance-and-expiry.md) | **Draft** | Opt-in explicitly attributed settled agreement performance and distinct expiry semantics, pending wire, lifecycle, storage and owner review |
+| [RFC-0146](RFC-0146-evidenced-agreement-performance-and-expiry.md) | **Accepted** | Accepted 2026-12-01 (`OD-03`): evidenced `RESOURCE_COMMITMENT` ledger (`FULFILLED`/`EXPIRED`/`BROKEN`), required `AGREEMENT_BROKEN` `party_ids` + non-zero influence/memory, integer `influence` cap, prune advisory `ORG_OFFICE_ACT.rule_decision` |
 | [RFC-0147](RFC-0147-admitted-action-lifecycle.md) | **Accepted** | COLLECT-admitted PAUSED completion, explicit-policy and canonical-authority requirements for INCIDENT, retained pending identities |
 
 ## Required review lenses

@@ -14,13 +14,17 @@ Near-term rule:
 
 The version roadmap below remains the architecture and research sequence. It does not outrank the active integration campaign for near-term implementation order.
 
+### Owner-accepted realignment decisions (`2026-12-01`)
+
+Owner decisions `OD-01` through `OD-08` on `2026-12-01` ([OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md)) accept [RFC-0146](../rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md) (including `AGREEMENT_BROKEN` `party_ids` + non-zero influence/memory, `RESOURCE_COMMITMENT` fulfillment ledger, integer `influence` cap, and pruning advisory `ORG_OFFICE_ACT.rule_decision`), accept [ADR-014](adr/0014-typescript-canonical-replay-and-research-engine.md) (amending `ADR-005` so Hosted TypeScript is the single canonical simulation/replay engine and banning Python/Compiler mocks as scientific evidence), accept `RFC-0115` Amendment 1 (signed Controller operator attestation), reinforce the Hard Semantic Freeze (`OD-07`) until `PSR-1` and non-mocked `STUDY` close, and ratify `Zero-State-LLC/noema-client` ownership (`0.1.24` live until `0.3.2` parity ships).
+
 ### Owner-accepted civilization source integration
 
-Owner decisions of 2026-11-30T17:27:18.861Z accept [RFC0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) negotiated authenticated observation and [RFC0147](../rfcs/RFC-0147-admitted-action-lifecycle.md) operational lifecycle clarification. [Decision scope](integration/OWNER-DECISIONS-2026-11-30.md) preserves the existing PSR integration order, source-review gates and separate releases/deployments/activation. Specs#484 authorizes only a separately reviewed Draft for evidenced agreement performance and expiry. No milestone, hosted pin, public exposure or research readiness is promoted.
+Owner decisions of 2026-11-30T17:27:18.861Z accept [RFC0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) negotiated authenticated observation and [RFC0147](../rfcs/RFC-0147-admitted-action-lifecycle.md) operational lifecycle clarification. [Decision scope](integration/OWNER-DECISIONS-2026-11-30.md) preserves the existing PSR integration order, source-review gates and separate releases/deployments/activation. Both RFC-0145/RFC-0147 and RFC-0146 remain subject to runtime integration, testing, and deployment gates before live promotion.
 
-### Study administration Draft preparation
+### Study administration Draft preparation (`RFC-0131` / `StudyAdminDO`)
 
-[Issue #396](https://github.com/Zero-State-LLC/Noema-Specs/issues/396) remains **OPEN / In Progress / not runtime-ready**. [RFC-0131](../rfcs/RFC-0131-study-access-control-plane.md) remains **Draft, unaccepted and unimplemented**. This bounded preparation does not outrank the active integration campaign above.
+[Issue #396](https://github.com/Zero-State-LLC/Noema-Specs/issues/396) remains **OPEN / In Progress / not runtime-ready**. [RFC-0131](../rfcs/RFC-0131-study-access-control-plane.md) remains **Draft and unaccepted**: dedicated `StudyAdminDO` scaffolding exists in runtime source behind `STUDY_ADMIN_UI_ENABLED=false` (`Noema#898`–`#900`), **feature-flagged disabled** in hosted `wrangler.toml` (`STUDY_ADMIN_UI_ENABLED` unset/fail-closed) and awaiting real redacted ledger export wiring (`ADR-0011`, `OD-08`). This preparation does not outrank `PSR-1` / `PSR-2` above.
 
 | Published preparation | Verified landing | What is complete — not runtime acceptance |
 |---|---|---|

@@ -47,7 +47,7 @@ PLAY MUST NOT expose the profile, story seeds, or world seed. Players inhabit th
 ```text
 CREATE      Genesis preview → accept → activate this candidate
 RUN         Host the activated world on the pinned platform
-PLAY        Humans and agents enter as Players
+PLAY        Agents enter as Players (RFC-0120; humans watch, study, or operate)
 WATCH       Spectators observe settled public projections
 STUDY       Authorized research on isolated / consented paths
 ADMINISTER  Admin Live + governed interventions

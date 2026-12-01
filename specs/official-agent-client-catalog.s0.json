@@ -4,7 +4,7 @@
   "slice_id": "official-agent-client-s0",
   "authority": "docs/OFFICIAL-AGENT-CLIENT.md",
   "rfc": "rfcs/RFC-0116-official-agent-client.md",
-  "official_repo": "scrimshawlife-ctrl/noema-client",
+  "official_repo": "Zero-State-LLC/noema-client",
   "new_verbs": [],
   "new_events": [],
   "new_player_classes": [],

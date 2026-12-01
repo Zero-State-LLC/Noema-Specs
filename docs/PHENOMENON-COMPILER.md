@@ -56,7 +56,7 @@ oracle(fixture, target, boundary, replication_plan) ->
   PRESERVED | NOT_PRESERVED | INCONCLUSIVE | INVALID
 ```
 
-`PRESERVED` requires valid replay and satisfaction of every target and boundary predicate at every required observation point. `NOT_PRESERVED` is an observed valid replay that misses a required predicate. `INCONCLUSIVE` covers permitted stochastic replay that does not meet the predeclared replication decision rule or exhausts its budget. `INVALID` covers schema, integrity, provenance, policy, or replay failures.
+`PRESERVED` requires valid replay **on the canonical TypeScript World Engine ([ADR-014](adr/0014-typescript-canonical-replay-and-research-engine.md))** and satisfaction of every target and boundary predicate at every required observation point. Structural set-membership-only checks (`issubset`-only oracles without real replay) are formally prohibited as scientific evidence under `ADR-014`. `NOT_PRESERVED` is an observed valid replay that misses a required predicate. `INCONCLUSIVE` covers permitted stochastic replay that does not meet the predeclared replication decision rule or exhausts its budget. `INVALID` covers schema, integrity, provenance, policy, or replay failures.
 
 For stochastic agents, the replication plan MUST declare seeds or recorded provider responses, run count, success threshold, confidence calculation, and stopping rule before compilation. An inconclusive result is never treated as preserved.
 
