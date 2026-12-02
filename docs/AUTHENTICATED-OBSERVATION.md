@@ -1,20 +1,54 @@
 # Authenticated observation identity
 
-**Accepted contract, source-only implementation:** owner accepted [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) at 2026-11-30T17:27:18.861Z. [Decision scope](integration/OWNER-DECISIONS-2026-11-30.md). No released SDK or deployed behavior is asserted.
+**Accepted contract (`Specs#481` / `RFC-0145`):** owner accepted [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) at 2026-11-30T17:27:18.861Z ([decision scope](integration/OWNER-DECISIONS-2026-11-30.md)). This document defines the canonical `noema.observation-identity/1` wire and read-only client contract aligned with `Zero-State-LLC/Noema` (`workers/noema/src/observation-identity.ts`) and `Zero-State-LLC/noema-client#73` (`NoemaClient.observe_readonly(require_identity=False, expected_genesis_id=None)`). Contract acceptance is not deployed runtime support or a released SDK pin; it introduces **no new Player verbs, event types, or industries** (preserving the `OD-07` Hard Semantic Freeze).
 
-## Read-only Controller workflow
+## Canonical `noema.observation-identity/1` server-bound fields
 
-The specified SDK entry point is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It always sends `OBSERVE` with `arguments.observation_schema="noema.hosted-observation/1"`, including when `require_identity=False`. Selection is request-local. The flag controls consumer strictness, not whether the new API requests the Candidate wire shape. Persistent Controllers should explicitly require identity before delivering snapshots to scoped stores.
+When a Controller explicitly negotiates `OBSERVE` with `arguments.observation_schema="noema.hosted-observation/1"` (or WebSocket frame `body.arguments.observation_schema`), a server with qualified binding attaches the following server-bound fields directly on the returned `observation` object (validated by [`hosted-observation.v1.schema.json`](../specs/hosted-observation.v1.schema.json) and projected by [`observation-identity.v1.schema.json`](../specs/observation-identity.v1.schema.json)):
 
-This operation does not enroll, enter, resume by mutation, retry a gameplay action or invoke `ensure_in_world`. Existing `observe()` remains unchanged, does not opt in and may enter the world. Existing mutating calls never opt in. Unsupported/nonstring selectors or any selector on non-`OBSERVE` return the existing `INVALID_REQUEST` before world apply. HTTP and WebSocket have identical selection and validation semantics, with frame selection in `body.arguments`.
+| Field | Requirement | Type / constraint | Authoritative server source |
+| --- | --- | --- | --- |
+| `identity_schema` | Required | Literal `"noema.observation-identity/1"` | Selected identity schema version |
+| `world_id` | Required | Nonempty bounded string (1..256 chars, no surrounding whitespace, no C0/C1 controls) | Loaded `WorldRuntime` canonical stored ID (never display name or config default) |
+| `genesis_id` | Required | Nonempty bounded string (1..256 chars, no surrounding whitespace, no C0/C1 controls) | Loaded `WorldMeta` canonical stored genesis ID |
+| `player_id` | Required | Nonempty bounded string (1..256 chars, no surrounding whitespace, no C0/C1 controls) | Server-bound `PlayerPrincipal` |
+| `controller_id` | Required | Nonempty bounded string (1..256 chars, no surrounding whitespace, no C0/C1 controls) | Server-bound `PlayerPrincipal` (never request arguments) |
+| `profile` | Required | Literal `"hosted"` | Authenticated hosted ingress boundary |
+| `protocol` | Required | Literal `"agent-protocol/v1"` | Authenticated `agent-protocol/v1` transport (HTTP or WebSocket) |
+| `cycle` | Required | Nonnegative integer (never boolean) | Returned observation snapshot coordinate |
+| `sequence` | Required | Nonnegative integer (never boolean) | Returned observation snapshot coordinate |
+| `revision` | Optional | Nonnegative integer (never boolean) | Included only when directly attributable to the returned snapshot |
+
+If canonical `genesis_id` or qualified binding is unavailable or inconsistent, the server MUST return the full legacy unextended observation rather than a partial or fabricated identity extension.
+
+## Read-only Controller workflow (`observe_readonly`)
+
+The canonical official-client entry point (`Zero-State-LLC/noema-client#73`) is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It always sends `OBSERVE` with `arguments.observation_schema="noema.hosted-observation/1"`, including when `require_identity=False`. Selection is request-local. `require_identity` controls consumer strictness, not whether the client negotiates the Candidate wire shape. Persistent Controllers should pass `require_identity=True` (and `expected_genesis_id` when bound) before delivering snapshots to scoped local stores.
+
+### Strict read-only rule
+
+- `OBSERVE` and `observe_readonly()` are **strictly read-only**: they **never enroll**, **never auto-call `ENTER_WORLD`**, **never mutate presence**, never resume by mutation, never retry a gameplay action, and never fall back to `ensure_in_world`.
+- Existing `observe()` remains unchanged for legacy callers, does not send the selector, and may enter the world. Existing mutating calls never opt in.
+- Unsupported or non-string `observation_schema` values, or any `observation_schema` argument on a non-`OBSERVE` command, MUST return the existing `INVALID_REQUEST` error before world apply. HTTP and WebSocket enforce identical pre-apply validation and response selection (with WebSocket frame selection in `body.arguments`).
+- `expected_genesis_id` is **comparison-only, never fallback data**: it MUST NOT fill missing server lineage or synthesize identity fields. A changed `genesis_id` MUST NOT silently rebind historical memory, pending outcomes, or local stores.
+- **Typed failure before session state mutation:** whenever identity is missing (under `require_identity=True`), incomplete, malformed, unsupported, or conflicts with the authenticated credential/session, selected world, or `expected_genesis_id`, the client **MUST raise a typed error before replacing cached session state** (such as cached `player_id`, `world_id`, `genesis_id`, or latest observation) or delivering the snapshot to downstream adapters.
 
 1. Use the already authenticated Controller transport and explicitly selected world. Never use public readiness as Player observation authority.
-2. Validate the full observation against the [complete hosted Candidate schema](../specs/hosted-observation.v1.schema.json), not just the [identity projection](../specs/observation-identity.v1.schema.json). Require `identity_schema: noema.observation-identity/1`, `profile: hosted`, `protocol: agent-protocol/v1` and canonical `world_id`, `genesis_id`, `player_id`, `controller_id`, `cycle` and `sequence`.
-3. Compare with authenticated credential/session identity and selected world. Reject conflicting aliases. Keep display names separate. Expected genesis is comparison only, never missing server data.
-4. With strict identity required, abstain on missing, incomplete, unsupported or mismatched evidence before session/observation replacement or adapter delivery. Never silently attach pending outcomes or historical stores to a new genesis.
-5. Coordinates are snapshot provenance, not a linearizable head or proof of world advancement. `revision` is optional and only attributable to that snapshot.
+2. Validate the full observation against the [complete hosted Candidate schema](../specs/hosted-observation.v1.schema.json), not just the [identity projection](../specs/observation-identity.v1.schema.json). Require `identity_schema: "noema.observation-identity/1"`, `profile: "hosted"`, `protocol: "agent-protocol/v1"`, and canonical `world_id`, `genesis_id`, `player_id`, `controller_id`, `cycle`, and `sequence` (plus optional integer `revision`).
+3. Compare server identity with authenticated credential/session identity, selected world, and `expected_genesis_id` (when provided). Reject conflicting aliases rather than normalizing across identities. Keep display names (`world_name`) separate from `world_id`.
+4. Abstain via a typed error before replacing cached session state or delivering to adapters on any missing (when `require_identity=True`), incomplete, malformed, unsupported, or conflicting identity evidence. Never silently attach pending outcomes or historical stores to a new genesis.
+5. Coordinates (`cycle`, `sequence`, optional `revision`) are snapshot provenance, not a linearizable head or proof of world advancement.
 
-Missing membership, expired/revoked authorization and protocol failures surface. Older servers may ignore the selector and return legacy. New servers also return the full legacy unextended observation when canonical genesis or qualified binding is unavailable. Neither outcome satisfies strict identity requirements. `require_identity=False` may parse legacy without claiming authenticated persistence scope. No retry may fabricate identity or silently downgrade strictness.
+Missing membership, expired/revoked authorization, and protocol failures surface directly to the caller. Older servers may ignore the selector and return legacy. Newer servers also return the full legacy unextended observation when canonical genesis or qualified binding is unavailable. Neither legacy outcome satisfies `require_identity=True`. With `require_identity=False`, a legacy observation without identity fields remains parseable without asserting authenticated persistence scope; however, if identity fields are partially present, malformed, or conflict with `expected_genesis_id` or authenticated session scope, the client MUST still raise a typed error before replacing cached session state. No retry may fabricate identity or silently downgrade strictness.
+
+## `open_contracts` absence vs explicit `[]` preservation
+
+In [`specs/hosted-observation.v1.schema.json`](../specs/hosted-observation.v1.schema.json), `open_contracts` is an optional array property (not in `required`; wire `null` is invalid). Servers and clients (`observe_readonly()` and observation normalization) **MUST preserve the distinction between `open_contracts` absence and an explicit empty list `[]`**:
+
+- **Absent (`open_contracts` key omitted / `None` in client models):** the observation did not carry a contracts projection (e.g., legacy or unprojected response). Consumers MUST treat contract state as unprojected (`NOT_COMPUTABLE`), not as zero open contracts.
+- **Explicit empty array (`"open_contracts": []`):** the server explicitly projected open contracts and observed zero currently open contracts in scope.
+
+Client normalization MUST NOT coerce an omitted `open_contracts` key into `[]`, and MUST NOT drop an explicit `[]` into absence (`None`).
 
 ## Compatibility boundary
 
