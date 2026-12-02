@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 466,
-    "edgeCount": 1408,
+    "nodeCount": 467,
+    "edgeCount": 1413,
     "languages": [
       "python"
     ],
@@ -342,12 +342,12 @@
       "name": "test_locked_contracts.py",
       "kind": "file",
       "path": "tests/test_locked_contracts.py",
-      "span": "L1-L66",
+      "span": "L1-L69",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "4fa8a5ec0200cb182548c8035ee6b95b246e7e1d2de867d31cf30c8e858a4a77",
-      "chars": 2613,
+      "body_hash": "4f0e01c1c23193cb5e0473309827e78303098a37e4b60785757f17dc9b7b708c",
+      "chars": 2732,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -357,7 +357,7 @@
       "name": "test_psr1_cohort_summary_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L27-L40",
+      "span": "L30-L43",
       "signature": "def test_psr1_cohort_summary_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -371,11 +371,11 @@
       "name": "test_psr1_enrollment_receipt_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L9-L24",
+      "span": "L10-L27",
       "signature": "def test_psr1_enrollment_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "b7665921a42156ccdcd0b3a6c321c83c8ecebf62a6692aeb531f9e0c9f2c2dca",
+      "body_hash": "487e58ae7f31591128d2e537a3966c891ed5aa9adc799eff8797a157d107be06",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -385,7 +385,7 @@
       "name": "test_rfc0131_invite_request_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L62-L65",
+      "span": "L65-L68",
       "signature": "def test_rfc0131_invite_request_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -399,7 +399,7 @@
       "name": "test_study_promotion_receipt_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L43-L59",
+      "span": "L46-L62",
       "signature": "def test_study_promotion_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -528,12 +528,26 @@
       "name": "validate_locked_contracts.py",
       "kind": "file",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L1-L78",
+      "span": "L1-L95",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "8aa01f5c7fb36fa7ec198535c6d52a773e965aca8be550eb697ed7d230f27b4b",
-      "chars": 3576,
+      "body_hash": "7d0ffe7a7c5245b0a24e86ef07a07a2bc3fe1840d8f265ae7845b9efada6a67a",
+      "chars": 4230,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "name": "active_official_client_pin",
+      "kind": "function",
+      "path": "tools/validate_locked_contracts.py",
+      "span": "L15-L22",
+      "signature": "def active_official_client_pin() -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "aced2cb2670090ba37ef864b802c3713952cb225234fd67965406ccfda74be18",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -543,7 +557,7 @@
       "name": "validate_psr1_cohort_summary",
       "kind": "function",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L27-L46",
+      "span": "L44-L63",
       "signature": "def validate_psr1_cohort_summary(doc: dict[str, Any]) -> list[str]",
       "exported": true,
       "origin": "ast",
@@ -557,11 +571,11 @@
       "name": "validate_psr1_enrollment_receipt",
       "kind": "function",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L9-L24",
+      "span": "L25-L41",
       "signature": "def validate_psr1_enrollment_receipt(doc: dict[str, Any]) -> list[str]",
       "exported": true,
       "origin": "ast",
-      "body_hash": "3d3aaa68090bbfd698ddbd0c7f61187236ed0842138a7491aa49703894d10d7e",
+      "body_hash": "2abbddf5173c9f75dfd5c8a5fd3c2e439737d3cc0ca3c36a5198cf0b0c7a1e20",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -571,7 +585,7 @@
       "name": "validate_rfc0131_invite_request",
       "kind": "function",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L67-L77",
+      "span": "L84-L94",
       "signature": "def validate_rfc0131_invite_request(doc: dict[str, Any]) -> list[str]",
       "exported": true,
       "origin": "ast",
@@ -585,7 +599,7 @@
       "name": "validate_study_promotion_receipt",
       "kind": "function",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L49-L64",
+      "span": "L66-L81",
       "signature": "def validate_study_promotion_receipt(doc: dict[str, Any]) -> list[str]",
       "exported": true,
       "origin": "ast",
@@ -7040,6 +7054,12 @@
     },
     {
       "source": "tests/test_locked_contracts.py#test_psr1_enrollment_receipt_valid_and_invalid",
+      "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "tests/test_locked_contracts.py#test_psr1_enrollment_receipt_valid_and_invalid",
       "target": "tools/validate_locked_contracts.py#validate_psr1_enrollment_receipt",
       "relation": "calls",
       "confidence": "inferred"
@@ -7214,6 +7234,12 @@
     },
     {
       "source": "tools/validate_locked_contracts.py",
+      "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
       "target": "tools/validate_locked_contracts.py#validate_psr1_cohort_summary",
       "relation": "contains",
       "confidence": "extracted"
@@ -7238,8 +7264,26 @@
     },
     {
       "source": "tools/validate_locked_contracts.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
+      "target": "re",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
       "target": "typing",
       "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py#validate_psr1_enrollment_receipt",
+      "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {

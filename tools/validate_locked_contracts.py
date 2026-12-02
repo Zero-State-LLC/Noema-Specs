@@ -3,19 +3,36 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+import re
 from typing import Any
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+CURRENT_STATE_PATH = REPO_ROOT / "specs" / "current-state.v1.yaml"
+DEFAULT_CLIENT_PIN = "noema-client==0.3.3"
+
+
+def active_official_client_pin() -> str:
+    """Return the active hosted_live official_client_pin from specs/current-state.v1.yaml."""
+    if CURRENT_STATE_PATH.is_file():
+        text = CURRENT_STATE_PATH.read_text(encoding="utf-8")
+        m = re.search(r"^\s*official_client_pin:\s*(noema-client==[0-9]+\.[0-9]+\.[0-9]+)\s*$", text, re.M)
+        if m:
+            return m.group(1)
+    return DEFAULT_CLIENT_PIN
 
 
 def validate_psr1_enrollment_receipt(doc: dict[str, Any]) -> list[str]:
     errs: list[str] = []
+    expected_client = active_official_client_pin()
     if doc.get("receipt_type") != "psr1_tier3_enrollment":
         errs.append("receipt_type must be 'psr1_tier3_enrollment'")
     if doc.get("operator_tier") != 3:
         errs.append("operator_tier must be 3")
     if doc.get("enrollment_route") != "device-code:/connect":
         errs.append("enrollment_route must be 'device-code:/connect'")
-    if doc.get("client_package") != "noema-client==0.1.24":
-        errs.append("client_package must be 'noema-client==0.1.24'")
+    if doc.get("client_package") != expected_client:
+        errs.append(f"client_package must be '{expected_client}'")
     if doc.get("first_observe_ok") is not True:
         errs.append("first_observe_ok must be true")
     for field in ("recorded_at", "operator_org", "server_origin", "worker_version_id", "world_id"):
