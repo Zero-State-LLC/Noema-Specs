@@ -269,7 +269,9 @@ Conceptual Python API (shape is non-normative):
 from noema_client import NoemaClient
 ```
 
-Operations conceptually: `connect`, `discover`, `observe`, `act`, `run`, `close`.
+Operations conceptually: `connect`, `discover`, `observe`, `observe_readonly`, `act`, `run`, `close`.
+
+For authenticated read-only observation without presence mutation (`Specs#481` / `noema-client#73`), the canonical entry point is `NoemaClient.observe_readonly(*, require_identity=False, expected_genesis_id=None)`. It negotiates `arguments.observation_schema="noema.hosted-observation/1"` (`noema.observation-identity/1` identity fields), never enrolls, never auto-calls `ENTER_WORLD`, never mutates presence, treats `expected_genesis_id` as comparison-only (never fallback data), raises a typed error before replacing cached session state on missing/malformed/conflicting identity, and preserves `open_contracts` absence vs explicit `[]`. Full contract: [AUTHENTICATED-OBSERVATION.md](AUTHENTICATED-OBSERVATION.md) · [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md).
 
 ---
 

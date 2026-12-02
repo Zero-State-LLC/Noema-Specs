@@ -108,6 +108,21 @@ class ObservationIdentityTests(unittest.TestCase):
         self.assertTrue(self.validator().is_valid(fragment))
         self.assertFalse(validator.is_valid(fragment), "identity fragment is not a full observation")
 
+    def test_open_contracts_absence_and_empty_array_both_valid_and_distinct(self):
+        schema = self.wire_schema()
+        validator = Draft202012Validator(schema)
+        self.assertNotIn("open_contracts", schema["required"])
+        absent = copy.deepcopy(self.wire_response()["observation"])
+        absent.pop("open_contracts", None)
+        empty = copy.deepcopy(absent)
+        empty["open_contracts"] = []
+        null_val = copy.deepcopy(absent)
+        null_val["open_contracts"] = None
+        self.assertEqual(list(validator.iter_errors(absent)), [])
+        self.assertEqual(list(validator.iter_errors(empty)), [])
+        self.assertNotEqual(absent, empty)
+        self.assertFalse(validator.is_valid(null_val), "wire null is invalid; absence must omit key")
+
     def test_full_wire_shape_does_not_authenticate_world(self):
         value = self.wire_response()["observation"]
         value["world_id"] = "world.other"

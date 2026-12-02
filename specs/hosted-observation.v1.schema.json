@@ -1168,6 +1168,7 @@
       }
     },
     "open_contracts": {
+      "description": "Optional open contracts projection. Omission (absent key) is semantically distinct from an explicit empty array []; wire null is invalid and clients must not coerce absence to [] or drop [] to absence.",
       "type": "array",
       "items": {
         "type": "object",

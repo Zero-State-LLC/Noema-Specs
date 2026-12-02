@@ -11420,6 +11420,62 @@ def check_rfc_0146(Draft202012Validator) -> None:
     ok("RFC-0146 / ADR-014 / OD-01..OD-08 realignment contracts and integer budget schema")
 
 
+def check_wave2_wave4_contracts() -> None:
+    """Verify S16 (Specs#481), S06 (Noema#1027), and S09 (Noema#1010/1012) normative markers."""
+    auth_obs = (ROOT / "docs" / "AUTHENTICATED-OBSERVATION.md").read_text(encoding="utf-8")
+    for marker in (
+        "noema.observation-identity/1",
+        "observe_readonly",
+        "expected_genesis_id",
+        "ENTER_WORLD",
+        "never mutate presence",
+        "open_contracts",
+        "identity_schema",
+        "world_id",
+        "genesis_id",
+        "player_id",
+        "controller_id",
+        "profile",
+        "protocol",
+        "cycle",
+        "sequence",
+        "revision",
+    ):
+        if marker not in auth_obs:
+            fail(f"docs/AUTHENTICATED-OBSERVATION.md missing S16 contract marker {marker!r}")
+
+    study_redact = (ROOT / "docs" / "STUDY-PRIVACY-REDACTION-SPEC.md").read_text(encoding="utf-8")
+    for marker in (
+        "Noema#1027",
+        "`text`",
+        "`reason`",
+        "`description`",
+        "JWT",
+        "Private keys",
+        "dropped_unknown_keys",
+        "dropped_unknown_key_count",
+        "MUST NEVER echo dropped or forbidden values",
+    ):
+        if marker not in study_redact:
+            fail(f"docs/STUDY-PRIVACY-REDACTION-SPEC.md missing S06 contract marker {marker!r}")
+
+    world_ops = (ROOT / "docs" / "WORLD-OPERATIONS.md").read_text(encoding="utf-8")
+    for marker in (
+        "RFC-0147",
+        "Noema#1010",
+        "Noema#1012",
+        "COLLECT",
+        "fail-closed rejected",
+        "never silently discarded",
+        "re-arm",
+        "ambiguous canonical authority",
+    ):
+        if marker not in world_ops:
+            fail(f"docs/WORLD-OPERATIONS.md missing S09 contract marker {marker!r}")
+
+    ok("Wave 2 & Wave 4 contracts: S16 observation-identity/1, S06 STUDY allowlist/redaction, S09 PAUSED/INCIDENT tempo slots")
+
+
 def main() -> None:
     print("NOEMA-Specs validation")
     check_required_structure()
@@ -11574,6 +11630,7 @@ def main() -> None:
     check_gc10_s1(Draft202012Validator)
     check_gc10_s2(Draft202012Validator)
     check_rfc_0146(Draft202012Validator)
+    check_wave2_wave4_contracts()
     print("\nPASS")
 
 

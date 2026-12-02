@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 422,
-    "edgeCount": 1321,
+    "nodeCount": 425,
+    "edgeCount": 1330,
     "languages": [
       "python"
     ],
@@ -688,12 +688,12 @@
       "name": "test_observation_identity.py",
       "kind": "file",
       "path": "validation/test_observation_identity.py",
-      "span": "L1-L153",
+      "span": "L1-L168",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "9a547973a6961f376bdaa0929acdf6ac113783ce6ac6a031920112d613f4342f",
-      "chars": 7983,
+      "body_hash": "677d9a36f8324fa2605b672a715cea690824361cfc7150952a8bbecac11a6805",
+      "chars": 8760,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -703,11 +703,11 @@
       "name": "ObservationIdentityTests",
       "kind": "class",
       "path": "validation/test_observation_identity.py",
-      "span": "L14-L148",
+      "span": "L14-L163",
       "signature": "class ObservationIdentityTests(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "482ec3659ea301f531b26fca993edcaafecb7924d723e624040f4818ddde20f4",
+      "body_hash": "f02e5ddfbb37180356b595960f4619ee6d729966a099fd6cf1370b00eeeaec64",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -717,7 +717,7 @@
       "name": "test_candidate_schema_exists",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L118-L119",
+      "span": "L133-L134",
       "signature": "def test_candidate_schema_exists(self)",
       "exported": true,
       "origin": "ast",
@@ -762,7 +762,7 @@
       "name": "test_every_required_field_and_numeric_boolean_rejection",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L130-L148",
+      "span": "L145-L163",
       "signature": "def test_every_required_field_and_numeric_boolean_rejection(self)",
       "exported": true,
       "origin": "ast",
@@ -792,7 +792,7 @@
       "name": "test_full_wire_shape_does_not_authenticate_world",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L111-L116",
+      "span": "L126-L131",
       "signature": "def test_full_wire_shape_does_not_authenticate_world(self)",
       "exported": true,
       "origin": "ast",
@@ -807,11 +807,26 @@
       "name": "test_machine_cases",
       "kind": "method",
       "path": "validation/test_observation_identity.py",
-      "span": "L121-L128",
+      "span": "L136-L143",
       "signature": "def test_machine_cases(self)",
       "exported": true,
       "origin": "ast",
       "body_hash": "86c294a241914d35c59b619f85a918ada3080fabe7fddab5c37151f4cb13337b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ObservationIdentityTests"
+    },
+    {
+      "id": "validation/test_observation_identity.py#ObservationIdentityTests.test_open_contracts_absence_and_empty_array_both_valid_and_distinct",
+      "name": "test_open_contracts_absence_and_empty_array_both_valid_and_distinct",
+      "kind": "method",
+      "path": "validation/test_observation_identity.py",
+      "span": "L111-L124",
+      "signature": "def test_open_contracts_absence_and_empty_array_both_valid_and_distinct(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "211e956be160879b4402cc50f4e99d81f8ca613b592bc887c2ce78348dab843a",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
@@ -867,12 +882,12 @@
       "name": "test_validate_all.py",
       "kind": "file",
       "path": "validation/test_validate_all.py",
-      "span": "L1-L178",
+      "span": "L1-L182",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "11828fd45f3eccdfc1585a5e5436afcd7fbb55e554d80f926a5a1858010d7644",
-      "chars": 7145,
+      "body_hash": "108d84a7e85dff4a411bbb75c1fdf678ed4b45cd478c4aa22f350a92506ac22b",
+      "chars": 7302,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1177,11 +1192,11 @@
       "name": "RealignmentContractTests",
       "kind": "class",
       "path": "validation/test_validate_all.py",
-      "span": "L151-L173",
+      "span": "L151-L177",
       "signature": "class RealignmentContractTests(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "78523ed206ace37a69054c1bd5650bfb3d0b63d497467e111a769b58f30c4775",
+      "body_hash": "bb778fdcf07b4e80ce376bff402de266806a19a82e4889cdd5734fd0ae948776",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1229,6 +1244,21 @@
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_validate_all.py#RealignmentContractTests.test_check_wave2_wave4_contracts_passes_on_repo",
+      "name": "test_check_wave2_wave4_contracts_passes_on_repo",
+      "kind": "method",
+      "path": "validation/test_validate_all.py",
+      "span": "L175-L177",
+      "signature": "def test_check_wave2_wave4_contracts_passes_on_repo(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c65e854f82e47d5ae3115e953b45111fbb6b78f1a76a8b65fde69ca415297ede",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "RealignmentContractTests"
     },
     {
       "id": "validation/test_validate_direction.py",
@@ -1754,12 +1784,12 @@
       "name": "validate_all.py",
       "kind": "file",
       "path": "validation/validate_all.py",
-      "span": "L1-L11584",
+      "span": "L1-L11641",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "b060e7f708e5946d98f1df0df7637ffbad54a3e82d7e886692a06ea50f719dde",
-      "chars": 577255,
+      "body_hash": "223295f101ac7856355dca618893f2d84ee3b5ad2f0bfb7d57a9bbb9a9f70da2",
+      "chars": 579154,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -3991,6 +4021,20 @@
       "crux": null
     },
     {
+      "id": "validation/validate_all.py#check_wave2_wave4_contracts",
+      "name": "check_wave2_wave4_contracts",
+      "kind": "function",
+      "path": "validation/validate_all.py",
+      "span": "L11423-L11476",
+      "signature": "def check_wave2_wave4_contracts() -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8e835fed523d96ac3fdda788bb41fa5b25eb92c0a21afef71eb4470219336cd1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
       "id": "validation/validate_all.py#check_wr_s0",
       "name": "check_wr_s0",
       "kind": "function",
@@ -5577,11 +5621,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11423-L11577",
+      "span": "L11479-L11634",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "5656221acf01c274b29ff9781d9934d6fbba89836b0c395ffd5b7e45808c0c75",
+      "body_hash": "0a90c680cd74c81d6ce27067de29454e70d75f3482e430a0bdfad03c420984f7",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -6727,6 +6771,12 @@
     },
     {
       "source": "validation/test_observation_identity.py#ObservationIdentityTests",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.test_open_contracts_absence_and_empty_array_both_valid_and_distinct",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests",
       "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
       "relation": "contains",
       "confidence": "extracted"
@@ -6806,6 +6856,18 @@
     {
       "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_machine_cases",
       "target": "validation/test_observation_identity.py#ObservationIdentityTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_open_contracts_absence_and_empty_array_both_valid_and_distinct",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_response",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_observation_identity.py#ObservationIdentityTests.test_open_contracts_absence_and_empty_array_both_valid_and_distinct",
+      "target": "validation/test_observation_identity.py#ObservationIdentityTests.wire_schema",
       "relation": "calls",
       "confidence": "extracted"
     },
@@ -7068,6 +7130,12 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/test_validate_all.py#RealignmentContractTests",
+      "target": "validation/test_validate_all.py#RealignmentContractTests.test_check_wave2_wave4_contracts_passes_on_repo",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_passes_on_repo",
       "target": "validation/test_validate_all.py#load_validator",
       "relation": "calls",
@@ -7083,6 +7151,12 @@
       "source": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression",
       "target": "validation/test_validate_all.py#RealignmentContractTests.test_check_rfc_0146_rejects_float_budget_regression.fake_load_json",
       "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_all.py#RealignmentContractTests.test_check_wave2_wave4_contracts_passes_on_repo",
+      "target": "validation/test_validate_all.py#load_validator",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {
@@ -8468,6 +8542,12 @@
     {
       "source": "validation/validate_all.py",
       "target": "validation/validate_all.py#check_v01_seed",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py",
+      "target": "validation/validate_all.py#check_wave2_wave4_contracts",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -12582,6 +12662,18 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/validate_all.py#check_wave2_wave4_contracts",
+      "target": "validation/validate_all.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_wave2_wave4_contracts",
+      "target": "validation/validate_all.py#ok",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/validate_all.py#check_wr_s0",
       "target": "validation/validate_all.py#evaluate_wr_s0",
       "relation": "calls",
@@ -13622,6 +13714,12 @@
     {
       "source": "validation/validate_all.py#main",
       "target": "validation/validate_all.py#check_v01_seed",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#main",
+      "target": "validation/validate_all.py#check_wave2_wave4_contracts",
       "relation": "calls",
       "confidence": "extracted"
     },

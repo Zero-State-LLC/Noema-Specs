@@ -4,7 +4,7 @@
 
 This document does not replace [GENESIS.md](GENESIS.md), [WORLD-ENGINE.md](WORLD-ENGINE.md), [OPERATIONS.md](OPERATIONS.md), or `World.status` in [`world-state.schema.json`](../specs/world-state.schema.json).
 
-Related: [ADMIN-LIVE-OPERATIONS.md](ADMIN-LIVE-OPERATIONS.md) · [OPERATOR-INTERVENTIONS.md](OPERATOR-INTERVENTIONS.md) · [INCIDENT-RECOVERY.md](INCIDENT-RECOVERY.md) · [DEPLOYMENT.md](DEPLOYMENT.md) · [PLATFORM.md](PLATFORM.md) · [FIRST-WORLD-OPERATIONS.md](FIRST-WORLD-OPERATIONS.md).
+Related: [ADMIN-LIVE-OPERATIONS.md](ADMIN-LIVE-OPERATIONS.md) · [OPERATOR-INTERVENTIONS.md](OPERATOR-INTERVENTIONS.md) · [INCIDENT-RECOVERY.md](INCIDENT-RECOVERY.md) · [DEPLOYMENT.md](DEPLOYMENT.md) · [PLATFORM.md](PLATFORM.md) · [FIRST-WORLD-OPERATIONS.md](FIRST-WORLD-OPERATIONS.md) · [RFC-0147](../rfcs/RFC-0147-admitted-action-lifecycle.md).
 
 ---
 
@@ -119,9 +119,9 @@ new controlling sessions MUST NOT open for PLAY mutation
 
 `PAUSED` is an operator CONTROL_PLANE intervention ([OPERATOR-INTERVENTIONS.md](OPERATOR-INTERVENTIONS.md)). It is not implied by a deploy, a disconnect, or a single failed request.
 
-Queued-for-later-execution of mutating Player actions during `PAUSED` is **not** first-world policy. Reject, do not silently queue.
+Queued-for-later-execution of mutating Player actions during `PAUSED` is **not** first-world policy. New mutating commands MUST remain **fail-closed rejected** during `PAUSED`, never silently queued.
 
-Owner clarification, 2026-11-30T17:27:18.861Z ([decision record](integration/OWNER-DECISIONS-2026-11-30.md), Noema#1010): a Player action admitted into a COLLECT slot before PAUSED counts as already-accepted in-flight work, even if reduction has not started. It MAY deterministically complete under the existing canonical authority and idempotency rules. This exception does not admit new mutations during PAUSED or authorize autonomous empty cycles. Preserve its original request identity through retries and restart, without duplicate effects or fabricated terminal receipts.
+Owner clarification, 2026-11-30T17:27:18.861Z ([decision record](integration/OWNER-DECISIONS-2026-11-30.md), [RFC-0147](../rfcs/RFC-0147-admitted-action-lifecycle.md), `Noema#1010` / `Noema#1012`): a Player action already admitted into a `COLLECT` tempo slot before `PAUSED` counts as already-accepted in-flight work, even if `RESOLVE` reduction has not started. Already-admitted `COLLECT` tempo slots MUST be **preserved** (never silently discarded, overwritten, or turned into fabricated terminal receipts). They MAY deterministically complete under unambiguous canonical authority, writer-fence, and idempotency rules; if still pending when canonical authority resumes, verified authenticated `resume` MUST deterministically **re-arm** the preserved `COLLECT` slot under existing tempo and idempotency rules without duplicating effects, starting artificial empty cycles, or claiming safe completion under ambiguous canonical authority. This exception does not admit new mutations during `PAUSED`.
 
 | Question | During `PAUSED` / maintenance |
 |---|---|
@@ -139,7 +139,7 @@ A required operational property is unsafe or authority is ambiguous. This is the
 
 While `INCIDENT`:
 
-- new mutating PLAY is rejected or restricted by the declared incident policy;
+- new mutating commands remain **fail-closed rejected** (or restricted by an explicit declared incident policy; generic `INCIDENT` rejects all new mutating PLAY and never silently queues them);
 - new ENTRY is suspended or diverted;
 - writer fencing is checked before any further canonical mutation;
 - recovery follows [INCIDENT-RECOVERY.md](INCIDENT-RECOVERY.md);
@@ -148,7 +148,16 @@ While `INCIDENT`:
 
 `RECOVERING` is the **procedure** executed while status is `INCIDENT`. It is not a second status. During recovery, canonical mutation MUST stay blocked until a single authoritative head is re-established. Split live/settled authority is forbidden.
 
-Owner clarification, 2026-11-30T17:27:18.861Z ([decision record](integration/OWNER-DECISIONS-2026-11-30.md), Noema#1010): completion of already-admitted work during INCIDENT requires both an explicit applicable incident policy permitting that completion class and unambiguous canonical writer/head authority. Neither an overdue alarm nor admission before the incident supplies either condition. Without both, fail closed and retain the pending identity without advancing its canonical outcome. Generic INCIDENT does not implicitly allow completion. Verified authenticated recovery/resume must preserve retained work and rearm it under the existing authority and idempotency rules. This clarification creates no new allow-completion configuration, permission, request field or incident-policy transport.
+Owner clarification, 2026-11-30T17:27:18.861Z ([decision record](integration/OWNER-DECISIONS-2026-11-30.md), [RFC-0147](../rfcs/RFC-0147-admitted-action-lifecycle.md), `Noema#1010` / `Noema#1012`): completion of already-admitted work during `INCIDENT` requires **both** (1) an explicit applicable declared incident policy permitting that completion class and (2) unambiguous canonical writer/head authority. Neither an overdue alarm nor admission before the incident supplies either condition. Generic `INCIDENT` has no implicit allow-completion exception, and the runtime MUST NOT claim safe completion under ambiguous canonical authority. Without both prerequisites, the runtime MUST fail closed before advancing the pending action's canonical outcome, **preserve** the already-admitted `COLLECT` tempo slot (original Player, Controller/world/genesis scope where recorded, `request_id` / idempotency identity, admitted intent, and pending status — never silently discarded, overwritten, or converted into a fabricated terminal receipt), avoid overdue alarm spin, and deterministically **re-arm** the preserved slot upon verified authenticated canonical recovery (`resume` / `recover`, matching `Noema#1012`) under existing tempo, writer-fence, and idempotency rules without duplicating effects. This clarification creates no new allow-completion configuration, permission, request field, or incident-policy transport.
+
+#### Already-admitted `COLLECT` tempo slots (`PAUSED` & `INCIDENT` — `RFC-0147`, `Noema#1010`, `Noema#1012`)
+
+| Lifecycle rule | `PAUSED` | `INCIDENT` |
+| --- | --- | --- |
+| New mutating commands | Fail-closed **rejected** (never silently queued) | Fail-closed **rejected** (never silently queued) |
+| Already-admitted `COLLECT` tempo slots | **Preserved** (never silently discarded); counts as in-flight and MAY deterministically complete under unambiguous canonical authority, writer-fence, and idempotency rules | **Preserved** (never silently discarded); generic `INCIDENT` holds fail-closed — completion forbidden without **both** explicit applicable incident policy and unambiguous canonical writer/head authority |
+| Ambiguous canonical authority | MUST NOT claim safe completion; fail closed | MUST NOT claim safe completion; fail closed |
+| Canonical recovery (`resume` / `recover`) | Verified authenticated `resume` deterministically **re-arms** any still-pending preserved `COLLECT` slot without duplicating effects or starting artificial empty cycles | Verified authenticated `resume` / `recover` (after canonical verification, matching `Noema#1012`) deterministically **re-arms** preserved `COLLECT` slots without duplicating effects or fabricating terminal receipts |
 
 ### ARCHIVED
 

@@ -290,4 +290,5 @@
 - as_rebuild_event · function · L11193-L11200 — def as_rebuild_event(event: dict) -> dict
 - check_rfc_0128 · function · L11273-L11387 — def check_rfc_0128(Draft202012Validator) -> None
 - check_rfc_0146 · function · L11390-L11420 — def check_rfc_0146(Draft202012Validator) -> None
-- main · function · L11423-L11577 — def main() -> None
+- check_wave2_wave4_contracts · function · L11423-L11476 — def check_wave2_wave4_contracts() -> None
+- main · function · L11479-L11634 — def main() -> None

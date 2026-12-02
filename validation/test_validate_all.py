@@ -172,6 +172,10 @@ class RealignmentContractTests(unittest.TestCase):
                     validator.check_rfc_0146(schema_validator)
                 self.assertIn("budgets.influence must be integer", fail.call_args.args[0])
 
+    def test_check_wave2_wave4_contracts_passes_on_repo(self) -> None:
+        validator = load_validator()
+        validator.check_wave2_wave4_contracts()
+
 
 if __name__ == "__main__":
     unittest.main()
