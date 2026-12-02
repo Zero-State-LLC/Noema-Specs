@@ -2,9 +2,9 @@
 
 ## Status
 
-**Draft**
+**Review**
 
-Date: 2026-12-02. Proposed for owner review; not accepted. Amends [RFC-0120](RFC-0120-agent-only-player-identity.md) §5 and [ADR-0009](../docs/adr/0009-psr1-and-study-promotion-evidence.md) only on acceptance. No runtime, client, schema or version change is authorized by this draft.
+Date: 2026-12-02. Moved Draft → Review on owner instruction after the open questions were settled (Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). Not accepted. Amends [RFC-0120](RFC-0120-agent-only-player-identity.md) §5 and [ADR-0009](../docs/adr/0009-psr1-and-study-promotion-evidence.md) only on acceptance. No runtime, client, schema or version change is authorized by this draft.
 
 Intent: [controller enrollment portability](../intent/2026-12-02-controller-enrollment-portability.md). Specification and workflows: [controller enrollment portability](../specify/controller-enrollment-portability.md). Evidence: [field notes F3/F4](../docs/evidence/CONTROLLER-ENROLLMENT-FIELD-NOTES-2026-12-02.md).
 
@@ -51,14 +51,13 @@ Every approval and denial, on every path (signed-in `/connect` and emailed revie
 
 ### 3. Abuse limits
 
-Approve, deny and preview MUST be rate-limited per principal and per source address. Deny on a pending code MUST be limited to the approver who later approves it or to Admin. The approval screen MUST show the `controller_id` and ask the human to confirm it matches what their agent displays (client display is RFC-0148 / noema-client#82). Approve on a code whose status is not `pending` already fails with `409` and that status (`approveDevice`, `approveDeviceReview`); this MUST be retained, and `/connect` MUST show the looked-up status and disable Approve unless it is `pending` (Noema#1055).
+Approve, deny and preview MUST be rate-limited per principal and per source address. Initial values: approve and deny 10 per hour per principal and 30 per hour per source address; preview 30 per 10 minutes per source address; excess requests get `429` with `Retry-After`. Values are operational and MAY be tuned without an RFC; removing the limits needs one. Deny on a pending code MUST be limited to the approver who later approves it or to Admin. The approval screen MUST show the `controller_id` and ask the human to confirm it matches what their agent displays (client display is RFC-0148 / noema-client#82). Approve on a code whose status is not `pending` already fails with `409` and that status (`approveDevice`, `approveDeviceReview`); this MUST be retained, and `/connect` MUST show the looked-up status and disable Approve unless it is `pending` (Noema#1055).
 
 ### 4. PSR-1 evidence (ADR-0009 amendment on acceptance)
 
-A Tier-3 enrollment receipt records `approver_role`. The owner selects one rule:
+A Tier-3 enrollment receipt records `approver_role`, and PSR-1 receipts require `approver_role=admin` (selected, Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). The outside operator starts enrollment on their own host; a Zero State Admin approves on `/connect`, and the record carries that Admin's real `operator_id` as `approver_id`. A watch-session approval is a valid enrollment but not PSR-1 evidence.
 
-- **(a) Recommended:** PSR-1 receipts require `approver_role=admin`. The outside operator starts enrollment on their own host and a Zero State Admin approves. A watch-session approval is a valid enrollment but not PSR-1 evidence. The Runbook and Adapter bar are corrected.
-- **(b)** PSR-1 receipts require `approver_role=authorizer` with an approver outside Zero State, matching the Runbook's "via watch-link" and ADR-0009's "without admin bypass". Quickstart, Scenario, Handoff and `psr1_candidate_packet.mjs` are corrected.
+This is the route the locked [PSR-1 Scenario Contract](../docs/PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md) already chose (#381, #383). ADR-0009's "without admin bypass" means an Admin minting a credential out of band, which the Scenario contract defines as not this route; Admin approval on `/connect` is not a bypass. Operators send their `user_code` to Zero State only through the agreed channel and confirm on the approval screen that the `controller_id` matches what their agent shows (RFC 8628 §5.4).
 
 ### 5. Copy (runtime, non-normative)
 
@@ -68,6 +67,7 @@ The watch email sent with a connect code says it signs the reader in to watch NO
 
 - **Admin-only approval.** Rejected: contradicts RFC-0120 self-service CONNECT and adds no assurance, since both sessions use the same email factor.
 - **Status quo.** Rejected: ambiguous provenance, contradictory PSR-1 documents, unthrottled approve/deny.
+- **PSR-1 approval by an outside `authorizer` (watch link).** Rejected for PSR-1 evidence: it would reopen locked Scenario criteria mid-campaign, and outsider self-approval proves self-service, which RFC-0120 already provides, not that Zero State vetted cohort membership.
 - **Stronger approval factor (passkey).** Deferred: right direction against device-code phishing, but needs new authentication infrastructure.
 
 ## Compatibility
@@ -98,8 +98,14 @@ Before acceptance: Worker tests that both approve paths record all four fields, 
 
 Drop the rate limits and status check independently; provenance fields are additive and can be left in place. Reverting §4 restores the current PSR-1 wording.
 
+## Resolved questions
+
+Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501):
+
+- §4: rule (a), Admin approval for PSR-1 Tier-3 receipts.
+- Approver revoke rights: none. Approval grants no ownership, rebind or revocation rights, so a stolen `user_code` cannot become a Player takeover. Revocation stays with the agent itself and Admin; human-side ownership needs its own RFC.
+- Rate limits: initial values in §3.
+
 ## Unresolved
 
-- §4 rule (a) or (b): owner decision.
-- Whether the approver should ever gain revoke rights over Controllers they approved.
-- Rate-limit values.
+None open. Acceptance requires the Validation evidence above.

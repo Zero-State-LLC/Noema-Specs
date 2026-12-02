@@ -2,9 +2,9 @@
 
 ## Status
 
-**Draft**
+**Review**
 
-Date: 2026-12-02. Proposed for owner review; not accepted. No runtime, client, schema or version change is authorized by this draft.
+Date: 2026-12-02. Moved Draft → Review on owner instruction after the open questions were settled (Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). Not accepted: no runtime, client, schema or version change is authorized until acceptance.
 
 Intent: [controller enrollment portability](../intent/2026-12-02-controller-enrollment-portability.md). Specification and workflows: [controller enrollment portability](../specify/controller-enrollment-portability.md). Evidence: [field notes F2](../docs/evidence/CONTROLLER-ENROLLMENT-FIELD-NOTES-2026-12-02.md).
 
@@ -31,8 +31,8 @@ External precedent: RFC 6749 §4.1.2 and RFC 9700 §4.2.4 require one-time autho
 ### 1. Gateway: single-use redeem
 
 1. A `device_code` MUST be redeemed at most once. Redemption MUST be atomic: the record transitions `approved → redeemed` before, or in the same transaction as, credential issue, and a concurrent second redeem MUST fail.
-2. A token request with a redeemed code MUST receive a terminal error distinct from expired and denied, with `error.code` `ALREADY_REDEEMED`. It MUST NOT return a credential.
-3. A token request with a redeemed code SHOULD revoke every Controller credential issued from that code (RFC 9700 §4.2.4 pattern) and record the revocation reason.
+2. A token request with a redeemed code MUST receive a terminal error with `error.code` `ALREADY_REDEEMED`, keeping HTTP `401` and the existing NOEMA error envelope. An expired code MUST likewise carry `error.code` `EXPIRED`, so every terminal state is distinguishable by `error.code`. It MUST NOT return a credential. Clients MUST key on `error.code`, not the HTTP status.
+3. A token request with a redeemed code SHOULD revoke the Controller bound to that code, meaning every credential carrying its `controller_id` (including credentials obtained through `POST /v1/auth/controller/rotate`), and record reason `device_code_replay` (RFC 9700 §4.2.4 "all tokens issued based on that code").
 4. The device record MUST NOT store issued credentials. It MUST persist and index only a hash of `device_code`, not the raw value.
 5. No redelivery window is defined. A future RFC MAY add one-shot recovery only if it is bound to a client-held verifier registered at device start, not to `device_code` alone.
 
@@ -54,7 +54,7 @@ External precedent: RFC 6749 §4.1.2 and RFC 9700 §4.2.4 require one-time autho
 
 ## Compatibility
 
-Additive error code; existing clients that stop on any `401` keep working. Clients that treat the old `401` as pending (official client ≤ 0.3.4) keep polling until expiry either way; noema-client#84 fixes that. No observation, verb, event or `agent-protocol/v1` envelope change.
+Additive error codes (`ALREADY_REDEEMED`, `EXPIRED`) on the unchanged HTTP `401`; existing clients that stop on any `401` keep working, and no status-code change lands during a pinned PSR-1 cohort window. OAuth-style `400 invalid_grant` alignment is deferred to any future versioned device flow that claims RFC 8628 wire compatibility. Clients that treat the old `401` as pending (official client ≤ 0.3.4) keep polling until expiry either way; noema-client#84 fixes that. No observation, verb, event or `agent-protocol/v1` envelope change.
 
 ## Data impact
 
@@ -80,7 +80,13 @@ Before acceptance: Worker tests for concurrent redeem (exactly one credential), 
 
 Remove revoke-on-replay (keep single-use and the error code). Hash-only storage and the client preflight are safe to keep independently.
 
+## Resolved questions
+
+Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501):
+
+- Revoke-on-replay scope: the whole bound Controller, not only the first device-minted credential. A device code maps to exactly one `controller_id` (allocated at device start), and a first redeemer can rotate immediately, so revoking only the original `jti` would leave the rotated credential live.
+- Status code: keep HTTP `401`; distinguish by `error.code`.
+
 ## Unresolved
 
-- Whether revoke-on-replay should revoke only device-minted credentials or every credential of that Controller.
-- Whether `ALREADY_REDEEMED` should be HTTP `400 invalid_grant` (OAuth style) or stay `401` for compatibility.
+None open. Acceptance requires the Validation evidence above.
