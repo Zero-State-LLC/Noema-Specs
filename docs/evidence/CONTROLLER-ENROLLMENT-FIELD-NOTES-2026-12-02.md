@@ -75,7 +75,7 @@
 
 | Finding | Where it goes | Contract change? |
 |---|---|---|
-| F1 seal byte canonicalization | Intent → RFC-0115 amendment candidate; client `.gitattributes` fix | Yes (security boundary) |
+| F1 seal bytes | `.gitattributes` `-text` in each repo that vendors the prompt; one AGENT-SEAL-S0 sentence stating the existing byte form | No, if bytes are pinned; normalizing would need an RFC-0115 amendment |
 | F2 credential persistence and redeem recovery | Intent → OFFICIAL-AGENT-CLIENT / device-flow spec; client bug | Yes (device flow) |
 | F3 approval binding display | Intent → OFFICIAL-AGENT-CLIENT onboarding step 4 | Yes (client contract) |
 | F4 cross-context sign-in | Runtime `/connect` issue; intent open question | Runtime first |
