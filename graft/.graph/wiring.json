@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 467,
-    "edgeCount": 1413,
+    "nodeCount": 475,
+    "edgeCount": 1432,
     "languages": [
       "python"
     ],
@@ -607,6 +607,124 @@
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py",
+      "name": "test_hosted_observation_v1_compat.py",
+      "kind": "file",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L1-L91",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f94891fde573afa3f87a1f5f32054f255bc1bc17321bf184902f4d0d8812217f",
+      "chars": 3595,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#_valid_org_office_act_affordance",
+      "name": "_valid_org_office_act_affordance",
+      "kind": "function",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L24-L36",
+      "signature": "def _valid_org_office_act_affordance() -> dict",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "f322e7dc79c4fc06766b0f49425fe467487f6b904e462c6d75bdecf5c6c2bdf1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "name": "HostedObservationV1CompatTests",
+      "kind": "class",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L39-L86",
+      "signature": "class HostedObservationV1CompatTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a46fcf9bb9427dbf86b46f54bff36ed5a4649de1de6ea4303261a38bd6f56f22",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._base_observation",
+      "name": "_base_observation",
+      "kind": "method",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L45-L48",
+      "signature": "def _base_observation(self) -> dict",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "cedc77069bb959e16de299a7152ff97cc7453bff2301f925809097918b039745",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "HostedObservationV1CompatTests"
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._load_schema",
+      "name": "_load_schema",
+      "kind": "method",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L40-L43",
+      "signature": "def _load_schema(self) -> dict",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "cb204566baf1e7694ef1af6167987c847e4011d6e551b9665d147b9ed3e67776",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "HostedObservationV1CompatTests"
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_accepts_org_office_act_affordance_without_governance_publication",
+      "name": "test_v1_accepts_org_office_act_affordance_without_governance_publication",
+      "kind": "method",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L56-L61",
+      "signature": "def test_v1_accepts_org_office_act_affordance_without_governance_publication(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1e470e35e24a6e2430ad8c2b9d845c790492b58e7d442afb073d04ad9e15f6f7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "HostedObservationV1CompatTests"
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_affordance_schema_stays_closed_without_governance_publication",
+      "name": "test_v1_affordance_schema_stays_closed_without_governance_publication",
+      "kind": "method",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L50-L54",
+      "signature": "def test_v1_affordance_schema_stays_closed_without_governance_publication(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "653771501e4cf54ef8c50160c8d7df3f2d2b2183de59227fbe58673c835f9f2c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "HostedObservationV1CompatTests"
+    },
+    {
+      "id": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_rejects_unnegotiated_governance_publication_on_affordance",
+      "name": "test_v1_rejects_unnegotiated_governance_publication_on_affordance",
+      "kind": "method",
+      "path": "validation/test_hosted_observation_v1_compat.py",
+      "span": "L63-L86",
+      "signature": "def test_v1_rejects_unnegotiated_governance_publication_on_affordance(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1381781f8fafae9252a5efb6e71a28f72a7e844a138581c6db2592e169744677",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "HostedObservationV1CompatTests"
     },
     {
       "id": "validation/test_locked_contracts_suite.py",
@@ -7283,6 +7401,120 @@
     {
       "source": "tools/validate_locked_contracts.py#validate_psr1_enrollment_receipt",
       "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "validation/test_hosted_observation_v1_compat.py#_valid_org_office_act_affordance",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "copy",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._base_observation",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._load_schema",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_accepts_org_office_act_affordance_without_governance_publication",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_affordance_schema_stays_closed_without_governance_publication",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_rejects_unnegotiated_governance_publication_on_affordance",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_accepts_org_office_act_affordance_without_governance_publication",
+      "target": "validation/test_hosted_observation_v1_compat.py#_valid_org_office_act_affordance",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_accepts_org_office_act_affordance_without_governance_publication",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._base_observation",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_accepts_org_office_act_affordance_without_governance_publication",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._load_schema",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_affordance_schema_stays_closed_without_governance_publication",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._load_schema",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_rejects_unnegotiated_governance_publication_on_affordance",
+      "target": "validation/test_hosted_observation_v1_compat.py#_valid_org_office_act_affordance",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_rejects_unnegotiated_governance_publication_on_affordance",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._base_observation",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests.test_v1_rejects_unnegotiated_governance_publication_on_affordance",
+      "target": "validation/test_hosted_observation_v1_compat.py#HostedObservationV1CompatTests._load_schema",
       "relation": "calls",
       "confidence": "extracted"
     },
