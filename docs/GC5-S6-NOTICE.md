@@ -68,3 +68,7 @@ Non-normative guidance; the existing slice and its authority remain unchanged.
 Additional notice renderers can reuse MESSAGE surface=NOTICE without granting office authority from membership alone. Preserve occupied PUBLISH_NOTICE authority, current-public-room scope, last-one retention and WATCH silence.
 
 Keep RFC-0064 and communication-catalog/gc5-s6 semantics; expiry belongs to the already specified S11 slice, not a new timer invented here. Validate non-holder and vacant-office refusals, hidden-room rejection, replacement of the prior notice and no remote or public-ticker disclosure.
+
+### Useful-outcome definition
+
+When an institution notice counts as a canonical useful outcome is defined in [USEFUL-OUTCOMES-ACCOUNTS-AND-NOTICES.md](USEFUL-OUTCOMES-ACCOUNTS-AND-NOTICES.md).

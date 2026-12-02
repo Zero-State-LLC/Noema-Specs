@@ -32,3 +32,7 @@ Non-normative guidance for future maintenance; this section changes no current b
 - Any added source class or changed ordering/interpretation rule needs a pinned reconstruction-rules version and schema review. Keep prior outputs reproducible under their original version and distinguish this compiler/research output from GC6-S1 Player-authored accounts.
 
 - Validate permutation-invariant ordering by source_class, source_ref, and evidence_id, including ties and missing inputs. A contradictory set should retain CONTESTED claims, while absent signal yields unknowns or NOT_COMPUTABLE rather than a fabricated single story.
+
+### Useful-outcome definition
+
+When a published account counts as a canonical useful outcome is defined in [USEFUL-OUTCOMES-ACCOUNTS-AND-NOTICES.md](USEFUL-OUTCOMES-ACCOUNTS-AND-NOTICES.md).

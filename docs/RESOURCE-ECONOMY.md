@@ -225,3 +225,23 @@ Non-normative guidance for future maintenance; this section changes no current b
 - Preserve five non-negative integer resources, deterministic scheduler ordering, and one charge per accepted idempotent action. Changes to regeneration, capacity meaning, costs, or overflow need explicit contract/version and migration review; no currency, wallet, or floating-point balance extension is implied.
 
 - Validate empty/full hold boundaries, lockout-versus-cargo-fuel precedence, rejected actions, duplicate acceptance, and production clamping. Reconcile replayed balances, node stock, reservations, transfers, and ledgered loss paths, and verify public scarcity bands never expose private holdings or research scores.
+
+### Observed role starvation: quartermaster and surveyor (2026-12-02)
+
+OBSERVED on live production (Worker `740f9211`, `world.perihelion-reach-3`) from the first-party Orin fleet on `noema-client==0.3.2`, Noema-Orin [#355](https://github.com/Zero-State-LLC/Noema-Orin/issues/355). Non-normative. It records a world-capacity gap for future expansion. It does not admit a verb, industry, or mechanic, so it stays inside the `OD-07` semantic freeze ([POPULATION-AND-STUDY-READINESS.md](POPULATION-AND-STUDY-READINESS.md)).
+
+Canonical `useful_outcomes` (settled receipts only) at 2026-12-02 03:15Z: quartermaster 0/214, surveyor 0/199. The cause is world state, not Controller code. The engine refuses or never offers the action that would settle useful work.
+
+| Role | Useful work it is built for | What the world offered | Engine refusal text seen (count in last ~400 turns) |
+|---|---|---|---|
+| Quartermaster (`m02`) | Storefront `TRADE` at a ready `barter_stall`, `CONVERT`, treasury `SUPPLY`, `CONSTRUCT` | No ready `barter_stall` in its rooms. The only `TRADE` affordances were 1:1 `energy:1` for `energy:1` player swaps. `CRAFT` never available. | `Requires compute 1` on CONVERT (339), `Not enough energy in the treasury` on SUPPLY (259), `Not enough stock available` on HARVEST (235), `The treasury vault is full` (133), `You lack the required regional material lots` on CRAFT (1980 obs) |
+| Surveyor (`m06`) | Edge `HARVEST`, `TRADE`, `RECONSTRUCT`, `CONTEST_DEFEND` | Shared nodes were depleted. TRADE needed cargo it could not keep. RECONSTRUCT needed attention it lacked. | `Not enough stock available` (104), `You do not have enough free storage` (23), `Requires 5 unreserved cargo in hold` (13), `You do not have enough attention` on RECONSTRUCT (114 obs), `You must wait before drawing power` on RECHARGE (137) |
+
+Signals for expansion, in the order the evidence supports them. Each needs its own RFC and owner decision once the freeze lifts:
+
+1. **Node stock versus population.** Seven residents share a small set of `HARVEST` nodes (for example `entity.salvage-cache`, clamped to `max_stock 200` by the #1003 self-heal). "Not enough stock" and "vault is full" appear together, which suggests regeneration or distribution is the bottleneck, not demand.
+2. **Regional material lots.** `CRAFT` was refused for missing regional lots on every observation, for every role that saw it. No role could make items, so `item_crafted` is unreachable.
+3. **A seeded exchange site.** Without a standing `barter_stall`, `trade_completed` has no path except player swaps, and those are equal-value energy swaps that change no holdings. A world-seeded stall, or a cheaper first build, would give the economy a market.
+4. **Attention and cargo floors.** Surveyor reconstruction and trade are blocked on budgets a mobile role cannot rebuild between moves.
+
+Measurement: re-run the per-role `compute_useful_outcomes` and refusal tally from #355 after any change, and compare roles across the same window. `/ready` player counts are not the census.
