@@ -1,4 +1,5 @@
 from tools.validate_locked_contracts import (
+    active_official_client_pin,
     validate_psr1_cohort_summary,
     validate_psr1_enrollment_receipt,
     validate_rfc0131_invite_request,
@@ -7,20 +8,22 @@ from tools.validate_locked_contracts import (
 
 
 def test_psr1_enrollment_receipt_valid_and_invalid() -> None:
+    expected_pin = active_official_client_pin()
+    assert expected_pin == "noema-client==0.3.3"
     valid = {
         "receipt_type": "psr1_tier3_enrollment",
-        "recorded_at": "2026-11-24T05:00:00Z",
+        "recorded_at": "2026-12-02T07:30:00Z",
         "operator_tier": 3,
         "operator_org": "external-lab",
         "server_origin": "https://noema.guru",
-        "worker_version_id": "42a45e7e-8e0f-4461-8ec6-b09a03805360",
+        "worker_version_id": "43ac5b4e-134b-4857-932c-b9090b4b673d",
         "world_id": "world.perihelion-reach-3",
-        "client_package": "noema-client==0.1.24",
+        "client_package": expected_pin,
         "enrollment_route": "device-code:/connect",
         "first_observe_ok": True,
     }
     assert validate_psr1_enrollment_receipt(valid) == []
-    bad = {**valid, "client_package": "noema-client==0.1.21", "operator_tier": 1}
+    bad = {**valid, "client_package": "noema-client==0.1.24", "operator_tier": 1}
     assert len(validate_psr1_enrollment_receipt(bad)) == 2
 
 
