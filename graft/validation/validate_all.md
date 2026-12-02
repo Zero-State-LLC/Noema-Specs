@@ -1,294 +1,301 @@
 # validation/validate_all.py
 
-- fail · function · L473-L475 — def fail(msg: str) -> None
-- ok · function · L478-L479 — def ok(msg: str) -> None
-- load_json · function · L482-L483 — def load_json(path: Path)
-- try_import_jsonschema · function · L486-L492 — def try_import_jsonschema()
-- check_required_structure · function · L495-L521 — def check_required_structure() -> None
-- check_json_files · function · L524-L542 — def check_json_files() -> None
-- check_markdown_links · function · L545-L574 — def check_markdown_links() -> None
-- check_claim_labels · function · L577-L592 — def check_claim_labels() -> None
-- check_env_example_documented · function · L595-L631 — def check_env_example_documented() -> None
-- payload_schema · function · L634-L640 — def payload_schema(event_types: dict, event_type: str) -> dict
-- crime_detected_public_coextensive · function · L643-L648 — def crime_detected_public_coextensive(payload: dict) -> bool
-- gate_gc3_s2_crime_public · function · L651-L653 — def gate_gc3_s2_crime_public(payload: dict) -> bool
-- gate_rfc_0094_crime_public · function · L656-L659 — def gate_rfc_0094_crime_public(payload: dict) -> bool
-- check_v01_seed · function · L662-L750 — def check_v01_seed(Draft202012Validator) -> None
-- check_negatives · function · L753-L855 — def check_negatives(Draft202012Validator) -> None
-- check_schema_validated_fixtures · function · L858-L1070 — def check_schema_validated_fixtures(Draft202012Validator) -> None
-- check_conformance_suite · function · L1073-L1291 — def check_conformance_suite(Draft202012Validator) -> None
-- check_contract_quality_markers · function · L1294-L1332 — def check_contract_quality_markers() -> None
-- check_strategic_conflict · function · L1336-L1518 — def check_strategic_conflict(Draft202012Validator) -> None
-- check_architecture_hardening · function · L1521-L1615 — def check_architecture_hardening() -> None
-- find_number_schema · function · L1561-L1568 — def find_number_schema(value)
-- check_reducer_registry · function · L1618-L1663 — def check_reducer_registry() -> None
-- check_rfc_0016 · function · L1666-L1680 — def check_rfc_0016() -> None
-- check_rfc_0017 · function · L1683-L1691 — def check_rfc_0017() -> None
-- check_rfc_0019 · function · L1694-L1706 — def check_rfc_0019() -> None
-- check_rfc_0020 · function · L1709-L1727 — def check_rfc_0020() -> None
-- check_rfc_0018 · function · L1730-L1741 — def check_rfc_0018() -> None
-- check_lab_v04 · function · L1744-L1918 — def check_lab_v04(Draft202012Validator) -> None
-- canonical_digest · function · L1748-L1750 — def canonical_digest(value: object) -> str
-- respects_lab_result · function · L1805-L1806 — def respects_lab_result(simple: dict[str, object], lab: dict[str, object]) -> bool
-- control_disposition · function · L1847-L1848 — def control_disposition(outcomes: dict[str, str]) -> str
-- check_compiler_v05 · function · L1921-L2156 — def check_compiler_v05(Draft202012Validator) -> None
-- canonical_digest · function · L1925-L1927 — def canonical_digest(value: object) -> str
-- check_deep_time_v06 · function · L2159-L2453 — def check_deep_time_v06(Draft202012Validator) -> None
-- canonical_digest · function · L2163-L2165 — def canonical_digest(value: object) -> str
-- check_learn_v07 · function · L2456-L2610 — def check_learn_v07(Draft202012Validator) -> None
-- canonical_digest · function · L2460-L2462 — def canonical_digest(value: object) -> str
-- check_experience_layer · function · L2613-L2713 — def check_experience_layer(Draft202012Validator) -> None
-- check_graft_tracked · function · L2716-L2722 — def check_graft_tracked() -> None
-- check_glossary · function · L2729-L2757 — def check_glossary() -> None
-- check_skills_workflows · function · L2760-L2791 — def check_skills_workflows() -> None
-- rebuild_gc1_s0 · function · L2793-L2882 — def rebuild_gc1_s0(fixture: dict, catalog: dict) -> dict
-- credit · function · L2802-L2812 — def credit(track_id: str, event_id: str, unit: str, recognition_unit: str | None = None) -> None
-- payload_player · function · L2814-L2819 — def payload_player(payload: dict) -> str | None
-- check_gc1_s0 · function · L2885-L2946 — def check_gc1_s0(Draft202012Validator) -> None
-- check_gc1_s1 · function · L2949-L2989 — def check_gc1_s1(Draft202012Validator) -> None
-- evaluate_gc1_s2 · function · L2992-L2998 — def evaluate_gc1_s2(attempt: dict, catalog: dict) -> dict
-- check_gc1_s2 · function · L3001-L3030 — def check_gc1_s2(Draft202012Validator) -> None
-- evaluate_gc1_s3 · function · L3033-L3042 — def evaluate_gc1_s3(attempt: dict, catalog: dict) -> dict
-- check_gc1_s3 · function · L3045-L3090 — def check_gc1_s3(Draft202012Validator) -> None
-- evaluate_gc1_s4 · function · L3093-L3108 — def evaluate_gc1_s4(attempt: dict, catalog: dict) -> dict
-- check_gc1_s4 · function · L3111-L3143 — def check_gc1_s4(Draft202012Validator) -> None
-- evaluate_gc1_s5 · function · L3146-L3155 — def evaluate_gc1_s5(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc1_s5 · function · L3158-L3194 — def check_gc1_s5(Draft202012Validator) -> None
-- evaluate_gc1_s6 · function · L3200-L3233 — def evaluate_gc1_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
-- check_gc1_s6 · function · L3236-L3280 — def check_gc1_s6(Draft202012Validator) -> None
-- evaluate_gc1_s7 · function · L3283-L3300 — def evaluate_gc1_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
-- check_gc1_s7 · function · L3303-L3344 — def check_gc1_s7(Draft202012Validator) -> None
-- evaluate_gc1_s8 · function · L3347-L3367 — def evaluate_gc1_s8(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None, int | None, str | None]
-- check_gc1_s8 · function · L3370-L3412 — def check_gc1_s8(Draft202012Validator) -> None
-- evaluate_hosted_mp_s0 · function · L3415-L3430 — def evaluate_hosted_mp_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_hosted_mp_s0 · function · L3433-L3475 — def check_hosted_mp_s0(Draft202012Validator) -> None
-- evaluate_gc2_s0 · function · L3478-L3513 — def evaluate_gc2_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc2_s0 · function · L3516-L3557 — def check_gc2_s0(Draft202012Validator) -> None
-- evaluate_gc2_s1 · function · L3560-L3571 — def evaluate_gc2_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc2_s1 · function · L3574-L3608 — def check_gc2_s1(Draft202012Validator) -> None
-- evaluate_gc2_s2 · function · L3611-L3618 — def evaluate_gc2_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc2_s2 · function · L3621-L3655 — def check_gc2_s2(Draft202012Validator) -> None
-- evaluate_gc2_s3 · function · L3658-L3667 — def evaluate_gc2_s3(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc2_s3 · function · L3670-L3704 — def check_gc2_s3(Draft202012Validator) -> None
-- evaluate_gc2_s4 · function · L3707-L3716 — def evaluate_gc2_s4(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc2_s4 · function · L3719-L3753 — def check_gc2_s4(Draft202012Validator) -> None
-- evaluate_gc2_s5 · function · L3756-L3770 — def evaluate_gc2_s5(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc2_s5 · function · L3773-L3808 — def check_gc2_s5(Draft202012Validator) -> None
-- evaluate_gc2_s6 · function · L3811-L3821 — def evaluate_gc2_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
-- check_gc2_s6 · function · L3824-L3869 — def check_gc2_s6(Draft202012Validator) -> None
-- evaluate_gc2_s7 · function · L3872-L3885 — def evaluate_gc2_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, bool]
-- check_gc2_s7 · function · L3888-L3923 — def check_gc2_s7(Draft202012Validator) -> None
-- evaluate_gc2_s8 · function · L3926-L3937 — def evaluate_gc2_s8(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc2_s8 · function · L3940-L3975 — def check_gc2_s8(Draft202012Validator) -> None
-- evaluate_gc2_s9 · function · L3978-L3994 — def evaluate_gc2_s9(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s9 · function · L3997-L4037 — def check_gc2_s9(Draft202012Validator) -> None
-- evaluate_gc2_s10 · function · L4040-L4052 — def evaluate_gc2_s10(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s10 · function · L4055-L4091 — def check_gc2_s10(Draft202012Validator) -> None
-- evaluate_gc2_s11 · function · L4094-L4104 — def evaluate_gc2_s11(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s11 · function · L4107-L4145 — def check_gc2_s11(Draft202012Validator) -> None
-- evaluate_gc2_s12 · function · L4148-L4155 — def evaluate_gc2_s12(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s12 · function · L4158-L4194 — def check_gc2_s12(Draft202012Validator) -> None
-- evaluate_gc2_s13 · function · L4197-L4223 — def evaluate_gc2_s13(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s13 · function · L4226-L4275 — def check_gc2_s13(Draft202012Validator) -> None
-- evaluate_gc2_s14 · function · L4278-L4295 — def evaluate_gc2_s14(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s14 · function · L4298-L4338 — def check_gc2_s14(Draft202012Validator) -> None
-- evaluate_gc2_s15 · function · L4341-L4358 — def evaluate_gc2_s15(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s15 · function · L4361-L4407 — def check_gc2_s15(Draft202012Validator) -> None
-- evaluate_gc2_s16 · function · L4410-L4427 — def evaluate_gc2_s16(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s16 · function · L4430-L4470 — def check_gc2_s16(Draft202012Validator) -> None
-- evaluate_gc2_s17 · function · L4473-L4493 — def evaluate_gc2_s17(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s17 · function · L4496-L4546 — def check_gc2_s17(Draft202012Validator) -> None
-- evaluate_gc2_s18 · function · L4549-L4569 — def evaluate_gc2_s18(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s18 · function · L4572-L4622 — def check_gc2_s18(Draft202012Validator) -> None
-- evaluate_gc2_s19 · function · L4625-L4645 — def evaluate_gc2_s19(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s19 · function · L4648-L4701 — def check_gc2_s19(Draft202012Validator) -> None
-- evaluate_gc2_s20 · function · L4704-L4716 — def evaluate_gc2_s20(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s20 · function · L4719-L4757 — def check_gc2_s20(Draft202012Validator) -> None
-- evaluate_gc2_s21 · function · L4760-L4772 — def evaluate_gc2_s21(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s21 · function · L4775-L4813 — def check_gc2_s21(Draft202012Validator) -> None
-- evaluate_gc2_s22 · function · L4816-L4828 — def evaluate_gc2_s22(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s22 · function · L4831-L4869 — def check_gc2_s22(Draft202012Validator) -> None
-- evaluate_gc2_s23 · function · L4872-L4884 — def evaluate_gc2_s23(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s23 · function · L4887-L4925 — def check_gc2_s23(Draft202012Validator) -> None
-- evaluate_gc2_s24 · function · L4928-L4943 — def evaluate_gc2_s24(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc2_s24 · function · L4946-L4991 — def check_gc2_s24(Draft202012Validator) -> None
-- evaluate_wr_s0 · function · L4994-L5001 — def evaluate_wr_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_wr_s0 · function · L5004-L5046 — def check_wr_s0(Draft202012Validator) -> None
-- evaluate_gc2_thaw_play · function · L5049-L5057 — def evaluate_gc2_thaw_play(attempt: dict, catalog: dict) -> tuple[str, bool | None]
-- check_gc2_thaw_play · function · L5060-L5089 — def check_gc2_thaw_play(Draft202012Validator) -> None
-- evaluate_wr_s1 · function · L5092-L5098 — def evaluate_wr_s1(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
-- check_wr_s1 · function · L5101-L5132 — def check_wr_s1(Draft202012Validator) -> None
-- evaluate_wr_s2 · function · L5135-L5141 — def evaluate_wr_s2(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
-- check_wr_s2 · function · L5144-L5175 — def check_wr_s2(Draft202012Validator) -> None
-- evaluate_wr_s3 · function · L5178-L5184 — def evaluate_wr_s3(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
-- check_wr_s3 · function · L5187-L5218 — def check_wr_s3(Draft202012Validator) -> None
-- evaluate_wr_s4 · function · L5221-L5227 — def evaluate_wr_s4(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
-- check_wr_s4 · function · L5230-L5261 — def check_wr_s4(Draft202012Validator) -> None
-- evaluate_wr_s5 · function · L5264-L5270 — def evaluate_wr_s5(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
-- check_wr_s5 · function · L5273-L5304 — def check_wr_s5(Draft202012Validator) -> None
-- evaluate_wr_s6 · function · L5307-L5313 — def evaluate_wr_s6(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
-- check_wr_s6 · function · L5316-L5347 — def check_wr_s6(Draft202012Validator) -> None
-- rebuild_gc3_s0 · function · L5351-L5404 — def rebuild_gc3_s0(fixture: dict, catalog: dict) -> dict
-- check_gc3_s0 · function · L5407-L5442 — def check_gc3_s0(Draft202012Validator) -> None
-- rebuild_gc3_s1 · function · L5445-L5501 — def rebuild_gc3_s1(fixture: dict, catalog: dict) -> dict
-- check_gc3_s1 · function · L5504-L5539 — def check_gc3_s1(Draft202012Validator) -> None
-- _gc3_attest_contradictions · function · L5542-L5571 — def _gc3_attest_contradictions(events: list) -> list[tuple[str, str]]
-- rebuild_gc3_s2 · function · L5574-L5618 — def rebuild_gc3_s2(fixture: dict, catalog: dict) -> dict
-- check_gc3_s2 · function · L5621-L5650 — def check_gc3_s2(Draft202012Validator) -> None
-- rebuild_gc3_s3 · function · L5653-L5718 — def rebuild_gc3_s3(fixture: dict, catalog: dict) -> dict
-- emit · function · L5699-L5705 — def emit(other: str, template: str) -> None
-- check_gc3_s3 · function · L5721-L5750 — def check_gc3_s3(Draft202012Validator) -> None
-- rebuild_gc3_s4 · function · L5753-L5803 — def rebuild_gc3_s4(fixture: dict, catalog: dict) -> dict
-- check_gc3_s4 · function · L5806-L5828 — def check_gc3_s4(Draft202012Validator) -> None
-- evaluate_gc3_s5 · function · L5831-L5837 — def evaluate_gc3_s5(attempt: dict, catalog: dict) -> dict
-- check_gc3_s5 · function · L5840-L5866 — def check_gc3_s5(Draft202012Validator) -> None
-- rebuild_gc3_s6 · function · L5869-L5904 — def rebuild_gc3_s6(fixture: dict, catalog: dict) -> dict
-- check_gc3_s6 · function · L5907-L5944 — def check_gc3_s6(Draft202012Validator) -> None
-- evaluate_gc3_s7 · function · L5947-L5960 — def evaluate_gc3_s7(attempt: dict, catalog: dict) -> dict
-- check_gc3_s7 · function · L5963-L5987 — def check_gc3_s7(Draft202012Validator) -> None
-- evaluate_gc4_s0 · function · L5990-L6023 — def evaluate_gc4_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc4_s0 · function · L6026-L6068 — def check_gc4_s0(Draft202012Validator) -> None
-- evaluate_gc4_s1 · function · L6071-L6139 — def evaluate_gc4_s1(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc4_s1 · function · L6142-L6192 — def check_gc4_s1(Draft202012Validator) -> None
-- evaluate_gc4_s2 · function · L6195-L6224 — def evaluate_gc4_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc4_s2 · function · L6227-L6282 — def check_gc4_s2(Draft202012Validator) -> None
-- evaluate_gc4_s3 · function · L6285-L6325 — def evaluate_gc4_s3(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc4_s3 · function · L6328-L6381 — def check_gc4_s3(Draft202012Validator) -> None
-- evaluate_gc4_s4 · function · L6384-L6449 — def evaluate_gc4_s4(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc4_s4 · function · L6452-L6518 — def check_gc4_s4(Draft202012Validator) -> None
-- evaluate_gc4_s5 · function · L6521-L6531 — def evaluate_gc4_s5(attempt: dict) -> tuple[str, str | None, bool]
-- check_gc4_s5 · function · L6534-L6568 — def check_gc4_s5(Draft202012Validator) -> None
-- evaluate_gc4_s6 · function · L6571-L6579 — def evaluate_gc4_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- evaluate_gc4_s8 · function · L6582-L6624 — def evaluate_gc4_s8(attempt: dict) -> tuple[str, str | None]
-- check_gc4_s8 · function · L6627-L6692 — def check_gc4_s8(Draft202012Validator) -> None
-- check_gc4_s6 · function · L6695-L6731 — def check_gc4_s6(Draft202012Validator) -> None
-- evaluate_gc4_s7 · function · L6734-L6742 — def evaluate_gc4_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc4_s7 · function · L6745-L6782 — def check_gc4_s7(Draft202012Validator) -> None
-- evaluate_gc5_s0 · function · L6785-L6805 — def evaluate_gc5_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc5_s0 · function · L6808-L6865 — def check_gc5_s0(Draft202012Validator) -> None
-- evaluate_gc5_s1 · function · L6868-L6893 — def evaluate_gc5_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
-- check_gc5_s1 · function · L6896-L6940 — def check_gc5_s1(Draft202012Validator) -> None
-- evaluate_gc5_s2 · function · L6943-L7010 — def evaluate_gc5_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc5_s2 · function · L7013-L7090 — def check_gc5_s2(Draft202012Validator) -> None
-- evaluate_gc5_s3 · function · L7093-L7098 — def evaluate_gc5_s3(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s3 · function · L7101-L7134 — def check_gc5_s3(Draft202012Validator) -> None
-- evaluate_gc5_s4 · function · L7137-L7142 — def evaluate_gc5_s4(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s4 · function · L7145-L7178 — def check_gc5_s4(Draft202012Validator) -> None
-- evaluate_gc5_s5 · function · L7181-L7186 — def evaluate_gc5_s5(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s5 · function · L7189-L7226 — def check_gc5_s5(Draft202012Validator) -> None
-- evaluate_gc5_s6 · function · L7229-L7236 — def evaluate_gc5_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s6 · function · L7239-L7277 — def check_gc5_s6(Draft202012Validator) -> None
-- evaluate_gc5_s7 · function · L7280-L7287 — def evaluate_gc5_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s7 · function · L7290-L7327 — def check_gc5_s7(Draft202012Validator) -> None
-- evaluate_gc5_s8 · function · L7330-L7335 — def evaluate_gc5_s8(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s8 · function · L7338-L7371 — def check_gc5_s8(Draft202012Validator) -> None
-- evaluate_gc5_s9 · function · L7374-L7380 — def evaluate_gc5_s9(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s9 · function · L7383-L7419 — def check_gc5_s9(Draft202012Validator) -> None
-- evaluate_gc5_s10 · function · L7422-L7433 — def evaluate_gc5_s10(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s10 · function · L7436-L7472 — def check_gc5_s10(Draft202012Validator) -> None
-- evaluate_gc5_s11 · function · L7475-L7481 — def evaluate_gc5_s11(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s11 · function · L7484-L7520 — def check_gc5_s11(Draft202012Validator) -> None
-- evaluate_gc5_s12 · function · L7523-L7529 — def evaluate_gc5_s12(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s12 · function · L7532-L7574 — def check_gc5_s12(Draft202012Validator) -> None
-- evaluate_gc5_s13 · function · L7577-L7583 — def evaluate_gc5_s13(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc5_s13 · function · L7586-L7628 — def check_gc5_s13(Draft202012Validator) -> None
-- rebuild_gc6_s0 · function · L7631-L7670 — def rebuild_gc6_s0(fixture: dict, catalog: dict) -> dict
-- check_gc6_s0 · function · L7673-L7752 — def check_gc6_s0(Draft202012Validator) -> None
-- evaluate_gc6_s1 · function · L7755-L7801 — def evaluate_gc6_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
-- check_gc6_s1 · function · L7804-L7856 — def check_gc6_s1(Draft202012Validator) -> None
-- evaluate_gc7_s0 · function · L7859-L7883 — def evaluate_gc7_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc7_s0 · function · L7886-L7929 — def check_gc7_s0(Draft202012Validator) -> None
-- evaluate_gc7_s1 · function · L7932-L7957 — def evaluate_gc7_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc7_s1 · function · L7960-L8014 — def check_gc7_s1(Draft202012Validator) -> None
-- evaluate_gc7_s2 · function · L8017-L8030 — def evaluate_gc7_s2(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc7_s2 · function · L8033-L8067 — def check_gc7_s2(Draft202012Validator) -> None
-- evaluate_gc7_s3 · function · L8070-L8082 — def evaluate_gc7_s3(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_gc7_s3 · function · L8085-L8127 — def check_gc7_s3(Draft202012Validator) -> None
-- evaluate_gc7_thaw_play · function · L8130-L8138 — def evaluate_gc7_thaw_play(attempt: dict, catalog: dict) -> tuple[str, bool | None]
-- check_gc7_thaw_play · function · L8141-L8177 — def check_gc7_thaw_play(Draft202012Validator) -> None
-- evaluate_diplomacy_s0 · function · L8180-L8190 — def evaluate_diplomacy_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- check_diplomacy_s0 · function · L8193-L8226 — def check_diplomacy_s0(Draft202012Validator) -> None
-- evaluate_diplomacy_s1 · function · L8229-L8240 — def evaluate_diplomacy_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- check_diplomacy_s1 · function · L8243-L8276 — def check_diplomacy_s1(Draft202012Validator) -> None
-- evaluate_diplomacy_s2 · function · L8279-L8293 — def evaluate_diplomacy_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- check_diplomacy_s2 · function · L8296-L8330 — def check_diplomacy_s2(Draft202012Validator) -> None
-- evaluate_access_policy_s0 · function · L8333-L8346 — def evaluate_access_policy_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- check_access_policy_s0 · function · L8349-L8384 — def check_access_policy_s0(Draft202012Validator) -> None
-- evaluate_access_policy_s1 · function · L8387-L8400 — def evaluate_access_policy_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- check_access_policy_s1 · function · L8403-L8438 — def check_access_policy_s1(Draft202012Validator) -> None
-- evaluate_access_policy_s2 · function · L8441-L8456 — def evaluate_access_policy_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
-- check_access_policy_s2 · function · L8459-L8496 — def check_access_policy_s2(Draft202012Validator) -> None
-- evaluate_access_policy_s3 · function · L8499-L8504 — def evaluate_access_policy_s3(attempt: dict, catalog: dict) -> tuple[str, bool | None, bool | None]
-- check_access_policy_s3 · function · L8507-L8538 — def check_access_policy_s3(Draft202012Validator) -> None
-- _orient_blob · function · L8553-L8564 — def _orient_blob(attempt: dict) -> str
-- room_has_strain · function · L8567-L8578 — def room_has_strain(obs: dict) -> bool
-- evaluate_agent_orientation_s0 · function · L8581-L8602 — def evaluate_agent_orientation_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_agent_orientation_s0 · function · L8605-L8645 — def check_agent_orientation_s0(Draft202012Validator) -> None
-- evaluate_agent_orientation_s1 · function · L8648-L8672 — def evaluate_agent_orientation_s1(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_agent_orientation_s1 · function · L8675-L8713 — def check_agent_orientation_s1(Draft202012Validator) -> None
-- evaluate_agent_orientation_s2 · function · L8716-L8725 — def evaluate_agent_orientation_s2(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_agent_orientation_s2 · function · L8728-L8764 — def check_agent_orientation_s2(Draft202012Validator) -> None
-- evaluate_human_orientation_s0 · function · L8767-L8776 — def evaluate_human_orientation_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_human_orientation_s0 · function · L8779-L8815 — def check_human_orientation_s0(Draft202012Validator) -> None
-- evaluate_agent_harness · function · L8821-L8872 — def evaluate_agent_harness(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_agent_harness · function · L8875-L8936 — def check_agent_harness(Draft202012Validator) -> None
-- evaluate_sealed_prompt_text · function · L8942-L8947 — def evaluate_sealed_prompt_text(text: str) -> tuple[str, str | None]
-- evaluate_sealed_attach · function · L8950-L8967 — def evaluate_sealed_attach(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_sealed_live_attach · function · L8970-L9019 — def check_sealed_live_attach(Draft202012Validator) -> None
-- evaluate_official_agent_client · function · L9031-L9070 — def evaluate_official_agent_client(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_official_agent_client · function · L9073-L9124 — def check_official_agent_client(Draft202012Validator) -> None
-- evaluate_gc8_s0 · function · L9127-L9152 — def evaluate_gc8_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc8_s0 · function · L9155-L9211 — def check_gc8_s0(Draft202012Validator) -> None
-- evaluate_gc8_s1 · function · L9214-L9230 — def evaluate_gc8_s1(attempt: dict, catalog: dict) -> dict
-- check_gc8_s1 · function · L9233-L9265 — def check_gc8_s1(Draft202012Validator) -> None
-- evaluate_gc8_s2 · function · L9268-L9277 — def evaluate_gc8_s2(attempt: dict, catalog: dict) -> dict
-- check_gc8_s2 · function · L9280-L9310 — def check_gc8_s2(Draft202012Validator) -> None
-- evaluate_gc8_s3 · function · L9313-L9320 — def evaluate_gc8_s3(attempt: dict, catalog: dict) -> dict
-- check_gc8_s3 · function · L9323-L9354 — def check_gc8_s3(Draft202012Validator) -> None
-- evaluate_gc8_s4 · function · L9357-L9363 — def evaluate_gc8_s4(attempt: dict, catalog: dict) -> dict
-- check_gc8_s4 · function · L9366-L9397 — def check_gc8_s4(Draft202012Validator) -> None
-- evaluate_lockout_wait · function · L9400-L9414 — def evaluate_lockout_wait(attempt: dict, catalog: dict) -> dict
-- check_rfc_0117 · function · L9417-L9448 — def check_rfc_0117(Draft202012Validator) -> None
-- _find_key · function · L9451-L9464 — def _find_key(obj, key)
-- evaluate_quartermaster_supply · function · L9467-L9483 — def evaluate_quartermaster_supply(attempt: dict, catalog: dict) -> dict
-- evaluate_quartermaster_construct · function · L9486-L9493 — def evaluate_quartermaster_construct(attempt: dict, catalog: dict) -> dict
-- check_rfc_0133 · function · L9496-L9556 — def check_rfc_0133() -> None
-- evaluate_gc8_s6 · function · L9559-L9578 — def evaluate_gc8_s6(attempt: dict, catalog: dict) -> dict
-- check_gc8_s6 · function · L9581-L9614 — def check_gc8_s6(Draft202012Validator) -> None
-- evaluate_gc8_s7 · function · L9617-L9634 — def evaluate_gc8_s7(attempt: dict, catalog: dict) -> dict
-- check_gc8_s7 · function · L9637-L9668 — def check_gc8_s7(Draft202012Validator) -> None
-- _gc9_is_repair_update · function · L9671-L9682 — def _gc9_is_repair_update(ev: dict, catalog: dict, entity_id: str) -> bool
-- rebuild_gc9_s0 · function · L9685-L9722 — def rebuild_gc9_s0(fixture: dict, catalog: dict) -> dict
-- check_gc9_s0 · function · L9725-L9773 — def check_gc9_s0(Draft202012Validator) -> None
-- _gc9_s1_is_repair · function · L9776-L9784 — def _gc9_s1_is_repair(ev: dict, entity_id: str) -> bool
-- rebuild_gc9_s1 · function · L9787-L9889 — def rebuild_gc9_s1(fixture: dict, catalog: dict) -> dict
-- check_gc9_s1 · function · L9892-L9941 — def check_gc9_s1(Draft202012Validator) -> None
-- _gc9_s2_repairs · function · L9944-L9961 — def _gc9_s2_repairs(fixture: dict) -> list[dict]
-- rebuild_gc9_s2 · function · L9964-L10047 — def rebuild_gc9_s2(fixture: dict, s1_catalog: dict, s2_catalog: dict) -> dict
-- check_gc9_s2 · function · L10050-L10122 — def check_gc9_s2(Draft202012Validator) -> None
-- evaluate_gc10_s0 · function · L10125-L10172 — def evaluate_gc10_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
-- check_gc10_s0 · function · L10175-L10215 — def check_gc10_s0(Draft202012Validator) -> None
-- evaluate_gc10_s1 · function · L10218-L10332 — def evaluate_gc10_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
-- check_gc10_s1 · function · L10335-L10412 — def check_gc10_s1(Draft202012Validator) -> None
-- evaluate_gc10_s2 · function · L10415-L10425 — def evaluate_gc10_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, bool]
-- check_gc10_s2 · function · L10428-L10462 — def check_gc10_s2(Draft202012Validator) -> None
-- check_adr007_atomic_rooms · function · L10465-L10511 — def check_adr007_atomic_rooms(Draft202012Validator) -> None
-- check_adr008_replay · function · L10514-L10541 — def check_adr008_replay() -> None
-- evaluate_agent_only_player_identity · function · L10564-L10602 — def evaluate_agent_only_player_identity(attempt: dict, catalog: dict) -> tuple[str, str | None]
-- check_rfc_0120 · function · L10605-L10647 — def check_rfc_0120(Draft202012Validator) -> None
-- check_conformance_case_substance · function · L10650-L10764 — def check_conformance_case_substance() -> None
-- ratchet_error · function · L10709-L10717 — def ratchet_error(suite: str, ids: set[str]) -> str | None
-- check_conformance_requirement_refs · function · L10767-L10840 — def check_conformance_requirement_refs() -> None
-- heading_anchors · function · L10787-L10794 — def heading_anchors(text: str) -> set
-- numbered_items · function · L10796-L10797 — def numbered_items(text: str) -> set
-- genesis_items · function · L10799-L10800 — def genesis_items(text: str) -> set
-- check_rfc_0121 · function · L10843-L10861 — def check_rfc_0121() -> None
-- check_rfc_0126_watch_entity_update_exposure · function · L10864-L10899 — def check_rfc_0126_watch_entity_update_exposure() -> None
-- check_rfc_0132_watch_entity_update_exposure_decisions · function · L10902-L10937 — def check_rfc_0132_watch_entity_update_exposure_decisions() -> None
-- check_rfc_0127 · function · L10939-L11018 — def check_rfc_0127(Draft202012Validator) -> None
-- check_rfc_0129 · function · L11021-L11270 — def check_rfc_0129(Draft202012Validator) -> None
-- as_rebuild_event · function · L11193-L11200 — def as_rebuild_event(event: dict) -> dict
-- check_rfc_0128 · function · L11273-L11387 — def check_rfc_0128(Draft202012Validator) -> None
-- check_rfc_0146 · function · L11390-L11420 — def check_rfc_0146(Draft202012Validator) -> None
-- check_wave2_wave4_contracts · function · L11423-L11476 — def check_wave2_wave4_contracts() -> None
-- main · function · L11479-L11634 — def main() -> None
+- fail · function · L478-L480 — def fail(msg: str) -> None
+- ok · function · L483-L484 — def ok(msg: str) -> None
+- load_json · function · L487-L488 — def load_json(path: Path)
+- try_import_jsonschema · function · L491-L497 — def try_import_jsonschema()
+- check_required_structure · function · L500-L526 — def check_required_structure() -> None
+- check_json_files · function · L529-L547 — def check_json_files() -> None
+- check_markdown_links · function · L550-L579 — def check_markdown_links() -> None
+- check_claim_labels · function · L582-L597 — def check_claim_labels() -> None
+- check_env_example_documented · function · L600-L636 — def check_env_example_documented() -> None
+- payload_schema · function · L639-L645 — def payload_schema(event_types: dict, event_type: str) -> dict
+- crime_detected_public_coextensive · function · L648-L653 — def crime_detected_public_coextensive(payload: dict) -> bool
+- gate_gc3_s2_crime_public · function · L656-L658 — def gate_gc3_s2_crime_public(payload: dict) -> bool
+- gate_rfc_0094_crime_public · function · L661-L664 — def gate_rfc_0094_crime_public(payload: dict) -> bool
+- check_v01_seed · function · L667-L755 — def check_v01_seed(Draft202012Validator) -> None
+- check_negatives · function · L758-L860 — def check_negatives(Draft202012Validator) -> None
+- check_schema_validated_fixtures · function · L863-L1075 — def check_schema_validated_fixtures(Draft202012Validator) -> None
+- check_conformance_suite · function · L1078-L1296 — def check_conformance_suite(Draft202012Validator) -> None
+- check_contract_quality_markers · function · L1299-L1337 — def check_contract_quality_markers() -> None
+- check_strategic_conflict · function · L1341-L1523 — def check_strategic_conflict(Draft202012Validator) -> None
+- check_architecture_hardening · function · L1526-L1620 — def check_architecture_hardening() -> None
+- find_number_schema · function · L1566-L1573 — def find_number_schema(value)
+- check_reducer_registry · function · L1623-L1668 — def check_reducer_registry() -> None
+- check_rfc_0016 · function · L1671-L1685 — def check_rfc_0016() -> None
+- check_rfc_0017 · function · L1688-L1696 — def check_rfc_0017() -> None
+- check_rfc_0019 · function · L1699-L1711 — def check_rfc_0019() -> None
+- check_rfc_0020 · function · L1714-L1732 — def check_rfc_0020() -> None
+- check_rfc_0018 · function · L1735-L1746 — def check_rfc_0018() -> None
+- check_lab_v04 · function · L1749-L1923 — def check_lab_v04(Draft202012Validator) -> None
+- canonical_digest · function · L1753-L1755 — def canonical_digest(value: object) -> str
+- respects_lab_result · function · L1810-L1811 — def respects_lab_result(simple: dict[str, object], lab: dict[str, object]) -> bool
+- control_disposition · function · L1852-L1853 — def control_disposition(outcomes: dict[str, str]) -> str
+- check_compiler_v05 · function · L1926-L2161 — def check_compiler_v05(Draft202012Validator) -> None
+- canonical_digest · function · L1930-L1932 — def canonical_digest(value: object) -> str
+- check_deep_time_v06 · function · L2164-L2458 — def check_deep_time_v06(Draft202012Validator) -> None
+- canonical_digest · function · L2168-L2170 — def canonical_digest(value: object) -> str
+- check_learn_v07 · function · L2461-L2615 — def check_learn_v07(Draft202012Validator) -> None
+- canonical_digest · function · L2465-L2467 — def canonical_digest(value: object) -> str
+- check_experience_layer · function · L2618-L2718 — def check_experience_layer(Draft202012Validator) -> None
+- check_graft_tracked · function · L2721-L2727 — def check_graft_tracked() -> None
+- check_glossary · function · L2734-L2762 — def check_glossary() -> None
+- check_skills_workflows · function · L2765-L2796 — def check_skills_workflows() -> None
+- rebuild_gc1_s0 · function · L2798-L2887 — def rebuild_gc1_s0(fixture: dict, catalog: dict) -> dict
+- credit · function · L2807-L2817 — def credit(track_id: str, event_id: str, unit: str, recognition_unit: str | None = None) -> None
+- payload_player · function · L2819-L2824 — def payload_player(payload: dict) -> str | None
+- check_gc1_s0 · function · L2890-L2951 — def check_gc1_s0(Draft202012Validator) -> None
+- check_gc1_s1 · function · L2954-L2994 — def check_gc1_s1(Draft202012Validator) -> None
+- evaluate_gc1_s2 · function · L2997-L3003 — def evaluate_gc1_s2(attempt: dict, catalog: dict) -> dict
+- check_gc1_s2 · function · L3006-L3035 — def check_gc1_s2(Draft202012Validator) -> None
+- evaluate_gc1_s3 · function · L3038-L3047 — def evaluate_gc1_s3(attempt: dict, catalog: dict) -> dict
+- check_gc1_s3 · function · L3050-L3095 — def check_gc1_s3(Draft202012Validator) -> None
+- evaluate_gc1_s4 · function · L3098-L3113 — def evaluate_gc1_s4(attempt: dict, catalog: dict) -> dict
+- check_gc1_s4 · function · L3116-L3148 — def check_gc1_s4(Draft202012Validator) -> None
+- evaluate_gc1_s5 · function · L3151-L3160 — def evaluate_gc1_s5(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc1_s5 · function · L3163-L3199 — def check_gc1_s5(Draft202012Validator) -> None
+- evaluate_gc1_s6 · function · L3205-L3238 — def evaluate_gc1_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
+- check_gc1_s6 · function · L3241-L3285 — def check_gc1_s6(Draft202012Validator) -> None
+- evaluate_gc1_s7 · function · L3288-L3305 — def evaluate_gc1_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
+- check_gc1_s7 · function · L3308-L3349 — def check_gc1_s7(Draft202012Validator) -> None
+- evaluate_gc1_s8 · function · L3352-L3372 — def evaluate_gc1_s8(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None, int | None, str | None]
+- check_gc1_s8 · function · L3375-L3417 — def check_gc1_s8(Draft202012Validator) -> None
+- evaluate_hosted_mp_s0 · function · L3420-L3435 — def evaluate_hosted_mp_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_hosted_mp_s0 · function · L3438-L3480 — def check_hosted_mp_s0(Draft202012Validator) -> None
+- evaluate_gc2_s0 · function · L3483-L3518 — def evaluate_gc2_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc2_s0 · function · L3521-L3562 — def check_gc2_s0(Draft202012Validator) -> None
+- evaluate_gc2_s1 · function · L3565-L3576 — def evaluate_gc2_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc2_s1 · function · L3579-L3613 — def check_gc2_s1(Draft202012Validator) -> None
+- evaluate_gc2_s2 · function · L3616-L3623 — def evaluate_gc2_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc2_s2 · function · L3626-L3660 — def check_gc2_s2(Draft202012Validator) -> None
+- evaluate_gc2_s3 · function · L3663-L3672 — def evaluate_gc2_s3(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc2_s3 · function · L3675-L3709 — def check_gc2_s3(Draft202012Validator) -> None
+- evaluate_gc2_s4 · function · L3712-L3721 — def evaluate_gc2_s4(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc2_s4 · function · L3724-L3758 — def check_gc2_s4(Draft202012Validator) -> None
+- evaluate_gc2_s5 · function · L3761-L3775 — def evaluate_gc2_s5(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc2_s5 · function · L3778-L3813 — def check_gc2_s5(Draft202012Validator) -> None
+- evaluate_gc2_s6 · function · L3816-L3826 — def evaluate_gc2_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
+- check_gc2_s6 · function · L3829-L3874 — def check_gc2_s6(Draft202012Validator) -> None
+- evaluate_gc2_s7 · function · L3877-L3890 — def evaluate_gc2_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, bool]
+- check_gc2_s7 · function · L3893-L3928 — def check_gc2_s7(Draft202012Validator) -> None
+- evaluate_gc2_s8 · function · L3931-L3942 — def evaluate_gc2_s8(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc2_s8 · function · L3945-L3980 — def check_gc2_s8(Draft202012Validator) -> None
+- evaluate_gc2_s9 · function · L3983-L3999 — def evaluate_gc2_s9(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s9 · function · L4002-L4042 — def check_gc2_s9(Draft202012Validator) -> None
+- evaluate_gc2_s10 · function · L4045-L4057 — def evaluate_gc2_s10(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s10 · function · L4060-L4096 — def check_gc2_s10(Draft202012Validator) -> None
+- evaluate_gc2_s11 · function · L4099-L4109 — def evaluate_gc2_s11(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s11 · function · L4112-L4150 — def check_gc2_s11(Draft202012Validator) -> None
+- evaluate_gc2_s12 · function · L4153-L4160 — def evaluate_gc2_s12(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s12 · function · L4163-L4199 — def check_gc2_s12(Draft202012Validator) -> None
+- evaluate_gc2_s13 · function · L4202-L4228 — def evaluate_gc2_s13(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s13 · function · L4231-L4280 — def check_gc2_s13(Draft202012Validator) -> None
+- evaluate_gc2_s14 · function · L4283-L4300 — def evaluate_gc2_s14(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s14 · function · L4303-L4343 — def check_gc2_s14(Draft202012Validator) -> None
+- evaluate_gc2_s15 · function · L4346-L4363 — def evaluate_gc2_s15(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s15 · function · L4366-L4412 — def check_gc2_s15(Draft202012Validator) -> None
+- evaluate_gc2_s16 · function · L4415-L4432 — def evaluate_gc2_s16(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s16 · function · L4435-L4475 — def check_gc2_s16(Draft202012Validator) -> None
+- evaluate_gc2_s17 · function · L4478-L4498 — def evaluate_gc2_s17(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s17 · function · L4501-L4551 — def check_gc2_s17(Draft202012Validator) -> None
+- evaluate_gc2_s18 · function · L4554-L4574 — def evaluate_gc2_s18(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s18 · function · L4577-L4627 — def check_gc2_s18(Draft202012Validator) -> None
+- evaluate_gc2_s19 · function · L4630-L4650 — def evaluate_gc2_s19(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s19 · function · L4653-L4706 — def check_gc2_s19(Draft202012Validator) -> None
+- evaluate_gc2_s20 · function · L4709-L4721 — def evaluate_gc2_s20(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s20 · function · L4724-L4762 — def check_gc2_s20(Draft202012Validator) -> None
+- evaluate_gc2_s21 · function · L4765-L4777 — def evaluate_gc2_s21(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s21 · function · L4780-L4818 — def check_gc2_s21(Draft202012Validator) -> None
+- evaluate_gc2_s22 · function · L4821-L4833 — def evaluate_gc2_s22(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s22 · function · L4836-L4874 — def check_gc2_s22(Draft202012Validator) -> None
+- evaluate_gc2_s23 · function · L4877-L4889 — def evaluate_gc2_s23(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s23 · function · L4892-L4930 — def check_gc2_s23(Draft202012Validator) -> None
+- evaluate_gc2_s24 · function · L4933-L4948 — def evaluate_gc2_s24(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc2_s24 · function · L4951-L4996 — def check_gc2_s24(Draft202012Validator) -> None
+- evaluate_wr_s0 · function · L4999-L5006 — def evaluate_wr_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_wr_s0 · function · L5009-L5051 — def check_wr_s0(Draft202012Validator) -> None
+- evaluate_gc2_thaw_play · function · L5054-L5062 — def evaluate_gc2_thaw_play(attempt: dict, catalog: dict) -> tuple[str, bool | None]
+- check_gc2_thaw_play · function · L5065-L5094 — def check_gc2_thaw_play(Draft202012Validator) -> None
+- evaluate_wr_s1 · function · L5097-L5103 — def evaluate_wr_s1(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
+- check_wr_s1 · function · L5106-L5137 — def check_wr_s1(Draft202012Validator) -> None
+- evaluate_wr_s2 · function · L5140-L5146 — def evaluate_wr_s2(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
+- check_wr_s2 · function · L5149-L5180 — def check_wr_s2(Draft202012Validator) -> None
+- evaluate_wr_s3 · function · L5183-L5189 — def evaluate_wr_s3(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
+- check_wr_s3 · function · L5192-L5223 — def check_wr_s3(Draft202012Validator) -> None
+- evaluate_wr_s4 · function · L5226-L5232 — def evaluate_wr_s4(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
+- check_wr_s4 · function · L5235-L5266 — def check_wr_s4(Draft202012Validator) -> None
+- evaluate_wr_s5 · function · L5269-L5275 — def evaluate_wr_s5(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
+- check_wr_s5 · function · L5278-L5309 — def check_wr_s5(Draft202012Validator) -> None
+- evaluate_wr_s6 · function · L5312-L5318 — def evaluate_wr_s6(attempt: dict, catalog: dict) -> tuple[str, int | None, int | None]
+- check_wr_s6 · function · L5321-L5352 — def check_wr_s6(Draft202012Validator) -> None
+- rebuild_gc3_s0 · function · L5356-L5409 — def rebuild_gc3_s0(fixture: dict, catalog: dict) -> dict
+- check_gc3_s0 · function · L5412-L5447 — def check_gc3_s0(Draft202012Validator) -> None
+- rebuild_gc3_s1 · function · L5450-L5506 — def rebuild_gc3_s1(fixture: dict, catalog: dict) -> dict
+- check_gc3_s1 · function · L5509-L5544 — def check_gc3_s1(Draft202012Validator) -> None
+- _gc3_attest_contradictions · function · L5547-L5576 — def _gc3_attest_contradictions(events: list) -> list[tuple[str, str]]
+- rebuild_gc3_s2 · function · L5579-L5623 — def rebuild_gc3_s2(fixture: dict, catalog: dict) -> dict
+- check_gc3_s2 · function · L5626-L5655 — def check_gc3_s2(Draft202012Validator) -> None
+- rebuild_gc3_s3 · function · L5658-L5723 — def rebuild_gc3_s3(fixture: dict, catalog: dict) -> dict
+- emit · function · L5704-L5710 — def emit(other: str, template: str) -> None
+- check_gc3_s3 · function · L5726-L5755 — def check_gc3_s3(Draft202012Validator) -> None
+- rebuild_gc3_s4 · function · L5758-L5808 — def rebuild_gc3_s4(fixture: dict, catalog: dict) -> dict
+- check_gc3_s4 · function · L5811-L5833 — def check_gc3_s4(Draft202012Validator) -> None
+- evaluate_gc3_s5 · function · L5836-L5842 — def evaluate_gc3_s5(attempt: dict, catalog: dict) -> dict
+- check_gc3_s5 · function · L5845-L5871 — def check_gc3_s5(Draft202012Validator) -> None
+- rebuild_gc3_s6 · function · L5874-L5909 — def rebuild_gc3_s6(fixture: dict, catalog: dict) -> dict
+- check_gc3_s6 · function · L5912-L5949 — def check_gc3_s6(Draft202012Validator) -> None
+- evaluate_gc3_s7 · function · L5952-L5965 — def evaluate_gc3_s7(attempt: dict, catalog: dict) -> dict
+- check_gc3_s7 · function · L5968-L5992 — def check_gc3_s7(Draft202012Validator) -> None
+- evaluate_gc4_s0 · function · L5995-L6028 — def evaluate_gc4_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc4_s0 · function · L6031-L6073 — def check_gc4_s0(Draft202012Validator) -> None
+- evaluate_gc4_s1 · function · L6076-L6144 — def evaluate_gc4_s1(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc4_s1 · function · L6147-L6197 — def check_gc4_s1(Draft202012Validator) -> None
+- evaluate_gc4_s2 · function · L6200-L6229 — def evaluate_gc4_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc4_s2 · function · L6232-L6287 — def check_gc4_s2(Draft202012Validator) -> None
+- evaluate_gc4_s3 · function · L6290-L6330 — def evaluate_gc4_s3(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc4_s3 · function · L6333-L6386 — def check_gc4_s3(Draft202012Validator) -> None
+- evaluate_gc4_s4 · function · L6389-L6454 — def evaluate_gc4_s4(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc4_s4 · function · L6457-L6523 — def check_gc4_s4(Draft202012Validator) -> None
+- evaluate_gc4_s5 · function · L6526-L6536 — def evaluate_gc4_s5(attempt: dict) -> tuple[str, str | None, bool]
+- check_gc4_s5 · function · L6539-L6573 — def check_gc4_s5(Draft202012Validator) -> None
+- evaluate_gc4_s6 · function · L6576-L6584 — def evaluate_gc4_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- evaluate_gc4_s8 · function · L6587-L6629 — def evaluate_gc4_s8(attempt: dict) -> tuple[str, str | None]
+- check_gc4_s8 · function · L6632-L6697 — def check_gc4_s8(Draft202012Validator) -> None
+- check_gc4_s6 · function · L6700-L6736 — def check_gc4_s6(Draft202012Validator) -> None
+- evaluate_gc4_s7 · function · L6739-L6747 — def evaluate_gc4_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc4_s7 · function · L6750-L6787 — def check_gc4_s7(Draft202012Validator) -> None
+- evaluate_gc5_s0 · function · L6790-L6810 — def evaluate_gc5_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc5_s0 · function · L6813-L6870 — def check_gc5_s0(Draft202012Validator) -> None
+- evaluate_gc5_s1 · function · L6873-L6898 — def evaluate_gc5_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
+- check_gc5_s1 · function · L6901-L6945 — def check_gc5_s1(Draft202012Validator) -> None
+- evaluate_gc5_s2 · function · L6948-L7015 — def evaluate_gc5_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc5_s2 · function · L7018-L7095 — def check_gc5_s2(Draft202012Validator) -> None
+- evaluate_gc5_s3 · function · L7098-L7103 — def evaluate_gc5_s3(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s3 · function · L7106-L7139 — def check_gc5_s3(Draft202012Validator) -> None
+- evaluate_gc5_s4 · function · L7142-L7147 — def evaluate_gc5_s4(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s4 · function · L7150-L7183 — def check_gc5_s4(Draft202012Validator) -> None
+- evaluate_gc5_s5 · function · L7186-L7191 — def evaluate_gc5_s5(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s5 · function · L7194-L7231 — def check_gc5_s5(Draft202012Validator) -> None
+- evaluate_gc5_s6 · function · L7234-L7241 — def evaluate_gc5_s6(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s6 · function · L7244-L7282 — def check_gc5_s6(Draft202012Validator) -> None
+- evaluate_gc5_s7 · function · L7285-L7292 — def evaluate_gc5_s7(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s7 · function · L7295-L7332 — def check_gc5_s7(Draft202012Validator) -> None
+- evaluate_gc5_s8 · function · L7335-L7340 — def evaluate_gc5_s8(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s8 · function · L7343-L7376 — def check_gc5_s8(Draft202012Validator) -> None
+- evaluate_gc5_s9 · function · L7379-L7385 — def evaluate_gc5_s9(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s9 · function · L7388-L7424 — def check_gc5_s9(Draft202012Validator) -> None
+- evaluate_gc5_s10 · function · L7427-L7438 — def evaluate_gc5_s10(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s10 · function · L7441-L7477 — def check_gc5_s10(Draft202012Validator) -> None
+- evaluate_gc5_s11 · function · L7480-L7486 — def evaluate_gc5_s11(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s11 · function · L7489-L7525 — def check_gc5_s11(Draft202012Validator) -> None
+- evaluate_gc5_s12 · function · L7528-L7534 — def evaluate_gc5_s12(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s12 · function · L7537-L7579 — def check_gc5_s12(Draft202012Validator) -> None
+- evaluate_gc5_s13 · function · L7582-L7588 — def evaluate_gc5_s13(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc5_s13 · function · L7591-L7633 — def check_gc5_s13(Draft202012Validator) -> None
+- rebuild_gc6_s0 · function · L7636-L7675 — def rebuild_gc6_s0(fixture: dict, catalog: dict) -> dict
+- check_gc6_s0 · function · L7678-L7757 — def check_gc6_s0(Draft202012Validator) -> None
+- evaluate_gc6_s1 · function · L7760-L7806 — def evaluate_gc6_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, str | None]
+- check_gc6_s1 · function · L7809-L7861 — def check_gc6_s1(Draft202012Validator) -> None
+- evaluate_gc7_s0 · function · L7864-L7888 — def evaluate_gc7_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc7_s0 · function · L7891-L7934 — def check_gc7_s0(Draft202012Validator) -> None
+- evaluate_gc7_s1 · function · L7937-L7962 — def evaluate_gc7_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc7_s1 · function · L7965-L8019 — def check_gc7_s1(Draft202012Validator) -> None
+- evaluate_gc7_s2 · function · L8022-L8035 — def evaluate_gc7_s2(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc7_s2 · function · L8038-L8072 — def check_gc7_s2(Draft202012Validator) -> None
+- evaluate_gc7_s3 · function · L8075-L8087 — def evaluate_gc7_s3(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_gc7_s3 · function · L8090-L8132 — def check_gc7_s3(Draft202012Validator) -> None
+- evaluate_gc7_thaw_play · function · L8135-L8143 — def evaluate_gc7_thaw_play(attempt: dict, catalog: dict) -> tuple[str, bool | None]
+- check_gc7_thaw_play · function · L8146-L8182 — def check_gc7_thaw_play(Draft202012Validator) -> None
+- evaluate_diplomacy_s0 · function · L8185-L8195 — def evaluate_diplomacy_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- check_diplomacy_s0 · function · L8198-L8231 — def check_diplomacy_s0(Draft202012Validator) -> None
+- evaluate_diplomacy_s1 · function · L8234-L8245 — def evaluate_diplomacy_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- check_diplomacy_s1 · function · L8248-L8281 — def check_diplomacy_s1(Draft202012Validator) -> None
+- evaluate_diplomacy_s2 · function · L8284-L8298 — def evaluate_diplomacy_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- check_diplomacy_s2 · function · L8301-L8335 — def check_diplomacy_s2(Draft202012Validator) -> None
+- evaluate_access_policy_s0 · function · L8338-L8351 — def evaluate_access_policy_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- check_access_policy_s0 · function · L8354-L8389 — def check_access_policy_s0(Draft202012Validator) -> None
+- evaluate_access_policy_s1 · function · L8392-L8405 — def evaluate_access_policy_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- check_access_policy_s1 · function · L8408-L8443 — def check_access_policy_s1(Draft202012Validator) -> None
+- evaluate_access_policy_s2 · function · L8446-L8461 — def evaluate_access_policy_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, bool | None]
+- check_access_policy_s2 · function · L8464-L8501 — def check_access_policy_s2(Draft202012Validator) -> None
+- evaluate_access_policy_s3 · function · L8504-L8509 — def evaluate_access_policy_s3(attempt: dict, catalog: dict) -> tuple[str, bool | None, bool | None]
+- check_access_policy_s3 · function · L8512-L8543 — def check_access_policy_s3(Draft202012Validator) -> None
+- _orient_blob · function · L8558-L8569 — def _orient_blob(attempt: dict) -> str
+- room_has_strain · function · L8572-L8583 — def room_has_strain(obs: dict) -> bool
+- evaluate_agent_orientation_s0 · function · L8586-L8607 — def evaluate_agent_orientation_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_agent_orientation_s0 · function · L8610-L8650 — def check_agent_orientation_s0(Draft202012Validator) -> None
+- evaluate_agent_orientation_s1 · function · L8653-L8677 — def evaluate_agent_orientation_s1(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_agent_orientation_s1 · function · L8680-L8718 — def check_agent_orientation_s1(Draft202012Validator) -> None
+- evaluate_agent_orientation_s2 · function · L8721-L8730 — def evaluate_agent_orientation_s2(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_agent_orientation_s2 · function · L8733-L8769 — def check_agent_orientation_s2(Draft202012Validator) -> None
+- evaluate_human_orientation_s0 · function · L8772-L8781 — def evaluate_human_orientation_s0(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_human_orientation_s0 · function · L8784-L8820 — def check_human_orientation_s0(Draft202012Validator) -> None
+- evaluate_agent_harness · function · L8826-L8877 — def evaluate_agent_harness(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_agent_harness · function · L8880-L8941 — def check_agent_harness(Draft202012Validator) -> None
+- evaluate_sealed_prompt_text · function · L8947-L8952 — def evaluate_sealed_prompt_text(text: str) -> tuple[str, str | None]
+- evaluate_sealed_attach · function · L8955-L8972 — def evaluate_sealed_attach(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_sealed_live_attach · function · L8975-L9024 — def check_sealed_live_attach(Draft202012Validator) -> None
+- evaluate_official_agent_client · function · L9036-L9075 — def evaluate_official_agent_client(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_official_agent_client · function · L9078-L9130 — def check_official_agent_client(Draft202012Validator) -> None
+- evaluate_gc8_s0 · function · L9133-L9158 — def evaluate_gc8_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc8_s0 · function · L9161-L9217 — def check_gc8_s0(Draft202012Validator) -> None
+- evaluate_gc8_s1 · function · L9220-L9236 — def evaluate_gc8_s1(attempt: dict, catalog: dict) -> dict
+- check_gc8_s1 · function · L9239-L9271 — def check_gc8_s1(Draft202012Validator) -> None
+- evaluate_gc8_s2 · function · L9274-L9283 — def evaluate_gc8_s2(attempt: dict, catalog: dict) -> dict
+- check_gc8_s2 · function · L9286-L9316 — def check_gc8_s2(Draft202012Validator) -> None
+- evaluate_gc8_s3 · function · L9319-L9326 — def evaluate_gc8_s3(attempt: dict, catalog: dict) -> dict
+- check_gc8_s3 · function · L9329-L9360 — def check_gc8_s3(Draft202012Validator) -> None
+- evaluate_gc8_s4 · function · L9363-L9369 — def evaluate_gc8_s4(attempt: dict, catalog: dict) -> dict
+- check_gc8_s4 · function · L9372-L9403 — def check_gc8_s4(Draft202012Validator) -> None
+- evaluate_lockout_wait · function · L9406-L9420 — def evaluate_lockout_wait(attempt: dict, catalog: dict) -> dict
+- check_rfc_0117 · function · L9423-L9454 — def check_rfc_0117(Draft202012Validator) -> None
+- _find_key · function · L9457-L9470 — def _find_key(obj, key)
+- evaluate_quartermaster_supply · function · L9473-L9489 — def evaluate_quartermaster_supply(attempt: dict, catalog: dict) -> dict
+- evaluate_quartermaster_construct · function · L9492-L9499 — def evaluate_quartermaster_construct(attempt: dict, catalog: dict) -> dict
+- check_rfc_0133 · function · L9502-L9562 — def check_rfc_0133() -> None
+- evaluate_gc8_s6 · function · L9565-L9584 — def evaluate_gc8_s6(attempt: dict, catalog: dict) -> dict
+- check_gc8_s6 · function · L9587-L9620 — def check_gc8_s6(Draft202012Validator) -> None
+- evaluate_gc8_s7 · function · L9623-L9640 — def evaluate_gc8_s7(attempt: dict, catalog: dict) -> dict
+- check_gc8_s7 · function · L9643-L9674 — def check_gc8_s7(Draft202012Validator) -> None
+- _gc9_is_repair_update · function · L9677-L9688 — def _gc9_is_repair_update(ev: dict, catalog: dict, entity_id: str) -> bool
+- rebuild_gc9_s0 · function · L9691-L9728 — def rebuild_gc9_s0(fixture: dict, catalog: dict) -> dict
+- check_gc9_s0 · function · L9731-L9779 — def check_gc9_s0(Draft202012Validator) -> None
+- _gc9_s1_is_repair · function · L9782-L9790 — def _gc9_s1_is_repair(ev: dict, entity_id: str) -> bool
+- rebuild_gc9_s1 · function · L9793-L9895 — def rebuild_gc9_s1(fixture: dict, catalog: dict) -> dict
+- check_gc9_s1 · function · L9898-L9947 — def check_gc9_s1(Draft202012Validator) -> None
+- _gc9_s2_repairs · function · L9950-L9967 — def _gc9_s2_repairs(fixture: dict) -> list[dict]
+- rebuild_gc9_s2 · function · L9970-L10053 — def rebuild_gc9_s2(fixture: dict, s1_catalog: dict, s2_catalog: dict) -> dict
+- check_gc9_s2 · function · L10056-L10128 — def check_gc9_s2(Draft202012Validator) -> None
+- evaluate_gc10_s0 · function · L10131-L10178 — def evaluate_gc10_s0(attempt: dict, catalog: dict) -> tuple[str, str | None, int | None]
+- check_gc10_s0 · function · L10181-L10221 — def check_gc10_s0(Draft202012Validator) -> None
+- evaluate_gc10_s1 · function · L10224-L10338 — def evaluate_gc10_s1(attempt: dict, catalog: dict) -> tuple[str, str | None, dict]
+- check_gc10_s1 · function · L10341-L10418 — def check_gc10_s1(Draft202012Validator) -> None
+- evaluate_gc10_s2 · function · L10421-L10431 — def evaluate_gc10_s2(attempt: dict, catalog: dict) -> tuple[str, str | None, bool]
+- check_gc10_s2 · function · L10434-L10468 — def check_gc10_s2(Draft202012Validator) -> None
+- check_adr007_atomic_rooms · function · L10471-L10517 — def check_adr007_atomic_rooms(Draft202012Validator) -> None
+- check_adr008_replay · function · L10520-L10547 — def check_adr008_replay() -> None
+- evaluate_agent_only_player_identity · function · L10570-L10608 — def evaluate_agent_only_player_identity(attempt: dict, catalog: dict) -> tuple[str, str | None]
+- check_rfc_0120 · function · L10611-L10653 — def check_rfc_0120(Draft202012Validator) -> None
+- check_conformance_case_substance · function · L10656-L10770 — def check_conformance_case_substance() -> None
+- ratchet_error · function · L10715-L10723 — def ratchet_error(suite: str, ids: set[str]) -> str | None
+- check_conformance_requirement_refs · function · L10773-L10846 — def check_conformance_requirement_refs() -> None
+- heading_anchors · function · L10793-L10800 — def heading_anchors(text: str) -> set
+- numbered_items · function · L10802-L10803 — def numbered_items(text: str) -> set
+- genesis_items · function · L10805-L10806 — def genesis_items(text: str) -> set
+- check_rfc_0121 · function · L10849-L10867 — def check_rfc_0121() -> None
+- check_rfc_0126_watch_entity_update_exposure · function · L10870-L10905 — def check_rfc_0126_watch_entity_update_exposure() -> None
+- check_rfc_0132_watch_entity_update_exposure_decisions · function · L10908-L10943 — def check_rfc_0132_watch_entity_update_exposure_decisions() -> None
+- check_rfc_0127 · function · L10945-L11024 — def check_rfc_0127(Draft202012Validator) -> None
+- check_rfc_0129 · function · L11027-L11276 — def check_rfc_0129(Draft202012Validator) -> None
+- as_rebuild_event · function · L11199-L11206 — def as_rebuild_event(event: dict) -> dict
+- check_rfc_0128 · function · L11279-L11393 — def check_rfc_0128(Draft202012Validator) -> None
+- check_rfc_0146 · function · L11396-L11426 — def check_rfc_0146(Draft202012Validator) -> None
+- _normalize_contract_prose · function · L11429-L11432 — def _normalize_contract_prose(text: str) -> str
+- _read_required_contract_text · function · L11435-L11443 — def _read_required_contract_text(rel_path: str) -> str
+- _load_required_contract_json · function · L11446-L11454 — def _load_required_contract_json(rel_path: str)
+- extract_study_redaction_allowlist · function · L11457-L11514 — def extract_study_redaction_allowlist(doc_text: str) -> dict
+- scrub_study_value · function · L11536-L11541 — def scrub_study_value(value: str) -> str
+- evaluate_study_redaction_record · function · L11544-L11561 — def evaluate_study_redaction_record(payload_type: str, record: dict, allowlist: dict) -> dict
+- _check_observation_schemas · function · L11564-L11689 — def _check_observation_schemas(Draft202012Validator) -> None
+- check_wave2_wave4_contracts · function · L11692-L11917 — def check_wave2_wave4_contracts(Draft202012Validator=None) -> None
+- main · function · L11920-L12075 — def main() -> None

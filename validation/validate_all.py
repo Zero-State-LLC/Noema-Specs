@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import copy
 import hashlib
 import json
 import re
@@ -267,6 +268,8 @@ REQUIRED_DOCS = [
     "docs/LAB-AUDIT.md",
     "docs/AGENT-DETERMINISM.md",
     "docs/LESION-STUDIES.md",
+    "docs/AUTHENTICATED-OBSERVATION.md",
+    "docs/STUDY-PRIVACY-REDACTION-SPEC.md",
 ]
 
 REQUIRED_PROTOCOLS = [
@@ -303,6 +306,8 @@ REQUIRED_SCHEMAS = [
     "specs/ablation-catalog.v04.json",
     "specs/experiment-variable-registry.v04.json",
     "specs/observation.schema.json",
+    "specs/hosted-observation.v1.schema.json",
+    "specs/observation-identity.v1.schema.json",
     "specs/phenomenon-case.schema.json",
     "specs/reproducibility-bundle.schema.json",
     "specs/runtime-manifest.schema.json",
@@ -9095,6 +9100,7 @@ def check_official_agent_client(Draft202012Validator) -> None:
         "AGENT_PLAYER",
         "CLIENT_PLAYER",
         "COPY / REFACTOR",
+        "observe_readonly",
     ):
         if token not in doc:
             fail(f"OFFICIAL-AGENT-CLIENT.md must pin {token!r}")
@@ -11420,11 +11426,288 @@ def check_rfc_0146(Draft202012Validator) -> None:
     ok("RFC-0146 / ADR-014 / OD-01..OD-08 realignment contracts and integer budget schema")
 
 
-def check_wave2_wave4_contracts() -> None:
-    """Verify S16 (Specs#481), S06 (Noema#1027), and S09 (Noema#1010/1012) normative markers."""
-    auth_obs = (ROOT / "docs" / "AUTHENTICATED-OBSERVATION.md").read_text(encoding="utf-8")
+def _normalize_contract_prose(text: str) -> str:
+    """Normalize Markdown emphasis/code delimiters and whitespace for polarity checks."""
+    cleaned = text.replace("**", "").replace("`", "")
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _read_required_contract_text(rel_path: str) -> str:
+    path = ROOT / rel_path
+    if not path.is_file():
+        fail(f"missing required contract file: {rel_path}")
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError as exc:
+        fail(f"unable to read required contract file {rel_path}: {exc}")
+        raise AssertionError("unreachable")
+
+
+def _load_required_contract_json(rel_path: str):
+    path = ROOT / rel_path
+    if not path.is_file():
+        fail(f"missing required contract file: {rel_path}")
+    try:
+        return load_json(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        fail(f"invalid or unreadable JSON contract file {rel_path}: {exc}")
+        raise AssertionError("unreachable")
+
+
+def extract_study_redaction_allowlist(doc_text: str) -> dict:
+    """Extract and validate the machine-readable payload_type + field_name STUDY allowlist."""
+    blocks = re.findall(r"```json\s*(\{[\s\S]*?\})\s*```", doc_text)
+    allowlist = None
+    for raw in blocks:
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(parsed, dict) and parsed.get("schema_version") == "study-redaction-allowlist/1":
+            allowlist = parsed
+            break
+    if allowlist is None:
+        fail("docs/STUDY-PRIVACY-REDACTION-SPEC.md missing machine-readable study-redaction-allowlist/1 JSON block")
+    if allowlist.get("default_policy") != "DENY":
+        fail("STUDY redaction allowlist default_policy must be 'DENY' (fail-closed)")
+    if allowlist.get("keyed_by") != ["payload_type", "field_name"]:
+        fail("STUDY redaction allowlist must be keyed_by ['payload_type', 'field_name']")
+    by_type = allowlist.get("allowlist_by_payload_type")
+    if not isinstance(by_type, dict) or not by_type:
+        fail("STUDY redaction allowlist_by_payload_type must be a non-empty mapping")
+    for ptype, fields in by_type.items():
+        if not isinstance(ptype, str) or not ptype:
+            fail("STUDY redaction allowlist payload_type keys must be non-empty strings")
+        if not isinstance(fields, list) or not fields or not all(isinstance(f, str) and f for f in fields):
+            fail(f"STUDY redaction allowlist for {ptype!r} must be a non-empty list of field names")
+    for forbidden_type in (
+        "MESSAGE",
+        "private_inbox_item",
+        "controller_private_cognition",
+        "operator_session_audit",
+    ):
+        if forbidden_type in by_type:
+            fail(f"STUDY redaction allowlist must never admit private payload type {forbidden_type!r}")
+    audit = allowlist.get("audit_fields")
+    if not isinstance(audit, dict):
+        fail("STUDY redaction allowlist missing audit_fields metadata")
+    if audit.get("count_field") != "dropped_unknown_key_count" or audit.get("keys_field") != "dropped_unknown_keys":
+        fail("STUDY redaction allowlist audit_fields must pin dropped_unknown_key_count and dropped_unknown_keys")
+    if audit.get("echo_dropped_values") is not False:
+        fail("STUDY redaction allowlist audit_fields.echo_dropped_values must be false")
+    max_keys = audit.get("max_reported_keys")
+    if isinstance(max_keys, bool) or not isinstance(max_keys, int) or max_keys <= 0:
+        fail("STUDY redaction allowlist audit_fields.max_reported_keys must be a positive integer")
+    scrub_classes = set(allowlist.get("mandatory_value_scrubbing_classes") or [])
+    required_classes = {
+        "email_addresses",
+        "bearer_and_api_tokens",
+        "jwts",
+        "private_keys",
+        "credential_patterns",
+        "filesystem_paths",
+        "internal_entity_and_uuid_markers",
+    }
+    missing_classes = sorted(required_classes - scrub_classes)
+    if missing_classes:
+        fail(f"STUDY redaction allowlist missing mandatory_value_scrubbing_classes: {missing_classes}")
+    return allowlist
+
+
+_STUDY_SCRUB_PATTERNS = (
+    re.compile(r"-----BEGIN [A-Z0-9 _-]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 _-]*PRIVATE KEY-----"),
+    re.compile(r"\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b"),
+    re.compile(r"Authorization:\s*Bearer\s+\S+", re.IGNORECASE),
+    re.compile(r"\bBearer\s+[A-Za-z0-9._~+/-]{8,}", re.IGNORECASE),
+    re.compile(r"\b[a-zA-Z][a-zA-Z0-9+.-]*://[^\s/@:]+:[^\s/@]+@[^\s/]+"),
+    re.compile(
+        r"\b(?:token_hash|connect_code|noema\.play\.token|password|passwd|secret|api_key|apikey|access_token|refresh_token|internal_entity_id|internal_id)\s*=\s*\S+",
+        re.IGNORECASE,
+    ),
+    re.compile(r"\b(?:sk-[A-Za-z0-9_-]{8,}|ghp_[A-Za-z0-9]{8,}|re_[A-Za-z0-9_-]{8,}|sb_[A-Za-z0-9_-]{8,})\b"),
+    re.compile(
+        r"\b[A-Za-z0-9._%+-]+@(?!example\.com\b|users\.noreply\.github\.com\b)[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
+    ),
+    re.compile(r"(?<!\w)(?:/(?:home|Users|var|etc|tmp)/[^\s,;]+|[A-Za-z]:\\[^\s,;]+)"),
+    re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"),
+)
+
+
+def scrub_study_value(value: str) -> str:
+    """Deterministically scrub sensitive spans inside an allowlisted STUDY free-text field."""
+    scrubbed = value
+    for pattern in _STUDY_SCRUB_PATTERNS:
+        scrubbed = pattern.sub("[REDACTED]", scrubbed)
+    return scrubbed
+
+
+def evaluate_study_redaction_record(payload_type: str, record: dict, allowlist: dict) -> dict:
+    """Apply fail-closed (payload_type, field_name) allowlist projection and value-level scrubbing."""
+    if allowlist.get("default_policy") != "DENY":
+        fail("STUDY redaction evaluator requires default_policy='DENY'")
+    allowed_fields = set(allowlist.get("allowlist_by_payload_type", {}).get(payload_type, []))
+    max_keys = int(allowlist.get("audit_fields", {}).get("max_reported_keys", 64))
+    exported: dict = {}
+    dropped_keys: list[str] = []
+    for key, val in record.items():
+        if key in allowed_fields:
+            exported[key] = scrub_study_value(val) if isinstance(val, str) else val
+        else:
+            dropped_keys.append(key)
+    return {
+        "exported": exported,
+        "dropped_unknown_key_count": len(dropped_keys),
+        "dropped_unknown_keys": sorted(set(dropped_keys))[:max_keys],
+    }
+
+
+def _check_observation_schemas(Draft202012Validator) -> None:
+    """Validate hosted-observation.v1 and observation-identity.v1 schemas and open_contracts semantics."""
+    hosted_schema = _load_required_contract_json("specs/hosted-observation.v1.schema.json")
+    identity_schema = _load_required_contract_json("specs/observation-identity.v1.schema.json")
+    negotiated_fixture = _load_required_contract_json(
+        "examples/observation-identity-v1/hosted-negotiated-response.json"
+    )
+
+    try:
+        Draft202012Validator.check_schema(hosted_schema)
+        Draft202012Validator.check_schema(identity_schema)
+    except Exception as exc:  # noqa: BLE001 - surface schema error via fail()
+        fail(f"observation schema is not valid Draft 2020-12 JSON Schema: {exc}")
+
+    if not str(hosted_schema.get("$id", "")).endswith("/hosted-observation.v1.schema.json"):
+        fail("specs/hosted-observation.v1.schema.json must pin $id ending in /hosted-observation.v1.schema.json")
+    if hosted_schema.get("additionalProperties") is not False:
+        fail("specs/hosted-observation.v1.schema.json must enforce top-level additionalProperties: false")
+
+    hosted_required = set(hosted_schema.get("required") or [])
+    expected_hosted_required = {
+        "identity_schema",
+        "world_id",
+        "genesis_id",
+        "controller_id",
+        "profile",
+        "protocol",
+        "player_id",
+        "cycle",
+        "sequence",
+        "available_actions",
+    }
+    missing_hosted_req = sorted(expected_hosted_required - hosted_required)
+    if missing_hosted_req:
+        fail(f"specs/hosted-observation.v1.schema.json missing required fields: {missing_hosted_req}")
+
+    hosted_props = hosted_schema.get("properties") or {}
+    for prop_name, expected_const in (
+        ("identity_schema", "noema.observation-identity/1"),
+        ("profile", "hosted"),
+        ("protocol", "agent-protocol/v1"),
+    ):
+        if hosted_props.get(prop_name, {}).get("const") != expected_const:
+            fail(f"specs/hosted-observation.v1.schema.json properties.{prop_name}.const must be {expected_const!r}")
+
+    if "open_contracts" in hosted_required:
+        fail("specs/hosted-observation.v1.schema.json open_contracts must be optional (not in required)")
+    open_contracts_prop = hosted_props.get("open_contracts")
+    if not isinstance(open_contracts_prop, dict) or open_contracts_prop.get("type") != "array":
+        fail("specs/hosted-observation.v1.schema.json open_contracts must have strict type 'array' (wire null invalid)")
+
+    hosted_v = Draft202012Validator(hosted_schema)
+    base_obs = negotiated_fixture.get("observation")
+    if not isinstance(base_obs, dict):
+        fail("examples/observation-identity-v1/hosted-negotiated-response.json missing observation object")
+    if list(hosted_v.iter_errors(base_obs)):
+        fail("hosted-negotiated-response.json observation failed hosted-observation.v1.schema.json validation")
+
+    obs_absent = copy.deepcopy(base_obs)
+    obs_absent.pop("open_contracts", None)
+    if list(hosted_v.iter_errors(obs_absent)):
+        fail("hosted-observation.v1.schema.json must accept omitted open_contracts")
+
+    obs_empty = copy.deepcopy(obs_absent)
+    obs_empty["open_contracts"] = []
+    if list(hosted_v.iter_errors(obs_empty)):
+        fail("hosted-observation.v1.schema.json must accept explicit open_contracts: []")
+
+    obs_null = copy.deepcopy(obs_absent)
+    obs_null["open_contracts"] = None
+    if hosted_v.is_valid(obs_null):
+        fail("hosted-observation.v1.schema.json must reject wire open_contracts: null")
+
+    obs_extra = copy.deepcopy(obs_absent)
+    obs_extra["unexpected_extra_field"] = "forbidden"
+    if hosted_v.is_valid(obs_extra):
+        fail("hosted-observation.v1.schema.json must reject unknown top-level properties")
+
+    if not str(identity_schema.get("$id", "")).endswith("/observation-identity.v1.schema.json"):
+        fail("specs/observation-identity.v1.schema.json must pin $id ending in /observation-identity.v1.schema.json")
+    if identity_schema.get("additionalProperties") is not True:
+        fail("specs/observation-identity.v1.schema.json must keep additionalProperties: true (projection-only schema)")
+    identity_required = set(identity_schema.get("required") or [])
+    expected_identity_required = {
+        "identity_schema",
+        "world_id",
+        "genesis_id",
+        "player_id",
+        "controller_id",
+        "profile",
+        "protocol",
+        "cycle",
+        "sequence",
+    }
+    if identity_required != expected_identity_required:
+        fail(
+            "specs/observation-identity.v1.schema.json required fields mismatch: "
+            f"got {sorted(identity_required)} expected {sorted(expected_identity_required)}"
+        )
+    identity_props = identity_schema.get("properties") or {}
+    if "revision" not in identity_props or "revision" in identity_required:
+        fail("specs/observation-identity.v1.schema.json must keep revision optional")
+    for prop_name, expected_const in (
+        ("identity_schema", "noema.observation-identity/1"),
+        ("profile", "hosted"),
+        ("protocol", "agent-protocol/v1"),
+    ):
+        if identity_props.get(prop_name, {}).get("const") != expected_const:
+            fail(f"specs/observation-identity.v1.schema.json properties.{prop_name}.const must be {expected_const!r}")
+
+    identity_v = Draft202012Validator(identity_schema)
+    valid_ident = {
+        "identity_schema": "noema.observation-identity/1",
+        "world_id": "world.perihelion-reach-3",
+        "genesis_id": "genesis.94d0961984b2b4f8",
+        "player_id": "player.synthetic",
+        "controller_id": "controller.synthetic",
+        "profile": "hosted",
+        "protocol": "agent-protocol/v1",
+        "cycle": 0,
+        "sequence": 1,
+    }
+    if not identity_v.is_valid(valid_ident):
+        fail("specs/observation-identity.v1.schema.json rejected canonical identity fragment")
+    if identity_v.is_valid(dict(valid_ident, cycle=True)):
+        fail("specs/observation-identity.v1.schema.json must reject boolean cycle coordinate")
+
+
+def check_wave2_wave4_contracts(Draft202012Validator=None) -> None:
+    """Verify S16 (Specs#481), S06 (Noema#1027), and S09 (Noema#1010/1012) contracts, polarity, schemas, and fixtures."""
+    if Draft202012Validator is None:
+        Draft202012Validator = try_import_jsonschema()
+        if Draft202012Validator is None:
+            fail("jsonschema is required for Wave 2 & Wave 4 contract checks")
+
+    auth_obs = _read_required_contract_text("docs/AUTHENTICATED-OBSERVATION.md")
+    official_client = _read_required_contract_text("docs/OFFICIAL-AGENT-CLIENT.md")
+    rfc_0145 = _read_required_contract_text("rfcs/RFC-0145-authenticated-hosted-observation-identity.md")
+    study_redact = _read_required_contract_text("docs/STUDY-PRIVACY-REDACTION-SPEC.md")
+    world_ops = _read_required_contract_text("docs/WORLD-OPERATIONS.md")
+
+    # S16: markers, cross-repo references, RFC-0145 status, polarity, and schema formalization.
+    if "**Accepted**" not in rfc_0145.split("## Status", 1)[-1][:240]:
+        fail("RFC-0145 must be Accepted")
     for marker in (
         "noema.observation-identity/1",
+        "noema.hosted-observation/1",
         "observe_readonly",
         "expected_genesis_id",
         "ENTER_WORLD",
@@ -11440,11 +11723,70 @@ def check_wave2_wave4_contracts() -> None:
         "cycle",
         "sequence",
         "revision",
+        "Zero-State-LLC/Noema",
+        "workers/noema/src/observation-identity.ts",
+        "Zero-State-LLC/noema-client#73",
+        "hosted-observation.v1.schema.json",
+        "observation-identity.v1.schema.json",
     ):
         if marker not in auth_obs:
             fail(f"docs/AUTHENTICATED-OBSERVATION.md missing S16 contract marker {marker!r}")
 
-    study_redact = (ROOT / "docs" / "STUDY-PRIVACY-REDACTION-SPEC.md").read_text(encoding="utf-8")
+    for marker in (
+        "observe_readonly",
+        "noema.hosted-observation/1",
+        "noema.observation-identity/1",
+        "AUTHENTICATED-OBSERVATION.md",
+        "RFC-0145",
+    ):
+        if marker not in official_client:
+            fail(f"docs/OFFICIAL-AGENT-CLIENT.md missing S16 cross-repo contract reference {marker!r}")
+
+    for marker in (
+        "observe_readonly",
+        "noema.hosted-observation/1",
+        "noema.observation-identity/1",
+        "hosted-observation.v1.schema.json",
+        "observation-identity.v1.schema.json",
+    ):
+        if marker not in rfc_0145:
+            fail(f"rfcs/RFC-0145-authenticated-hosted-observation-identity.md missing S16 contract reference {marker!r}")
+
+    auth_norm = _normalize_contract_prose(auth_obs)
+    for label, pattern in (
+        ("never auto-call ENTER_WORLD", r"\bnever\s+(?:auto-call\s+|auto-)?ENTER_WORLD\b"),
+        ("never enroll", r"\bnever\s+enroll\b"),
+        ("never mutate presence", r"\bnever\s+mutate\s+presence\b"),
+        ("never fall back to ensure_in_world", r"\bnever\s+fall\s+back\s+to\s+ensure_in_world\b"),
+        ("expected_genesis_id comparison-only", r"\bexpected_genesis_id\s+is\s+comparison-only,\s+never\s+fallback\s+data\b"),
+        ("no silent rebind on changed genesis", r"\bMUST\s+NOT\s+silently\s+rebind\s+historical\s+memory\b"),
+        (
+            "typed error before replacing cached session state",
+            r"\bMUST\s+raise\s+a\s+typed\s+error\s+before\s+replacing\s+cached\s+session\s+state\b",
+        ),
+        (
+            "preserve open_contracts absence vs empty list",
+            r"\bMUST\s+NOT\s+coerce\s+an\s+omitted\s+open_contracts\s+key\s+into\s+\[\]",
+        ),
+    ):
+        if not re.search(pattern, auth_norm, re.IGNORECASE):
+            fail(f"docs/AUTHENTICATED-OBSERVATION.md failed S16 polarity requirement: {label}")
+
+    for label, pattern in (
+        ("inverted auto-ENTER_WORLD", r"\b(?:always|may|must|shall|should|will)\s+(?:auto-call\s+|auto-)?ENTER_WORLD\b"),
+        ("affirmative auto-calls ENTER_WORLD", r"(?<!never\s)(?<!not\s)\bauto-calls?\s+ENTER_WORLD\b"),
+        ("inverted mutate presence", r"\b(?:always|may|can|must|shall|should|will)\s+mutate\s+presence\b"),
+        ("inverted enroll", r"\b(?:always|may|can|must|shall|should|will)\s+enroll\b"),
+        ("inverted expected_genesis_id fallback", r"\bexpected_genesis_id\s+is\s+(?:always\s+)?fallback\s+data\b"),
+        ("inverted silent rebind", r"(?<!not\s)\bsilently\s+rebind\s+historical\s+memory\b"),
+        ("inverted open_contracts coercion", r"(?<!not\s)\bcoerce\s+an\s+omitted\s+open_contracts\s+key\s+into\s+\[\]"),
+    ):
+        if re.search(pattern, auth_norm, re.IGNORECASE):
+            fail(f"docs/AUTHENTICATED-OBSERVATION.md contains forbidden S16 inverted polarity: {label}")
+
+    _check_observation_schemas(Draft202012Validator)
+
+    # S06: markers, polarity, machine-readable (payload_type, field_name) allowlist, and negative redaction fixtures.
     for marker in (
         "Noema#1027",
         "`text`",
@@ -11455,11 +11797,86 @@ def check_wave2_wave4_contracts() -> None:
         "dropped_unknown_keys",
         "dropped_unknown_key_count",
         "MUST NEVER echo dropped or forbidden values",
+        "(payload_type, field_name)",
     ):
         if marker not in study_redact:
             fail(f"docs/STUDY-PRIVACY-REDACTION-SPEC.md missing S06 contract marker {marker!r}")
 
-    world_ops = (ROOT / "docs" / "WORLD-OPERATIONS.md").read_text(encoding="utf-8")
+    study_norm = _normalize_contract_prose(study_redact)
+    for label, pattern in (
+        ("fail-closed deny-by-default", r"\bfail-closed,\s+deny-by-default\b"),
+        ("payload_type + field_name keying", r"\bkeyed\s+by\s+\(payload_type,\s+field_name\)"),
+        ("allowlisted names do not exempt values", r"\bdo\s+not\s+exempt\s+their\s+string\s+values\s+from\s+privacy\s+redaction\b"),
+        ("unknown keys must be dropped", r"\bMUST\s+be\s+dropped\s+during\s+export\s+projection\b"),
+        ("audit must never echo dropped values", r"\bMUST\s+NEVER\s+echo\s+dropped\s+or\s+forbidden\s+values\b"),
+    ):
+        if not re.search(pattern, study_norm, re.IGNORECASE):
+            fail(f"docs/STUDY-PRIVACY-REDACTION-SPEC.md failed S06 polarity requirement: {label}")
+
+    for label, pattern in (
+        ("fail-open allowlist", r"\bfail-open\b"),
+        ("allow-by-default allowlist", r"\ballow-by-default\b"),
+        ("inverted echo dropped values", r"\b(?:always|may|must|shall|should|will)\s+echo\s+dropped\b"),
+        (
+            "inverted value redaction exemption",
+            r"(?<!not\s)\bexempts?\s+their\s+string\s+values\s+from\s+privacy\s+redaction\b",
+        ),
+        (
+            "inverted pass unknown keys through",
+            r"\b(?:always|may|must|shall|should|will)\s+pass\s+unknown\b",
+        ),
+    ):
+        if re.search(pattern, study_norm, re.IGNORECASE):
+            fail(f"docs/STUDY-PRIVACY-REDACTION-SPEC.md contains forbidden S06 inverted polarity: {label}")
+
+    allowlist = extract_study_redaction_allowlist(study_redact)
+    redaction_fixtures = _load_required_contract_json("examples/study-privacy-redaction-v1/cases.json")
+    cases = redaction_fixtures.get("cases") if isinstance(redaction_fixtures, dict) else None
+    if not isinstance(cases, list) or not cases:
+        fail("examples/study-privacy-redaction-v1/cases.json must define a non-empty cases list")
+
+    seen_categories: set[str] = set()
+    for case in cases:
+        case_id = case.get("id", "<unnamed>")
+        category = case.get("category")
+        if category:
+            seen_categories.add(category)
+        result = evaluate_study_redaction_record(case["payload_type"], case["record"], allowlist)
+        if "expected_exported" in case and result["exported"] != case["expected_exported"]:
+            fail(
+                f"STUDY redaction fixture {case_id}: exported {result['exported']!r} "
+                f"!= expected {case['expected_exported']!r}"
+            )
+        if result["dropped_unknown_key_count"] != case["expected_dropped_unknown_key_count"]:
+            fail(
+                f"STUDY redaction fixture {case_id}: dropped_unknown_key_count "
+                f"{result['dropped_unknown_key_count']} != {case['expected_dropped_unknown_key_count']}"
+            )
+        if result["dropped_unknown_keys"] != case["expected_dropped_unknown_keys"]:
+            fail(
+                f"STUDY redaction fixture {case_id}: dropped_unknown_keys "
+                f"{result['dropped_unknown_keys']!r} != {case['expected_dropped_unknown_keys']!r}"
+            )
+        serialized = json.dumps(result, sort_keys=True)
+        if case.get("expect_redacted_placeholder") and "[REDACTED]" not in serialized:
+            fail(f"STUDY redaction fixture {case_id}: expected [REDACTED] placeholder in scrubbed output")
+        for forbidden_val in case.get("must_not_contain") or []:
+            if forbidden_val in serialized:
+                fail(
+                    f"STUDY redaction fixture {case_id}: forbidden value {forbidden_val!r} leaked into exported/audit output"
+                )
+
+    required_fixture_categories = {
+        "positive_allowlisted",
+        "disallowed_payload_type",
+        "unknown_keys_audit",
+        "value_level_scrubbing",
+    }
+    missing_categories = sorted(required_fixture_categories - seen_categories)
+    if missing_categories:
+        fail(f"examples/study-privacy-redaction-v1/cases.json missing required categories: {missing_categories}")
+
+    # S09: markers and polarity on PAUSED / INCIDENT COLLECT tempo slots.
     for marker in (
         "RFC-0147",
         "Noema#1010",
@@ -11473,7 +11890,31 @@ def check_wave2_wave4_contracts() -> None:
         if marker not in world_ops:
             fail(f"docs/WORLD-OPERATIONS.md missing S09 contract marker {marker!r}")
 
-    ok("Wave 2 & Wave 4 contracts: S16 observation-identity/1, S06 STUDY allowlist/redaction, S09 PAUSED/INCIDENT tempo slots")
+    world_ops_norm = _normalize_contract_prose(world_ops)
+    for label, pattern in (
+        ("PAUSED rejects new mutations and never queues", r"\bNew\s+mutating\s+commands\s+MUST\s+remain\s+fail-closed\s+rejected\s+during\s+PAUSED,\s+never\s+silently\s+queued\b"),
+        ("already-admitted COLLECT slots preserved", r"\bAlready-admitted\s+COLLECT\s+tempo\s+slots\s+MUST\s+be\s+preserved\s+\(never\s+silently\s+discarded"),
+        ("no safe completion under ambiguous authority", r"\bMUST\s+NOT\s+claim\s+safe\s+completion\s+under\s+ambiguous\s+canonical\s+authority\b"),
+        ("generic INCIDENT has no implicit allow-completion", r"\bGeneric\s+INCIDENT\s+has\s+no\s+implicit\s+allow-completion\s+exception\b"),
+        ("deterministic re-arm on resume/recover", r"\bdeterministically\s+re-arm\b"),
+    ):
+        if not re.search(pattern, world_ops_norm, re.IGNORECASE):
+            fail(f"docs/WORLD-OPERATIONS.md failed S09 polarity requirement: {label}")
+
+    for label, pattern in (
+        ("inverted silently discarded", r"(?<!never\s)\bsilently\s+discarded\b"),
+        ("inverted silently queued", r"(?<!never\s)\bsilently\s+queued\b"),
+        ("inverted safe completion under ambiguous authority", r"(?<!not\s)\bclaim\s+safe\s+completion\s+under\s+ambiguous\s+canonical\s+authority\b"),
+        ("affirmative silent discard/queue", r"\b(?:always|may|must|shall|should|will)\s+silently\s+(?:discard|queue)\b"),
+    ):
+        if re.search(pattern, world_ops_norm, re.IGNORECASE):
+            fail(f"docs/WORLD-OPERATIONS.md contains forbidden S09 inverted polarity: {label}")
+
+    ok(
+        "Wave 2 & Wave 4 contracts: S16 observation-identity/1 schemas & polarity, "
+        "S06 STUDY (payload_type, field_name) allowlist & redaction fixtures, "
+        "S09 PAUSED/INCIDENT tempo slots"
+    )
 
 
 def main() -> None:
@@ -11630,7 +12071,7 @@ def main() -> None:
     check_gc10_s1(Draft202012Validator)
     check_gc10_s2(Draft202012Validator)
     check_rfc_0146(Draft202012Validator)
-    check_wave2_wave4_contracts()
+    check_wave2_wave4_contracts(Draft202012Validator)
     print("\nPASS")
 
 

@@ -1,5 +1,5 @@
 schema_version: noema-current-state/1.0
-as_of: 2026-12-01
+as_of: 2026-12-02
 evidence_commits:
   # Two different questions, previously collapsed into one field.
   # production_specs_baseline: the canonical Specs main commit this promotion
@@ -13,7 +13,7 @@ evidence_commits:
   production_specs_baseline: 492ccc9
   production_implements_specs: b392776
   production_successor_runtime: 61234cc
-  live_worker_version_id: 0a530312-ec57-44de-acbb-c53f30b64b17
+  live_worker_version_id: e04d4b0c-ec60-4d13-bc8a-7303b2898f04
   advanced_worker_runtime: 61234cc
   lca1_delta_report: f6ce6d2
   lca1_integrated_acceptance: a6b7e4b
@@ -55,12 +55,12 @@ runtimes:
     world: world.perihelion-reach-3
     genesis_id: genesis.94d0961984b2b4f8
     required_endpoints: [/ready, /version]
-    live_worker_version_id: 0a530312-ec57-44de-acbb-c53f30b64b17
-    live_deployed_at: 2026-12-02T04:26:16.272Z
-    live_source_commit: e744e1a46334e0bae4db547e1753378ca0f86101
-    # OBSERVED 2026-12-02 (Noema spec-compat.json hosted_live after Deploy run 46809659574
-    # and Noema#1035; GET /version reports official_client==0.3.2 & specs_git==b3927767;
-    # noema-client==0.3.3 is published on PyPI via run 46810047130 as next target pin).
+    live_worker_version_id: e04d4b0c-ec60-4d13-bc8a-7303b2898f04
+    live_deployed_at: 2026-12-02T04:40:16.528Z
+    live_source_commit: d293fd2f4f4ab39889a564b6058a39ad0c55113d
+    # OBSERVED 2026-12-02 (Noema#1039 live Worker e04d4b0c-ec60-4d13-bc8a-7303b2898f04
+    # from source d293fd2f4f4ab39889a564b6058a39ad0c55113d; official_client_pin stays
+    # noema-client==0.3.2 with noema-client==0.3.3 promotion pending next single Worker deploy).
     official_client_pin: noema-client==0.3.2
     target_official_client_pin: noema-client==0.3.3
     # Retained readiness observation, not an enrollment or independent-Agent census.
@@ -68,14 +68,16 @@ runtimes:
     players_present: 3
     pin_note: >-
       GET /version is the running Worker and is the only authority for this field.
-      Current live is 0a530312-ec57-44de-acbb-c53f30b64b17, deployed
-      2026-12-02T04:26:16.272Z from Noema source
-      e744e1a46334e0bae4db547e1753378ca0f86101 (Deploy run 46809659574, pinned by
-      Noema#1035 31a77d0, matching Zero-State-LLC/Noema spec-compat.json hosted_live).
+      Current live is e04d4b0c-ec60-4d13-bc8a-7303b2898f04, deployed
+      2026-12-02T04:40:16.528Z from Noema source
+      d293fd2f4f4ab39889a564b6058a39ad0c55113d (pinned via Noema#1039, matching
+      Zero-State-LLC/Noema spec-compat.json hosted_live).
       Built Specs b392776 and live official client pin noema-client==0.3.2 (Zero-State-LLC/noema-client)
       are reported directly by GET /version per Specs#487 and OD-08; noema-client==0.3.3
-      (commit 207d211, PyPI publish run 46810047130) is published on PyPI as the next target pin.
-      Prior snapshots 235a4a49-524e-4a1d-9cf7-eda37a7bd711 (source 0f9d9fe, Noema#1026),
+      (commit 207d211, PyPI publish run 46810047130) is published on PyPI with promotion
+      pending the next single Worker deploy.
+      Prior snapshots 0a530312-ec57-44de-acbb-c53f30b64b17 (source e744e1a, Noema#1035),
+      235a4a49-524e-4a1d-9cf7-eda37a7bd711 (source 0f9d9fe, Noema#1026),
       740f9211-1a9e-4d90-8412-2176021d881b (source 9a261b09, Noema#1022),
       8f62f20f-bf98-4b6e-a600-0e40ddae9204 (source 5d534f6f889490fac0b2ae95c86d67b896985a2b,
       Noema#1017), ab2fa321-7f17-4d7d-893e-4c6a0e52a0de (source c8fe41828ff119e484f440d5a638293dbf1e37cb,
@@ -145,10 +147,12 @@ runtimes:
       Gate F COMPLETE recorded. Scoring no longer deferred for COMPLETE. This pin reconciliation is not
       a second Deploy. COMPLETE is not a new Deploy.
     specs_pin_note: >-
-      Live source 0f9d9fec aligns to Specs b392776 (`production_implements_specs: b392776`,
+      Live source d293fd2f aligns to Specs b392776 (`production_implements_specs: b392776`,
       matching Noema hosted_live.specs_git) and ships `hosted_live.official_client: noema-client==0.3.2`
-      (`Zero-State-LLC/noema-client`) per OD-08 and Specs#487.
-      Prior live source 9a261b09 (Worker 740f9211) also aligned to Specs b392776 under `noema-client==0.3.2`;
+      (`Zero-State-LLC/noema-client`) per OD-08 and Specs#487, with `noema-client==0.3.3`
+      promotion pending the next single Worker deploy.
+      Prior live sources e744e1a4 (Worker 0a530312), 0f9d9fec (Worker 235a4a49), and
+      9a261b09 (Worker 740f9211) also aligned to Specs b392776 under `noema-client==0.3.2`;
       earlier source 5d534f6f aligned to Specs 81ca8c1 under `noema-client==0.1.24`.
       A new worker_version_id does not imply a Specs pin change.
       production_specs_baseline stays 492ccc9, the Gate A promotion evidence anchor.
@@ -170,10 +174,11 @@ runtimes:
       - docs/HOSTED-ALPHA-FREEZE.md
       - docs/HOSTED-FIRST-ENTRY.md
       - docs/integration/OWNER-DECISIONS-2026-12-01.md
-      - "GET https://noema.guru/version (live 0a530312-ec57-44de-acbb-c53f30b64b17)"
+      - "GET https://noema.guru/version (live e04d4b0c-ec60-4d13-bc8a-7303b2898f04)"
       - "GET https://noema.guru/ready"
-      - "Noema PR #1035 (commit 31a77d0, live spec-compat.json pin for source e744e1a / Deploy run 46809659574)"
-      - "noema-client v0.3.3 (commit 207d211, PyPI publish run 46810047130)"
+      - "Noema PR #1039 (live Worker e04d4b0c-ec60-4d13-bc8a-7303b2898f04, deployed 2026-12-02T04:40:16.528Z, source d293fd2f4f4ab39889a564b6058a39ad0c55113d)"
+      - "noema-client v0.3.3 (commit 207d211, PyPI publish run 46810047130; promotion pending next single Worker deploy)"
+      - "Prior live 0a530312 / e744e1a HISTORICAL (Noema PR #1035, commit 31a77d0, Deploy run 46809659574)"
       - "Historical baseline Deploy https://github.com/Zero-State-LLC/Noema/actions/runs/35560276552 (PR #730, source 565ccc15)"
       - "Gate F COMPLETE evidence Worker 1e52e827 / source 65086d32 retained"
       - "Prior live 4f47b1ce / 1284f1ab HISTORICAL (Deploy 35558327535 / pin #728)"

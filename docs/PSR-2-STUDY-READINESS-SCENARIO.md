@@ -1,6 +1,6 @@
 # Population and Study Readiness — Gate PSR-2 Scenario Contract (hosted STUDY evidence readiness)
 
-**Status:** evidence contract for an unproven Gate. Window, K, and N **locked** (#381; Danny human-yes on merge, 2026-10-31). **BLOCKED** until PSR-1 is COMPLETE and the research and ethics steward is named (the only open criteria decision). Not a runbook, not a COMPLETE claim, not a STUDY reopen, and not authority to deploy.
+**Status:** evidence contract for an unproven Gate. Window, K, and N **locked** (#381; Danny human-yes on merge, 2026-10-31); interim Research & Ethics Steward (`Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward)`) and PSR-2 consent basis **locked** (2026-12-02). **BLOCKED** until PSR-1 is COMPLETE and the natural-play evidence floors below are met. Not a runbook, not a COMPLETE claim, not a STUDY reopen, and not authority to deploy.
 **Campaign:** [Population and Study Readiness](POPULATION-AND-STUDY-READINESS.md)
 **Machine baseline:** [`current-state.v1.yaml`](../specs/current-state.v1.yaml) (`hosted_study_pipeline: BLOCKED`, `surfaces.study_hosted: BLOCKED`)
 **Decision issues:** [#362](https://github.com/Zero-State-LLC/Noema-Specs/issues/362) (gate definition) · spec [#379](https://github.com/Zero-State-LLC/Noema-Specs/issues/379)
@@ -12,8 +12,18 @@ PSR-2 proves that hosted STUDY is **ready to host**: real natural play exists, i
 ## Prerequisites
 
 - **PSR-1 COMPLETE.** Its population is what produces natural play.
-- The research and ethics steward below is named (still **TO NAME**; no candidate as of 2026-10-31). Every other value is locked.
-- The research and ethics steward has accepted the role and signed the consent and opt-in basis for the third-party Players in the window.
+- **Research and ethics steward named:** Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward). Every criteria value is locked.
+- **Consent basis locked and signed:** Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward) holds interim steward sign-off over the locked PSR-2 consent and opt-in basis below for all third-party Players in the window.
+
+## Consent basis (locked)
+
+PSR-2 research eligibility requires **both** of the following consent controls together:
+
+1. **Explicit `/connect` operator opt-in:** each participating external Controller's human operator explicitly opts into research eligibility during `/connect` authorization (no silent or retroactive opt-in).
+2. **[ADR-002](adr/0002-private-cognition-boundary.md) redacted settled-ledger / public-projection consent basis:** STUDY evidence is strictly confined to the settled world ledger and public projections passed through the fail-closed [STUDY privacy redaction allowlist](STUDY-PRIVACY-REDACTION-SPEC.md); private cognition, private inbox bodies, and Controller prompts remain strictly off-wire and excluded (`ADR-002`).
+3. **Steward-registered durable consent receipts:** any `PLAY`-world study bind MUST cite a durable consent receipt registered by the Research & Ethics Steward (`Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward)`) binding operator `/connect` opt-in, Player/Controller scope, world/genesis scope, and `ADR-002` redaction boundaries before Observations count toward K.
+
+Observations outside this locked consent basis or lacking a Steward-registered durable consent receipt do not count toward K and are recorded in the eligibility ledger as excluded, never silently dropped.
 
 ## Natural-play window
 
@@ -41,7 +51,7 @@ These close audit gaps **G1** (natural multi-agent population) and **G2** (evide
 | Role | Owner |
 |---|---|
 | Criteria and human-yes | Danny |
-| Research and ethics steward: consent and opt-in, eligibility ledger, retention, and release sign-off | **TO NAME** |
+| Research and ethics steward: consent and opt-in, eligibility ledger, retention, and release sign-off | Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward) |
 | Runtime receipts | Prabu / Noema Admin |
 
 ## Evidence pack
