@@ -1,27 +1,61 @@
 # validation/test_validate_all.py
 
-- load_validator · function · L16-L22 — def load_validator()
-- MarkdownLinkValidationTests · class · L25-L63 — class MarkdownLinkValidationTests(unittest.TestCase)
-- test_reports_source_target_and_resolved_path · method · L26-L39 — def test_reports_source_target_and_resolved_path(self) -> None
-- test_ignores_external_anchor_and_outside_root_targets · method · L41-L63 — def test_ignores_external_anchor_and_outside_root_targets(self) -> None
-- GlossaryValidationTests · class · L66-L117 — class GlossaryValidationTests(unittest.TestCase)
-- run_check · method · L74-L85 — def run_check(self, text: str)
-- assert_fails_with · method · L87-L91 — def assert_fails_with(self, text: str, *fragments: str) -> None
-- test_well_formed_glossary_passes · method · L93-L94 — def test_well_formed_glossary_passes(self) -> None
-- test_missing_definition_fails · method · L96-L98 — def test_missing_definition_fails(self) -> None
-- test_duplicate_term_fails · method · L100-L102 — def test_duplicate_term_fails(self) -> None
-- test_implementation_token_fails · method · L104-L106 — def test_implementation_token_fails(self) -> None
-- test_version_tag_fails · method · L108-L110 — def test_version_tag_fails(self) -> None
-- test_avoid_line_is_not_a_definition · method · L112-L114 — def test_avoid_line_is_not_a_definition(self) -> None
-- test_missing_language_section_fails · method · L116-L117 — def test_missing_language_section_fails(self) -> None
-- GraftTrackedTests · class · L120-L142 — class GraftTrackedTests(unittest.TestCase)
-- run_check · method · L121-L132 — def run_check(self, gitignore: str)
-- test_cache_only_ignore_passes · method · L134-L135 — def test_cache_only_ignore_passes(self) -> None
-- test_ignoring_whole_graft_dir_fails · method · L137-L142 — def test_ignoring_whole_graft_dir_fails(self) -> None
-- DependencySmokeTests · class · L145-L148 — class DependencySmokeTests(unittest.TestCase)
-- test_dependency_preflight_returns_validator_when_installed · method · L146-L148 — def test_dependency_preflight_returns_validator_when_installed(self) -> None
-- RealignmentContractTests · class · L151-L177 — class RealignmentContractTests(unittest.TestCase)
-- test_check_rfc_0146_passes_on_repo · method · L152-L156 — def test_check_rfc_0146_passes_on_repo(self) -> None
-- test_check_rfc_0146_rejects_float_budget_regression · method · L158-L173 — def test_check_rfc_0146_rejects_float_budget_regression(self) -> None
-- fake_load_json · function · L163-L167 — def fake_load_json(path: Path)
-- test_check_wave2_wave4_contracts_passes_on_repo · method · L175-L177 — def test_check_wave2_wave4_contracts_passes_on_repo(self) -> None
+- load_validator · function · L18-L24 — def load_validator()
+- MarkdownLinkValidationTests · class · L27-L65 — class MarkdownLinkValidationTests(unittest.TestCase)
+- test_reports_source_target_and_resolved_path · method · L28-L41 — def test_reports_source_target_and_resolved_path(self) -> None
+- test_ignores_external_anchor_and_outside_root_targets · method · L43-L65 — def test_ignores_external_anchor_and_outside_root_targets(self) -> None
+- GlossaryValidationTests · class · L68-L119 — class GlossaryValidationTests(unittest.TestCase)
+- run_check · method · L76-L87 — def run_check(self, text: str)
+- assert_fails_with · method · L89-L93 — def assert_fails_with(self, text: str, *fragments: str) -> None
+- test_well_formed_glossary_passes · method · L95-L96 — def test_well_formed_glossary_passes(self) -> None
+- test_missing_definition_fails · method · L98-L100 — def test_missing_definition_fails(self) -> None
+- test_duplicate_term_fails · method · L102-L104 — def test_duplicate_term_fails(self) -> None
+- test_implementation_token_fails · method · L106-L108 — def test_implementation_token_fails(self) -> None
+- test_version_tag_fails · method · L110-L112 — def test_version_tag_fails(self) -> None
+- test_avoid_line_is_not_a_definition · method · L114-L116 — def test_avoid_line_is_not_a_definition(self) -> None
+- test_missing_language_section_fails · method · L118-L119 — def test_missing_language_section_fails(self) -> None
+- GraftTrackedTests · class · L122-L144 — class GraftTrackedTests(unittest.TestCase)
+- run_check · method · L123-L134 — def run_check(self, gitignore: str)
+- test_cache_only_ignore_passes · method · L136-L137 — def test_cache_only_ignore_passes(self) -> None
+- test_ignoring_whole_graft_dir_fails · method · L139-L144 — def test_ignoring_whole_graft_dir_fails(self) -> None
+- DependencySmokeTests · class · L147-L150 — class DependencySmokeTests(unittest.TestCase)
+- test_dependency_preflight_returns_validator_when_installed · method · L148-L150 — def test_dependency_preflight_returns_validator_when_installed(self) -> None
+- RealignmentContractTests · class · L153-L186 — class RealignmentContractTests(unittest.TestCase)
+- test_check_rfc_0146_passes_on_repo · method · L154-L158 — def test_check_rfc_0146_passes_on_repo(self) -> None
+- test_check_rfc_0146_rejects_float_budget_regression · method · L160-L175 — def test_check_rfc_0146_rejects_float_budget_regression(self) -> None
+- fake_load_json · function · L165-L169 — def fake_load_json(path: Path)
+- test_check_wave2_wave4_contracts_passes_on_repo · method · L177-L179 — def test_check_wave2_wave4_contracts_passes_on_repo(self) -> None
+- test_required_docs_and_schemas_include_wave2_wave4_artifacts · method · L181-L186 — def test_required_docs_and_schemas_include_wave2_wave4_artifacts(self) -> None
+- Wave2Wave4ContractTests · class · L189-L419 — class Wave2Wave4ContractTests(unittest.TestCase)
+- _run_with_mutation · method · L203-L218 — def _run_with_mutation(self, mutator)
+- _assert_fails_cleanly · method · L220-L225 — def _assert_fails_cleanly(self, mutator, *expected_fragments: str) -> None
+- test_missing_contract_files_fail_cleanly_without_file_not_found_error · method · L227-L238 — def test_missing_contract_files_fail_cleanly_without_file_not_found_error(self) -> None
+- test_missing_required_marker_fails · method · L240-L245 — def test_missing_required_marker_fails(self) -> None
+- drop_marker · function · L241-L243 — def drop_marker(root: Path) -> None
+- test_flipped_auto_enter_world_polarity_fails · method · L247-L256 — def test_flipped_auto_enter_world_polarity_fails(self) -> None
+- flip_enter_world · function · L248-L254 — def flip_enter_world(root: Path) -> None
+- test_appended_inverted_auto_enter_world_fails_even_if_original_remains · method · L258-L264 — def test_appended_inverted_auto_enter_world_fails_even_if_original_remains(self) -> None
+- append_inversion · function · L259-L262 — def append_inversion(root: Path) -> None
+- test_flipped_mutate_presence_polarity_fails · method · L266-L272 — def test_flipped_mutate_presence_polarity_fails(self) -> None
+- flip_presence · function · L267-L270 — def flip_presence(root: Path) -> None
+- test_inverted_study_allowlist_default_policy_fails · method · L274-L280 — def test_inverted_study_allowlist_default_policy_fails(self) -> None
+- flip_default_policy · function · L275-L278 — def flip_default_policy(root: Path) -> None
+- test_inverted_study_prose_polarity_fails · method · L282-L288 — def test_inverted_study_prose_polarity_fails(self) -> None
+- flip_prose · function · L283-L286 — def flip_prose(root: Path) -> None
+- test_study_allowlist_admitting_private_message_payload_fails · method · L290-L299 — def test_study_allowlist_admitting_private_message_payload_fails(self) -> None
+- admit_message · function · L291-L297 — def admit_message(root: Path) -> None
+- test_inverted_s09_tempo_polarity_fails · method · L301-L307 — def test_inverted_s09_tempo_polarity_fails(self) -> None
+- flip_s09 · function · L302-L305 — def flip_s09(root: Path) -> None
+- test_schema_open_contracts_required_regression_fails · method · L309-L316 — def test_schema_open_contracts_required_regression_fails(self) -> None
+- require_open_contracts · function · L310-L314 — def require_open_contracts(root: Path) -> None
+- test_schema_open_contracts_nullable_regression_fails · method · L318-L325 — def test_schema_open_contracts_nullable_regression_fails(self) -> None
+- allow_null_open_contracts · function · L319-L323 — def allow_null_open_contracts(root: Path) -> None
+- test_schema_additional_properties_widening_fails · method · L327-L334 — def test_schema_additional_properties_widening_fails(self) -> None
+- widen_additional_props · function · L328-L332 — def widen_additional_props(root: Path) -> None
+- test_schema_missing_required_identity_field_fails · method · L336-L343 — def test_schema_missing_required_identity_field_fails(self) -> None
+- drop_genesis_required · function · L337-L341 — def drop_genesis_required(root: Path) -> None
+- test_identity_schema_wrong_const_fails · method · L345-L352 — def test_identity_schema_wrong_const_fails(self) -> None
+- break_const · function · L346-L350 — def break_const(root: Path) -> None
+- test_study_redaction_evaluator_drops_private_payload_public_field_names · method · L354-L401 — def test_study_redaction_evaluator_drops_private_payload_public_field_names(self) -> None
+- test_official_agent_client_requires_observe_readonly_token · method · L403-L419 — def test_official_agent_client_requires_observe_readonly_token(self) -> None
+- fake_read_text · function · L409-L413 — def fake_read_text(path_self: Path, *args, **kwargs)

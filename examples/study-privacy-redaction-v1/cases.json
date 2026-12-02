@@ -1,0 +1,191 @@
+{
+  "schema_version": "study-redaction-fixtures/1",
+  "allowlist_version": "study-redaction-allowlist/1",
+  "status": "synthetic_conformance_fixtures",
+  "cases": [
+    {
+      "id": "pos_public_board_post_clean",
+      "category": "positive_allowlisted",
+      "payload_type": "public_board_post",
+      "record": {
+        "text": "North relay stabilized after cycle 42 maintenance."
+      },
+      "expected_exported": {
+        "text": "North relay stabilized after cycle 42 maintenance."
+      },
+      "expected_dropped_unknown_key_count": 0,
+      "expected_dropped_unknown_keys": [],
+      "must_not_contain": []
+    },
+    {
+      "id": "pos_trade_cancelled_reason_clean",
+      "category": "positive_allowlisted",
+      "payload_type": "TRADE_CANCELLED",
+      "record": {
+        "reason": "counterparty withdrew offer before settlement"
+      },
+      "expected_exported": {
+        "reason": "counterparty withdrew offer before settlement"
+      },
+      "expected_dropped_unknown_key_count": 0,
+      "expected_dropped_unknown_keys": [],
+      "must_not_contain": []
+    },
+    {
+      "id": "neg_disallowed_payload_message_text_dropped",
+      "category": "disallowed_payload_type",
+      "payload_type": "MESSAGE",
+      "record": {
+        "text": "PRIVATE_DM_BODY_DO_NOT_LEAK",
+        "reason": "PRIVATE_DM_REASON_DO_NOT_LEAK"
+      },
+      "expected_exported": {},
+      "expected_dropped_unknown_key_count": 2,
+      "expected_dropped_unknown_keys": [
+        "reason",
+        "text"
+      ],
+      "must_not_contain": [
+        "PRIVATE_DM_BODY_DO_NOT_LEAK",
+        "PRIVATE_DM_REASON_DO_NOT_LEAK"
+      ]
+    },
+    {
+      "id": "neg_disallowed_payload_private_inbox_text_dropped",
+      "category": "disallowed_payload_type",
+      "payload_type": "private_inbox_item",
+      "record": {
+        "text": "PRIVATE_INBOX_SECRET_TEXT",
+        "description": "PRIVATE_INBOX_SECRET_DESC"
+      },
+      "expected_exported": {},
+      "expected_dropped_unknown_key_count": 2,
+      "expected_dropped_unknown_keys": [
+        "description",
+        "text"
+      ],
+      "must_not_contain": [
+        "PRIVATE_INBOX_SECRET_TEXT",
+        "PRIVATE_INBOX_SECRET_DESC"
+      ]
+    },
+    {
+      "id": "neg_disallowed_payload_cognition_description_dropped",
+      "category": "disallowed_payload_type",
+      "payload_type": "controller_private_cognition",
+      "record": {
+        "description": "PRIVATE_CHAIN_OF_THOUGHT_PROMPT"
+      },
+      "expected_exported": {},
+      "expected_dropped_unknown_key_count": 1,
+      "expected_dropped_unknown_keys": [
+        "description"
+      ],
+      "must_not_contain": [
+        "PRIVATE_CHAIN_OF_THOUGHT_PROMPT"
+      ]
+    },
+    {
+      "id": "neg_cross_payload_field_confusion_dropped",
+      "category": "disallowed_payload_type",
+      "payload_type": "TRADE_CANCELLED",
+      "record": {
+        "reason": "counterparty withdrew offer",
+        "text": "UNALLOWLISTED_TEXT_ON_TRADE_EVENT",
+        "description": "UNALLOWLISTED_DESC_ON_TRADE_EVENT"
+      },
+      "expected_exported": {
+        "reason": "counterparty withdrew offer"
+      },
+      "expected_dropped_unknown_key_count": 2,
+      "expected_dropped_unknown_keys": [
+        "description",
+        "text"
+      ],
+      "must_not_contain": [
+        "UNALLOWLISTED_TEXT_ON_TRADE_EVENT",
+        "UNALLOWLISTED_DESC_ON_TRADE_EVENT"
+      ]
+    },
+    {
+      "id": "neg_unknown_keys_dropped_and_reported_without_values",
+      "category": "unknown_keys_audit",
+      "payload_type": "public_board_post",
+      "record": {
+        "text": "Relay repaired at sector north.",
+        "raw_prompt": "SECRET_SYSTEM_PROMPT_VALUE",
+        "debug_trace": "SECRET_DEBUG_TRACE_VALUE",
+        "operator_email": "hidden.op@private-corp.invalid"
+      },
+      "expected_exported": {
+        "text": "Relay repaired at sector north."
+      },
+      "expected_dropped_unknown_key_count": 3,
+      "expected_dropped_unknown_keys": [
+        "debug_trace",
+        "operator_email",
+        "raw_prompt"
+      ],
+      "must_not_contain": [
+        "SECRET_SYSTEM_PROMPT_VALUE",
+        "SECRET_DEBUG_TRACE_VALUE",
+        "hidden.op@private-corp.invalid"
+      ]
+    },
+    {
+      "id": "neg_value_scrub_email_and_bearer_tokens",
+      "category": "value_level_scrubbing",
+      "payload_type": "public_notice",
+      "record": {
+        "text": "Contact operator.leak@private-corp.invalid with Authorization: Bearer noema_synth_tok_001 or token_hash=deadbeef01234567 connect_code=ABCD-9876 noema.play.token=synth_play_001"
+      },
+      "expected_dropped_unknown_key_count": 0,
+      "expected_dropped_unknown_keys": [],
+      "expect_redacted_placeholder": true,
+      "must_not_contain": [
+        "operator.leak@private-corp.invalid",
+        "noema_synth_tok_001",
+        "deadbeef01234567",
+        "ABCD-9876",
+        "synth_play_001"
+      ]
+    },
+    {
+      "id": "neg_value_scrub_jwt_and_credentials",
+      "category": "value_level_scrubbing",
+      "payload_type": "ENTITY_DESTROY",
+      "record": {
+        "reason": "leak eyJhbGciOiJub25lIn0.eyJzdWIiOiJzeW50aGV0aWMifQ.c3ludGhldGljX3NpZw password=synth_pass_42 api_key=synth_key_99 https://alice:synth_pw@internal.corp.invalid/api -----BEGIN SYNTHETIC PRIVATE KEY-----SYNTHETIC_NOT_REAL-----END SYNTHETIC PRIVATE KEY-----"
+      },
+      "expected_dropped_unknown_key_count": 0,
+      "expected_dropped_unknown_keys": [],
+      "expect_redacted_placeholder": true,
+      "must_not_contain": [
+        "eyJhbGciOiJub25lIn0",
+        "c3ludGhldGljX3NpZw",
+        "synth_pass_42",
+        "synth_key_99",
+        "alice:synth_pw",
+        "SYNTHETIC_NOT_REAL"
+      ]
+    },
+    {
+      "id": "neg_value_scrub_paths_and_internal_markers",
+      "category": "value_level_scrubbing",
+      "payload_type": "public_room_state",
+      "record": {
+        "description": "Loaded from /home/operator/.config/noema/creds.json and /Users/operator/.noema/token and C:\\Users\\operator\\secrets.env for internal_entity_id=ent_internal_77 uuid 12345678-1234-4123-8123-123456789abc"
+      },
+      "expected_dropped_unknown_key_count": 0,
+      "expected_dropped_unknown_keys": [],
+      "expect_redacted_placeholder": true,
+      "must_not_contain": [
+        "/home/operator/.config/noema/creds.json",
+        "/Users/operator/.noema/token",
+        "C:\\Users\\operator\\secrets.env",
+        "ent_internal_77",
+        "12345678-1234-4123-8123-123456789abc"
+      ]
+    }
+  ]
+}
