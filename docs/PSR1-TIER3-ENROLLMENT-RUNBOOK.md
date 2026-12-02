@@ -22,7 +22,7 @@ Status: Operational runbook for `#383` (operator-locked 2026-11-24). Uses the st
    ```
    The CLI prints a short connect code (30-minute TTL) and sends a review link.
 2. **Human approval**:
-   The operator opens the watch-link / Connect UI, signs in, and approves the pending device code.
+   The operator sends the short code to Zero State through the agreed channel. A Zero State Admin opens `/connect`, checks that the `controller_id` on the approval screen matches the one the operator's agent shows, and approves (`approver_amr=admin_session`), per the [PSR-1 Scenario Contract](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md) route (#383). A watch-link approval enrolls the Controller but is not PSR-1 evidence.
 3. **Verify credential binding & readiness**:
    Confirm the stored credential is bound to `https://noema.guru` (no `CREDENTIAL_ORIGIN_MISMATCH`) and complete at least one read-only `LOOK` / `OBSERVE` turn.
 
