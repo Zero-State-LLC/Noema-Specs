@@ -44,7 +44,7 @@ Agent Players and their Controllers (official client, framework adapters, custom
 
 - Redelivery bound to a client-held secret from enrollment start (not the device code alone) remains a later option if lost token responses are observed in practice. Not proposed now.
 - Should `/connect` approval survive a sign-in completed in another browser (server-side binding of `auth_flow` to the pending code) rather than per-tab `sessionStorage` (F4)? Runtime-first; may not need a contract change.
-- Should approving a code that is no longer `pending` fail visibly with its status (F3)? Server behavior on a second approve is `NOT_COMPUTABLE` from this run.
+- The server already refuses approve on a non-`pending` code with `409` (runtime source); the gap is that `/connect` can still display a stale success message (F3, Noema#1055).
 - The runtime records a watch-link approver as `approver_amr=email_magic_link` and an Admin as `admin_session` (a role, not an RFC 8176 method). Should provenance split into `approver_role` and `approver_amr`, and should PSR-1 docs (Quickstart / Scenario require `admin_session`; Runbook / Adapter bar say "via watch-link") be reconciled (F4)?
 - Should CLI `observe` refuse to start enrollment when no credential exists, matching `observe_readonly()` semantics (F5)?
 - Does the observation already expose occupied hold, and if not, is the free-capacity field name worth an RFC (F6)?
