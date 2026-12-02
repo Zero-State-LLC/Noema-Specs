@@ -1,4 +1,16 @@
-# Owner-accepted civilization continuation (2026-11-30 17:27Z)
+# Machine Handoff: Offline PSR-2/LEARN Spine & `noema-client==0.3.4` Ready (2026-12-02 14:55Z)
+
+- **Status (`[OBSERVED]`):** No canonical schema, `specs/current-state.v1.yaml`, `event-catalog/0.2` (`OD-07`), or production deployment changed in this wave. Live production remains Worker `d28b974a-ea19-470d-868a-020d5bbee5ac` (`official_client: noema-client==0.3.3`, `world.perihelion-reach-3`, zero resets, `STUDY_ADMIN_UI_ENABLED` unset).
+- **Draft PR `#494` (`spec/1040-governance-publication-offer`, commit `fda50ce`, CI green):** Tightened Draft negotiated `governance_publication` contract and added 3 v1 `additionalProperties: false` regression tests (`validation/test_hosted_observation_v1_compat.py`) with zero canonical schema mutations. Kept strictly in **Draft** per the owner decision deferring `#1040`.
+- **Companion repos synced on `origin/main`:**
+  - `Zero-State-LLC/noema-client` (`57e885e`): `v0.3.4` published to PyPI (run `46878164336`, `noema_client-0.3.4-py3-none-any.whl` & `.tar.gz`, 58/58 wire templates zero drift). Promoting `official_client_pin` to `0.3.4` remains a separate explicit deploy gate.
+  - `Zero-State-LLC/Noema` (`4e42b88`): merged `#1048` (`N08` Compiler + `N09` Reproducibility Bundle), `#1049` (`N06` Observatory + `N07` non-mocked TS Lab), `#1050` (`N10` full offline `PSR-2` E2E dry-run), `#1051` (`N12` `PSR-1` candidate packet generator/validator), `#1052` (`N28` `v0.7 LEARN` capability graph projection), and `#1053` (`N29` full `PLAY -> NOTICE -> TEST -> CAPTURE -> BUNDLE -> LEARN` dry-run), validated offline against 14 canonical `Noema-Specs/specs/` JSON Schemas and `validate_study_privacy_redaction.py`.
+  - `Zero-State-LLC/Noema-Orin` (`ba83743`): runtime untouched (`OD-05` freeze intact; `m01`/`m04`/`m05` live `0.3.3` canary active on physical Orin).
+- **Next gates for the receiving machine:** (1) evaluate physical Orin `0.3.3` canary closed-session receipts (`N04`/`N05` → close `Noema-Orin#355`), (2) decide separately whether to promote `official_client` to `0.3.4`, (3) enroll 2 outside Tier-3 operators (`N11`, closing `#383`/`#421`) and execute live `PSR-1` (`N12–N15`, `#422`/`#363`) and `PSR-2` (`N16–N20`, `#423`/`#362`).
+
+---
+
+## Historical: Owner-accepted civilization continuation (2026-11-30 17:27Z)
 
 Owner accepted the four recommendations at 2026-11-30T17:27:18.861Z. See [decision record](../integration/OWNER-DECISIONS-2026-11-30.md). RFC0145 now Accepted, explicit opt-in only and legacy/default unchanged. Accepted RFC0147 clarifies admitted PAUSED completion, generic INCIDENT fail-closed unless explicit policy and unambiguous authority, pending identity retention and verified resume. Separate agreement RFC preparation is authorized as Draft only, no new mechanic accepted. Root and isolated runtime worker are qualifying source changes, not deploying. Fresh source review/protected landing, recovery dependency integration, release, installation and canary remain gated. Keep historical proposal bytes and old receipts unchanged.
 
