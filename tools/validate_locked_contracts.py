@@ -92,3 +92,55 @@ def validate_rfc0131_invite_request(doc: dict[str, Any]) -> list[str]:
     if not isinstance(ttl, int) or ttl < 1 or ttl > 14:
         errs.append("ttl_days must be an integer between 1 and 14")
     return errs
+
+
+def _is_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def validate_internal_cohort_receipt(receipt: dict[str, Any]) -> list[str]:
+    """Validate an ADR-015 M2 internal_cohort_acceptance receipt (fail-closed)."""
+    errs: list[str] = []
+    if receipt.get("receipt_type") != "internal_cohort_acceptance":
+        errs.append("receipt_type must be 'internal_cohort_acceptance'")
+    if receipt.get("evidence_class") != "INTERNAL_HETEROGENEOUS_COHORT":
+        errs.append("evidence_class must be 'INTERNAL_HETEROGENEOUS_COHORT'")
+    if receipt.get("external_tier3_claimed") is not False:
+        errs.append("external_tier3_claimed must be false (internal cohort cannot claim Tier-3 validation)")
+    if receipt.get("world_scope") != "isolated_test_world":
+        errs.append("world_scope must be 'isolated_test_world'")
+    world_id = receipt.get("world_id")
+    if not isinstance(world_id, str) or not world_id.strip():
+        errs.append("missing required field: world_id")
+    elif world_id.strip() == "world.perihelion-reach-3":
+        errs.append("world_id must not target production 'world.perihelion-reach-3'")
+    if "provenance" in receipt and receipt.get("provenance") != "internal_test_world":
+        errs.append("provenance must be 'internal_test_world' when specified")
+    total_controllers = receipt.get("total_controllers")
+    if not _is_int(total_controllers) or total_controllers < 6:
+        errs.append("total_controllers must be an integer >= 6")
+    raw_styles = receipt.get("client_styles")
+    styles = set(raw_styles) if isinstance(raw_styles, (list, set, tuple)) else set()
+    if not {"official-client", "custom-http-ws"}.issubset(styles):
+        errs.append("client_styles must include both 'official-client' and 'custom-http-ws'")
+    delta_cycle = receipt.get("delta_cycle")
+    if not _is_int(delta_cycle) or delta_cycle < 24:
+        errs.append("delta_cycle must be an integer >= 24")
+    min_actions = receipt.get("min_actions_per_player")
+    if not _is_int(min_actions) or min_actions < 20:
+        errs.append("min_actions_per_player must be an integer >= 20")
+    total_actions = receipt.get("total_actions")
+    if not _is_int(total_actions) or total_actions < 60:
+        errs.append("total_actions must be an integer >= 60")
+    regressions = receipt.get("protocol_regressions")
+    if not _is_int(regressions) or regressions != 0:
+        errs.append("protocol_regressions must be 0")
+    if receipt.get("reconnect_recovery_verified") is not True:
+        errs.append("reconnect_recovery_verified must be true")
+    if receipt.get("meaningful_outcomes_observed") is not True:
+        errs.append("meaningful_outcomes_observed must be true")
+    if receipt.get("distinct_controller_identities") is not True:
+        errs.append("distinct_controller_identities must be true")
+    if receipt.get("independent_cognitive_state") is not True:
+        errs.append("independent_cognitive_state must be true")
+    return errs

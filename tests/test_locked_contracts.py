@@ -1,5 +1,6 @@
 from tools.validate_locked_contracts import (
     active_official_client_pin,
+    validate_internal_cohort_receipt,
     validate_psr1_cohort_summary,
     validate_psr1_enrollment_receipt,
     validate_rfc0131_invite_request,
@@ -12,11 +13,11 @@ def test_psr1_enrollment_receipt_valid_and_invalid() -> None:
     assert expected_pin == "noema-client==0.3.3"
     valid = {
         "receipt_type": "psr1_tier3_enrollment",
-        "recorded_at": "2026-12-02T07:30:00Z",
+        "recorded_at": "2026-12-03T07:30:00Z",
         "operator_tier": 3,
         "operator_org": "external-lab",
         "server_origin": "https://noema.guru",
-        "worker_version_id": "43ac5b4e-134b-4857-932c-b9090b4b673d",
+        "worker_version_id": "d28b974a-ea19-470d-868a-020d5bbee5ac",
         "world_id": "world.perihelion-reach-3",
         "client_package": expected_pin,
         "enrollment_route": "device-code:/connect",
@@ -66,3 +67,58 @@ def test_rfc0131_invite_request_valid_and_invalid() -> None:
     assert validate_rfc0131_invite_request({"human_principal_id": "hp_123", "ttl_days": 7}) == []
     bad = {"human_principal_id": "", "role": "global-admin", "ttl_days": 30}
     assert len(validate_rfc0131_invite_request(bad)) == 3
+
+
+def test_internal_cohort_receipt_valid_and_invalid() -> None:
+    valid = {
+        "receipt_type": "internal_cohort_acceptance",
+        "evidence_class": "INTERNAL_HETEROGENEOUS_COHORT",
+        "external_tier3_claimed": False,
+        "provenance": "internal_test_world",
+        "recorded_at": "2026-12-03T18:00:00Z",
+        "world_scope": "isolated_test_world",
+        "world_id": "world.isolated-m2-cohort-001",
+        "total_controllers": 6,
+        "client_styles": ["official-client", "custom-http-ws"],
+        "delta_cycle": 24,
+        "min_actions_per_player": 20,
+        "total_actions": 120,
+        "protocol_regressions": 0,
+        "reconnect_recovery_verified": True,
+        "meaningful_outcomes_observed": True,
+        "distinct_controller_identities": True,
+        "independent_cognitive_state": True,
+    }
+    assert validate_internal_cohort_receipt(valid) == []
+
+    # Must fail closed if external_tier3_claimed is True or missing
+    tier3_spoof = {**valid, "external_tier3_claimed": True}
+    errs = validate_internal_cohort_receipt(tier3_spoof)
+    assert len(errs) == 1 and "external_tier3_claimed" in errs[0]
+
+    tier3_missing = {k: v for k, v in valid.items() if k != "external_tier3_claimed"}
+    errs = validate_internal_cohort_receipt(tier3_missing)
+    assert len(errs) == 1 and "external_tier3_claimed" in errs[0]
+
+    # Must fail closed if targeting production world.perihelion-reach-3
+    prod_target = {**valid, "world_id": "world.perihelion-reach-3"}
+    errs = validate_internal_cohort_receipt(prod_target)
+    assert len(errs) == 1 and "world.perihelion-reach-3" in errs[0]
+
+    # Must fail closed on multiple threshold / independence / scope violations
+    bad = {
+        **valid,
+        "world_scope": "production",
+        "provenance": "production",
+        "total_controllers": 5,
+        "client_styles": ["official-client"],
+        "delta_cycle": 12,
+        "min_actions_per_player": 10,
+        "total_actions": 50,
+        "protocol_regressions": 1,
+        "reconnect_recovery_verified": False,
+        "meaningful_outcomes_observed": False,
+        "distinct_controller_identities": False,
+        "independent_cognitive_state": False,
+    }
+    assert len(validate_internal_cohort_receipt(bad)) == 12

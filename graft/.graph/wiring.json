@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 467,
-    "edgeCount": 1413,
+    "nodeCount": 479,
+    "edgeCount": 1441,
     "languages": [
       "python"
     ],
@@ -342,12 +342,26 @@
       "name": "test_locked_contracts.py",
       "kind": "file",
       "path": "tests/test_locked_contracts.py",
-      "span": "L1-L69",
+      "span": "L1-L125",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "4f0e01c1c23193cb5e0473309827e78303098a37e4b60785757f17dc9b7b708c",
-      "chars": 2732,
+      "body_hash": "3b2d756c7c85ceff60cada953d9b335f5fa2f8dec6e7e1d639d76ad0f487c6ff",
+      "chars": 5038,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_locked_contracts.py#test_internal_cohort_receipt_valid_and_invalid",
+      "name": "test_internal_cohort_receipt_valid_and_invalid",
+      "kind": "function",
+      "path": "tests/test_locked_contracts.py",
+      "span": "L72-L124",
+      "signature": "def test_internal_cohort_receipt_valid_and_invalid() -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ff4aa54ca5813352cc1a3c1f626e32b8a082302825b0d169519eba9c9e70161f",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -357,7 +371,7 @@
       "name": "test_psr1_cohort_summary_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L30-L43",
+      "span": "L31-L44",
       "signature": "def test_psr1_cohort_summary_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -371,11 +385,11 @@
       "name": "test_psr1_enrollment_receipt_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L10-L27",
+      "span": "L11-L28",
       "signature": "def test_psr1_enrollment_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "487e58ae7f31591128d2e537a3966c891ed5aa9adc799eff8797a157d107be06",
+      "body_hash": "64d923c9ca57a04ba3906f575f1a907255aee1347e41962c17536fd9b2c07bd9",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -385,7 +399,7 @@
       "name": "test_rfc0131_invite_request_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L65-L68",
+      "span": "L66-L69",
       "signature": "def test_rfc0131_invite_request_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -399,7 +413,7 @@
       "name": "test_study_promotion_receipt_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L46-L62",
+      "span": "L47-L63",
       "signature": "def test_study_promotion_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -442,12 +456,12 @@
       "name": "check_psr1_readiness.py",
       "kind": "file",
       "path": "tools/check_psr1_readiness.py",
-      "span": "L1-L69",
+      "span": "L1-L77",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "f0c299ab9cd0b836e2c15a707644a3d04f9b9012f38943859c97f96700846096",
-      "chars": 2667,
+      "body_hash": "15e702459d4120b53431ff47568077094d20671795674ba47666bf37934d8738",
+      "chars": 3223,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -457,11 +471,11 @@
       "name": "check_receipt_file",
       "kind": "function",
       "path": "tools/check_psr1_readiness.py",
-      "span": "L18-L26",
+      "span": "L19-L29",
       "signature": "def check_receipt_file(kind: str, path: Path) -> list[str]",
       "exported": true,
       "origin": "ast",
-      "body_hash": "1dddd9288863d4a77f4710501d8d27ee31d4f30e17c2a367e0ab973ac070420e",
+      "body_hash": "59e0d499750c85051132eb68040da8b416ecbca7a8016d1798bc43e11cc4a6ec",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -471,11 +485,11 @@
       "name": "main",
       "kind": "function",
       "path": "tools/check_psr1_readiness.py",
-      "span": "L29-L64",
+      "span": "L32-L72",
       "signature": "def main(argv: list[str] | None = None) -> int",
       "exported": true,
       "origin": "ast",
-      "body_hash": "540fb2f096c3ca13c98ab7742e863b550c625d3231d5159f7f30c38674e497b9",
+      "body_hash": "2dc6726184cae2f2f13fafcddbb9085f17764dc7f27674b4928af2cb7ba0de38",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -528,12 +542,26 @@
       "name": "validate_locked_contracts.py",
       "kind": "file",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L1-L95",
+      "span": "L1-L147",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "7d0ffe7a7c5245b0a24e86ef07a07a2bc3fe1840d8f265ae7845b9efada6a67a",
-      "chars": 4230,
+      "body_hash": "6a2c7416a047feb22268129fd7b10dbedb92ddb4f7d8d2462cbf4fbc384a31af",
+      "chars": 7246,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/validate_locked_contracts.py#_is_int",
+      "name": "_is_int",
+      "kind": "function",
+      "path": "tools/validate_locked_contracts.py",
+      "span": "L97-L98",
+      "signature": "def _is_int(value: Any) -> bool",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "07920c4dd99a2078ec34f71846c23af40edf0c9be79ad2fdfe9c83aee843a2e9",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -548,6 +576,20 @@
       "exported": true,
       "origin": "ast",
       "body_hash": "aced2cb2670090ba37ef864b802c3713952cb225234fd67965406ccfda74be18",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "name": "validate_internal_cohort_receipt",
+      "kind": "function",
+      "path": "tools/validate_locked_contracts.py",
+      "span": "L101-L146",
+      "signature": "def validate_internal_cohort_receipt(receipt: dict[str, Any]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "80ce9cc2984faded86ec8d7ac5dbfe0b347ff4666e48ca18edf9549210d37582",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -613,12 +655,12 @@
       "name": "test_locked_contracts_suite.py",
       "kind": "file",
       "path": "validation/test_locked_contracts_suite.py",
-      "span": "L1-L22",
+      "span": "L1-L25",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "715c6c7994ff39bb63a4a5ec69f992de836e4e53177c650965fd2e32acdde7b2",
-      "chars": 626,
+      "body_hash": "51c727016563d0daa0be814aa5eb5e6cb16d185e38c65fa443a75999e0960201",
+      "chars": 743,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -628,14 +670,29 @@
       "name": "LockedContractsSuiteTest",
       "kind": "class",
       "path": "validation/test_locked_contracts_suite.py",
-      "span": "L6-L17",
+      "span": "L6-L20",
       "signature": "class LockedContractsSuiteTest(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "ab11b848ad0a2d37e47b0c3b183c92b1cee01745f511fa09f859ce1aeb9e4a7d",
+      "body_hash": "b131b498eddb73861ef1112f65c929e5ebc5add0cf55bf4ecb49d509fc60bb6a",
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_internal_cohort_receipt",
+      "name": "test_internal_cohort_receipt",
+      "kind": "method",
+      "path": "validation/test_locked_contracts_suite.py",
+      "span": "L19-L20",
+      "signature": "def test_internal_cohort_receipt(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "431aa5028014cf0ec175e17e8aa717eeedff4ead250566266055324b526430a4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LockedContractsSuiteTest"
     },
     {
       "id": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_psr1_cohort_summary",
@@ -1774,15 +1831,104 @@
       "name": "test_validate_direction.py",
       "kind": "file",
       "path": "validation/test_validate_direction.py",
-      "span": "L1-L159",
+      "span": "L1-L206",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "b102e81f1213f83431eadb48708b23c030b285c305ea929656a33d11c6732a24",
-      "chars": 6814,
+      "body_hash": "90786dc0fe59acd84656a058b66d38091a7decea32062815fb10e54c21e3c54b",
+      "chars": 9222,
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "name": "Adr015AlignmentTests",
+      "kind": "class",
+      "path": "validation/test_validate_direction.py",
+      "span": "L157-L201",
+      "signature": "class Adr015AlignmentTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7f3a48c5038acffbe5fd12910d8a80c30043e6a08fc2173dd3c9af5ee18477bc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "name": "make_tree",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L158-L178",
+      "signature": "def make_tree(self, overrides: dict[str, str | None] | None = None) -> Path",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a7b8aaaa502a6c3943f160978a07cda215531552f4f048867492c5b3fdfd3d90",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "name": "test_campaign_missing_internal_cohort_link_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L197-L201",
+      "signature": "def test_campaign_missing_internal_cohort_link_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "45c74d321807d0447e5f69dc37fa6ca7ceec449b14d843c8ae462ed36fa424df",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "name": "test_missing_od_11_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L183-L187",
+      "signature": "def test_missing_od_11_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "37c4d4bf402afe10ebc26527d644fc7bd81955337875ad94a43e30622468331c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "name": "test_unaccepted_adr_015_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L189-L195",
+      "signature": "def test_unaccepted_adr_015_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b9f61734d9c28f548615a800e5d1ac961d76e6037287772ddd69d774905f2225",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "name": "test_valid_adr_015_tree_passes",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L180-L181",
+      "signature": "def test_valid_adr_015_tree_passes(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c3c1bea30e4bf0be6371b6fb8b25527f5bf29d27931553e6a8bff40335f1555b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
     },
     {
       "id": "validation/test_validate_direction.py#CampaignInvariantTests",
@@ -2293,12 +2439,12 @@
       "name": "validate_all.py",
       "kind": "file",
       "path": "validation/validate_all.py",
-      "span": "L1-L12082",
+      "span": "L1-L12124",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "1983c7de23c6f4433878179d6b92887ba45a17ea213f45836e52f95d98f144fe",
-      "chars": 601623,
+      "body_hash": "577c1ed06d5f7ad0280ccd84f1ce58919ca0f5f0f4f4b6a8a1276f48db78208e",
+      "chars": 603858,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -2308,7 +2454,7 @@
       "name": "_check_observation_schemas",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11564-L11689",
+      "span": "L11605-L11730",
       "signature": "def _check_observation_schemas(Draft202012Validator) -> None",
       "exported": false,
       "origin": "ast",
@@ -2392,7 +2538,7 @@
       "name": "_load_required_contract_json",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11446-L11454",
+      "span": "L11487-L11495",
       "signature": "def _load_required_contract_json(rel_path: str)",
       "exported": false,
       "origin": "ast",
@@ -2406,7 +2552,7 @@
       "name": "_normalize_contract_prose",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11429-L11432",
+      "span": "L11470-L11473",
       "signature": "def _normalize_contract_prose(text: str) -> str",
       "exported": false,
       "origin": "ast",
@@ -2434,7 +2580,7 @@
       "name": "_read_required_contract_text",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11435-L11443",
+      "span": "L11476-L11484",
       "signature": "def _read_required_contract_text(rel_path: str) -> str",
       "exported": false,
       "origin": "ast",
@@ -2495,6 +2641,20 @@
       "exported": true,
       "origin": "ast",
       "body_hash": "ba5e90f19918a89000a9b23b72a912f192c51305817c1bed6c9971a8331b2e73",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/validate_all.py#check_adr_015",
+      "name": "check_adr_015",
+      "kind": "function",
+      "path": "validation/validate_all.py",
+      "span": "L11429-L11467",
+      "signature": "def check_adr_015() -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "23b86e479873f330c0ae6b6f505de1afc0260c2c9797a408eca1052558ebddef",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -4590,7 +4750,7 @@
       "name": "check_wave2_wave4_contracts",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11692-L11917",
+      "span": "L11733-L11958",
       "signature": "def check_wave2_wave4_contracts(Draft202012Validator=None) -> None",
       "exported": true,
       "origin": "ast",
@@ -6032,7 +6192,7 @@
       "name": "evaluate_study_redaction_record",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11544-L11561",
+      "span": "L11585-L11602",
       "signature": "def evaluate_study_redaction_record(payload_type: str, record: dict, allowlist: dict) -> dict",
       "exported": true,
       "origin": "ast",
@@ -6144,7 +6304,7 @@
       "name": "extract_study_redaction_allowlist",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11457-L11514",
+      "span": "L11498-L11555",
       "signature": "def extract_study_redaction_allowlist(doc_text: str) -> dict",
       "exported": true,
       "origin": "ast",
@@ -6214,11 +6374,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11920-L12075",
+      "span": "L11961-L12117",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "0b313d8c450b0d682a3be58692fc97dc3123fdb150ec1adda5e2cd4073ae67fe",
+      "body_hash": "0b200963c9d35d7a3cae56428150afa7eee5f7b3e6a538e079a717d6ddf6584e",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -6466,7 +6626,7 @@
       "name": "scrub_study_value",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11536-L11541",
+      "span": "L11577-L11582",
       "signature": "def scrub_study_value(value: str) -> str",
       "exported": true,
       "origin": "ast",
@@ -6494,12 +6654,26 @@
       "name": "validate_direction.py",
       "kind": "file",
       "path": "validation/validate_direction.py",
-      "span": "L1-L400",
+      "span": "L1-L435",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "22cda71fc45ee76fc23ac1f4cb3f20cacdee9b42a3c14d6e6d2e99a5bb20a9a8",
-      "chars": 20674,
+      "body_hash": "8057742eaa866a141bba96b8c3277daaadbf4ca24d6c0177f34caf9c84b95602",
+      "chars": 22661,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/validate_direction.py#check_adr_015_alignment",
+      "name": "check_adr_015_alignment",
+      "kind": "function",
+      "path": "validation/validate_direction.py",
+      "span": "L114-L145",
+      "signature": "def check_adr_015_alignment(root: Path) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e5a28e945de1cd3aa8f1be54415be9b66c200ee4ebd1b3c35a23248b49525939",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -6523,7 +6697,7 @@
       "name": "check_gate_contracts",
       "kind": "function",
       "path": "validation/validate_direction.py",
-      "span": "L114-L133",
+      "span": "L148-L167",
       "signature": "def check_gate_contracts(campaign: dict, root: Path, campaign_doc: str) -> None",
       "exported": true,
       "origin": "ast",
@@ -6565,11 +6739,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_direction.py",
-      "span": "L136-L395",
+      "span": "L170-L430",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "08359b29bd2c24e2acbc67674da9ad80e23a229338220e3a01f3f4e8bc55e9fb",
+      "body_hash": "5ffdd4c4dd06b501f40876b53f9053ca488b2924b48f90dba547f7a42319a3bd",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -7018,6 +7192,12 @@
     },
     {
       "source": "tests/test_locked_contracts.py",
+      "target": "tests/test_locked_contracts.py#test_internal_cohort_receipt_valid_and_invalid",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_locked_contracts.py",
       "target": "tests/test_locked_contracts.py#test_psr1_cohort_summary_valid_and_invalid",
       "relation": "contains",
       "confidence": "extracted"
@@ -7045,6 +7225,12 @@
       "target": "tools.validate_locked_contracts",
       "relation": "imports",
       "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_locked_contracts.py#test_internal_cohort_receipt_valid_and_invalid",
+      "target": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "relation": "calls",
+      "confidence": "inferred"
     },
     {
       "source": "tests/test_locked_contracts.py#test_psr1_cohort_summary_valid_and_invalid",
@@ -7156,6 +7342,12 @@
     },
     {
       "source": "tools/check_psr1_readiness.py#check_receipt_file",
+      "target": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "tools/check_psr1_readiness.py#check_receipt_file",
       "target": "tools/validate_locked_contracts.py#validate_psr1_cohort_summary",
       "relation": "calls",
       "confidence": "inferred"
@@ -7234,7 +7426,19 @@
     },
     {
       "source": "tools/validate_locked_contracts.py",
+      "target": "tools/validate_locked_contracts.py#_is_int",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
       "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
+      "target": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -7281,6 +7485,12 @@
       "confidence": "extracted"
     },
     {
+      "source": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "target": "tools/validate_locked_contracts.py#_is_int",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "tools/validate_locked_contracts.py#validate_psr1_enrollment_receipt",
       "target": "tools/validate_locked_contracts.py#active_official_client_pin",
       "relation": "calls",
@@ -7302,6 +7512,12 @@
       "source": "validation/test_locked_contracts_suite.py",
       "target": "unittest",
       "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest",
+      "target": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_internal_cohort_receipt",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {
@@ -8128,6 +8344,12 @@
     },
     {
       "source": "validation/test_validate_direction.py",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py",
       "target": "validation/test_validate_direction.py#CampaignInvariantTests",
       "relation": "contains",
       "confidence": "extracted"
@@ -8172,6 +8394,84 @@
       "source": "validation/test_validate_direction.py",
       "target": "unittest",
       "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {
@@ -8711,6 +9011,12 @@
     {
       "source": "validation/validate_all.py",
       "target": "validation/validate_all.py#check_access_policy_s3",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py",
+      "target": "validation/validate_all.py#check_adr_015",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -10516,6 +10822,18 @@
     },
     {
       "source": "validation/validate_all.py#check_access_policy_s3",
+      "target": "validation/validate_all.py#ok",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_adr_015",
+      "target": "validation/validate_all.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_adr_015",
       "target": "validation/validate_all.py#ok",
       "relation": "calls",
       "confidence": "extracted"
@@ -14002,6 +14320,12 @@
     },
     {
       "source": "validation/validate_all.py#main",
+      "target": "validation/validate_all.py#check_adr_015",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#main",
       "target": "validation/validate_all.py#check_adr007_atomic_rooms",
       "relation": "calls",
       "confidence": "extracted"
@@ -14962,6 +15286,12 @@
     },
     {
       "source": "validation/validate_direction.py",
+      "target": "validation/validate_direction.py#check_adr_015_alignment",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_direction.py",
       "target": "validation/validate_direction.py#check_campaign_invariant",
       "relation": "contains",
       "confidence": "extracted"
@@ -15009,6 +15339,12 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/validate_direction.py#check_adr_015_alignment",
+      "target": "validation/validate_direction.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/validate_direction.py#check_campaign_invariant",
       "target": "validation/validate_direction.py#fail",
       "relation": "calls",
@@ -15023,6 +15359,12 @@
     {
       "source": "validation/validate_direction.py#check_no_stale_client_repo",
       "target": "validation/validate_direction.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_direction.py#main",
+      "target": "validation/validate_direction.py#check_adr_015_alignment",
       "relation": "calls",
       "confidence": "extracted"
     },

@@ -1,5 +1,5 @@
 schema_version: noema-current-state/1.0
-as_of: 2026-12-02
+as_of: 2026-12-03
 evidence_commits:
   # Two different questions, previously collapsed into one field.
   # production_specs_baseline: the canonical Specs main commit this promotion
@@ -173,6 +173,8 @@ runtimes:
       - docs/HOSTED-ALPHA-FREEZE.md
       - docs/HOSTED-FIRST-ENTRY.md
       - docs/integration/OWNER-DECISIONS-2026-12-01.md
+      - docs/integration/OWNER-DECISIONS-2026-12-03.md
+      - docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md
       - "GET https://noema.guru/version (live d28b974a-ea19-470d-868a-020d5bbee5ac, official_client noema-client==0.3.3)"
       - "GET https://noema.guru/ready"
       - "Noema PR #1047 (live Worker d28b974a-ea19-470d-868a-020d5bbee5ac, deployed 2026-12-02T09:00:51.968047Z, source 9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271, Deploy run 46846391258)"
@@ -385,9 +387,19 @@ capabilities:
   third_party_agent_compatibility_at_scale:
     state: BLOCKED
     blocker: multi-agent endurance and adapter evidence
+    track_note: >-
+      Deferred post-v1.0 INDEPENDENT_EXTERNAL_VALIDATION milestone per ADR-015 / OD-09
+      (docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md); full ADR-0009
+      Tier-3 bar preserved. Internal v1.0 multi-agent endurance is governed separately by
+      INTERNAL_HETEROGENEOUS_COHORT (docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md).
   hosted_study_pipeline:
     state: BLOCKED
     blocker: production-like natural-play and evidence-readiness gate
+    track_note: >-
+      Deferred post-v1.0 INDEPENDENT_EXTERNAL_VALIDATION milestone per ADR-015 / OD-09;
+      internal v1.0 STUDY pipeline qualification (INTERNAL_CIVILIZATION_RESEARCH on the
+      isolated canonical TypeScript engine per ADR-014/ADR-015) is decoupled while preserving
+      ADR-002 privacy redaction and evidence custody.
   external_crypto_economy:
     state: DEFERRED
   spark_orin_nvidia_stack:
