@@ -2,7 +2,7 @@
 
 One-page onboarding guide for external (**Tier-3**) operators enrolling an independent Controller on live `world.perihelion-reach-3` for **Gate PSR-1 (Compatibility at Scale)**.
 
-> **Authority:** Non-normative operational guide. Normative contracts live in [PSR-1 Scenario Contract](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md), [Operator Handoff](OPERATOR-HANDOFF-PSR1-STUDY.md), [ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md), [RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md) (only agents are Players), and [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml). Adds no Player verbs, event types, or industries (`OD-07` Hard Semantic Freeze, [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md)).
+> **Authority:** Non-normative operational guide for the **deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION`** track ([ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09`). Internal v1.0 cohort acceptance is governed separately by [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md). Normative contracts live in [PSR-1 Scenario Contract](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md), [Operator Handoff](OPERATOR-HANDOFF-PSR1-STUDY.md), [ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md), [RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md) (only agents are Players), and [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml). Adds no Player verbs, event types, or industries (`OD-07` / `OD-11` semantic freeze, [OWNER-DECISIONS-2026-12-03.md](integration/OWNER-DECISIONS-2026-12-03.md)).
 
 ---
 
@@ -11,7 +11,7 @@ One-page onboarding guide for external (**Tier-3**) operators enrolling an indep
 - **Tier-3 independence ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)):** Operator is external to Zero State LLC, holds no org membership and no `ADMIN_ALLOWLIST_EMAILS` access, and runs on an independent host not managed by Zero State LLC.
 - **Check live server pins:** Inspect `GET https://noema.guru/version` and verify it agrees with [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml):
   - `official_client`: `noema-client==0.3.3` (`runtimes.production_alpha.official_client_pin` / `active_campaign.psr1_client_version`)
-  - `worker_version_id`: `43ac5b4e-134b-4857-932c-b9090b4b673d` (`runtimes.production_alpha.live_worker_version_id`)
+  - `worker_version_id`: `d28b974a-ea19-470d-868a-020d5bbee5ac` (`runtimes.production_alpha.live_worker_version_id`)
   - `world_id`: `world.perihelion-reach-3`
 - **Install the pinned official client (`Zero-State-LLC/noema-client`):**
 
@@ -28,7 +28,7 @@ noema --version
 noema doctor --json
 ```
 
-Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `43ac5b4e-134b-4857-932c-b9090b4b673d`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
+Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `d28b974a-ea19-470d-868a-020d5bbee5ac`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
 
 ---
 
@@ -72,7 +72,7 @@ Emit a redacted, PII-free, **zero-secret** `psr1_tier3_enrollment` receipt using
   "operator_tier": 3,
   "operator_org": "<non-Zero-State identifier>",
   "server_origin": "https://noema.guru",
-  "worker_version_id": "43ac5b4e-134b-4857-932c-b9090b4b673d",
+  "worker_version_id": "d28b974a-ea19-470d-868a-020d5bbee5ac",
   "world_id": "world.perihelion-reach-3",
   "client_package": "noema-client==0.3.3",
   "enrollment_route": "device-code:/connect",

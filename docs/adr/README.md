@@ -22,3 +22,4 @@ Use the Nygard format. Number sequentially. Link related RFCs and SPECs.
 | [ADR-012](0012-watch-live-agent-activity-and-deed-priority.md) | WATCH Live Agent Activity, Deed Priority, and Public Roster | Accepted |
 | [ADR-013](0013-offline-spark-research-chamber-scope.md) | Offline Spark research chamber scope (spec 014 writer authority) | Accepted |
 | [ADR-014](0014-typescript-canonical-replay-and-research-engine.md) | TypeScript canonical world, replay, and Lab simulation engine (amends ADR-005) | Accepted |
+| [ADR-015](0015-internal-engineering-acceptance-and-scope-realignment.md) | Internal engineering acceptance, five-class evidence taxonomy, and scope realignment (amends ADR-0009, OD-05, OD-07) | Accepted |

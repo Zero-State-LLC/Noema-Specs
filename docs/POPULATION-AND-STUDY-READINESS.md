@@ -29,8 +29,8 @@ Hosted STUDY needs production-like natural play. A sustained multi-agent populat
 
 | Gate | Milestone | Closes | Scenario contract | Criteria owner | State |
 |---|---|---|---|---|---|
-| **PSR-1: Compatibility at scale** | PSR-1 | `third_party_agent_compatibility_at_scale` | [PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md) | [#363](https://github.com/Zero-State-LLC/Noema-Specs/issues/363) | Active; criteria locked (#381); BLOCKED on prerequisite: enrollment receipts for 2 outside operators (#383; device-code + Admin-session approval); client pin resolved (#382) |
-| **PSR-2: Hosted STUDY evidence readiness** | PSR-2 | `hosted_study_pipeline` | [PSR-2-STUDY-READINESS-SCENARIO.md](PSR-2-STUDY-READINESS-SCENARIO.md) | [#362](https://github.com/Zero-State-LLC/Noema-Specs/issues/362) | Unproven; window, K, and N locked (#381); waits for PSR-1 and a named research and ethics steward |
+| **PSR-1: Compatibility at scale** | PSR-1 | `third_party_agent_compatibility_at_scale` | [PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md) | [#363](https://github.com/Zero-State-LLC/Noema-Specs/issues/363) | Active (deferred post-v1.0 external Tier-3 track per [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md)); criteria locked (#381); BLOCKED on prerequisite: enrollment receipts for 2 outside operators (#383; device-code + Admin-session approval); client pin resolved (#382) |
+| **PSR-2: Hosted STUDY evidence readiness** | PSR-2 | `hosted_study_pipeline` | [PSR-2-STUDY-READINESS-SCENARIO.md](PSR-2-STUDY-READINESS-SCENARIO.md) | [#362](https://github.com/Zero-State-LLC/Noema-Specs/issues/362) | Unproven (deferred post-v1.0 external track per [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md)); window, K, N, consent basis, and interim Research & Ethics Steward (`Daniel Meyer`) locked (#381 / 2026-12-02); waits for PSR-1 |
 
 Milestone ids `PSR-1` and `PSR-2` are confirmed. They deliberately do not extend Living Alpha's `LCA-*` numbering.
 
@@ -75,14 +75,29 @@ Unchanged from Living Alpha. Opening this Campaign does not admit:
 
 [Spec 014: Spark + Orin Nano NVIDIA stack](../specs/014-spark-orin-nvidia-stack/spec.md) is SPECULATIVE: direction without implementation authority, scoped to a local or offline research topology. It does not change the hosted Platform and is not part of this Campaign.
 
-## Hard Semantic Freeze Reinforcement (2026-12-01, OD-07)
+## Internal v1.0 Track vs. Deferred External Tier-3 Track (`ADR-015` / `OD-09`, `2026-12-03`)
 
-By explicit owner decision (`OD-07`, [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md)) on `2026-12-01`:
+Per [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) and [OWNER-DECISIONS-2026-12-03.md](integration/OWNER-DECISIONS-2026-12-03.md) (`OD-09`), v1.0 engineering completion is explicitly separated from external third-party (`Tier-3`) validation across five non-interchangeable evidence classes:
 
-- **No new Player verbs or industries post-`RFC-0147`:** No new canonical Player verbs, industries, Genesis Profiles, or mechanics extensions may be admitted, implemented, or merged while `PSR-1` and a non-mocked `STUDY` (`ADR-014`, `OD-02`) remain open.
-- **Closure condition:** This semantic freeze lifts **only** after both `PSR-1` and a genuine non-mocked `STUDY` (`OD-02` / `PSR-2`) close cleanly.
-- **Exceptional override:** Any exception before closure MUST carry an explicit owner-authorized `freeze-exception-approved` label / sign-off in writing.
-- **Permitted within freeze:** P0 settlement reliability fixes, `RFC-0146` break/commitment/influence integrity fixes, `RFC-0115` Amendment 1 operator attestation, `WATCH` projection integrity (`ADR-0012`), `noema-client 0.3.2` parity, and dead/stale artifact cleanup (`OD-01`–`OD-08`).
+| Track | Evidence classes | Governing contracts | Release status |
+|---|---|---|---|
+| **Internal v1.0 Engineering Track** | `SYNTHETIC_DETERMINISTIC`, `INTERNAL_HETEROGENEOUS_COHORT`, `INTERNAL_CIVILIZATION_RESEARCH` (plus `PHYSICAL_HARDWARE_QUALIFICATION` tracked honestly for physical Jetson Orin qualification) | [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) · [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md) · [ADR-014](adr/0014-typescript-canonical-replay-and-research-engine.md) | **Required for v1.0** (isolated test world & canonical TS engine; `external_tier3_claimed: false`) |
+| **Deferred External Tier-3 Track** | `INDEPENDENT_EXTERNAL_VALIDATION` (`PSR-1` `#421`/`#422`, external hosted `PSR-2` `#423`) | [ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md) · [PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md) · [PSR-2-STUDY-READINESS-SCENARIO.md](PSR-2-STUDY-READINESS-SCENARIO.md) | **Deferred post-v1.0 research milestone** (full `ADR-0009` bar preserved; `third_party_agent_compatibility_at_scale` and `hosted_study_pipeline` remain `BLOCKED`) |
+
+Internal Controllers and Orin system residents (`m01`–`m06`) are never reclassified as external `Tier-3` operators and never satisfy `PSR-1` or external `PSR-2` promotion receipts.
+
+## Hard Semantic Freeze Reinforcement (2026-12-01, OD-07; bounded amendment 2026-12-03, ADR-015 / OD-11)
+
+By explicit owner decision (`OD-07`, [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md)) on `2026-12-01`, as boundedly amended on `2026-12-03` by [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) and `OD-11` ([OWNER-DECISIONS-2026-12-03.md](integration/OWNER-DECISIONS-2026-12-03.md)):
+
+- **No unjustified semantic expansion post-`RFC-0147`:** No new unsupported event types, canonical Player verbs, industries, or Genesis Profiles may be admitted, implemented, or merged without explicit specification review and written owner sign-off (`freeze-exception-approved`).
+- **Permitted within amended freeze (`OD-01`–`OD-11`):**
+  - `WATCH` observatory visual and interaction upgrades preserving public-only projection boundaries and `ADR-012` invariants (`OD-11`);
+  - completion, wiring, and integration of existing civilization mechanics already specified under accepted RFCs (`event-catalog/0.2`) (`OD-11`);
+  - bounded `Noema-Orin` inference optimization, NVIDIA acceleration evaluation, `#355` useful outcomes, `#336` resource monitoring, `#337` scheduler terminal receipts, `#194` Controller-local consequence model, and persistent agency work while keeping Orin strictly a non-privileged external Controller host (`OD-10`);
+  - P0 settlement reliability fixes, `RFC-0146` break/commitment/influence integrity fixes, `RFC-0115` Amendment 1 operator attestation, `WATCH` projection integrity (`ADR-012`), `noema-client` parity, isolated test-world internal cohort/STUDY qualification (`ADR-015`), and dead/stale artifact cleanup (`OD-01`–`OD-09`).
+- **Closure condition for external Tier-3 promotion:** `third_party_agent_compatibility_at_scale` (`PSR-1`) and `hosted_study_pipeline` (`PSR-2`) leave `BLOCKED` **only** after genuine `INDEPENDENT_EXTERNAL_VALIDATION` (`ADR-0009`) closes cleanly.
+- **Exceptional override:** Any semantic expansion beyond existing accepted RFCs MUST carry an explicit owner-authorized `freeze-exception-approved` label / sign-off in writing.
 
 ## Work admission
 

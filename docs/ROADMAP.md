@@ -14,6 +14,10 @@ Near-term rule:
 
 The version roadmap below remains the architecture and research sequence. It does not outrank the active integration campaign for near-term implementation order.
 
+### Owner-accepted v1.0 internal acceptance realignment (`2026-12-03`)
+
+Owner decisions `OD-09` through `OD-11` ([OWNER-DECISIONS-2026-12-03.md](integration/OWNER-DECISIONS-2026-12-03.md)) and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) separate internal v1.0 engineering completion (`INTERNAL_HETEROGENEOUS_COHORT`, `INTERNAL_CIVILIZATION_RESEARCH`, [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md)) from genuine third-party external validation (`INDEPENDENT_EXTERNAL_VALIDATION`, deferred post-v1.0 with `ADR-0009` undiluted). `OD-10` and `OD-11` amend `OD-05` and `OD-07` to permit bounded Orin optimization/agency, WATCH observatory upgrades, and completion of existing civilization mechanics while preserving the freeze on unjustified semantic expansion.
+
 ### Owner-accepted realignment decisions (`2026-12-01`)
 
 Owner decisions `OD-01` through `OD-08` on `2026-12-01` ([OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md)) accept [RFC-0146](../rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md) (including `AGREEMENT_BROKEN` `party_ids` + non-zero influence/memory, `RESOURCE_COMMITMENT` fulfillment ledger, integer `influence` cap, and pruning advisory `ORG_OFFICE_ACT.rule_decision`), accept [ADR-014](adr/0014-typescript-canonical-replay-and-research-engine.md) (amending `ADR-005` so Hosted TypeScript is the single canonical simulation/replay engine and banning Python/Compiler mocks as scientific evidence), accept `RFC-0115` Amendment 1 (signed Controller operator attestation), reinforce the Hard Semantic Freeze (`OD-07`) until `PSR-1` and non-mocked `STUDY` close, and ratify `Zero-State-LLC/noema-client` ownership (`0.1.24` live until `0.3.2` parity ships).

@@ -24,3 +24,9 @@
 - test_active_doc_with_canonical_owner_passes · method · L128-L134 — def test_active_doc_with_canonical_owner_passes(self) -> None
 - test_active_doc_reintroducing_stale_repo_fails · method · L136-L147 — def test_active_doc_reintroducing_stale_repo_fails(self) -> None
 - test_historical_archives_are_preserved · method · L149-L154 — def test_historical_archives_are_preserved(self) -> None
+- Adr015AlignmentTests · class · L157-L201 — class Adr015AlignmentTests(unittest.TestCase)
+- make_tree · method · L158-L178 — def make_tree(self, overrides: dict[str, str | None] | None = None) -> Path
+- test_valid_adr_015_tree_passes · method · L180-L181 — def test_valid_adr_015_tree_passes(self) -> None
+- test_missing_od_11_fails · method · L183-L187 — def test_missing_od_11_fails(self) -> None
+- test_unaccepted_adr_015_fails · method · L189-L195 — def test_unaccepted_adr_015_fails(self) -> None
+- test_campaign_missing_internal_cohort_link_fails · method · L197-L201 — def test_campaign_missing_internal_cohort_link_fails(self) -> None
