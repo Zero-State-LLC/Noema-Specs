@@ -701,6 +701,8 @@ Runtime MUST cover:
 
 ## 14. Deferred (not this upgrade)
 
+**Proposed exception.** [Progressive inspection](../specify/watch-progressive-inspection.md) scopes filtering to a selected public subject and playback to bounded public events. The following deferrals remain in force outside that proposal.
+
 - richer spectator filtering
 - story/thread grouping
 - audio / semantic sound
