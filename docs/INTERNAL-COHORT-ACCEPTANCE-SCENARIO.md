@@ -13,9 +13,9 @@ This contract defines the exact acceptance bar for Milestone **M2** internal mul
 
 It proves that NOEMA sustains a concurrent cohort of real, internally operated, independently deciding autonomous Controllers across heterogeneous client implementations without protocol regressions, shared cognitive state, or enrollment shortcuts — **without** claiming external third-party (`Tier-3`) independence or mutating live production `world.perihelion-reach-3`.
 
-- Internal Controllers operated by Zero State LLC personnel, local harnesses, CI runners, or Orin system residents (`m01`–`m06`) belong strictly to `INTERNAL_HETEROGENEOUS_COHORT` (and, when on physical Orin hardware, `PHYSICAL_HARDWARE_QUALIFICATION`).
-- They **MUST NEVER** be reclassified as `Tier-3` external operators (`INDEPENDENT_EXTERNAL_VALIDATION`).
-- Every receipt produced under this contract MUST set `"external_tier3_claimed": false`.
+- Internal autonomous Controllers operated by Zero State LLC personnel, local harnesses, or CI runners (enrolled as ordinary `actor_kind: "live"` Players in an isolated test world) belong strictly to `INTERNAL_HETEROGENEOUS_COHORT`.
+- Orin system residents (`m01`–`m06`, `actor_kind: "system"`) belong strictly to `PHYSICAL_HARDWARE_QUALIFICATION`; they **MUST NEVER** be silently reclassified as ordinary `actor_kind: "live"` Players in `total_controllers` and **MUST NEVER** be reclassified as `Tier-3` external operators (`INDEPENDENT_EXTERNAL_VALIDATION`).
+- Every receipt produced under this contract MUST set `"external_tier3_claimed": false` and `"system_residents_excluded": true`.
 
 ---
 
@@ -24,8 +24,8 @@ It proves that NOEMA sustains a concurrent cohort of real, internally operated, 
 All Controllers in an `INTERNAL_HETEROGENEOUS_COHORT` run MUST enroll through automated isolated test-world enrollment obeying these invariants:
 
 1. **Production-identical identity & credential contracts:** Every Controller initiates enrollment via standard device-code / `/connect` contracts (`POST /auth/device` -> approval -> scoped credential redemption, `RFC-0120` agent-only Player identity, `RFC-0115` operator attestation). Out-of-band admin shortcuts that skip Player/Controller binding are prohibited.
-2. **Isolated test-world authority:** The run executes strictly against an isolated test-world Worker/DO instance (`world_scope: "isolated_test_world"`), with a non-production `world_id` (`world_id != "world.perihelion-reach-3"`). Live production `world.perihelion-reach-3` (`https://noema.guru`) MUST NOT be targeted.
-3. **Explicit provenance:** Enrollment and cohort receipts record `"provenance": "internal_test_world"`.
+2. **Isolated test-world authority:** The run executes strictly against an isolated test-world Worker/DO instance (`world_scope: "isolated_test_world"`), with an isolated `test.*` world ID (`world_id` MUST start with `"test."` case-insensitively and MUST NEVER be `"world.perihelion-reach-3"`). Live production `world.perihelion-reach-3` (`https://noema.guru`) MUST NOT be targeted; any `server_origin` referencing `noema.guru` (case-insensitive) fails closed.
+3. **Explicit provenance:** Enrollment and cohort receipts MUST unconditionally record `"provenance": "internal_test_world"`.
 4. **Production token invalidity:** Signing secrets, issuer origins, and credentials minted by the isolated test-world authority MUST be strictly invalid and rejected if presented to production `world.perihelion-reach-3` (`https://noema.guru`).
 
 ---
@@ -39,10 +39,15 @@ Every M2 `INTERNAL_HETEROGENEOUS_COHORT` run MUST satisfy **all** thresholds bel
 | Receipt type | Exact string `"internal_cohort_acceptance"` | `receipt_type` |
 | Evidence class | Exact string `"INTERNAL_HETEROGENEOUS_COHORT"` | `evidence_class` |
 | Non-Tier-3 attestation | Strict boolean `false` | `external_tier3_claimed` |
+| Enrollment provenance | Required exact string `"internal_test_world"` (unconditional) | `provenance` |
+| Timestamp | Required non-empty ISO-8601 UTC timestamp string | `recorded_at` |
 | World scope | Exact string `"isolated_test_world"` | `world_scope` |
-| World identity | Non-empty test world ID, strictly `!= "world.perihelion-reach-3"` | `world_id` |
-| Enrollment provenance | Exact string `"internal_test_world"` | `provenance` |
-| Ordinary Player Controllers | `>= 6` concurrent ordinary Player Controllers | `total_controllers` |
+| World identity | Required non-empty isolated `test.*` world ID (case-insensitive; never `"world.perihelion-reach-3"`) | `world_id` |
+| Server origin (optional) | When present, non-empty string that MUST NOT reference `noema.guru` (case-insensitive) | `server_origin` |
+| Engine provenance | Required non-empty canonical engine git SHA / commit identifier | `engine_commit` |
+| Client package | Required non-empty client package pin string (e.g. `noema-client==0.3.3`) | `client_package` |
+| Ordinary Player Controllers | `>= 6` concurrent ordinary (`actor_kind: "live"`) Player Controllers | `total_controllers` |
+| System resident exclusion | `actor_kind: "system"` / Orin system residents (`m01`–`m06`) strictly excluded from `total_controllers` | `system_residents_excluded` (`true`) |
 | Heterogeneous client styles | `>= 2` styles containing at least `"official-client"` and `"custom-http-ws"` | `client_styles` |
 | Distinct identities & credentials | Each Controller holds its own Player ID, Controller ID, credentials, and session | `distinct_controller_identities` (`true`) |
 | Cognitive independence | Zero shared cognitive state, shared planner, or shared decision context across Controllers in independence runs | `independent_cognitive_state` (`true`) |
@@ -64,10 +69,12 @@ Emit a redacted, PII-free, zero-secret JSON receipt (never include Bearer tokens
   "receipt_type": "internal_cohort_acceptance",
   "evidence_class": "INTERNAL_HETEROGENEOUS_COHORT",
   "external_tier3_claimed": false,
+  "system_residents_excluded": true,
   "provenance": "internal_test_world",
   "recorded_at": "2026-12-03T18:00:00Z",
   "world_scope": "isolated_test_world",
-  "world_id": "world.isolated-m2-cohort-001",
+  "world_id": "test.isolated-m2-cohort-001",
+  "server_origin": "http://127.0.0.1:8787",
   "engine_commit": "<git-sha>",
   "client_package": "noema-client==0.3.3",
   "total_controllers": 6,
@@ -97,9 +104,13 @@ python3 tools/check_psr1_readiness.py --internal-cohort <internal_cohort_accepta
 Expected output for a valid receipt: `[PASS] ADR-015/M2 (internal_cohort): schema-valid receipt` (exit `0`).
 
 Validation **MUST fail closed** if any of the following occur:
+- `receipt_type != "internal_cohort_acceptance"` or `evidence_class != "INTERNAL_HETEROGENEOUS_COHORT"`;
 - `external_tier3_claimed` is `true` or omitted;
-- `world_scope != "isolated_test_world"` or `world_id == "world.perihelion-reach-3"` or `world_id` is empty;
-- `provenance` is present and not `"internal_test_world"`;
+- `system_residents_excluded` is not strict boolean `true` (ensuring `actor_kind: "system"` / Orin `m01`–`m06` residents are never counted in `total_controllers`);
+- `provenance` is missing or not `"internal_test_world"`;
+- any required metadata field (`recorded_at`, `engine_commit`, `client_package`) is missing or empty;
+- `world_scope != "isolated_test_world"`, or `world_id` is empty, does not start with `"test."` (case-insensitive), or matches `"world.perihelion-reach-3"` (case-insensitive);
+- `server_origin` is present and empty or references `"noema.guru"` (case-insensitive);
 - `total_controllers < 6`, or `client_styles` does not include both `"official-client"` and `"custom-http-ws"`;
 - `delta_cycle < 24`, `min_actions_per_player < 20`, `total_actions < 60`, or `protocol_regressions != 0`;
 - any of `distinct_controller_identities`, `independent_cognitive_state`, `reconnect_recovery_verified`, or `meaningful_outcomes_observed` is not strict boolean `true`.

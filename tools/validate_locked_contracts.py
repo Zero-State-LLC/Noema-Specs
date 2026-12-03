@@ -107,15 +107,27 @@ def validate_internal_cohort_receipt(receipt: dict[str, Any]) -> list[str]:
         errs.append("evidence_class must be 'INTERNAL_HETEROGENEOUS_COHORT'")
     if receipt.get("external_tier3_claimed") is not False:
         errs.append("external_tier3_claimed must be false (internal cohort cannot claim Tier-3 validation)")
+    if receipt.get("system_residents_excluded") is not True:
+        errs.append("system_residents_excluded must be true (Orin system residents m01-m06 cannot count as ordinary Players)")
+    if receipt.get("provenance") != "internal_test_world":
+        errs.append("provenance must be 'internal_test_world'")
+    for field in ("recorded_at", "engine_commit", "client_package"):
+        val = receipt.get(field)
+        if not isinstance(val, str) or not val.strip():
+            errs.append(f"missing required field: {field}")
     if receipt.get("world_scope") != "isolated_test_world":
         errs.append("world_scope must be 'isolated_test_world'")
     world_id = receipt.get("world_id")
     if not isinstance(world_id, str) or not world_id.strip():
         errs.append("missing required field: world_id")
-    elif world_id.strip() == "world.perihelion-reach-3":
-        errs.append("world_id must not target production 'world.perihelion-reach-3'")
-    if "provenance" in receipt and receipt.get("provenance") != "internal_test_world":
-        errs.append("provenance must be 'internal_test_world' when specified")
+    else:
+        wid = world_id.strip().lower()
+        if wid == "world.perihelion-reach-3" or not wid.startswith("test.") or len(wid) <= len("test."):
+            errs.append("world_id must start with 'test.' and must not target production 'world.perihelion-reach-3'")
+    if "server_origin" in receipt:
+        origin = receipt.get("server_origin")
+        if not isinstance(origin, str) or not origin.strip() or "noema.guru" in origin.lower():
+            errs.append("server_origin must be a non-empty non-production origin (cannot reference 'noema.guru')")
     total_controllers = receipt.get("total_controllers")
     if not _is_int(total_controllers) or total_controllers < 6:
         errs.append("total_controllers must be an integer >= 6")

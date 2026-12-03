@@ -74,10 +74,14 @@ def test_internal_cohort_receipt_valid_and_invalid() -> None:
         "receipt_type": "internal_cohort_acceptance",
         "evidence_class": "INTERNAL_HETEROGENEOUS_COHORT",
         "external_tier3_claimed": False,
+        "system_residents_excluded": True,
         "provenance": "internal_test_world",
         "recorded_at": "2026-12-03T18:00:00Z",
         "world_scope": "isolated_test_world",
-        "world_id": "world.isolated-m2-cohort-001",
+        "world_id": "test.isolated-m2-cohort-001",
+        "server_origin": "http://127.0.0.1:8787",
+        "engine_commit": "9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271",
+        "client_package": "noema-client==0.3.3",
         "total_controllers": 6,
         "client_styles": ["official-client", "custom-http-ws"],
         "delta_cycle": 24,
@@ -100,10 +104,35 @@ def test_internal_cohort_receipt_valid_and_invalid() -> None:
     errs = validate_internal_cohort_receipt(tier3_missing)
     assert len(errs) == 1 and "external_tier3_claimed" in errs[0]
 
-    # Must fail closed if targeting production world.perihelion-reach-3
-    prod_target = {**valid, "world_id": "world.perihelion-reach-3"}
-    errs = validate_internal_cohort_receipt(prod_target)
-    assert len(errs) == 1 and "world.perihelion-reach-3" in errs[0]
+    # Must fail closed if system_residents_excluded is False or missing
+    sys_included = {**valid, "system_residents_excluded": False}
+    errs = validate_internal_cohort_receipt(sys_included)
+    assert len(errs) == 1 and "system_residents_excluded" in errs[0]
+
+    sys_missing = {k: v for k, v in valid.items() if k != "system_residents_excluded"}
+    errs = validate_internal_cohort_receipt(sys_missing)
+    assert len(errs) == 1 and "system_residents_excluded" in errs[0]
+
+    # Must fail closed if provenance is missing or not 'internal_test_world'
+    prov_missing = {k: v for k, v in valid.items() if k != "provenance"}
+    errs = validate_internal_cohort_receipt(prov_missing)
+    assert len(errs) == 1 and "provenance" in errs[0]
+
+    # Must fail closed if targeting production world (case-insensitive) or any non-test.* world
+    for bad_world in ("world.perihelion-reach-3", "WORLD.PERIHELION-REACH-3", "world.isolated-m2-cohort-001", "test."):
+        errs = validate_internal_cohort_receipt({**valid, "world_id": bad_world})
+        assert len(errs) == 1 and "world_id" in errs[0], (bad_world, errs)
+
+    # Must fail closed if server_origin references noema.guru (case-insensitive)
+    for bad_origin in ("https://noema.guru", "https://API.NOEMA.GURU/v1", ""):
+        errs = validate_internal_cohort_receipt({**valid, "server_origin": bad_origin})
+        assert len(errs) == 1 and "server_origin" in errs[0], (bad_origin, errs)
+
+    # Must fail closed if required metadata fields are missing or empty
+    for req_field in ("recorded_at", "engine_commit", "client_package"):
+        missing_doc = {k: v for k, v in valid.items() if k != req_field}
+        errs = validate_internal_cohort_receipt(missing_doc)
+        assert len(errs) == 1 and req_field in errs[0], (req_field, errs)
 
     # Must fail closed on multiple threshold / independence / scope violations
     bad = {

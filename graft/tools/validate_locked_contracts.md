@@ -6,4 +6,4 @@
 - validate_study_promotion_receipt · function · L66-L81 — def validate_study_promotion_receipt(doc: dict[str, Any]) -> list[str]
 - validate_rfc0131_invite_request · function · L84-L94 — def validate_rfc0131_invite_request(doc: dict[str, Any]) -> list[str]
 - _is_int · function · L97-L98 — def _is_int(value: Any) -> bool
-- validate_internal_cohort_receipt · function · L101-L146 — def validate_internal_cohort_receipt(receipt: dict[str, Any]) -> list[str]
+- validate_internal_cohort_receipt · function · L101-L158 — def validate_internal_cohort_receipt(receipt: dict[str, Any]) -> list[str]

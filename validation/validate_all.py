@@ -11456,7 +11456,7 @@ def check_adr_015() -> None:
     if not scenario_path.is_file():
         fail("docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md is missing")
     scenario_text = scenario_path.read_text(encoding="utf-8")
-    for marker in ("INTERNAL_HETEROGENEOUS_COHORT", "internal_cohort_acceptance", "isolated_test_world"):
+    for marker in ("INTERNAL_HETEROGENEOUS_COHORT", "internal_cohort_acceptance", "isolated_test_world", "system_residents_excluded"):
         if marker not in scenario_text:
             fail(f"docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md missing {marker!r}")
 

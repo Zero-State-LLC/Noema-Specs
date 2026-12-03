@@ -12,7 +12,7 @@ Per [ADR-0009](../../docs/adr/0009-psr1-and-study-promotion-evidence.md) and [AD
 
 Per [ADR-015](../../docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md) and [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](../../docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md) (`INTERNAL_HETEROGENEOUS_COHORT`, required for v1.0 internal engineering completion), commit redacted, zero-secret isolated test-world receipts as:
 
-- `internal_cohort_acceptance.json` (`ADR-015/M2`) — isolated test-world (`world_scope: "isolated_test_world"`, `world_id != "world.perihelion-reach-3"`, `external_tier3_claimed: false`) `>=6` Controller `Δcycle >= 24` heterogeneous cohort acceptance receipt
+- `internal_cohort_acceptance.json` (`ADR-015/M2`) — isolated test-world (`world_scope: "isolated_test_world"`, `world_id: "test.*"`, `provenance: "internal_test_world"`, `external_tier3_claimed: false`, `system_residents_excluded: true`) `>=6` ordinary Player Controller `Δcycle >= 24` heterogeneous cohort acceptance receipt
 
 > **Non-substitution:** An `internal_cohort_acceptance.json` receipt certifies internal v1.0 engineering completion only and **never** satisfies `#421`, `#422`, or `#423` external Tier-3 promotion gates.
 
