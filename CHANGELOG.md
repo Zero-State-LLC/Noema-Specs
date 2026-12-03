@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Proposed [progressive WATCH inspection](specify/watch-progressive-inspection.md) for public deeds, institutions and bounded history. Presentation only. No new exposure or release pin.
+
 - **NOEMA Strategic Realignment Contracts, ADRs, and Pin/Ownership Reconciliation (`2026-12-01`, `OD-01`–`OD-08`).** Recorded Daniel's explicit 2026-12-01 owner decisions in [OWNER-DECISIONS-2026-12-01.md](docs/integration/OWNER-DECISIONS-2026-12-01.md):
   - **Ratified [RFC-0146](rfcs/RFC-0146-evidenced-agreement-performance-and-expiry.md) (`Accepted`):** requires `party_ids` and non-zero influence + `danger_memory`/`deceptive_memory` on all `AGREEMENT_BROKEN` runtime emitters (`party_ids` optional in `specs/event-types.0.2.json` for historical fixtures), defines `RESOURCE_COMMITMENT` fulfillment ledger and `FULFILLED`/`EXPIRED`/`BROKEN` terminal statuses, requires bounded/sunk integer `influence` cap (`Noema#1003`), and prunes advisory-only `ORG_OFFICE_ACT.rule_decision` from agent affordances until execution-bound.
   - **Accepted [ADR-014](docs/adr/0014-typescript-canonical-replay-and-research-engine.md) (amending `ADR-005`):** establishes Hosted TypeScript as the single canonical world/replay/Lab simulation engine, demotes Python `src/noema/` to analysis/packaging CLI, and prohibits `_role_proxy` / `issubset`-only oracle mocks as scientific evidence.

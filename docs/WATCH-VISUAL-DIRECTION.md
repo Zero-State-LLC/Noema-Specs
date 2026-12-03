@@ -306,6 +306,8 @@ A glyph is an encoding of an authorized public state, not an excuse to expose a 
 
 ## 8. World character
 
+**Proposed clarification.** [Progressive inspection](../specify/watch-progressive-inspection.md) describes how the Chamber stage can use detailed materials and distinct silhouettes while preserving the map hierarchy and TEXT parity.
+
 The map MUST have recognizable world character without becoming a detailed illustrated tileset or sterile node graph.
 
 Public places may be differentiated through:
