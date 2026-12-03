@@ -16,6 +16,9 @@ class LockedContractsSuiteTest(unittest.TestCase):
     def test_rfc0131_invite_request(self) -> None:
         locked.test_rfc0131_invite_request_valid_and_invalid()
 
+    def test_internal_cohort_receipt(self) -> None:
+        locked.test_internal_cohort_receipt_valid_and_invalid()
+
 
 if __name__ == "__main__":
     unittest.main()

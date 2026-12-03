@@ -111,6 +111,40 @@ def check_no_stale_client_repo(root: Path) -> None:
             fail(f"stale official client repo {LEGACY_CLIENT_REPO!r} in active file: {rel}")
 
 
+def check_adr_015_alignment(root: Path) -> None:
+    """Verify ADR-015, OD-09..OD-11, and internal cohort contract alignment."""
+    adr_path = root / "docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md"
+    if not adr_path.is_file():
+        fail("missing ADR-015: docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md")
+    adr_text = adr_path.read_text(encoding="utf-8")
+    if "**Status:** Accepted" not in adr_text and "**Accepted**" not in adr_text:
+        fail("ADR-015 must be Accepted")
+
+    od_path = root / "docs/integration/OWNER-DECISIONS-2026-12-03.md"
+    if not od_path.is_file():
+        fail("missing owner decisions record: docs/integration/OWNER-DECISIONS-2026-12-03.md")
+    od_text = od_path.read_text(encoding="utf-8")
+    for od in ("OD-09", "OD-10", "OD-11"):
+        if od not in od_text:
+            fail(f"docs/integration/OWNER-DECISIONS-2026-12-03.md missing {od}")
+
+    scenario_path = root / "docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md"
+    if not scenario_path.is_file():
+        fail("missing internal cohort contract: docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md")
+    scenario_text = scenario_path.read_text(encoding="utf-8")
+    for marker in UNLOCKED_MARKERS:
+        if marker in scenario_text:
+            fail(f"docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md must not contain {marker}")
+    for marker in ("INTERNAL_HETEROGENEOUS_COHORT", "internal_cohort_acceptance", "external_tier3_claimed", "world.perihelion-reach-3"):
+        if marker not in scenario_text:
+            fail(f"docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md missing required marker: {marker}")
+
+    campaign_doc = (root / "docs/POPULATION-AND-STUDY-READINESS.md").read_text(encoding="utf-8")
+    for marker in ("ADR-015", "INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md"):
+        if marker not in campaign_doc:
+            fail(f"docs/POPULATION-AND-STUDY-READINESS.md missing ADR-015 cross-reference: {marker}")
+
+
 def check_gate_contracts(campaign: dict, root: Path, campaign_doc: str) -> None:
     """Every unproven Gate has a linked scenario contract; an unblocked active Gate has no unlocked values (#379)."""
     contracts = campaign.get("gate_contracts") or {}
@@ -392,6 +426,7 @@ def main() -> None:
             fail(f"direction artifact lacks current-state link: {rel}")
 
     check_no_stale_client_repo(ROOT)
+    check_adr_015_alignment(ROOT)
     print("OK: direction package is complete, implementation-aware, and status-disciplined")
 
 
