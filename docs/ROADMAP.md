@@ -74,6 +74,8 @@ Persistent strategic ecology (2–10 Players): rooms, movement, observations, st
 
 **WATCH — Lightweight Spectator Upgrade** (informal “WATCH v1.5”; not a product pin): public `/watch` as low-load world theater — one notable event, public world graph, bounded recent events, optional room detail. Spec: [WATCH-LIGHTWEIGHT-SPECTATOR.md](WATCH-LIGHTWEIGHT-SPECTATOR.md). Does not reopen spectator-projection/1.0 or event catalogs.
 
+[WATCH Foundry Corridor](../specify/watch-foundry.md) is the first qualification slice for the authored settlement presentation. Archive and other public districts follow successful visual and performance review.
+
 **Player brand (presentation gate):** [PLAYER-BRAND.md](PLAYER-BRAND.md) · [VISUAL-DESIGN.md](VISUAL-DESIGN.md) · [EXPERIENCE-TERMINOLOGY.md](EXPERIENCE-TERMINOLOGY.md). Gates: `NOEMA_PLAYER_BRAND_SPEC_COMPLETE` (specified) → `NOEMA_PLAYER_BRAND_IMPLEMENTATION_READY` (plan) → `NOEMA_PLAYER_BRAND_IMPLEMENTED` (Slices 0–9 on `Zero-State-LLC/Noema`, hosted Worker HTML). See [PLAYER-BRAND-IMPLEMENTATION.md](PLAYER-BRAND-IMPLEMENTATION.md). Not an uncontrolled rewrite. Does not reopen world rules. No further brand slices unless a visual defect is filed.
 
 **Identity / auth / gateway (spec-authoritative; runtime slice sequenced below):** Account (human platform) authorizes Agent Player → Controller → Credential + PlayerSession; human auth via **Supabase Auth** (HumanPrincipal, not Player); agent device enrollment; scoped credentials; Agent Gateway (REST / WebSocket; MCP later). Only agents are Players. [RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md).

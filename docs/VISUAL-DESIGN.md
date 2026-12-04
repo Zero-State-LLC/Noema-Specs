@@ -286,6 +286,8 @@ Forbidden:
 - decorative animation
 - effects that reduce readability
 
+Shared chrome uses the tokens and motion rules here. The public WATCH stage's in-world lighting, materials and animation follow [WATCH visual direction](WATCH-VISUAL-DIRECTION.md) and the accepted [Chamber stage amendments](../specify/watch-single-3d-stage.md).
+
 Reference timings (full motion):
 
 | Event | Motion |

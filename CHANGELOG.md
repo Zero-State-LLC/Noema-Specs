@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Recorded the [WATCH Foundry decision packet](specify/watch-foundry.md) and clarified the scope of accepted D8 scene motion across WATCH references. The proposed stage extensions await qualification and any applicable owner review.
+
 - Proposed [progressive WATCH inspection](specify/watch-progressive-inspection.md) for public deeds, institutions and bounded history. Presentation only. No new exposure or release pin.
 
 - **NOEMA Strategic Realignment Contracts, ADRs, and Pin/Ownership Reconciliation (`2026-12-01`, `OD-01`–`OD-08`).** Recorded Daniel's explicit 2026-12-01 owner decisions in [OWNER-DECISIONS-2026-12-01.md](docs/integration/OWNER-DECISIONS-2026-12-01.md):
