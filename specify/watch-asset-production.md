@@ -1,6 +1,8 @@
 # WATCH asset production and delivery
 
-**Status:** Candidate specification for the [Foundry qualification](watch-foundry.md).
+**Status:** draft
+
+Candidate specification for the [Foundry qualification](watch-foundry.md).
 
 ## Workflows
 
