@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Added the [asset production contract](specify/watch-asset-production.md), [trusted WATCH resident binding proposal](rfcs/RFC-0148-watch-resident-model-binding.md) and [rollout runbook](docs/integration/WATCH-FOUNDRY-RUNBOOK.md) to the Foundry packet. D5 amendments and optional WATCH fields remain proposals.
+
 - Recorded the [WATCH Foundry decision packet](specify/watch-foundry.md) and clarified the scope of accepted D8 scene motion across WATCH references. The proposed stage extensions await qualification and any applicable owner review.
 
 - Proposed [progressive WATCH inspection](specify/watch-progressive-inspection.md) for public deeds, institutions and bounded history. Presentation only. No new exposure or release pin.

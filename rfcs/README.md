@@ -184,6 +184,7 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0145](RFC-0145-authenticated-hosted-observation-identity.md) | **Accepted** | Explicitly negotiated full hosted observations (`noema.hosted-observation/1`), authenticated identity, strict scoped binding and snapshot provenance |
 | [RFC-0146](RFC-0146-evidenced-agreement-performance-and-expiry.md) | **Accepted** | Accepted 2026-12-01 (`OD-03`): evidenced `RESOURCE_COMMITMENT` ledger (`FULFILLED`/`EXPIRED`/`BROKEN`), required `AGREEMENT_BROKEN` `party_ids` + non-zero influence/memory, integer `influence` cap, prune advisory `ORG_OFFICE_ACT.rule_decision` |
 | [RFC-0147](RFC-0147-admitted-action-lifecycle.md) | **Accepted** | COLLECT-admitted PAUSED completion, explicit-policy and canonical-authority requirements for INCIDENT, retained pending identities |
+| [RFC-0148](RFC-0148-watch-resident-model-binding.md) | **Draft** | Trusted public resident aliases, animation attribution and repair outcome projection |
 
 ## Required review lenses
 
