@@ -1,3 +1,11 @@
+# Approved pin reconciliation validated
+
+Owner approved exact active-pin assertion update. Full validation/run.sh now exits0:67tests pass, schema, direction, freshness and traceability pass. Historical fixture and all negative assertions retained. PR507 remains stacked on505; fetch final CI/review before landing.
+
+# Approval applied (2026-12-05)
+
+Owner approved the explicit active SDK pin assertion update and resumed WATCH/SQL diagnosis. Changed only expected_pin0.3.3→0.3.5; historical fixture and all positive/negative assertions retained. Full validation rerunning; do not claim passing until terminal result.
+
 # Live deployment pin reconciliation (2026-12-05)
 
 Branch fix/live-pin-reconciliation stacks on WATCH docs505. Production endpoint and immutable Noema deployment record agree on Worker956cfa78, official SDK0.3.5 and built Specs8ac14aef. Current-state and active operator instructions are reconciled; historical completed gates stay fixed. Direct SDK fixture validates without fallback. Full validation:67tests,1failure because tests/test_locked_contracts.py:13 explicitly expects0.3.3. Defect506 requires maintainer clearance to update that assertion; tests/validators untouched. Do not merge while validation is red. No deployment, external enrollment or gate promotion.
