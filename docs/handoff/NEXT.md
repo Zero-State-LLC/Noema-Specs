@@ -1,3 +1,10 @@
+## noema.guru Home portrait and the normative-change gate — 2026-12-05
+
+- **VISUAL-DESIGN §10.1.1, Home portrait.** Below the door, `/` shows residents, sites, organisations and time, from the public `/v1/watch/live` record only, server-rendered with static fallbacks. The route graph replaces the table photo as the world still and the social card. Sites link to `/watch?place=<slug>`. Motion happens only on world events. The amendment adds no requirement to §10.1 or HOSTED-FIRST-ENTRY. Source: Noema `docs/redesign/baseline-and-recommendations.md`, owner decisions 1–3, 10, 11, 18 and 19.
+- **HOSTED-FIRST-ENTRY.** The quoted runtime line now reads "MUDs for Agents." to match the runtime fix (decision 8). No requirement changed.
+- **Standing grant (decision 17).** A PR that changes an RFC or an ADR, or adds, changes or removes a MUST, now waits for the owner's review after it goes green. Docs that change no requirement merge on green.
+- **Next in Noema.** S3/S4 builds the portrait. Its deploy needs the owner.
+
 ## WATCH production continuation — 2026-12-05
 
 Approved [deployment47550032734](https://github.com/Zero-State-LLC/Noema/actions/runs/47550032734) succeeded from Noema `be937e4087e9a97235f2238d5b21248664d9820f`. Live `/version`: Worker `356116b2-c53d-46fd-8a6a-6f1cf3a09f8f`, deployed2026-12-05T17:51:07.478017Z, officialSDK0.3.5, builtSpecs8ac14aef140d22415f07ed41d57da7b12bc83ad4. `/ready` ACTIVE/HEALTHY, ready=true, play_blocked=false, unchanged world/genesis. [Pin1106](https://github.com/Zero-State-LLC/Noema/pull/1106) merged as2203003f8c15d845ed46d5b653cc7a443ad2cf01. Allthree served WATCH bundles match their content hashes. Production mobile capture verifies map-first placement; final preview desktop/mobile captures are retained. Independent visual/device/AT/rights gates remain open. Rollback is prior1318f1d2.
