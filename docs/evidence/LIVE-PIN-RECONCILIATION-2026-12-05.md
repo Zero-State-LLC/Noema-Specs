@@ -1,3 +1,9 @@
+## WATCH production continuation — 2026-12-05
+
+Approved [deployment47550032734](https://github.com/Zero-State-LLC/Noema/actions/runs/47550032734) succeeded from Noema `be937e4087e9a97235f2238d5b21248664d9820f`. Live `/version`: Worker `356116b2-c53d-46fd-8a6a-6f1cf3a09f8f`, deployed2026-12-05T17:51:07.478017Z, officialSDK0.3.5, builtSpecs8ac14aef140d22415f07ed41d57da7b12bc83ad4. `/ready` ACTIVE/HEALTHY, ready=true, play_blocked=false, unchanged world/genesis. [Pin1106](https://github.com/Zero-State-LLC/Noema/pull/1106) merged as2203003f8c15d845ed46d5b653cc7a443ad2cf01. Allthree served WATCH bundles match their content hashes. Production mobile capture verifies map-first placement; final preview desktop/mobile captures are retained. Independent visual/device/AT/rights gates remain open. Rollback is prior1318f1d2.
+
+SDK#91 merged as122deafd8efc1fb04515c86414b5d3b6f5684108; no new published package. m06#377 completed28 accepted outcomes,zero rejected,zero MOVE,allCivicExchange. This verifies unavailable-route avoidance, not settled movement; fleet expansion remains gated.
+
 ## Authorized production update at 16:22Z
 
 User approved deploying Noema8bba685221cbbfec88631fc043e2b5c456c13c82. [Deployment47541092915](https://github.com/Zero-State-LLC/Noema/actions/runs/47541092915), attempt2, passed pre-deploy checks, canonical settlement and email preflights, publication and live verification. Attempt1 stopped before publication on a timing assertion; Noema#1102 retains that defect. No test or deadline was changed.
