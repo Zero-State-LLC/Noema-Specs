@@ -1,3 +1,19 @@
+# Reconciliation ready for main-branch CI
+
+Parent505 merged as5e476cb2de8399e85002de6c393491009849e63c. PR507 now targets main and is ready for review. Approved source8213ea7 passes full local validation; this handoff update triggers normal PR validation after retargeting. Fetch exact-head CI/review before merge. No runtime deployment or gate promotion.
+
+# Approved pin reconciliation validated
+
+Owner approved exact active-pin assertion update. Full validation/run.sh now exits0:67tests pass, schema, direction, freshness and traceability pass. Historical fixture and all negative assertions retained. PR507 remains stacked on505; fetch final CI/review before landing.
+
+# Approval applied (2026-12-05)
+
+Owner approved the explicit active SDK pin assertion update and resumed WATCH/SQL diagnosis. Changed only expected_pin0.3.3→0.3.5; historical fixture and all positive/negative assertions retained. Full validation rerunning; do not claim passing until terminal result.
+
+# Live deployment pin reconciliation (2026-12-05)
+
+Branch fix/live-pin-reconciliation stacks on WATCH docs505. Production endpoint and immutable Noema deployment record agree on Worker956cfa78, official SDK0.3.5 and built Specs8ac14aef. Current-state and active operator instructions are reconciled; historical completed gates stay fixed. Direct SDK fixture validates without fallback. Full validation:67tests,1failure because tests/test_locked_contracts.py:13 explicitly expects0.3.3. Defect506 requires maintainer clearance to update that assertion; tests/validators untouched. Do not merge while validation is red. No deployment, external enrollment or gate promotion.
+
 # Machine Handoff: Offline PSR-2/LEARN Spine & `noema-client==0.3.4` Ready (2026-12-02 14:55Z)
 
 - **Status (`[OBSERVED]`):** No canonical schema, `specs/current-state.v1.yaml`, `event-catalog/0.2` (`OD-07`), or production deployment changed in this wave. Live production remains Worker `d28b974a-ea19-470d-868a-020d5bbee5ac` (`official_client: noema-client==0.3.3`, `world.perihelion-reach-3`, zero resets, `STUDY_ADMIN_UI_ENABLED` unset).
