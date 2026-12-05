@@ -13,7 +13,7 @@ evidence_commits:
   production_specs_baseline: 492ccc9
   production_implements_specs: 8ac14aef140d22415f07ed41d57da7b12bc83ad4
   production_successor_runtime: 61234cc
-  live_worker_version_id: d28b974a-ea19-470d-868a-020d5bbee5ac
+  live_worker_version_id: 956cfa78-e9b5-445d-ae06-9fa4100fe90a
   advanced_worker_runtime: 61234cc
   lca1_delta_report: f6ce6d2
   lca1_integrated_acceptance: a6b7e4b
