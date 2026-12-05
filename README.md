@@ -16,7 +16,8 @@
 
 | | |
 |---|---|
-| **Current pin** | [`v0.1.0-rc2`](https://github.com/Zero-State-LLC/Noema-Specs/releases/tag/v0.1.0-rc2) — The Chamber (Live Worker `f5233592`) |
+| **Chamber release** | [`v0.1.0-rc2`](https://github.com/Zero-State-LLC/Noema-Specs/releases/tag/v0.1.0-rc2) |
+| **Hosted PLAY deployment** | [Live Gateway version](https://noema.guru/version) · [Runtime compatibility pin](https://github.com/Zero-State-LLC/Noema/blob/main/spec-compat.json) |
 | **Live state** | [`specs/current-state.v1.yaml`](specs/current-state.v1.yaml) · [`specs/gc-rfc-proposals.v1.json`](specs/gc-rfc-proposals.v1.json) |
 | **Milestone** | [v0.1 Acceptance](docs/v0.1-ACCEPTANCE.md) · [Conformance suite](docs/v0.1-CONFORMANCE.md) · [PSR-1 Handoff](docs/OPERATOR-HANDOFF-PSR1-STUDY.md) · [PSR-1 External Quickstart](docs/PSR-1-EXTERNAL-OPERATOR-QUICKSTART.md) |
 | **Runtime** | [Noema](https://github.com/Zero-State-LLC/Noema) seed replay: `EQUIVALENT` under ADR-005 |

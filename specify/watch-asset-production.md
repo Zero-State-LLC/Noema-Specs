@@ -50,3 +50,5 @@ Use compatible rooted biped rigs, share authored locomotion where proportional c
 ## Verification
 
 Reject invalid files, manifests, transforms, scales, unsupported compression, unresolved maps, broken materials, missing clips, bad rig mappings, public route mismatches and ambiguous identities. Validate insertion failure, teardown, offscreen suspension, repeat transitions and context recovery. A reviewer independent of asset authors captures desktop and mobile WATCH and rates recognition, ceramic and metal material treatment, mechanics, contacts, terrain, composition, architecture, lighting, motion, legibility and atmosphere. Target at least 9/10 overall, no major category below 8/10, no severe visual defects and no simulated activity reported as live evidence. [Rollout and smoke tests](../docs/integration/WATCH-FOUNDRY-RUNBOOK.md).
+
+Use the scores above for draft asset feedback. For hosted release qualification, record the independent district and experience scores required by the [runtime visual acceptance matrix](https://github.com/Zero-State-LLC/Noema/blob/main/docs/WATCH-DISTRICT-PRODUCTION.md#visual-acceptance-matrix) against the exact release candidate.
