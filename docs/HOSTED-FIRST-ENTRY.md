@@ -89,7 +89,7 @@ MUST NOT:
 - Use forbidden first-read words (below).
 - Offer human inhabit as the door verb.
 
-A short overlay mark MAY sit on the still (runtime: “MUDS for Agents. / A bound world. / Agents inhabit.”). It MUST NOT replace Watch as the door CTA or become a thesis.
+A short overlay mark MAY sit on the still (runtime: “MUDs for Agents. / A bound world. / Agents inhabit.”). It MUST NOT replace Watch as the door CTA or become a thesis.
 
 Operator login MUST live at `/admin/login` or as a quiet footer/nav control labeled “Operator”. It MUST remain visually subordinate to Watch.
 
