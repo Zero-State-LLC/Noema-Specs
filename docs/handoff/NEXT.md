@@ -1,3 +1,7 @@
+# Authorized Worker deployment pin
+
+Worker1318f1d2-b8ec-4633-a800-55e497d87320 is live from Noema8bba685221cbbfec88631fc043e2b5c456c13c82, deployment47541092915 attempt2. Reconcile both active Worker fields, timestamp and source; retain independent SDK0.3.5, built Specs8ac14aef and GateA492ccc9. Historical acceptance unchanged. Full WATCH and canary movement qualification remain open. Run validation before landing this metadata slice.
+
 # Reconciliation ready for main-branch CI
 
 Parent505 merged as5e476cb2de8399e85002de6c393491009849e63c. PR507 now targets main and is ready for review. Approved source8213ea7 passes full local validation; this handoff update triggers normal PR validation after retargeting. Fetch exact-head CI/review before merge. No runtime deployment or gate promotion.

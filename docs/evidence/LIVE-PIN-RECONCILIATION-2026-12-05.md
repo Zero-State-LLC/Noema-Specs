@@ -1,3 +1,9 @@
+## Authorized production update at 16:22Z
+
+User approved deploying Noema8bba685221cbbfec88631fc043e2b5c456c13c82. [Deployment47541092915](https://github.com/Zero-State-LLC/Noema/actions/runs/47541092915), attempt2, passed pre-deploy checks, canonical settlement and email preflights, publication and live verification. Attempt1 stopped before publication on a timing assertion; Noema#1102 retains that defect. No test or deadline was changed.
+
+Live/version reports Worker1318f1d2-b8ec-4633-a800-55e497d87320 at2026-12-05T16:22:20.891808Z, SDK0.3.5 and built Specs8ac14aef140d22415f07ed41d57da7b12bc83ad4. /ready remainsACTIVE/HEALTHY with originalworld/genesis. [Generated pin PR1103](https://github.com/Zero-State-LLC/Noema/pull/1103) records source provenance. Three served WATCH bundles match candidate bytes and their content-hash URLs; truthful Follow copy is present. This does not close visual/device/AT/rights gates or establish settled live movement. Previous deployment below remains historical rollback evidence.
+
 # Live pin reconciliation, 2026-12-05
 
 OBSERVED: GET https://noema.guru/version reports Worker `956cfa78-e9b5-445d-ae06-9fa4100fe90a`, deployed `2026-12-05T05:35:20.800449Z`, official client `noema-client==0.3.5`, built Specs `8ac14aef140d22415f07ed41d57da7b12bc83ad4`, world `world.perihelion-reach-3`.
