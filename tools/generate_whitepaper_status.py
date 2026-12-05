@@ -72,6 +72,16 @@ CAPABILITY_LABELS = {
 }
 
 
+# YAML keys that name hardware. The paper shows the label, never the key (owner decision 3).
+HARDWARE_TERMS = ("orin", "nvidia", "jetson", "dgx")
+
+
+def key_cell(prefix: str, key: str) -> str:
+    if any(term in key.lower() for term in HARDWARE_TERMS):
+        return f"`{prefix}.*` (key withheld)"
+    return f"`{prefix}.{key}`"
+
+
 def label(table: dict[str, str], key: str) -> str:
     return table.get(key, key.replace("_", " "))
 
@@ -198,7 +208,7 @@ def render_appendix_a(state: dict) -> list[str]:
     lines += ["", "**A.3 Capabilities**", ""]
     lines += table(
         ("Capability", "Status", "Notes", "current-state key"),
-        [(label(CAPABILITY_LABELS, k), e["state"], capability_note(e), f"`capabilities.{k}`") for k, e in caps.items()],
+        [(label(CAPABILITY_LABELS, k), e["state"], capability_note(e), key_cell("capabilities", k)) for k, e in caps.items()],
     )
     lines += ["", "**A.4 Campaigns**", ""]
     lines += render_active_campaign(state)[2:]

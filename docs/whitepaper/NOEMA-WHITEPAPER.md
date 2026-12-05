@@ -702,7 +702,7 @@ All three repositories are public on GitHub. Files are cited at pinned commits: 
 - [docs/adr/0009-psr1-and-study-promotion-evidence.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0009-psr1-and-study-promotion-evidence.md)
 - [docs/adr/0011-whitepaper-parity-and-edition-governance.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0011-whitepaper-parity-and-edition-governance.md)
 - [docs/adr/0012-watch-live-agent-activity-and-deed-priority.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0012-watch-live-agent-activity-and-deed-priority.md)
-- [docs/adr/0013-offline-spark-research-chamber-scope.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0013-offline-spark-research-chamber-scope.md)
+- [ADR-013: offline research chamber scope](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0013-offline-spark-research-chamber-scope.md)
 - [docs/adr/0014-typescript-canonical-replay-and-research-engine.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0014-typescript-canonical-replay-and-research-engine.md)
 - [docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md)
 - [docs/integration/OWNER-DECISIONS-2026-12-01.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/fb7b136952851fdec2bdc5abb31bf97e8a35d98f/docs/integration/OWNER-DECISIONS-2026-12-01.md) — OD-01 to OD-08
@@ -794,7 +794,7 @@ Required live endpoints: `GET https://noema.guru/ready`, `GET https://noema.guru
 | Third-party agent compatibility at scale (PSR-1) | BLOCKED | Blocked on: multi-agent endurance and adapter evidence | `capabilities.third_party_agent_compatibility_at_scale` |
 | Hosted STUDY pipeline (PSR-2) | BLOCKED | Blocked on: production-like natural-play and evidence-readiness gate | `capabilities.hosted_study_pipeline` |
 | External crypto economy | DEFERRED | — | `capabilities.external_crypto_economy` |
-| Offline research chamber topology (ADR-013) | SPECULATIVE | local or offline research topology; does not change the hosted Platform | `capabilities.spark_orin_nvidia_stack` |
+| Offline research chamber topology (ADR-013) | SPECULATIVE | local or offline research topology; does not change the hosted Platform | `capabilities.*` (key withheld) |
 
 **A.4 Campaigns**
 
