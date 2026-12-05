@@ -73,7 +73,12 @@ class WhitepaperStatusTests(unittest.TestCase):
         # Owner decision for Edition 0.3: never name the hardware the residents run on.
         for path in WHITEPAPER_DIR.glob("*.md"):
             text = path.read_text(encoding="utf-8")
-            self.assertIsNone(re.search(r"\borin\b|jetson", text, re.IGNORECASE), path.name)
+            # Letter boundaries, not word boundaries: YAML keys such as
+            # spark_orin_nvidia_stack hide the names behind underscores.
+            # ADR-013's own identifiers (offline.spark., OFFLINE_SPARK_RESEARCH) name
+            # the offline chamber, not the residents, and are quoted as written.
+            hardware = re.compile(r"(?<![a-z])(?:orin|jetson|nvidia|dgx)(?![a-z])", re.IGNORECASE)
+            self.assertIsNone(hardware.search(text), path.name)
 
     def test_sources_cite_no_private_pages(self) -> None:
         # W9: cite public repository files, not private Notion pages.
