@@ -1,3 +1,7 @@
+# Reconciliation ready for main-branch CI
+
+Parent505 merged as5e476cb2de8399e85002de6c393491009849e63c. PR507 now targets main and is ready for review. Approved source8213ea7 passes full local validation; this handoff update triggers normal PR validation after retargeting. Fetch exact-head CI/review before merge. No runtime deployment or gate promotion.
+
 # Approved pin reconciliation validated
 
 Owner approved exact active-pin assertion update. Full validation/run.sh now exits0:67tests pass, schema, direction, freshness and traceability pass. Historical fixture and all negative assertions retained. PR507 remains stacked on505; fetch final CI/review before landing.
