@@ -1,5 +1,5 @@
 schema_version: noema-current-state/1.0
-as_of: 2026-12-03
+as_of: 2026-12-05
 evidence_commits:
   # Two different questions, previously collapsed into one field.
   # production_specs_baseline: the canonical Specs main commit this promotion
@@ -11,7 +11,7 @@ evidence_commits:
   #   Mirrors Noema hosted_live.specs_git and must equal it.
   # They differ whenever Specs moves without a publish, which is the normal case.
   production_specs_baseline: 492ccc9
-  production_implements_specs: b392776
+  production_implements_specs: 8ac14aef140d22415f07ed41d57da7b12bc83ad4
   production_successor_runtime: 61234cc
   live_worker_version_id: d28b974a-ea19-470d-868a-020d5bbee5ac
   advanced_worker_runtime: 61234cc
@@ -55,24 +55,25 @@ runtimes:
     world: world.perihelion-reach-3
     genesis_id: genesis.94d0961984b2b4f8
     required_endpoints: [/ready, /version]
-    live_worker_version_id: d28b974a-ea19-470d-868a-020d5bbee5ac
-    live_deployed_at: 2026-12-02T09:00:51.968047Z
-    live_source_commit: 9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271
-    # OBSERVED 2026-12-02 (Noema#1047 records the pin from Deploy run 46846391258;
-    # live GET /version still reports official_client: noema-client==0.3.3).
-    official_client_pin: noema-client==0.3.3
+    live_worker_version_id: 956cfa78-e9b5-445d-ae06-9fa4100fe90a
+    live_deployed_at: 2026-12-05T05:35:20.800449Z
+    live_source_commit: f0d04c74ec9966851759210e3f3a6ce3d6c84018
+    # OBSERVED 2026-12-05; immutable runtime provenance and live read:
+    # docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md.
+    official_client_pin: noema-client==0.3.5
     # Retained readiness observation, not an enrollment or independent-Agent census.
     # See docs/evidence/P0-BASELINE-RECONCILIATION-2026-09-07.md.
     players_present: 3
     pin_note: >-
       GET /version is the running Worker and is the only authority for this field.
-      Current live is d28b974a-ea19-470d-868a-020d5bbee5ac, deployed
-      2026-12-02T09:00:51.968047Z from Noema source
-      9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271 (Deploy run 46846391258,
-      generated pin PR Noema#1047).
-      Built Specs b392776 and live official client pin noema-client==0.3.3
-      (Zero-State-LLC/noema-client, commit 207d211, PyPI publish run 46810047130)
-      are reported directly by GET /version per Specs#487 and OD-08.
+      Current live is 956cfa78-e9b5-445d-ae06-9fa4100fe90a, deployed
+      2026-12-05T05:35:20.800449Z from Noema source
+      f0d04c74ec9966851759210e3f3a6ce3d6c84018.
+      Built Specs 8ac14aef140d22415f07ed41d57da7b12bc83ad4 and
+      official client noema-client==0.3.5 are reported by GET /version.
+      See docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md.
+      Prior recorded live d28b974a (source 9aa3f7ef, Deploy run 46846391258,
+      Noema#1047) used Specs b392776 and noema-client==0.3.3.
       Prior snapshots 43ac5b4e-134b-4857-932c-b9090b4b673d (source 7756d2ba, Noema#1043),
       e04d4b0c-ec60-4d13-bc8a-7303b2898f04 (source d293fd2f, Noema#1039),
       0a530312-ec57-44de-acbb-c53f30b64b17 (source e744e1a, Noema#1035),
@@ -146,9 +147,10 @@ runtimes:
       Gate F COMPLETE recorded. Scoring no longer deferred for COMPLETE. This pin reconciliation is not
       a second Deploy. COMPLETE is not a new Deploy.
     specs_pin_note: >-
-      Live source 9aa3f7ef aligns to Specs b392776 (`production_implements_specs: b392776`,
-      matching Noema hosted_live.specs_git) and ships `hosted_live.official_client: noema-client==0.3.3`
-      (`Zero-State-LLC/noema-client`) per OD-08 and Specs#487.
+      Live source f0d04c74 aligns to Specs 8ac14aef140d22415f07ed41d57da7b12bc83ad4
+      and ships hosted_live.official_client noema-client==0.3.5.
+      Prior source 9aa3f7ef (Worker d28b974a) aligned to Specs b392776
+      and shipped noema-client==0.3.3 per OD-08 and Specs#487.
       Prior source 7756d2ba (Worker 43ac5b4e) also used noema-client==0.3.3.
       Prior live sources d293fd2f (Worker e04d4b0c), e744e1a4 (Worker 0a530312), 0f9d9fec (Worker 235a4a49), and
       9a261b09 (Worker 740f9211) aligned to Specs b392776 under `noema-client==0.3.2`;
@@ -175,11 +177,12 @@ runtimes:
       - docs/integration/OWNER-DECISIONS-2026-12-01.md
       - docs/integration/OWNER-DECISIONS-2026-12-03.md
       - docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md
-      - "GET https://noema.guru/version (live d28b974a-ea19-470d-868a-020d5bbee5ac, official_client noema-client==0.3.3)"
+      - docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md
+      - "GET https://noema.guru/version (live 956cfa78-e9b5-445d-ae06-9fa4100fe90a, official_client noema-client==0.3.5)"
       - "GET https://noema.guru/ready"
-      - "Noema PR #1047 (live Worker d28b974a-ea19-470d-868a-020d5bbee5ac, deployed 2026-12-02T09:00:51.968047Z, source 9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271, Deploy run 46846391258)"
+      - "Noema PR #1047 (historical Worker d28b974a-ea19-470d-868a-020d5bbee5ac, deployed 2026-12-02T09:00:51.968047Z, source 9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271, Deploy run 46846391258)"
       - "Prior live 43ac5b4e / 7756d2ba HISTORICAL (Noema PR #1043, deployed 2026-12-02T07:08:48.019778Z)"
-      - "noema-client v0.3.3 live (commit 207d211, PyPI publish run 46810047130)"
+      - "Historical noema-client v0.3.3 (commit 207d211, PyPI publish run 46810047130)"
       - "Prior live e04d4b0c / d293fd2f HISTORICAL (Noema PR #1039, deployed 2026-12-02T04:40:16.528Z)"
       - "Prior live 0a530312 / e744e1a HISTORICAL (Noema PR #1035, commit 31a77d0, Deploy run 46809659574)"
       - "Historical baseline Deploy https://github.com/Zero-State-LLC/Noema/actions/runs/35560276552 (PR #730, source 565ccc15)"
@@ -417,7 +420,7 @@ active_campaign:
   current_milestone: PSR-1
   next_milestone: PSR-2
   active_gate: "Gate PSR-1: compatibility-at-scale (BLOCKED: prerequisites open (third-party enrollment receipts #383; route device-code + Admin-session approval; 2 outside operators); criteria locked #381; client pin resolved #382)"
-  psr1_client_version: noema-client==0.3.3
+  psr1_client_version: noema-client==0.3.5
   gate_contracts:
     PSR-1: docs/PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md
     PSR-2: docs/PSR-2-STUDY-READINESS-SCENARIO.md
