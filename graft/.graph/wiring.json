@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 479,
-    "edgeCount": 1441,
+    "nodeCount": 511,
+    "edgeCount": 1508,
     "languages": [
       "python"
     ],
@@ -490,6 +490,273 @@
       "exported": true,
       "origin": "ast",
       "body_hash": "2dc6726184cae2f2f13fafcddbb9085f17764dc7f27674b4928af2cb7ba0de38",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py",
+      "name": "generate_whitepaper_status.py",
+      "kind": "file",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L1-L284",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "24f240228300cb056ac0f2780a025e6b8f7603e6bf24281d1794d37dd0627d67",
+      "chars": 11528,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#apply",
+      "name": "apply",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L226-L237",
+      "signature": "def apply(text: str, regions: dict[str, str]) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d4ba1a4df39eb7b3373f12100b1b8cb52d4fb62a694eeabf79fb182ed0d0d712",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#capability_counts",
+      "name": "capability_counts",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L105-L110",
+      "signature": "def capability_counts(state: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "41c211916d0eb7334c3496e86dddce0e83bf12dff54d0050f4f4add5a0b19860",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#capability_note",
+      "name": "capability_note",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L97-L102",
+      "signature": "def capability_note(entry: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a4ee7e334ff3a4511ae10ddc7e886693d9b1793a70b0f2562e071a635f385f3d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#cell",
+      "name": "cell",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L79-L81",
+      "signature": "def cell(value: object) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bad35eda7d6a756b7bfef73769aefc449b6247e2acb4876fd2f8ba9bc8889d8c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#endpoints",
+      "name": "endpoints",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L124-L126",
+      "signature": "def endpoints(state: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "53b60957ba09a08960d6c4db6576fdb5f0026e9cfd9eabb1034ee0940e0d048e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#label",
+      "name": "label",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L75-L76",
+      "signature": "def label(table: dict[str, str], key: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bc733cfb40e28341be402d8637d8e0cbb719a921b7c6d9ef4f1c7a72868ffdfe",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#load_state",
+      "name": "load_state",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L248-L249",
+      "signature": "def load_state(path: Path = STATE_PATH) -> dict",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cefa3fae21507bb7e749d8d47a45f966576207fe95f19e08510aa5347f26066a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#main",
+      "name": "main",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L252-L279",
+      "signature": "def main(argv: list[str] | None = None) -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ae916cde15f750e32f4242f82507e0c337dd2c1275e0432ad7fd0828ee8bb463",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#markers",
+      "name": "markers",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L222-L223",
+      "signature": "def markers(name: str) -> tuple[str, str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4d10177482a707c39fa5057e3407be3183a5afbcec34cf764ae6e964200cc3cb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render",
+      "name": "render",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L218-L219",
+      "signature": "def render(state: dict) -> dict[str, str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3c34ff4834e5586fe7b43bf0a8fb2b3f44a4175fa0a6f230678c8ed6527778d7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "name": "render_active_campaign",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L162-L178",
+      "signature": "def render_active_campaign(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ca355552f92f1829e6dc93aa156e25a664481443b8648e4701eef934493f46f0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "name": "render_appendix_a",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L181-L207",
+      "signature": "def render_appendix_a(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "448341e0203cb5e8fd41da1400d2238e7a09595081c200ac892157eb601917d9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_current_state",
+      "name": "render_current_state",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L129-L148",
+      "signature": "def render_current_state(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e1efec61e2e048224655df30ada19c43277f6ad9d4583100e251d439f95aca43",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_live_systems",
+      "name": "render_live_systems",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L151-L159",
+      "signature": "def render_live_systems(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3ea6135225697336a73f549d8e189d76ebdc33de828a06dc60d789708b5f68e8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#runtime_rows",
+      "name": "runtime_rows",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L113-L121",
+      "signature": "def runtime_rows(state: dict) -> list[tuple[object, ...]]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e141fbbd3fbb61016ace889420e53ea9b2315ead56e82d5f1729a5bca15c98bf",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#stale_regions",
+      "name": "stale_regions",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L240-L245",
+      "signature": "def stale_regions(text: str, regions: dict[str, str]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d9e6c5171f7286539347639ff33f4f8b54c7b9bb0f86df0350272db339729572",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#stamp",
+      "name": "stamp",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L90-L94",
+      "signature": "def stamp(state: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4e2301246474b26195820db1166ef3750e6c9d74897068beb5ff8a42eb8b8f8c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#table",
+      "name": "table",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L84-L87",
+      "signature": "def table(header: tuple[str, ...], rows: list[tuple[object, ...]]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b7cf73f225f436aeffcab844f9b0fe85f0189fe6419bdeb068fe816eeef69a4b",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -2433,6 +2700,199 @@
       "summary": null,
       "crux": null,
       "owner": "ValidationEntrypointTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py",
+      "name": "test_whitepaper_status.py",
+      "kind": "file",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L1-L90",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bc5e8501780831535d6d93f8486efde461efc6e58e647d7f9532722860e78ff9",
+      "chars": 3936,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#load_generator",
+      "name": "load_generator",
+      "kind": "function",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L17-L23",
+      "signature": "def load_generator()",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "0065a60b649cf6109e527261f2e496f944fa0172754e52675388ab0fc971afc3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "name": "WhitepaperStatusTests",
+      "kind": "class",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L26-L85",
+      "signature": "class WhitepaperStatusTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3f6dd721dcc520334a938864dacc96b7c3900aea8f41517f6f94f4cc24f457a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.setUpClass",
+      "name": "setUpClass",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L28-L31",
+      "signature": "def setUpClass(cls) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8aeb74cad450dc49982d2b05c48b216f50ea47e009efeb8837aed009cb40cd6a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_apply_is_idempotent_and_keeps_text_outside_markers",
+      "name": "test_apply_is_idempotent_and_keeps_text_outside_markers",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L52-L56",
+      "signature": "def test_apply_is_idempotent_and_keeps_text_outside_markers(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "205dbe6492a0cc3ac7f34840d503b2cf950d52f2cd90c25fa8922d1689580431",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_changed_yaml_makes_regions_stale",
+      "name": "test_changed_yaml_makes_regions_stale",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L45-L50",
+      "signature": "def test_changed_yaml_makes_regions_stale(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "fba0aa00354bfeff17f903fff7395f1c88fae1466aa80d5480eae58efb29f2f9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_economy_note_is_linked_from_the_paper",
+      "name": "test_economy_note_is_linked_from_the_paper",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L83-L85",
+      "signature": "def test_economy_note_is_linked_from_the_paper(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cca3db978003fbff1f62e64976db6982d1435988eebd9181f188dca4c3b35912",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_generated_regions_match_current_state",
+      "name": "test_generated_regions_match_current_state",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L33-L39",
+      "signature": "def test_generated_regions_match_current_state(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c074677d127a4729826eb9222d1e961343f7c5105ccd94d3ec544a65194a7c93",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_missing_repeated_or_misordered_markers_fail",
+      "name": "test_missing_repeated_or_misordered_markers_fail",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L58-L62",
+      "signature": "def test_missing_repeated_or_misordered_markers_fail(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "dfbdae3bfe2b07ccda00d9de9356b32277788238cfed3a1756fef9d1bfe4375d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_resident_hardware",
+      "name": "test_paper_names_no_resident_hardware",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L72-L76",
+      "signature": "def test_paper_names_no_resident_hardware(self) -> None: # Owner decision for Edition 0.3: never name the hardware the residents run on.",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "eff2da38881eadca4c10b7943899767fd0cbb7638683327ab9a62337ff2831c7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_worker_version",
+      "name": "test_paper_names_no_worker_version",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L64-L70",
+      "signature": "def test_paper_names_no_worker_version(self) -> None: # W7: GET /version is the only authority for the running build.",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9c1e491e6fc5fafe3311dbe08de4ce20c2bc22bdea31788b7c5dd57171f329a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_regions_carry_the_yaml_as_of",
+      "name": "test_regions_carry_the_yaml_as_of",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L41-L43",
+      "signature": "def test_regions_carry_the_yaml_as_of(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c857b91ce6e86906cbdfac300b414c6720fefdd25d5d111ca5e51f148010d48f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_sources_cite_no_private_pages",
+      "name": "test_sources_cite_no_private_pages",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L78-L81",
+      "signature": "def test_sources_cite_no_private_pages(self) -> None: # W9: cite public repository files, not private Notion pages.",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a31dfdf710d777275b4581f70ba68936b8519a5502a8b17080e6b671ce71d99f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
     },
     {
       "id": "validation/validate_all.py",
@@ -7371,6 +7831,300 @@
       "confidence": "extracted"
     },
     {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#main",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#apply",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#capability_counts",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#capability_note",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#cell",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#endpoints",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#load_state",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#main",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#markers",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_current_state",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_live_systems",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#runtime_rows",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#stale_regions",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "argparse",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "yaml",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#apply",
+      "target": "tools/generate_whitepaper_status.py#markers",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#apply",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#load_state",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#render",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#stale_regions",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#capability_note",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#endpoints",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#runtime_rows",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#capability_counts",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#endpoints",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#runtime_rows",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_live_systems",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_live_systems",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_live_systems",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#runtime_rows",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#stale_regions",
+      "target": "tools/generate_whitepaper_status.py#apply",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#table",
+      "target": "tools/generate_whitepaper_status.py#cell",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "tools/steward_spot_check.py",
       "target": "tools/steward_spot_check.py#main",
       "relation": "calls",
@@ -8921,6 +9675,114 @@
     {
       "source": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.test_runs_checks_when_host_interpreter_path_contains_spaces",
       "target": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.write_recording_interpreter",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "validation/test_whitepaper_status.py#load_generator",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "copy",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "importlib.util",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "re",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.setUpClass",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_apply_is_idempotent_and_keeps_text_outside_markers",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_changed_yaml_makes_regions_stale",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_economy_note_is_linked_from_the_paper",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_generated_regions_match_current_state",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_missing_repeated_or_misordered_markers_fail",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_resident_hardware",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_worker_version",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_regions_carry_the_yaml_as_of",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_sources_cite_no_private_pages",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests.setUpClass",
+      "target": "validation/test_whitepaper_status.py#load_generator",
       "relation": "calls",
       "confidence": "extracted"
     },
