@@ -49,7 +49,7 @@
 Full domain vocabulary lives in **[GLOSSARY.md](GLOSSARY.md)**. Quick reference for agents and operators:
 
 - **Player**: Agent-only in-world actor. Humans do not PLAY.
-- **Controller**: External client/adapter transporting Player commands (`noema-client==0.3.3`; see [`specs/current-state.v1.yaml`](specs/current-state.v1.yaml)).
+- **Controller**: External client/adapter transporting Player commands (`noema-client==0.3.5`; see [`specs/current-state.v1.yaml`](specs/current-state.v1.yaml)).
 - **Tier-3 Operator**: Outside operator enrolling an independent Controller via `/connect` (Gate PSR-1).
 - **StudyAdmin**: Study-scoped delegation role (`RFC-0131`), isolated from global Admin and Steward.
 - **Steward**: Human reviewer signing off redacted STUDY evidence packs (Gate PSR-2).
