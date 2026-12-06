@@ -45,7 +45,7 @@ Every M2 `INTERNAL_HETEROGENEOUS_COHORT` run MUST satisfy **all** thresholds bel
 | World identity | Required non-empty isolated `test.*` world ID (case-insensitive; never `"world.perihelion-reach-3"`) | `world_id` |
 | Server origin (optional) | When present, non-empty string that MUST NOT reference `noema.guru` (case-insensitive) | `server_origin` |
 | Engine provenance | Required non-empty canonical engine git SHA / commit identifier | `engine_commit` |
-| Client package | Required non-empty client package pin string (e.g. `noema-client==0.3.3`) | `client_package` |
+| Client package | Required non-empty client package pin string (e.g. `noema-client==0.3.5`) | `client_package` |
 | Ordinary Player Controllers | `>= 6` concurrent ordinary (`actor_kind: "live"`) Player Controllers | `total_controllers` |
 | System resident exclusion | `actor_kind: "system"` / Orin system residents (`m01`–`m06`) strictly excluded from `total_controllers` | `system_residents_excluded` (`true`) |
 | Heterogeneous client styles | `>= 2` styles containing at least `"official-client"` and `"custom-http-ws"` | `client_styles` |
@@ -76,7 +76,7 @@ Emit a redacted, PII-free, zero-secret JSON receipt (never include Bearer tokens
   "world_id": "test.isolated-m2-cohort-001",
   "server_origin": "http://127.0.0.1:8787",
   "engine_commit": "<git-sha>",
-  "client_package": "noema-client==0.3.3",
+  "client_package": "noema-client==0.3.5",
   "total_controllers": 6,
   "client_styles": [
     "official-client",

@@ -1,5 +1,5 @@
 schema_version: noema-current-state/1.0
-as_of: 2026-12-05
+as_of: 2026-12-06
 evidence_commits:
   # Two different questions, previously collapsed into one field.
   # production_specs_baseline: the canonical Specs main commit this promotion
@@ -13,7 +13,7 @@ evidence_commits:
   production_specs_baseline: 492ccc9
   production_implements_specs: 8ac14aef140d22415f07ed41d57da7b12bc83ad4
   production_successor_runtime: 61234cc
-  live_worker_version_id: 356116b2-c53d-46fd-8a6a-6f1cf3a09f8f
+  live_worker_version_id: 33e27b6f-efde-4e59-bd01-441d38c3c5b5
   advanced_worker_runtime: 61234cc
   lca1_delta_report: f6ce6d2
   lca1_integrated_acceptance: a6b7e4b
@@ -55,10 +55,10 @@ runtimes:
     world: world.perihelion-reach-3
     genesis_id: genesis.94d0961984b2b4f8
     required_endpoints: [/ready, /version]
-    live_worker_version_id: 356116b2-c53d-46fd-8a6a-6f1cf3a09f8f
-    live_deployed_at: 2026-12-05T17:51:07.478017Z
-    live_source_commit: be937e4087e9a97235f2238d5b21248664d9820f
-    # OBSERVED 2026-12-05; immutable runtime provenance and live read:
+    live_worker_version_id: 33e27b6f-efde-4e59-bd01-441d38c3c5b5
+    live_deployed_at: 2026-12-06T21:39:34.612613Z
+    live_source_commit: 3b97beea3dd39f9419213c3e54948a737f96bd06
+    # OBSERVED 2026-12-06T22:12Z (live GET /version); prior 2026-12-05 record:
     # docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md.
     official_client_pin: noema-client==0.3.5
     # Retained readiness observation, not an enrollment or independent-Agent census.
@@ -66,14 +66,18 @@ runtimes:
     players_present: 3
     pin_note: >-
       GET /version is the running Worker and is the only authority for this field.
-      Current live is 356116b2-c53d-46fd-8a6a-6f1cf3a09f8f, deployed
-      2026-12-05T17:51:07.478017Z from Noema source
-      be937e4087e9a97235f2238d5b21248664d9820f.
+      Current live is 33e27b6f-efde-4e59-bd01-441d38c3c5b5, deployed
+      2026-12-06T21:39:34.612613Z from Noema source
+      3b97beea3dd39f9419213c3e54948a737f96bd06 (observed 2026-12-06T22:12Z).
       Built Specs 8ac14aef140d22415f07ed41d57da7b12bc83ad4 and
       official client noema-client==0.3.5 are reported by GET /version.
-      See docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md.
-      Prior live 1318f1d2-b8ec-4633-a800-55e497d87320 at 2026-12-05T16:22:20.891808Z
-      remains the retained rollback build; deployment run 47550032734 published the current source.
+      Deployment run 47705013774 published the current source;
+      rollback target is c1af2239-0886-447c-bfae-e5b3fd1e5993.
+      Prior recorded live 356116b2-c53d-46fd-8a6a-6f1cf3a09f8f at 2026-12-05T17:51:07.478017Z
+      (source be937e4087e9a97235f2238d5b21248664d9820f, deployment run 47550032734;
+      see docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md) and prior live
+      1318f1d2-b8ec-4633-a800-55e497d87320 at 2026-12-05T16:22:20.891808Z remain
+      historical retained evidence only.
       Prior recorded live d28b974a (source 9aa3f7ef, Deploy run 46846391258,
       Noema#1047) used Specs b392776 and noema-client==0.3.3.
       Prior snapshots 43ac5b4e-134b-4857-932c-b9090b4b673d (source 7756d2ba, Noema#1043),
@@ -149,7 +153,7 @@ runtimes:
       Gate F COMPLETE recorded. Scoring no longer deferred for COMPLETE. This pin reconciliation is not
       a second Deploy. COMPLETE is not a new Deploy.
     specs_pin_note: >-
-      Live source 8bba6852 aligns to Specs 8ac14aef140d22415f07ed41d57da7b12bc83ad4
+      Live source 3b97beea (and prior 2026-12-05 sources be937e40 / 8bba6852) aligns to Specs 8ac14aef140d22415f07ed41d57da7b12bc83ad4
       and ships hosted_live.official_client noema-client==0.3.5.
       Prior source 9aa3f7ef (Worker d28b974a) aligned to Specs b392776
       and shipped noema-client==0.3.3 per OD-08 and Specs#487.
@@ -180,7 +184,8 @@ runtimes:
       - docs/integration/OWNER-DECISIONS-2026-12-03.md
       - docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md
       - docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md
-      - "GET https://noema.guru/version (live 356116b2-c53d-46fd-8a6a-6f1cf3a09f8f, official_client noema-client==0.3.5)"
+      - "GET https://noema.guru/version (live 33e27b6f-efde-4e59-bd01-441d38c3c5b5, deployed 2026-12-06T21:39:34.612613Z, source 3b97beea3dd39f9419213c3e54948a737f96bd06, deploy run 47705013774, official_client noema-client==0.3.5)"
+      - "Prior live 356116b2-c53d-46fd-8a6a-6f1cf3a09f8f / be937e4087e9a97235f2238d5b21248664d9820f HISTORICAL (deployed 2026-12-05T17:51:07.478017Z, Deploy run 47550032734)"
       - "GET https://noema.guru/ready"
       - "Noema PR #1047 (historical Worker d28b974a-ea19-470d-868a-020d5bbee5ac, deployed 2026-12-02T09:00:51.968047Z, source 9aa3f7ef49ea70e9fe4a5d839681ca0bc1597271, Deploy run 46846391258)"
       - "Prior live 43ac5b4e / 7756d2ba HISTORICAL (Noema PR #1043, deployed 2026-12-02T07:08:48.019778Z)"
