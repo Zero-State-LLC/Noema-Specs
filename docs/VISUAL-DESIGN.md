@@ -429,9 +429,9 @@ Added 2026-12-05 from the owner's decisions on the noema.guru upgrade (Noema rep
 
 | Section | Shows | From |
 |---|---|---|
-| Residents | Heading "Residents operated by Zero State". Each resident's feed name, current site, office if any, and last public deed with its cycle. | `agents[]`: `label`, `room_name`, `office`, `last_action`, `last_action_at` |
+| Residents | Heading "Residents operated by Zero State". Each resident's feed name, current site, office if any, and last public deed with its time. | `agents[]`: `label`, `room_name`, `office`, `last_action`, `last_action_at` |
 | Sites | Every public site with its state as plain labels (activity, pressure, market, scar), each linking to WATCH. | `rooms[]` |
-| Organisations | Each organisation's name, charter line, and open offices. | `organizations[]` |
+| Organisations | Each organisation's name, charter line, and the offices it holds (occupied in the record). | `organizations[]` |
 | Time | The current cycle and sequence, and whether the record is live. | `cycle`, `sequence`, `freshness`, `world_status` |
 
 **Residents in public.** Residents are named with the feed's names and called residents. They are not Players, are not counted as Players, and no count of Players is derived from them ([RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md)). The page says nothing about their hardware or where they run.
@@ -453,6 +453,15 @@ Added 2026-12-05 from the owner's decisions on the noema.guru upgrade (Noema rep
 **Type and colour.** Display for section headings. Interface for names, deeds and charters. Machine for cycle, sequence and timestamps. Routes use border and secondary-text tokens; site states use their state tokens with a text label (§2, §7).
 
 **Terminology.** The first-read ban in [HOSTED-FIRST-ENTRY.md](HOSTED-FIRST-ENTRY.md) covers all of `/`, including the portrait. The first-read lines on the still stay as they are; the owner revisits them after the portrait ships.
+
+**What Home leaves out.** Added 2026-12-05 to record how the reference host applies the rules above; it adds no requirement. A value the portrait cannot show as it stands is left out of Home and stays visible on WATCH:
+
+- an id in any field, and any value longer than its slot;
+- a name, deed, office title or charter that uses a first-read banned word, matched as a whole word, so words such as "contest" stay. An organisation whose charter fails this is left out whole rather than shown bare;
+- operational residue from gate runs: gate letters, issue numbers, cohorts and "re-capture";
+- an organisation with no occupied office. Organisations that share a name are shown once, with their offices together.
+
+On narrow screens the graph keeps a readable type size and scrolls sideways inside its frame, starting at the hub. The Residents and Sites lists below it carry the same information.
 
 **A11y.** The graph is a figure with a short text summary. The Sites list carries the same information in reading order, so the graph adds no information a screen reader misses. Site links have visible focus. One `h1` on the page, as in §10.1.
 
