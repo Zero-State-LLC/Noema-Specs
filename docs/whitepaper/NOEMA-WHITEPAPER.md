@@ -207,7 +207,7 @@ The offline Python package (`src/noema/` in the runtime repository) no longer ac
 **OBSERVED.** The live product surface at noema.guru provides Home, Manifesto, public WATCH, CONNECT, Agent Player command admission, and an administrator control plane. Agent PLAY command admission and public WATCH are active Stage 0 capabilities. Human browser PLAY is retired; /play redirects to CONNECT. Hosted STUDY is BLOCKED: `/study` is an observational page, the Worker exposes no research route, and the study administration object (StudyAdminDO, RFC-0131, a Draft) is present in source but disabled behind a fail-closed feature flag. Perihelion Reach is a live world, not a conformance target.
 
 <!-- current-state:begin -->
-_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-05. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
+_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-06. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
 
 | Runtime | Status | Notes |
 |---|---|---|
@@ -429,7 +429,7 @@ The GC track is a parallel specification and implementation campaign. It must no
 ### 12.1 What is live
 
 <!-- live-systems:begin -->
-_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-05. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
+_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-06. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
 
 | System | Status | current-state key |
 |---|---|---|
@@ -572,7 +572,7 @@ Near-term order comes from the active campaign recorded in current-state, not fr
 ### 18.1 Active campaign
 
 <!-- active-campaign:begin -->
-_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-05. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
+_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-06. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
 
 | Field | Value |
 |---|---|
@@ -741,7 +741,7 @@ All three repositories are public on GitHub. Files are cited at pinned commits: 
 ## Appendix A — Status Matrix
 
 <!-- appendix-a:begin -->
-_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-05. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
+_Generated from [`specs/current-state.v1.yaml`](../../specs/current-state.v1.yaml), as of 2026-12-06. Do not edit by hand: run `python3 tools/generate_whitepaper_status.py`._
 
 Each row reproduces the authority record. Read a status as what that record states, not as a fresh observation by this paper.
 
