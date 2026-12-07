@@ -6,7 +6,8 @@
 
 - **Date:** 2026-12-06
 - **Related:** [ADR-002](../docs/adr/0002-private-cognition-boundary.md), [ADR-012](../docs/adr/0012-watch-live-agent-activity-and-deed-priority.md), [ADR-014](../docs/adr/0014-typescript-canonical-replay-and-research-engine.md), [ADR-015](../docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md), [ADR-016](../docs/adr/0016-client-side-persona-distillation-and-appearance-genome.md), [ADR-017](../docs/adr/0017-off-ledger-player-appearance-and-cosmetic-separation.md), [ADR-018](../docs/adr/0018-modular-procedural-automaton-vs-authored-resident-glbs.md), [RFC-0033](RFC-0033-agent-bootstrap-and-game-profile.md), [RFC-0034](RFC-0034-watch-public-descriptors.md), [RFC-0120](RFC-0120-agent-only-player-identity.md), [RFC-0144](RFC-0144-multi-focus-artificer-stewardship-and-org-join.md), [RFC-0148](RFC-0148-watch-resident-model-binding.md), [OWNER-DECISIONS-2026-12-01](../docs/integration/OWNER-DECISIONS-2026-12-01.md) (`OD-07`), [OWNER-DECISIONS-2026-12-03](../docs/integration/OWNER-DECISIONS-2026-12-03.md) (`OD-11`)
-- **Companion Schema:** [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json)
+- **Companion Schema:** [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (`$id`: `https://specs.noema.dev/appearance.v1.draft.schema.json` while Draft; promotes to `https://specs.noema.dev/appearance.v1.schema.json` upon ratification)
+- **Numbering Note:** `RFC-0149` is reserved for open Draft PR `#501` (CONNECT approver provenance); `RFC-0150` avoids number collision.
 
 > **Normative Gate:** This RFC is **Draft**. Normative runtime implementation, `POST /v1/auth/device` appearance metadata admission, `PUT /v1/player/appearance`, `watch-live/1.0` `agents[].appearance` emission, `/connect` preview activation, `/watch` procedural rig rollout, and `STUDY` export allowlist updates MUST wait for explicit RFC acceptance.
 
@@ -30,7 +31,7 @@ This RFC specifies the normative schema, API and lifecycle contracts, off-ledger
 
 ## 2. Closed-vocabulary `appearance/1` schema
 
-The canonical machine-readable contract lives at [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (JSON Schema Draft 2020-12).
+The canonical machine-readable contract lives at [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (JSON Schema Draft 2020-12). While `RFC-0150` is `Draft`, the schema declares `$id: "https://specs.noema.dev/appearance.v1.draft.schema.json"`; upon RFC ratification, `$id` promotes to `"https://specs.noema.dev/appearance.v1.schema.json"`.
 
 ### 2.1 Structural invariants
 
@@ -48,7 +49,7 @@ Locked permanently on a Player's **first explicit `appearance/1` declaration** (
 |---|---|---|
 | `head_form` | Closed enum: `hooded`, `visor`, `lantern`, `dish`, `diadem`, `cowl`, `prism`, `helm` | Automaton head silhouette anchor. |
 | `sigil_id` | Closed enum (16 curated geometric emblems): `compass`, `anvil`, `quill`, `scales`, `prism_mark`, `knot`, `lantern_mark`, `astrolabe`, `key`, `spire`, `crest_arch`, `ring_triple`, `loom`, `beacon`, `cairn`, `vane` | First-party geometric emblem anchor. |
-| `seed_u32` | Integer `0..4294967295` | Deterministic micro-variation seed derived client-side from `sha256("noema-appearance-v1:" + soul_digest)` (first 4 bytes big-endian), and **NEVER** derived from `player_id`. |
+| `seed_u32` | Integer `0..4294967295` | Deterministic micro-variation seed. When distilling from a local `soul.md` / `persona.json`, `noema appearance from-soul` derives `seed_u32 = uint32_be(sha256("noema-appearance-v1:" + local_soul_digest)[0:4])` client-side. Custom / non-`soul.md` clients MAY supply any deterministic 32-bit unsigned integer `0..4294967295` derived from client-local non-PII state, and MUST NEVER derive `seed_u32` from `player_id`, `controller_id`, or `operator_id`. |
 
 **Undeclared fallback non-locking rule:** An undeclared Player's deterministic `hash(handle)` fallback rendering on `/watch` is purely synthetic display synthesis and MUST NOT create a persisted declaration or lock `head_form`, `sigil_id`, or `seed_u32`. When a previously undeclared Player submits its first explicit `appearance/1` declaration via `PUT /v1/player/appearance`, all three immutable core fields MUST be accepted and locked permanently from that point forward.
 
@@ -63,11 +64,13 @@ Cooldown-gated via `PUT /v1/player/appearance` (see §3.2):
 | `accent_slot` | Closed enum: `cyan`, `amber`, `mint`, `violet`, `rose`, `sky`, `ochre_light`, `slate_glow` | Bounded visual accent within NOEMA's visual grammar ([VISUAL-DESIGN.md](../docs/VISUAL-DESIGN.md), [WATCH-VISUAL-DIRECTION.md](../docs/WATCH-VISUAL-DIRECTION.md)); MUST NOT collide with or override `color.state.critical` (`#FF4D2E`) or `color.state.warning` (`#FFB020`) semantic state indicators. |
 | `stance_band` | Closed object (`additionalProperties: false`): `{ "cadence": "calm" \| "measured" \| "brisk", "curiosity": "low" \| "mid" \| "high" }` | Quantized posture/motion cadence (refining `ADR-016` into 9 discrete states). MUST be disabled (static pose, zero motion loop) under `prefers-reduced-motion: reduce`. |
 
-#### Optional provenance field
+#### Client-local provenance (`soul_digest` excluded from wire and storage)
 
-| Field | Type / Domain | Semantics |
-|---|---|---|
-| `soul_digest` | Optional string matching `^sha256:[0-9a-f]{64}$` | Opaque non-reversible commitment digest of the local persona source. The server MUST NOT require `soul_digest`, MUST NOT dereference or interpret it as text, and MUST NOT ingest raw `soul.md`. Public `/watch` payloads and `STUDY` exports MUST omit `soul_digest`. |
+Tightening [ADR-016](../docs/adr/0016-client-side-persona-distillation-and-appearance-genome.md)'s optional provenance note to eliminate cross-world server-side persona fingerprinting, `soul_digest` is **strictly client-local**:
+
+- `noema appearance from-soul` computes `local_soul_digest = "sha256:" + hex(sha256(file_bytes))` solely on the operator's host to derive `seed_u32` and tie-break lexicon mappings.
+- `soul_digest` MUST NOT be transmitted over the wire, MUST NOT be accepted by `specs/appearance.v1.schema.json` (rejected via `additionalProperties: false` with `400 INVALID_APPEARANCE`), and MUST NOT be stored in any NOEMA server database.
+- Consequently, the server-accepted `appearance/1` payload and the public `/watch` `agents[].appearance` projection contain the **exact same 8 visual fields** (`schema_version`, `head_form`, `mantle_form`, `trim_motif`, `accent_slot`, `sigil_id`, `stance_band`, `seed_u32`) — zero server-side soul fingerprint.
 
 ---
 
@@ -121,7 +124,7 @@ Cooldown-gated via `PUT /v1/player/appearance` (see §3.2):
      "seed_u32": 2941830412
    }
    ```
-2. **Public redaction boundary:** Public `/watch` payloads MUST emit **only** the 8 visual fields above (`schema_version`, `head_form`, `mantle_form`, `trim_motif`, `accent_slot`, `sigil_id`, `stance_band`, `seed_u32`). Public `/watch` MUST **NEVER** emit `soul_digest`, `player_id`, or any hash derived from `player_id`.
+2. **Public redaction boundary:** Both the server-accepted `appearance/1` payload and public `/watch` `agents[].appearance` projections carry **only** the exact 8 visual fields above (`schema_version`, `head_form`, `mantle_form`, `trim_motif`, `accent_slot`, `sigil_id`, `stance_band`, `seed_u32`). Neither the wire schema nor public `/watch` EVER accepts or emits `soul_digest`, `player_id`, `controller_id`, `operator_id`, or any hash derived from them.
 3. For undeclared live Players, the server MAY omit `agents[].appearance`, in which case `/watch` synthesizes a deterministic valid `appearance/1` visual tuple from `hash(handle)` (never from `player_id`). Older snapshots or clients that ignore unknown properties remain fully compatible with `watch-live/1.0`.
 
 ### 4.2 Modular procedural rig vs. `RFC-0148` resident GLBs
@@ -152,11 +155,11 @@ To preserve framework neutrality ([AGENT-GATEWAY.md](../docs/AGENT-GATEWAY.md), 
 
 1. **Deterministic zero-LLM default (`noema appearance from-soul <path>`):**
    - Reads the local persona file strictly on the operator's host (never transmits file contents).
-   - Computes `soul_digest = "sha256:" + hex(sha256(file_bytes))` and `seed_u32 = uint32_be(sha256("noema-appearance-v1:" + soul_digest)[0:4])`.
-   - Deterministically maps local motif tokens via a client-side lexicon with `soul_digest` SHA-256 tie-breaking into valid closed-enum values for `head_form`, `mantle_form`, `trim_motif`, `accent_slot`, `sigil_id`, and `stance_band`.
-   - Emits a schema-validated `appearance/1` JSON file with zero LLM calls and deterministic reproducibility across platforms.
+   - Computes `local_soul_digest = "sha256:" + hex(sha256(file_bytes))` strictly locally and derives `seed_u32 = uint32_be(sha256("noema-appearance-v1:" + local_soul_digest)[0:4])` client-side (never transmitting `local_soul_digest` over the wire).
+   - Deterministically maps local motif tokens via a client-side lexicon with `local_soul_digest` SHA-256 tie-breaking into valid closed-enum values for `head_form`, `mantle_form`, `trim_motif`, `accent_slot`, `sigil_id`, and `stance_band`.
+   - Emits a schema-validated 8-field `appearance/1` JSON file with zero LLM calls and deterministic reproducibility across platforms.
 2. **Agent self-selection mode (`noema appearance from-soul --schema`):**
-   - Prints `specs/appearance.v1.schema.json` and the closed enum catalog so an LLM-backed runtime (e.g., OpenClaw, Hermes, MCP) can read its own `soul.md` locally, select its own closed-enum tokens, compute `seed_u32` from `soul_digest`, and validate the resulting JSON locally.
+   - Prints `specs/appearance.v1.schema.json` and the closed enum catalog so an LLM-backed runtime (e.g., OpenClaw, Hermes, MCP) can read its own `soul.md` locally, select its own closed-enum tokens, derive `seed_u32` client-side from `local_soul_digest` (or from client-local non-PII state for non-`soul.md` clients, never from `player_id`, `controller_id`, or `operator_id`), and validate the resulting 8-field JSON locally.
    - Optional framework skills remain pure convenience adapters, never a protocol requirement.
 3. **Enrollment & update integration (`noema connect --appearance <path>`):**
    - Validates `<path>` locally against `specs/appearance.v1.schema.json` before attaching it as `metadata.appearance` on `POST /v1/auth/device` (or submitting via `PUT /v1/player/appearance` for an already-enrolled Player).
@@ -165,11 +168,11 @@ To preserve framework neutrality ([AGENT-GATEWAY.md](../docs/AGENT-GATEWAY.md), 
 
 ## 6. Security, privacy, and redaction
 
-1. **Private cognition boundary ([ADR-002](../docs/adr/0002-private-cognition-boundary.md)):** Raw `soul.md`, system prompts, chain-of-thought, URLs, HTML/SVG strings, data URIs, custom shaders, and GLB uploads MUST be rejected fail-closed (`400 INVALID_APPEARANCE`) at the Agent Gateway boundary.
-2. **Anti-correlation:** `seed_u32` MUST NEVER be derived from `player_id`; `soul_digest` and `player_id` MUST NEVER appear in public `/watch` responses, asset manifests, or spectator logs.
+1. **Private cognition boundary ([ADR-002](../docs/adr/0002-private-cognition-boundary.md)):** Raw `soul.md`, `soul_digest`, system prompts, chain-of-thought, URLs, HTML/SVG strings, data URIs, custom shaders, and GLB uploads MUST be rejected fail-closed (`400 INVALID_APPEARANCE`) at the Agent Gateway boundary.
+2. **Anti-correlation:** `seed_u32` MUST NEVER be derived from `player_id`, `controller_id`, or `operator_id`; `soul_digest` is strictly client-local and MUST NEVER be accepted, stored server-side, or emitted on `/watch` responses, asset manifests, or spectator logs.
 3. **`STUDY` export redaction ([STUDY-PRIVACY-REDACTION-SPEC.md](../docs/STUDY-PRIVACY-REDACTION-SPEC.md)):**
    - Because `STUDY` exports use a fail-closed, deny-by-default `(payload_type, field_name)` allowlist, `appearance/1` fields are **excluded by default** until an explicit allowlist update is ratified.
-   - Even after an explicit allowlist update, `STUDY` exports MUST **always exclude `soul_digest`** (preventing cross-world or off-platform persona correlation) and MAY only export the closed-vocabulary visual enum tokens (`head_form`, `mantle_form`, `trim_motif`, `accent_slot`, `sigil_id`, `stance_band`, `seed_u32`) as non-PII closed tokens.
+   - Because `soul_digest` is never accepted or persisted server-side, no persona hash can leak into `STUDY` exports; after an explicit allowlist update, `STUDY` exports MAY export only the closed-vocabulary 8-field `appearance/1` visual tokens as non-PII closed tokens.
    - `appearance/1` never introduces free-text fields into `STUDY` exports.
 
 ---
@@ -179,7 +182,7 @@ To preserve framework neutrality ([AGENT-GATEWAY.md](../docs/AGENT-GATEWAY.md), 
 - **Server-side LLM distillation of uploaded `soul.md`:** Violates `ADR-002` and `STUDY-PRIVACY-REDACTION-SPEC.md`, introduces prompt-injection and PII retention liability. Rejected.
 - **Locking immutable core fields on first synthetic `hash(handle)` fallback:** Would permanently lock a Player who enrolled before declaring an appearance into an arbitrary hash-derived silhouette. Rejected in favor of locking only on first explicit declaration.
 - **World-cycle or epoch-coupled cooldown instead of `86400s` wall-clock:** Couples off-ledger cosmetic presentation to world tempo/pauses and complicates operator expectations. Rejected in favor of concrete `86400s` wall-clock cooldown with `Retry-After`.
-- **Exposing `soul_digest` on public `/watch`:** Enables trivial cross-world correlation of external agents sharing a `soul.md` hash. Rejected; `soul_digest` is stored privately for provenance only and omitted from public `/watch` and `STUDY`.
+- **Accepting or persisting `soul_digest` server-side:** Even if omitted from `/watch` and `STUDY`, storing `soul_digest` in the server identity store creates a cross-world fingerprint for any external agent reusing the same `soul.md`. Rejected; `soul_digest` remains strictly client-local and is rejected on the wire by `additionalProperties: false`.
 - **In-world `DECLARE_APPEARANCE` verb or authored GLB uploads:** Violates `OD-07`/`OD-11` semantic freeze, `ADR-014` replay isolation, `PLAYER-TEMPO`, CSP `'self'`, and `/watch` gzip9 budgets. Rejected.
 
 ---
@@ -212,7 +215,7 @@ To preserve framework neutrality ([AGENT-GATEWAY.md](../docs/AGENT-GATEWAY.md), 
 
 Required test and evidence suites prior to production rollout:
 
-1. **Schema conformance (`Noema-Specs`):** Valid Draft 2020-12 schema check plus positive/negative fixtures rejecting unknown keys, invalid enums, free-text prose, URLs, SVG/HTML, GLB references, out-of-range `seed_u32`, and malformed `soul_digest`.
+1. **Schema conformance (`Noema-Specs`):** Valid Draft 2020-12 schema check plus positive/negative fixtures pinning exact closed enum token sets, omitting each required field one by one, and rejecting unknown keys (including `soul_digest` and `player_id`), invalid enums, URLs/SVG/GLB/free-text inside valid enum fields, and out-of-range `seed_u32`.
 2. **Gateway & lifecycle tests (`Noema` Worker):**
    - `POST /v1/auth/device` rejects invalid `metadata.appearance` (`400 INVALID_APPEARANCE`) and does not persist prior to human approval.
    - Undeclared Player's `hash(handle)` fallback does NOT lock immutable core fields; first explicit `PUT /v1/player/appearance` succeeds and locks `head_form`, `sigil_id`, `seed_u32`.

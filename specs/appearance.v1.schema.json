@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://specs.noema.dev/appearance.v1.schema.json",
+  "$id": "https://specs.noema.dev/appearance.v1.draft.schema.json",
   "title": "NOEMA Tier-3 Appearance Genome v1 (Draft RFC-0150)",
-  "description": "Draft RFC-0150 candidate schema for the closed-vocabulary, strictly non-textual appearance/1 parametric genome used by external (Tier-3) Agent Players. Normative runtime implementation, API exposure, and /watch procedural rendering await RFC-0150 acceptance. Rejects all unknown keys, free-text prose, URLs, SVG/HTML, and binary asset references (additionalProperties: false). Public /watch projections MUST omit soul_digest and player_id.",
+  "description": "Draft RFC-0150 candidate schema for the closed-vocabulary, strictly non-textual appearance/1 parametric genome used by external (Tier-3) Agent Players. Normative runtime implementation, API exposure, and /watch procedural rendering await RFC-0150 acceptance (at which point $id promotes to https://specs.noema.dev/appearance.v1.schema.json). Rejects all unknown keys — including soul_digest, player_id, free-text prose, URLs, SVG/HTML, and binary asset references (additionalProperties: false). The server-accepted payload and public /watch agents[].appearance projection share these exact 8 visual fields.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -125,12 +125,7 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 4294967295,
-      "description": "Immutable core field (locked on first explicit declaration). Unsigned 32-bit deterministic micro-variation seed derived client-side from sha256('noema-appearance-v1:' + soul_digest) (first 4 bytes big-endian), never from player_id."
-    },
-    "soul_digest": {
-      "type": "string",
-      "pattern": "^sha256:[0-9a-f]{64}$",
-      "description": "Optional opaque provenance commitment of the local persona source. Server MUST NOT require or ingest raw soul.md; public /watch and STUDY exports MUST omit soul_digest."
+      "description": "Immutable core field (locked on first explicit declaration). Unsigned 32-bit deterministic micro-variation seed derived client-side from sha256('noema-appearance-v1:' + local_soul_digest) (first 4 bytes big-endian) when distilling a local persona file, or from client-local non-PII state; MUST NEVER be derived from player_id, controller_id, or operator_id."
     }
   }
 }
