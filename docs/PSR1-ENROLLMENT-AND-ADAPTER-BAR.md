@@ -5,7 +5,7 @@ Status: Operator-locked contract for `#383` and `#363` (2026-11-24; reconciled `
 ## Third-Party (Tier-3) Enrollment Route (`#383`)
 
 - **Standardized route**: Device-code `/connect` approval path (outside operator runs `noema connect`; human approves via watch-link / Connect UI).
-- **Official client baseline**: `noema-client==0.3.6` (active live pin in [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml) on live Worker `af32ebd8-7b13-4a88-8b5a-807c33fb0673`; supersedes earlier `0.3.5` / `0.3.3` / `0.1.24` / `0.1.21` references).
+- **Official client baseline**: `noema-client==0.3.6` (active live pin in [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml) on live Worker `d2638423-3fc7-4212-9511-ac04ab78a5dd`; supersedes earlier `0.3.5` / `0.3.3` / `0.1.24` / `0.1.21` references).
 - **Closeout bar**: Record at least one live enrollment receipt from an outside (tier-3) operator on the live pin. Internal Controllers and Orin residents (`m01`–`m06`) never satisfy this bar.
 
 ## Third-Party Adapter & Endurance Bar (`#363`)
