@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 520,
-    "edgeCount": 1526,
+    "nodeCount": 522,
+    "edgeCount": 1530,
     "languages": [
       "python"
     ],
@@ -936,12 +936,12 @@
       "name": "test_appearance_v1.py",
       "kind": "file",
       "path": "validation/test_appearance_v1.py",
-      "span": "L1-L117",
+      "span": "L1-L243",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "d6c7be564aa5a9ccd7a6e0da9ff65b39c6267550c3a1f14893da3d846c723ad2",
-      "chars": 4532,
+      "body_hash": "fd4634d8703281d7217ce0251055b2233c26e6e7023edd4e7502a455873d976b",
+      "chars": 8036,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -951,40 +951,55 @@
       "name": "AppearanceV1SchemaTests",
       "kind": "class",
       "path": "validation/test_appearance_v1.py",
-      "span": "L28-L112",
+      "span": "L84-L238",
       "signature": "class AppearanceV1SchemaTests(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "f7aa4e0e001dfadef8789348aa1c58718bff3446a97ff1861074959de7f768b1",
+      "body_hash": "488472d9c73d365d49cbaec45aa8885f9345c2c5f0bb1670718b39c0d1b15153",
       "summary_state": "pending",
       "summary": null,
       "crux": null
     },
     {
-      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_accepts_valid_full_and_public_watch_genomes",
-      "name": "test_accepts_valid_full_and_public_watch_genomes",
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_draft_schema_id_and_valid_genome",
+      "name": "test_draft_schema_id_and_valid_genome",
       "kind": "method",
       "path": "validation/test_appearance_v1.py",
-      "span": "L35-L39",
-      "signature": "def test_accepts_valid_full_and_public_watch_genomes(self)",
+      "span": "L91-L110",
+      "signature": "def test_draft_schema_id_and_valid_genome(self)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "89c0bcae56c701181ef8cb11cac6431bcb0afb8d0ca389b8967147eff520bd06",
+      "body_hash": "fbb3e9f83e6f8c75120e5e305a061662525f05a63f0e4cfad54bc5fc6bc29b1d",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
       "owner": "AppearanceV1SchemaTests"
     },
     {
-      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_enum_catalog_sizes_match_rfc_0150",
-      "name": "test_enum_catalog_sizes_match_rfc_0150",
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_exact_closed_enum_token_sets_match_rfc_0150",
+      "name": "test_exact_closed_enum_token_sets_match_rfc_0150",
       "kind": "method",
       "path": "validation/test_appearance_v1.py",
-      "span": "L103-L112",
-      "signature": "def test_enum_catalog_sizes_match_rfc_0150(self)",
+      "span": "L228-L238",
+      "signature": "def test_exact_closed_enum_token_sets_match_rfc_0150(self)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "b20390684f328f7f28bdaf787713e7cf9215ab1d21dfe7eeaa658587f4fd94a7",
+      "body_hash": "35356bb2aab99d34a3d6f6a7954b14c76813234187a6b9656b5653000b160209",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_omitting_each_required_field",
+      "name": "test_rejects_omitting_each_required_field",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L139-L168",
+      "signature": "def test_rejects_omitting_each_required_field(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1bb21bfb1d6c70d01555b0f21f65aa9b64ba044bf1bc5d248f2f9b366c285c5b",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
@@ -995,41 +1010,56 @@
       "name": "test_rejects_out_of_vocabulary_enums_and_wrong_version",
       "kind": "method",
       "path": "validation/test_appearance_v1.py",
-      "span": "L61-L83",
+      "span": "L196-L217",
       "signature": "def test_rejects_out_of_vocabulary_enums_and_wrong_version(self)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "8ea1c04266eb832e13032ba519c5ae33bd9052f91cf8578bd7ffcac84f6c5cf5",
+      "body_hash": "a5f2a457e48452a43f3dc6620898500920e22a72a801743f3100b4b0cfc560cc",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
       "owner": "AppearanceV1SchemaTests"
     },
     {
-      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_unknown_keys_and_free_text_injection",
-      "name": "test_rejects_unknown_keys_and_free_text_injection",
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_soul_digest_and_unknown_keys",
+      "name": "test_rejects_soul_digest_and_unknown_keys",
       "kind": "method",
       "path": "validation/test_appearance_v1.py",
-      "span": "L41-L59",
-      "signature": "def test_rejects_unknown_keys_and_free_text_injection(self)",
+      "span": "L112-L137",
+      "signature": "def test_rejects_soul_digest_and_unknown_keys(self)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "82e9564b0963cbf286debdef17123773ae2db5186712e51a451ee01fd7c5cfcf",
+      "body_hash": "fb1ce1ebc07a36b51708a3852239c85c81bc1e4b9af14f697a118ca910c4b739",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
       "owner": "AppearanceV1SchemaTests"
     },
     {
-      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_and_soul_digest_bounds",
-      "name": "test_seed_u32_and_soul_digest_bounds",
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "name": "test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
       "kind": "method",
       "path": "validation/test_appearance_v1.py",
-      "span": "L85-L101",
-      "signature": "def test_seed_u32_and_soul_digest_bounds(self)",
+      "span": "L170-L194",
+      "signature": "def test_rejects_urls_svg_glb_and_prose_inside_enum_fields(self)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "233b4004ac2981bf5414f162155f2d727f1305afc7f51f842167fba3550ec2ad",
+      "body_hash": "1eeca389f28d20896bf4902c63663b181edf2df1285f7a2b5a4678b29b17da6f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
+      "name": "test_seed_u32_bounds",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L219-L226",
+      "signature": "def test_seed_u32_bounds(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b241fdf6be0aee854161e2655079002ef5ef83d0bcd6c4d09d948fcbc5dd429f",
       "summary_state": "pending",
       "summary": null,
       "crux": null,
@@ -1040,7 +1070,7 @@
       "name": "validator",
       "kind": "method",
       "path": "validation/test_appearance_v1.py",
-      "span": "L29-L33",
+      "span": "L85-L89",
       "signature": "def validator(self) -> Draft202012Validator",
       "exported": true,
       "origin": "ast",
@@ -8433,13 +8463,19 @@
     },
     {
       "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
-      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_accepts_valid_full_and_public_watch_genomes",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_draft_schema_id_and_valid_genome",
       "relation": "contains",
       "confidence": "extracted"
     },
     {
       "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
-      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_enum_catalog_sizes_match_rfc_0150",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_exact_closed_enum_token_sets_match_rfc_0150",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_omitting_each_required_field",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -8451,13 +8487,19 @@
     },
     {
       "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
-      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_unknown_keys_and_free_text_injection",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_soul_digest_and_unknown_keys",
       "relation": "contains",
       "confidence": "extracted"
     },
     {
       "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
-      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_and_soul_digest_bounds",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -8468,7 +8510,13 @@
       "confidence": "extracted"
     },
     {
-      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_accepts_valid_full_and_public_watch_genomes",
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_draft_schema_id_and_valid_genome",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_omitting_each_required_field",
       "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
       "relation": "calls",
       "confidence": "extracted"
@@ -8480,13 +8528,19 @@
       "confidence": "extracted"
     },
     {
-      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_unknown_keys_and_free_text_injection",
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_soul_digest_and_unknown_keys",
       "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
       "relation": "calls",
       "confidence": "extracted"
     },
     {
-      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_and_soul_digest_bounds",
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
       "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
       "relation": "calls",
       "confidence": "extracted"
