@@ -1,3 +1,9 @@
+## Packaged V1 RC deployed (af32ebd8) and pinned across repos — 2026-12-06
+
+- **Pinned release set:** `Noema` `8fadb0f2` (`#1154` merged, deployed via run `47751979462` as Worker `af32ebd8-7b13-4a88-8b5a-807c33fb0673`, pin `#1155` merged); `Noema-Specs` `9ab9887` (`#523`); `noema-client==0.3.6` (`f211ef04`, PyPI verified); `Noema-Orin` `5787cfc` (synthetic `1,139` ✓; physical Orin PARTIAL during `#355` 24h soak).
+- **ADR-015 evidence status:** `SYNTHETIC_DETERMINISTIC` PASS; `INTERNAL_HETEROGENEOUS_COHORT` PASS (`test.isolated-m2-cohort-001`); `INTERNAL_CIVILIZATION_RESEARCH` PASS (cold-verified + tamper-fail); `PHYSICAL_HARDWARE_QUALIFICATION` PARTIAL (`#355`/`#336`/`#337`/`#194`/`#310`); `INDEPENDENT_EXTERNAL_VALIDATION` BLOCKED (`#421–#423`).
+- **Contract boundary:** Zero RFC, ADR, schema, or MUST changes.
+
 ## noema.guru Home portrait and the normative-change gate — 2026-12-05
 
 - **VISUAL-DESIGN §10.1.1, Home portrait.** Below the door, `/` shows residents, sites, organisations and time, from the public `/v1/watch/live` record only, server-rendered with static fallbacks. The route graph replaces the table photo as the world still and the social card. Sites link to `/watch?place=<slug>`. Motion happens only on world events. The amendment adds no requirement to §10.1 or HOSTED-FIRST-ENTRY. Source: Noema `docs/redesign/baseline-and-recommendations.md`, owner decisions 1–3, 10, 11, 18 and 19.
