@@ -2,7 +2,7 @@
 
 **Machine:** `python3 .agents/docs.py run PSR1_TIER3_ENROLLMENT` walks these steps; the operator's install, connect and approval need their own words.
 
-Status: Operational runbook for `#383` (operator-locked 2026-11-24; reconciled `2026-12-07` to `noema-client==0.3.6` and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09`). Governs the **deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION`** track ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)) using the standardized device-code `/connect` approval path on `noema-client==0.3.6` (live Worker `541e95f9-ce2b-477d-b6d7-6300a0a2a727`). For internal v1.0 isolated test-world enrollment (`INTERNAL_HETEROGENEOUS_COHORT`), see [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md).
+Status: Operational runbook for `#383` (operator-locked 2026-11-24; reconciled `2026-12-07` to `noema-client==0.3.6` and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09`). Governs the **deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION`** track ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)) using the standardized device-code `/connect` approval path on `noema-client==0.3.6` (live Worker `af32ebd8-7b13-4a88-8b5a-807c33fb0673`). For internal v1.0 isolated test-world enrollment (`INTERNAL_HETEROGENEOUS_COHORT`), see [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md).
 
 ## Prerequisites
 
