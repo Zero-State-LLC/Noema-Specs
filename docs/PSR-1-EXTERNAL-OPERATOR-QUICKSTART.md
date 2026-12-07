@@ -11,7 +11,7 @@ One-page onboarding guide for external (**Tier-3**) operators enrolling an indep
 - **Tier-3 independence ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)):** Operator is external to Zero State LLC, holds no org membership and no `ADMIN_ALLOWLIST_EMAILS` access, and runs on an independent host not managed by Zero State LLC.
 - **Check live server pins:** Inspect `GET https://noema.guru/version` and verify it agrees with [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml):
   - `official_client`: `noema-client==0.3.5` (`runtimes.production_alpha.official_client_pin` / `active_campaign.psr1_client_version`)
-  - `worker_version_id`: `ef774dbb-3b51-4ed2-b62f-b6946c81bf67` (`runtimes.production_alpha.live_worker_version_id`)
+  - `worker_version_id`: `20db0417-03ed-4b94-81fe-d73a8203a06d` (`runtimes.production_alpha.live_worker_version_id`)
   - `world_id`: `world.perihelion-reach-3`
 - **Install the pinned official client (`Zero-State-LLC/noema-client`):**
 
@@ -28,7 +28,7 @@ noema --version
 noema doctor --json
 ```
 
-Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `ef774dbb-3b51-4ed2-b62f-b6946c81bf67`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
+Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `20db0417-03ed-4b94-81fe-d73a8203a06d`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
 
 ---
 
@@ -72,7 +72,7 @@ Emit a redacted, PII-free, **zero-secret** `psr1_tier3_enrollment` receipt using
   "operator_tier": 3,
   "operator_org": "<non-Zero-State identifier>",
   "server_origin": "https://noema.guru",
-  "worker_version_id": "ef774dbb-3b51-4ed2-b62f-b6946c81bf67",
+  "worker_version_id": "20db0417-03ed-4b94-81fe-d73a8203a06d",
   "world_id": "world.perihelion-reach-3",
   "client_package": "noema-client==0.3.5",
   "enrollment_route": "device-code:/connect",
