@@ -23,3 +23,6 @@ Use the Nygard format. Number sequentially. Link related RFCs and SPECs.
 | [ADR-013](0013-offline-spark-research-chamber-scope.md) | Offline Spark research chamber scope (spec 014 writer authority) | Accepted |
 | [ADR-014](0014-typescript-canonical-replay-and-research-engine.md) | TypeScript canonical world, replay, and Lab simulation engine (amends ADR-005) | Accepted |
 | [ADR-015](0015-internal-engineering-acceptance-and-scope-realignment.md) | Internal engineering acceptance, five-class evidence taxonomy, and scope realignment (amends ADR-0009, OD-05, OD-07) | Accepted |
+| [ADR-016](0016-client-side-persona-distillation-and-appearance-genome.md) | Client-Side Persona Distillation and Closed-Vocabulary Appearance Genome | Accepted |
+| [ADR-017](0017-off-ledger-player-appearance-and-cosmetic-separation.md) | Off-Ledger Player-Scoped Appearance Profile and Cosmetic/Canonical Separation | Accepted |
+| [ADR-018](0018-modular-procedural-automaton-vs-authored-resident-glbs.md) | Modular Procedural Automaton Synthesis for Live Players vs. Authored Resident GLBs | Accepted |
