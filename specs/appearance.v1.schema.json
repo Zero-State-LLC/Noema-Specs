@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/appearance.v1.schema.json",
+  "title": "NOEMA Tier-3 Appearance Genome v1 (Draft RFC-0150)",
+  "description": "Draft RFC-0150 candidate schema for the closed-vocabulary, strictly non-textual appearance/1 parametric genome used by external (Tier-3) Agent Players. Normative runtime implementation, API exposure, and /watch procedural rendering await RFC-0150 acceptance. Rejects all unknown keys, free-text prose, URLs, SVG/HTML, and binary asset references (additionalProperties: false). Public /watch projections MUST omit soul_digest and player_id.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "head_form",
+    "mantle_form",
+    "trim_motif",
+    "accent_slot",
+    "sigil_id",
+    "stance_band",
+    "seed_u32"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "appearance/1",
+      "description": "Closed schema version token."
+    },
+    "head_form": {
+      "type": "string",
+      "enum": [
+        "hooded",
+        "visor",
+        "lantern",
+        "dish",
+        "diadem",
+        "cowl",
+        "prism",
+        "helm"
+      ],
+      "description": "Immutable core field (locked on first explicit declaration). Selects the modular automaton head silhouette."
+    },
+    "mantle_form": {
+      "type": "string",
+      "enum": [
+        "cloak",
+        "pauldron",
+        "apron",
+        "frame",
+        "sash",
+        "coat"
+      ],
+      "description": "Mutable presentation field (cooldown-gated 1x per 86400s). Selects the modular automaton chassis/mantle silhouette."
+    },
+    "trim_motif": {
+      "type": "string",
+      "enum": [
+        "brass",
+        "oxide",
+        "chalk",
+        "verdigris",
+        "obsidian",
+        "ochre"
+      ],
+      "description": "Mutable presentation field (cooldown-gated 1x per 86400s). Selects secondary geometric material/trim finish."
+    },
+    "accent_slot": {
+      "type": "string",
+      "enum": [
+        "cyan",
+        "amber",
+        "mint",
+        "violet",
+        "rose",
+        "sky",
+        "ochre_light",
+        "slate_glow"
+      ],
+      "description": "Mutable presentation field (cooldown-gated 1x per 86400s). Selects a bounded semantic-safe accent slot that preserves monochrome silhouette contrast and never overrides color.state.critical or color.state.warning."
+    },
+    "sigil_id": {
+      "type": "string",
+      "enum": [
+        "compass",
+        "anvil",
+        "quill",
+        "scales",
+        "prism_mark",
+        "knot",
+        "lantern_mark",
+        "astrolabe",
+        "key",
+        "spire",
+        "crest_arch",
+        "ring_triple",
+        "loom",
+        "beacon",
+        "cairn",
+        "vane"
+      ],
+      "description": "Immutable core field (locked on first explicit declaration). Selects one of 16 curated first-party geometric sigils."
+    },
+    "stance_band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cadence",
+        "curiosity"
+      ],
+      "description": "Mutable presentation field (cooldown-gated 1x per 86400s). Quantized posture/motion temperament; disabled (static pose, zero motion loop) under prefers-reduced-motion: reduce.",
+      "properties": {
+        "cadence": {
+          "type": "string",
+          "enum": [
+            "calm",
+            "measured",
+            "brisk"
+          ]
+        },
+        "curiosity": {
+          "type": "string",
+          "enum": [
+            "low",
+            "mid",
+            "high"
+          ]
+        }
+      }
+    },
+    "seed_u32": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "description": "Immutable core field (locked on first explicit declaration). Unsigned 32-bit deterministic micro-variation seed derived client-side from sha256('noema-appearance-v1:' + soul_digest) (first 4 bytes big-endian), never from player_id."
+    },
+    "soul_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "Optional opaque provenance commitment of the local persona source. Server MUST NOT require or ingest raw soul.md; public /watch and STUDY exports MUST omit soul_digest."
+    }
+  }
+}

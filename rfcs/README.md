@@ -185,6 +185,7 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0146](RFC-0146-evidenced-agreement-performance-and-expiry.md) | **Accepted** | Accepted 2026-12-01 (`OD-03`): evidenced `RESOURCE_COMMITMENT` ledger (`FULFILLED`/`EXPIRED`/`BROKEN`), required `AGREEMENT_BROKEN` `party_ids` + non-zero influence/memory, integer `influence` cap, prune advisory `ORG_OFFICE_ACT.rule_decision` |
 | [RFC-0147](RFC-0147-admitted-action-lifecycle.md) | **Accepted** | COLLECT-admitted PAUSED completion, explicit-policy and canonical-authority requirements for INCIDENT, retained pending identities |
 | [RFC-0148](RFC-0148-watch-resident-model-binding.md) | **Draft** | Trusted public resident aliases, animation attribution and repair outcome projection |
+| [RFC-0150](RFC-0150-tier3-appearance-genome.md) | **Draft** | Closed-vocabulary `appearance/1` genome (`specs/appearance.v1.schema.json`), off-ledger Player lifecycle (`86400s` cooldown), `watch-live/1.0` additive projection, and modular procedural rig contract |
 
 ## Required review lenses
 
