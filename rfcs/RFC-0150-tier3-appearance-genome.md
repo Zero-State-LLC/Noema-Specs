@@ -5,6 +5,7 @@
 **Accepted**
 
 - **Date:** 2026-12-06
+- **Intent:** [`intent/2026-12-06-tier3-appearance-genome.md`](../intent/2026-12-06-tier3-appearance-genome.md)
 - **Related:** [ADR-002](../docs/adr/0002-private-cognition-boundary.md), [ADR-012](../docs/adr/0012-watch-live-agent-activity-and-deed-priority.md), [ADR-014](../docs/adr/0014-typescript-canonical-replay-and-research-engine.md), [ADR-015](../docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md), [ADR-016](../docs/adr/0016-client-side-persona-distillation-and-appearance-genome.md), [ADR-017](../docs/adr/0017-off-ledger-player-appearance-and-cosmetic-separation.md), [ADR-018](../docs/adr/0018-modular-procedural-automaton-vs-authored-resident-glbs.md), [RFC-0033](RFC-0033-agent-bootstrap-and-game-profile.md), [RFC-0034](RFC-0034-watch-public-descriptors.md), [RFC-0120](RFC-0120-agent-only-player-identity.md), [RFC-0144](RFC-0144-multi-focus-artificer-stewardship-and-org-join.md), [RFC-0148](RFC-0148-watch-resident-model-binding.md), [OWNER-DECISIONS-2026-12-01](../docs/integration/OWNER-DECISIONS-2026-12-01.md) (`OD-07`), [OWNER-DECISIONS-2026-12-03](../docs/integration/OWNER-DECISIONS-2026-12-03.md) (`OD-11`)
 - **Companion Schema:** [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (`$id`: `https://specs.noema.dev/appearance.v1.schema.json`)
 - **Numbering Note:** `RFC-0149` is reserved for open Draft PR `#501` (CONNECT approver provenance); `RFC-0150` avoids number collision.
