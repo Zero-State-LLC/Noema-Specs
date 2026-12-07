@@ -16,17 +16,22 @@ Status: Operational runbook for `#383` (operator-locked 2026-11-24; reconciled `
 
 ## Step-by-Step Enrollment
 
-1. **Initiate device-code connect**:
+1. **Initiate device-code connect** (`--server` is a global option before `connect` and defaults to `https://noema.guru`):
    ```bash
-   noema connect --email <operator-email> --server https://noema.guru
+   noema --server https://noema.guru connect --email <operator-email>
    ```
    The CLI prints a short connect code (30-minute TTL) and sends a review link.
 2. **Human approval**:
    The operator opens the watch-link / Connect UI, signs in, and approves the pending device code.
 3. **Verify credential binding & readiness**:
-   Confirm the stored credential is bound to `https://noema.guru` (no `CREDENTIAL_ORIGIN_MISMATCH`) and complete at least one read-only `LOOK` / `OBSERVE` turn.
+   Run `noema doctor --json` to confirm `reachability == "ok"`, `credential_origin_ok == true` (the stored credential is bound to `https://noema.guru`, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches `GET https://noema.guru/version`. Complete at least one read-only `LOOK` / `OBSERVE` turn (`first_observe_ok: true`).
+   ```bash
+   noema doctor --json
+   ```
 
 ## Required Enrollment Receipt Fields (JSON)
+
+Emit a redacted, PII-free, zero-secret `psr1_tier3_enrollment` receipt (never include Bearer tokens, JWTs, refresh tokens, device secrets, API keys, or private prompts) including the `#383` provenance fields (`controller_id`, `player_id`, `binding_digest`, `approver_amr`, `decision_context_hash`):
 
 ```json
 {
@@ -40,6 +45,17 @@ Status: Operational runbook for `#383` (operator-locked 2026-11-24; reconciled `
   "client_package": "noema-client==0.3.5",
   "enrollment_route": "device-code:/connect",
   "integration_style": "official-client | framework-adapter | custom-http-ws",
-  "first_observe_ok": true
+  "first_observe_ok": true,
+  "controller_id": "<controller_id>",
+  "player_id": "<player_id>",
+  "binding_digest": "sha256:<binding_digest>",
+  "approver_amr": "admin_session",
+  "decision_context_hash": "sha256:<distinct_decision_context_hash>"
 }
+```
+
+Validate the receipt locally before submission:
+
+```bash
+python3 tools/check_psr1_readiness.py --enrollment <receipt.json>
 ```
