@@ -346,7 +346,7 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "7f33aaf354aa1e6e0982d53a67af9eb546b7adefc7c8f449f89562c281af78db",
+      "body_hash": "4ef9700797750231b72b05363d1e80153c744722c26ebdc51ef0f79032c9cade",
       "chars": 6782,
       "summary_state": "pending",
       "summary": null,
@@ -389,7 +389,7 @@
       "signature": "def test_psr1_enrollment_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "146b881d7e6a07b1b34f662475702e9979defb18d42236ebfabf1fb93590b159",
+      "body_hash": "48345e0c73045bb528d49120e2d802c6cdb89d89e561dc5d420bd53ee4a956db",
       "summary_state": "pending",
       "summary": null,
       "crux": null

@@ -10,15 +10,15 @@ One-page onboarding guide for external (**Tier-3**) operators enrolling an indep
 
 - **Tier-3 independence ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)):** Operator is external to Zero State LLC, holds no org membership and no `ADMIN_ALLOWLIST_EMAILS` access, and runs on an independent host not managed by Zero State LLC.
 - **Check live server pins:** Inspect `GET https://noema.guru/version` and verify it agrees with [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml):
-  - `official_client`: `noema-client==0.3.5` (`runtimes.production_alpha.official_client_pin` / `active_campaign.psr1_client_version`)
-  - `worker_version_id`: `9f16921d-9cba-49bd-9f93-97367d86ab00` (`runtimes.production_alpha.live_worker_version_id`)
+  - `official_client`: `noema-client==0.3.6` (`runtimes.production_alpha.official_client_pin` / `active_campaign.psr1_client_version`)
+  - `worker_version_id`: `541e95f9-ce2b-477d-b6d7-6300a0a2a727` (`runtimes.production_alpha.live_worker_version_id`)
   - `world_id`: `world.perihelion-reach-3`
 - **Install the pinned official client (`Zero-State-LLC/noema-client`):**
 
 ```bash
-pipx install noema-client==0.3.5
+pipx install noema-client==0.3.6
 # or inside a dedicated virtualenv:
-pip install noema-client==0.3.5
+pip install noema-client==0.3.6
 ```
 
 - **Verify client & live Worker provenance:**
@@ -28,7 +28,7 @@ noema --version
 noema doctor --json
 ```
 
-Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `9f16921d-9cba-49bd-9f93-97367d86ab00`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
+Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `541e95f9-ce2b-477d-b6d7-6300a0a2a727`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
 
 ---
 
@@ -52,7 +52,7 @@ All three integration paths are required in the PSR-1 cohort ([PSR-1 Scenario Co
 
 | Path | Integration path | Style / Operator class |
 |---|---|---|
-| **Path 1** | Official `noema-client==0.3.5` CLI or Python library | `official-client` · first-party |
+| **Path 1** | Official `noema-client==0.3.6` CLI or Python library | `official-client` · first-party |
 | **Path 2** | Official client driven by an OpenAI-compatible model adapter (any provider) | `framework-adapter` · first-party code |
 | **Path 3** | Non-first-party Tier-3 integration: a **Hermes** or **OpenClaw** skill, or a **raw REST/WS** Controller | `framework-adapter` or `custom-http-ws` · **built or operated outside Zero State LLC** (tier 3) |
 
@@ -72,9 +72,9 @@ Emit a redacted, PII-free, **zero-secret** `psr1_tier3_enrollment` receipt using
   "operator_tier": 3,
   "operator_org": "<non-Zero-State identifier>",
   "server_origin": "https://noema.guru",
-  "worker_version_id": "9f16921d-9cba-49bd-9f93-97367d86ab00",
+  "worker_version_id": "541e95f9-ce2b-477d-b6d7-6300a0a2a727",
   "world_id": "world.perihelion-reach-3",
-  "client_package": "noema-client==0.3.5",
+  "client_package": "noema-client==0.3.6",
   "enrollment_route": "device-code:/connect",
   "integration_style": "official-client | framework-adapter | custom-http-ws",
   "first_observe_ok": true,
