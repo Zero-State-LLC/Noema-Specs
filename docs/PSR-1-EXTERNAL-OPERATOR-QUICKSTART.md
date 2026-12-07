@@ -11,7 +11,7 @@ One-page onboarding guide for external (**Tier-3**) operators enrolling an indep
 - **Tier-3 independence ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)):** Operator is external to Zero State LLC, holds no org membership and no `ADMIN_ALLOWLIST_EMAILS` access, and runs on an independent host not managed by Zero State LLC.
 - **Check live server pins:** Inspect `GET https://noema.guru/version` and verify it agrees with [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml):
   - `official_client`: `noema-client==0.3.5` (`runtimes.production_alpha.official_client_pin` / `active_campaign.psr1_client_version`)
-  - `worker_version_id`: `956cfa78-e9b5-445d-ae06-9fa4100fe90a` (`runtimes.production_alpha.live_worker_version_id`)
+  - `worker_version_id`: `ef774dbb-3b51-4ed2-b62f-b6946c81bf67` (`runtimes.production_alpha.live_worker_version_id`)
   - `world_id`: `world.perihelion-reach-3`
 - **Install the pinned official client (`Zero-State-LLC/noema-client`):**
 
@@ -28,18 +28,18 @@ noema --version
 noema doctor --json
 ```
 
-Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `956cfa78-e9b5-445d-ae06-9fa4100fe90a`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
+Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment, no `CREDENTIAL_ORIGIN_MISMATCH`), and `worker_version` matches both live `GET https://noema.guru/version` (`worker_version_id`, currently `ef774dbb-3b51-4ed2-b62f-b6946c81bf67`) and `specs/current-state.v1.yaml` `runtimes.production_alpha.live_worker_version_id`. Any off-pin client version is a **marked deviation** in the per-Controller row, never silently accepted.
 
 ---
 
 ## 2. Device-Code Enrollment & Admin-Session Approval (`#383` / `#421`)
 
 1. **Initiate enrollment from your own runtime** (never on a Zero State LLC host):
-   - Official client:
+   - Official client (`--server` is a global option before `connect` and defaults to `https://noema.guru`):
      ```bash
-     noema connect --email <operator-email> --server https://noema.guru
+     noema --server https://noema.guru connect --email <operator-email>
      ```
-   - Custom REST/WS Controller: call `POST /auth/device` (versioned gateway path `POST /v1/auth/device`), display the returned user code (30-minute TTL), and poll `POST /auth/device/token` (`POST /v1/auth/device/token`).
+   - Custom REST/WS Controller: call `POST /v1/auth/device`, display the returned user code (30-minute TTL), and poll `POST /v1/auth/device/token` (the live Worker routes device auth under the `/v1/` prefix; unversioned `/auth/device` returns `404`).
 2. **Human Admin-session approval:** A human with an Admin session approves the pending user code on `/connect` (`approver_amr=admin_session`).
 3. **Zero-custody credential delivery:** The scoped Controller credential is redeemed and delivered **directly to the operator's runtime** (stored locally at mode `0600`, e.g. `~/.config/noema/`, see [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md)). Zero State LLC never holds, copies, or transmits Controller tokens; out-of-band Admin token minting is **not** this route and does not satisfy `#383` / `#421`.
 4. **Confirm first observe:** Run one read-only `LOOK` / `OBSERVE` turn against `https://noema.guru` (`first_observe_ok: true`) and re-run `noema doctor --json` to confirm `credential_origin_ok == true`.
@@ -72,7 +72,7 @@ Emit a redacted, PII-free, **zero-secret** `psr1_tier3_enrollment` receipt using
   "operator_tier": 3,
   "operator_org": "<non-Zero-State identifier>",
   "server_origin": "https://noema.guru",
-  "worker_version_id": "956cfa78-e9b5-445d-ae06-9fa4100fe90a",
+  "worker_version_id": "ef774dbb-3b51-4ed2-b62f-b6946c81bf67",
   "world_id": "world.perihelion-reach-3",
   "client_package": "noema-client==0.3.5",
   "enrollment_route": "device-code:/connect",
