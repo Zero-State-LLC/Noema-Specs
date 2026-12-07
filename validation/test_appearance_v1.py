@@ -88,11 +88,11 @@ class AppearanceV1SchemaTests(unittest.TestCase):
         Draft202012Validator.check_schema(schema)
         return Draft202012Validator(schema)
 
-    def test_draft_schema_id_and_valid_genome(self):
+    def test_schema_id_and_valid_genome(self):
         v = self.validator()
         self.assertEqual(
             v.schema["$id"],
-            "https://specs.noema.dev/appearance.v1.draft.schema.json",
+            "https://specs.noema.dev/appearance.v1.schema.json",
         )
         self.assertEqual(list(v.iter_errors(VALID_GENOME)), [])
         self.assertEqual(

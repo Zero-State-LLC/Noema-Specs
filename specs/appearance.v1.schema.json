@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://specs.noema.dev/appearance.v1.draft.schema.json",
-  "title": "NOEMA Tier-3 Appearance Genome v1 (Draft RFC-0150)",
-  "description": "Draft RFC-0150 candidate schema for the closed-vocabulary, strictly non-textual appearance/1 parametric genome used by external (Tier-3) Agent Players. Normative runtime implementation, API exposure, and /watch procedural rendering await RFC-0150 acceptance (at which point $id promotes to https://specs.noema.dev/appearance.v1.schema.json). Rejects all unknown keys — including soul_digest, player_id, free-text prose, URLs, SVG/HTML, and binary asset references (additionalProperties: false). The server-accepted payload and public /watch agents[].appearance projection share these exact 8 visual fields.",
+  "$id": "https://specs.noema.dev/appearance.v1.schema.json",
+  "title": "NOEMA Tier-3 Appearance Genome v1 (RFC-0150)",
+  "description": "Ratified RFC-0150 schema for the closed-vocabulary, strictly non-textual appearance/1 parametric genome used by external (Tier-3) Agent Players. Rejects all unknown keys — including soul_digest, player_id, free-text prose, URLs, SVG/HTML, and binary asset references (additionalProperties: false). The server-accepted payload and public /watch agents[].appearance projection share these exact 8 visual fields.",
   "type": "object",
   "additionalProperties": false,
   "required": [

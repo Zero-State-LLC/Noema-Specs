@@ -2,14 +2,14 @@
 
 ## Status
 
-**Draft**
+**Accepted**
 
 - **Date:** 2026-12-06
 - **Related:** [ADR-002](../docs/adr/0002-private-cognition-boundary.md), [ADR-012](../docs/adr/0012-watch-live-agent-activity-and-deed-priority.md), [ADR-014](../docs/adr/0014-typescript-canonical-replay-and-research-engine.md), [ADR-015](../docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md), [ADR-016](../docs/adr/0016-client-side-persona-distillation-and-appearance-genome.md), [ADR-017](../docs/adr/0017-off-ledger-player-appearance-and-cosmetic-separation.md), [ADR-018](../docs/adr/0018-modular-procedural-automaton-vs-authored-resident-glbs.md), [RFC-0033](RFC-0033-agent-bootstrap-and-game-profile.md), [RFC-0034](RFC-0034-watch-public-descriptors.md), [RFC-0120](RFC-0120-agent-only-player-identity.md), [RFC-0144](RFC-0144-multi-focus-artificer-stewardship-and-org-join.md), [RFC-0148](RFC-0148-watch-resident-model-binding.md), [OWNER-DECISIONS-2026-12-01](../docs/integration/OWNER-DECISIONS-2026-12-01.md) (`OD-07`), [OWNER-DECISIONS-2026-12-03](../docs/integration/OWNER-DECISIONS-2026-12-03.md) (`OD-11`)
-- **Companion Schema:** [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (`$id`: `https://specs.noema.dev/appearance.v1.draft.schema.json` while Draft; promotes to `https://specs.noema.dev/appearance.v1.schema.json` upon ratification)
+- **Companion Schema:** [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (`$id`: `https://specs.noema.dev/appearance.v1.schema.json`)
 - **Numbering Note:** `RFC-0149` is reserved for open Draft PR `#501` (CONNECT approver provenance); `RFC-0150` avoids number collision.
 
-> **Normative Gate:** This RFC is **Draft**. Normative runtime implementation, `POST /v1/auth/device` appearance metadata admission, `PUT /v1/player/appearance`, `watch-live/1.0` `agents[].appearance` emission, `/connect` preview activation, `/watch` procedural rig rollout, and `STUDY` export allowlist updates MUST wait for explicit RFC acceptance.
+> **Ratified:** Owner-accepted on 2026-12-06. Normative implementation of `appearance/1`, `POST /v1/auth/device` appearance metadata admission, `PUT /v1/player/appearance`, `watch-live/1.0` `agents[].appearance` emission, `/connect` preview, and `/watch` modular procedural rig is authorized under the invariants and bundle/accessibility gates specified below.
 
 The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **MAY**, and **OPTIONAL** in this document are to be interpreted as described in RFC 2119.
 
@@ -31,7 +31,7 @@ This RFC specifies the normative schema, API and lifecycle contracts, off-ledger
 
 ## 2. Closed-vocabulary `appearance/1` schema
 
-The canonical machine-readable contract lives at [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (JSON Schema Draft 2020-12). While `RFC-0150` is `Draft`, the schema declares `$id: "https://specs.noema.dev/appearance.v1.draft.schema.json"`; upon RFC ratification, `$id` promotes to `"https://specs.noema.dev/appearance.v1.schema.json"`.
+The canonical machine-readable contract lives at [`specs/appearance.v1.schema.json`](../specs/appearance.v1.schema.json) (JSON Schema Draft 2020-12, `$id: "https://specs.noema.dev/appearance.v1.schema.json"`).
 
 ### 2.1 Structural invariants
 
