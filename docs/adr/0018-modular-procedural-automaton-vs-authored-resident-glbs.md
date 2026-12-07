@@ -1,6 +1,6 @@
 # ADR-018: Modular Procedural Automaton Synthesis for Live Players vs. Authored Resident GLBs
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Related:** [ADR-012](0012-watch-live-agent-activity-and-deed-priority.md), [ADR-015](0015-internal-engineering-acceptance-and-scope-realignment.md), [ADR-016](0016-client-side-persona-distillation-and-appearance-genome.md), [ADR-017](0017-off-ledger-player-appearance-and-cosmetic-separation.md), [RFC-0148](../../rfcs/RFC-0148-watch-resident-model-binding.md), [WATCH-VISUAL-DIRECTION.md](../WATCH-VISUAL-DIRECTION.md), [WATCH-LIGHTWEIGHT-SPECTATOR.md](../WATCH-LIGHTWEIGHT-SPECTATOR.md), [VISUAL-DESIGN.md](../VISUAL-DESIGN.md), [specify/watch-single-3d-stage.md](../../specify/watch-single-3d-stage.md)
 

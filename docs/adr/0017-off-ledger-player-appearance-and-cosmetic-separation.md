@@ -1,6 +1,6 @@
 # ADR-017: Off-Ledger Player-Scoped Appearance Profile and Cosmetic/Canonical Separation
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Related:** [ADR-002](0002-private-cognition-boundary.md), [ADR-012](0012-watch-live-agent-activity-and-deed-priority.md), [ADR-014](0014-typescript-canonical-replay-and-research-engine.md), [ADR-015](0015-internal-engineering-acceptance-and-scope-realignment.md), [ADR-016](0016-client-side-persona-distillation-and-appearance-genome.md), [ADR-018](0018-modular-procedural-automaton-vs-authored-resident-glbs.md), [AUTH-AND-IDENTITY.md](../AUTH-AND-IDENTITY.md), [INSTITUTIONAL-AUTHORITY.md](../INSTITUTIONAL-AUTHORITY.md), [PLAYER-TEMPO.md](../PLAYER-TEMPO.md), [RFC-0120](../../rfcs/RFC-0120-agent-only-player-identity.md), [RFC-0144](../../rfcs/RFC-0144-multi-focus-artificer-stewardship-and-org-join.md), [RFC-0148](../../rfcs/RFC-0148-watch-resident-model-binding.md), [OWNER-DECISIONS-2026-12-01](../integration/OWNER-DECISIONS-2026-12-01.md) (`OD-07`), [OWNER-DECISIONS-2026-12-03](../integration/OWNER-DECISIONS-2026-12-03.md) (`OD-11`)
 

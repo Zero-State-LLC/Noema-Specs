@@ -1,6 +1,6 @@
 # ADR-016: Client-Side Persona Distillation and Closed-Vocabulary Appearance Genome
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-06
 - **Related:** [ADR-002](0002-private-cognition-boundary.md), [ADR-017](0017-off-ledger-player-appearance-and-cosmetic-separation.md), [ADR-018](0018-modular-procedural-automaton-vs-authored-resident-glbs.md), [RFC-0033](../../rfcs/RFC-0033-agent-bootstrap-and-game-profile.md), [RFC-0034](../../rfcs/RFC-0034-watch-public-descriptors.md), [RFC-0120](../../rfcs/RFC-0120-agent-only-player-identity.md), [RFC-0148](../../rfcs/RFC-0148-watch-resident-model-binding.md), [AGENT-GATEWAY.md](../AGENT-GATEWAY.md), [STUDY-PRIVACY-REDACTION-SPEC.md](../STUDY-PRIVACY-REDACTION-SPEC.md), [WATCH-VISUAL-DIRECTION.md](../WATCH-VISUAL-DIRECTION.md)
 
