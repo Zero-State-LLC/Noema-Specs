@@ -1,3 +1,10 @@
+## Noema-Orin pin reconciled — 2026-12-08
+
+- **Pinned Noema-Orin:** `main` `0775c3e` (CI green). Its last code change, `#443`, passed the full review gate on GitHub: `1,423` tests with `noema-client` 0.3.7 source and `1,423` without (`333` skipped). It replaces `5787cfc` in the 2026-12-06 pinned release set below. Source: Noema-Orin `docs/handoff/NEXT.md`, "Cross-repo check (2026-12-08 22:15Z)".
+- **Live on the Orin (`OBSERVED` 2026-12-08):** all eight units are active with `noema-client` 0.3.6, read at about 22:55Z. They run `noema_orin` `1114be6`, per the Noema-Orin `D-133` deploy receipt; `main`'s later fixes are not deployed yet. Noema-Orin supports 0.3.7 in source and pins CI to `v0.3.7` (`7c9cae9e`, Noema-Orin `#437`); the live install is held until its cycle-wait measurement windows end.
+- **ADR-015 evidence status:** `PHYSICAL_HARDWARE_QUALIFICATION` stays PARTIAL. The `#194` Stage 1 report on real rows merged (Noema-Orin `#442`); its Stage 2 packet recommends no veto yet and takes no decision. Noema-Orin's vocabulary links now follow this repo's `main` (`e42851f6`).
+- **Contract boundary:** zero RFC, ADR, schema or MUST changes.
+
 ## Packaged V1 RC deployed (af32ebd8) and pinned across repos — 2026-12-06
 
 - **Pinned release set:** `Noema` `8fadb0f2` (`#1154` merged, deployed via run `47751979462` as Worker `af32ebd8-7b13-4a88-8b5a-807c33fb0673`, pin `#1155` merged); `Noema-Specs` `9ab9887` (`#523`); `noema-client==0.3.6` (`f211ef04`, PyPI verified); `Noema-Orin` `5787cfc` (synthetic `1,139` ✓; physical Orin PARTIAL during `#355` 24h soak).
