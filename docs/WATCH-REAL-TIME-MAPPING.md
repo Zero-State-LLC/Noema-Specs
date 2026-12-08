@@ -103,7 +103,7 @@ Impressiveness target is a unique blend, not pure cinema and not a raw MUD dump:
 | `TEXT` | Semantic HTML. No WebGL. |
 | `PIXEL` | Canvas 2D only ([WATCH-LIGHTWEIGHT-SPECTATOR.md](WATCH-LIGHTWEIGHT-SPECTATOR.md) §18). WebGL stays banned until a later explicit row. |
 | `MAP` | WebGL / Three.js (or equivalent) MAY render the MAP mode stage when every condition below holds. HTML/CSS layout remains equally compliant. Smooth interpolated movement is optional enhancement, never information. |
-| Chamber stage | Once the runtime ships it, WebGL2 / Three.js renders the single public stage under every condition below, plus [watch-single-3d-stage.md](../specify/watch-single-3d-stage.md) WS3-01 to WS3-12. It replaces the `PIXEL` and `MAP` rows for public `/watch`. PIXEL stays Canvas 2D for Admin Watch. |
+| Chamber stage | Once the runtime ships it, WebGL2 / Three.js renders the single public stage under every condition below, plus [watch-single-3d-stage.md](../specify/watch-single-3d-stage.md) WS3-01 to WS3-12. It replaces the `PIXEL` and `MAP` rows for public `/watch`. The accepted D6–D8 amendments control stage-specific motion and scenic craft where they extend the MAP rules below. PIXEL stays Canvas 2D for Admin Watch. |
 
 **MAP-stage MAY when all of the following hold:**
 

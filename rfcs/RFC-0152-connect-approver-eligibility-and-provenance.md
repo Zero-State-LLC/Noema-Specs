@@ -1,10 +1,10 @@
-# RFC-0149: CONNECT approver eligibility and provenance
+# RFC-0152: CONNECT approver eligibility and provenance
 
 ## Status
 
-**Review**
+**Draft**
 
-Date: 2026-12-02. Moved Draft → Review on owner instruction after the open questions were settled (Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). Not accepted. Amends [RFC-0120](RFC-0120-agent-only-player-identity.md) §5 and [ADR-0009](../docs/adr/0009-psr1-and-study-promotion-evidence.md) only on acceptance. No runtime, client, schema or version change is authorized by this draft.
+Date: 2026-12-02. Draft (renumbered from RFC-0149 to RFC-0152; owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). Not accepted. Amends [RFC-0120](RFC-0120-agent-only-player-identity.md) §5 and [ADR-0009](../docs/adr/0009-psr1-and-study-promotion-evidence.md) only on acceptance. No runtime, client, schema or version change is authorized by this draft.
 
 Intent: [controller enrollment portability](../intent/2026-12-02-controller-enrollment-portability.md). Specification and workflows: [controller enrollment portability](../specify/controller-enrollment-portability.md). Evidence: [field notes F3/F4](../docs/evidence/CONTROLLER-ENROLLMENT-FIELD-NOTES-2026-12-02.md).
 
@@ -51,7 +51,7 @@ Every approval and denial, on every path (signed-in `/connect` and emailed revie
 
 ### 3. Abuse limits
 
-Approve, deny and preview MUST be rate-limited per principal and per source address. Initial values: approve and deny 10 per hour per principal and 30 per hour per source address; preview 30 per 10 minutes per source address; excess requests get `429` with `Retry-After`. Values are operational and MAY be tuned without an RFC; removing the limits needs one. Deny on a pending code MUST be limited to the approver who later approves it or to Admin. The approval screen MUST show the `controller_id` and ask the human to confirm it matches what their agent displays (client display is RFC-0148 / noema-client#82). Approve on a code whose status is not `pending` already fails with `409` and that status (`approveDevice`, `approveDeviceReview`); this MUST be retained, and `/connect` MUST show the looked-up status and disable Approve unless it is `pending` (Noema#1055).
+Approve, deny and preview MUST be rate-limited per principal and per source address. Initial values: approve and deny 10 per hour per principal and 30 per hour per source address; preview 30 per 10 minutes per source address; excess requests get `429` with `Retry-After`. Values are operational and MAY be tuned without an RFC; removing the limits needs one. Deny on a pending code MUST be limited to the approver who later approves it or to Admin. The approval screen MUST show the `controller_id` and ask the human to confirm it matches what their agent displays (client display is RFC-0151 / noema-client#82). Approve on a code whose status is not `pending` already fails with `409` and that status (`approveDevice`, `approveDeviceReview`); this MUST be retained, and `/connect` MUST show the looked-up status and disable Approve unless it is `pending` (Noema#1055).
 
 ### 4. PSR-1 evidence (ADR-0009 amendment on acceptance)
 

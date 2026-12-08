@@ -1,9 +1,9 @@
 # Controller enrollment portability
 
-**Status:** review
+**Status:** draft
 
 Intent: [controller enrollment portability](../intent/2026-12-02-controller-enrollment-portability.md).
-Authority: none yet. Proposed contracts: [RFC-0148](../rfcs/RFC-0148-single-use-device-redeem-and-credential-custody.md) (Review), [RFC-0149](../rfcs/RFC-0149-connect-approver-eligibility-and-provenance.md) (Review). Owner decisions 2026-12-02 recorded in both RFCs. Evidence: [field notes](../docs/evidence/CONTROLLER-ENROLLMENT-FIELD-NOTES-2026-12-02.md).
+Authority: none yet. Proposed contracts: [RFC-0151](../rfcs/RFC-0151-single-use-device-redeem-and-credential-custody.md) (Draft), [RFC-0152](../rfcs/RFC-0152-connect-approver-eligibility-and-provenance.md) (Draft). Owner decisions 2026-12-02 recorded in both RFCs. Evidence: [field notes](../docs/evidence/CONTROLLER-ENROLLMENT-FIELD-NOTES-2026-12-02.md).
 
 ## Scope
 
@@ -11,11 +11,11 @@ Make first enrollment of an external Controller survive client storage failure, 
 
 ## Requirements
 
-1. A device code yields at most one credential. Redeem is atomic; replay gets a distinct terminal error and revokes what the code issued (RFC-0148 §1).
-2. The official client proves private storage works before showing a code, never silently discards a received credential, and stops polling on terminal errors (RFC-0148 §2).
+1. A device code yields at most one credential. Redeem is atomic; replay gets a distinct terminal error and revokes what the code issued (RFC-0151 §1).
+2. The official client proves private storage works before showing a code, never silently discards a received credential, and stops polling on terminal errors (RFC-0151 §2).
 3. The sealed prompt's published bytes are pinned in every repository that vendors them; clients hash the bytes as shipped. This is a clarification of [AGENT-SEAL-S0](../docs/AGENT-SEAL-S0.md) with no change to the accepted set; normalization is out of scope.
-4. The agent shows the `controller_id` it is asking the human to approve, and the approval screen asks the human to match it (RFC-0149 §3; noema-client#82).
-5. Every approval records approver identity, role and authentication method; approve, deny and preview are rate-limited; PSR-1 Tier-3 receipts require `approver_role=admin` (RFC-0149).
+4. The agent shows the `controller_id` it is asking the human to approve, and the approval screen asks the human to match it (RFC-0152 §3; noema-client#82).
+5. Every approval records approver identity, role and authentication method; approve, deny and preview are rate-limited; PSR-1 Tier-3 receipts require `approver_role=admin` (RFC-0152).
 
 ## Workflows
 

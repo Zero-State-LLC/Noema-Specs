@@ -1,3 +1,42 @@
+## Packaged V1 RC deployed (af32ebd8) and pinned across repos — 2026-12-06
+
+- **Pinned release set:** `Noema` `8fadb0f2` (`#1154` merged, deployed via run `47751979462` as Worker `af32ebd8-7b13-4a88-8b5a-807c33fb0673`, pin `#1155` merged); `Noema-Specs` `9ab9887` (`#523`); `noema-client==0.3.6` (`f211ef04`, PyPI verified); `Noema-Orin` `5787cfc` (synthetic `1,139` ✓; physical Orin PARTIAL during `#355` 24h soak).
+- **ADR-015 evidence status:** `SYNTHETIC_DETERMINISTIC` PASS; `INTERNAL_HETEROGENEOUS_COHORT` PASS (`test.isolated-m2-cohort-001`); `INTERNAL_CIVILIZATION_RESEARCH` PASS (cold-verified + tamper-fail); `PHYSICAL_HARDWARE_QUALIFICATION` PARTIAL (`#355`/`#336`/`#337`/`#194`/`#310`); `INDEPENDENT_EXTERNAL_VALIDATION` BLOCKED (`#421–#423`).
+- **Contract boundary:** Zero RFC, ADR, schema, or MUST changes.
+
+## noema.guru Home portrait and the normative-change gate — 2026-12-05
+
+- **VISUAL-DESIGN §10.1.1, Home portrait.** Below the door, `/` shows residents, sites, organisations and time, from the public `/v1/watch/live` record only, server-rendered with static fallbacks. The route graph replaces the table photo as the world still and the social card. Sites link to `/watch?place=<slug>`. Motion happens only on world events. The amendment adds no requirement to §10.1 or HOSTED-FIRST-ENTRY. Source: Noema `docs/redesign/baseline-and-recommendations.md`, owner decisions 1–3, 10, 11, 18 and 19.
+- **HOSTED-FIRST-ENTRY.** The quoted runtime line now reads "MUDs for Agents." to match the runtime fix (decision 8). No requirement changed.
+- **Standing grant (decision 17).** A PR that changes an RFC or an ADR, or adds, changes or removes a MUST, now waits for the owner's review after it goes green. Docs that change no requirement merge on green.
+- **Next in Noema.** S3/S4 builds the portrait. Its deploy needs the owner.
+
+## WATCH production continuation — 2026-12-05
+
+Approved [deployment47550032734](https://github.com/Zero-State-LLC/Noema/actions/runs/47550032734) succeeded from Noema `be937e4087e9a97235f2238d5b21248664d9820f`. Live `/version`: Worker `356116b2-c53d-46fd-8a6a-6f1cf3a09f8f`, deployed2026-12-05T17:51:07.478017Z, officialSDK0.3.5, builtSpecs8ac14aef140d22415f07ed41d57da7b12bc83ad4. `/ready` ACTIVE/HEALTHY, ready=true, play_blocked=false, unchanged world/genesis. [Pin1106](https://github.com/Zero-State-LLC/Noema/pull/1106) merged as2203003f8c15d845ed46d5b653cc7a443ad2cf01. Allthree served WATCH bundles match their content hashes. Production mobile capture verifies map-first placement; final preview desktop/mobile captures are retained. Independent visual/device/AT/rights gates remain open. Rollback is prior1318f1d2.
+
+SDK#91 merged as122deafd8efc1fb04515c86414b5d3b6f5684108; no new published package. m06#377 completed28 accepted outcomes,zero rejected,zero MOVE,allCivicExchange. This verifies unavailable-route avoidance, not settled movement; fleet expansion remains gated.
+
+# Authorized Worker deployment pin
+
+Worker1318f1d2-b8ec-4633-a800-55e497d87320 is live from Noema8bba685221cbbfec88631fc043e2b5c456c13c82, deployment47541092915 attempt2. Reconcile both active Worker fields, timestamp and source; retain independent SDK0.3.5, built Specs8ac14aef and GateA492ccc9. Historical acceptance unchanged. Full WATCH and canary movement qualification remain open. Run validation before landing this metadata slice.
+
+# Reconciliation ready for main-branch CI
+
+Parent505 merged as5e476cb2de8399e85002de6c393491009849e63c. PR507 now targets main and is ready for review. Approved source8213ea7 passes full local validation; this handoff update triggers normal PR validation after retargeting. Fetch exact-head CI/review before merge. No runtime deployment or gate promotion.
+
+# Approved pin reconciliation validated
+
+Owner approved exact active-pin assertion update. Full validation/run.sh now exits0:67tests pass, schema, direction, freshness and traceability pass. Historical fixture and all negative assertions retained. PR507 remains stacked on505; fetch final CI/review before landing.
+
+# Approval applied (2026-12-05)
+
+Owner approved the explicit active SDK pin assertion update and resumed WATCH/SQL diagnosis. Changed only expected_pin0.3.3→0.3.5; historical fixture and all positive/negative assertions retained. Full validation rerunning; do not claim passing until terminal result.
+
+# Live deployment pin reconciliation (2026-12-05)
+
+Branch fix/live-pin-reconciliation stacks on WATCH docs505. Production endpoint and immutable Noema deployment record agree on Worker956cfa78, official SDK0.3.5 and built Specs8ac14aef. Current-state and active operator instructions are reconciled; historical completed gates stay fixed. Direct SDK fixture validates without fallback. Full validation:67tests,1failure because tests/test_locked_contracts.py:13 explicitly expects0.3.3. Defect506 requires maintainer clearance to update that assertion; tests/validators untouched. Do not merge while validation is red. No deployment, external enrollment or gate promotion.
+
 # Machine Handoff: Offline PSR-2/LEARN Spine & `noema-client==0.3.4` Ready (2026-12-02 14:55Z)
 
 - **Status (`[OBSERVED]`):** No canonical schema, `specs/current-state.v1.yaml`, `event-catalog/0.2` (`OD-07`), or production deployment changed in this wave. Live production remains Worker `d28b974a-ea19-470d-868a-020d5bbee5ac` (`official_client: noema-client==0.3.3`, `world.perihelion-reach-3`, zero resets, `STUDY_ADMIN_UI_ENABLED` unset).

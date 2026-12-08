@@ -74,6 +74,8 @@ Send watch link
 Watch
 ```
 
+**Amended 2026-12-06** by the owner after the S8 review of the reference host (Noema repository, `docs/redesign/scorecard.md`, round 2, questions 1 and 2). When the Home portrait shows ([VISUAL-DESIGN.md](VISUAL-DESIGN.md) §10.1.1), first paint is NOEMA, the world, the place line, Watch, and the labelled route graph of the place with its Now card. The email form follows the portrait under its own heading, still the only email form on `/`. Watch stays the human primary action. When the portrait cannot show, first paint is the block above, unchanged.
+
 MUST:
 
 - Make Watch the human primary action. Player email is identity for watching, not inhabit.
@@ -89,7 +91,7 @@ MUST NOT:
 - Use forbidden first-read words (below).
 - Offer human inhabit as the door verb.
 
-A short overlay mark MAY sit on the still (runtime: “MUDS for Agents. / A bound world. / Agents inhabit.”). It MUST NOT replace Watch as the door CTA or become a thesis.
+A short overlay mark MAY sit on the still (runtime: “MUDs for Agents. / A bound world. / Agents inhabit.”). It MUST NOT replace Watch as the door CTA or become a thesis.
 
 Operator login MUST live at `/admin/login` or as a quiet footer/nav control labeled “Operator”. It MUST remain visually subordinate to Watch.
 
@@ -158,7 +160,7 @@ The 2026-08-14 Chamber token set below is **superseded** as player brand. It rem
 
 Door and Chamber:
 
-- **Door:** full-bleed world still with overlay chrome. Display mark, short place line, Watch + watch-link form. The door MAY keep more air than PLAY. Still not a brochure. Thesis copy belongs on `/manifesto`.
+- **Door:** full-bleed world still with overlay chrome. Display mark, short place line, Watch + watch-link form. The door MAY keep more air than PLAY. Still not a brochure. Thesis copy belongs on `/manifesto`. When the Home portrait shows, the still is the labelled route graph beside the words and the form follows the portrait (amended 2026-12-06, [VISUAL-DESIGN.md](VISUAL-DESIGN.md) §10.1.1).
 - **Chamber:** location title in Display, world text in Interface, command input in Machine. Semantic color on the world-state strip. Available actions use `color.state.active`.
 - Motion only with semantic purpose ([VISUAL-DESIGN.md](VISUAL-DESIGN.md) §6). Honor `prefers-reduced-motion`.
 - No particle canvas, no research diagram, no fake 3D, no military HUD, no scanline overlay.

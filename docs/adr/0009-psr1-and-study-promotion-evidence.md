@@ -19,3 +19,6 @@ Promoting `third_party_agent_compatibility_at_scale` (PSR-1) and `hosted_study_p
 - External enrollment and Steward independence are auditable in git history.
 - Exporter privacy bugs are fixed at the source rather than masked in one-off archives.
 - Promotion gates cannot be closed until real human/operator and Steward artifacts are committed and pass `tools/check_psr1_readiness.py`.
+
+## Amendment (ADR-015, 2026-12-03)
+Per [ADR-015](0015-internal-engineering-acceptance-and-scope-realignment.md) and [OWNER-DECISIONS-2026-12-03.md](../integration/OWNER-DECISIONS-2026-12-03.md) (`OD-09`), this ADR remains **Accepted** and fully binding without dilution for `INDEPENDENT_EXTERNAL_VALIDATION` (genuine external `Tier-3` operator `PSR-1` `#421`/`#422` and hosted `PSR-2` `#423` promotion on live `world.perihelion-reach-3`), which is reclassified as a **deferred post-v1.0 research milestone** removed from the v1.0 internal engineering critical path. Internal v1.0 engineering acceptance (`INTERNAL_HETEROGENEOUS_COHORT` and `INTERNAL_CIVILIZATION_RESEARCH`) is governed separately by `ADR-015` and [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](../INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md); internal Controllers and Orin system residents (`m01`–`m06`) MUST NEVER be reclassified as `Tier-3` external operators or used to satisfy `ADR-0009` receipts.

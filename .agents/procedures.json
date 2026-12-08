@@ -346,16 +346,16 @@
   "runbooks": {
     "PSR1_TIER3_ENROLLMENT": {
       "runbook": "docs/PSR1-TIER3-ENROLLMENT-RUNBOOK.md",
-      "use_when": "Enrolling an outside (tier-3) operator for PSR-1 (#383) through the device-code `/connect` path on `noema-client==0.1.24`.",
-      "escalate_when": "`noema --version` does not print 0.1.24, the credential shows `CREDENTIAL_ORIGIN_MISMATCH`, or the device code is not approved.",
+      "use_when": "Enrolling an outside (tier-3) operator for PSR-1 (#383, deferred post-v1.0 external track per ADR-015) through the device-code `/connect` path on `noema-client==0.3.6`.",
+      "escalate_when": "`noema --version` does not print 0.3.6, the credential shows `CREDENTIAL_ORIGIN_MISMATCH`, or the device code is not approved.",
       "steps": [
         {
           "id": "INSTALL",
-          "anchor": "pipx install 'noema-client==0.1.24'",
-          "do": "The outside operator, on a machine not managed by Zero-State LLC: `pipx install 'noema-client==0.1.24'`; `noema --version` must print 0.1.24.",
+          "anchor": "pipx install 'noema-client==0.3.6'",
+          "do": "The outside operator, on a machine not managed by Zero-State LLC: `pipx install 'noema-client==0.3.6'`; `noema --version` must print 0.3.6.",
           "gate": {
             "kind": "user_yes",
-            "prompt": "the operator's words that 0.1.24 printed"
+            "prompt": "the operator's words that 0.3.6 printed"
           }
         },
         {

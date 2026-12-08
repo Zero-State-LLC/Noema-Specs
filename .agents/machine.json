@@ -375,7 +375,7 @@
       },
       "merge": {
         "tier": "pre_authorized",
-        "text": "Merge your own PR by squash once every required check is green, using GitHub auto-merge."
+        "text": "Merge your own PR by squash once every required check is green, using GitHub auto-merge. This covers docs that change no requirement, such as the whitepaper, design notes and hand-offs."
       },
       "docs_board": {
         "tier": "pre_authorized",
@@ -392,6 +392,10 @@
       "admin_bypass": {
         "tier": "needs_user",
         "text": "Admin bypass or merging with a failing or skipped required check."
+      },
+      "normative_change": {
+        "tier": "needs_user",
+        "text": "Merging a PR that changes an RFC or an ADR, or adds, changes or removes a MUST. Open it and get it green, then ask me once to review it."
       },
       "repo_settings": {
         "tier": "needs_user",

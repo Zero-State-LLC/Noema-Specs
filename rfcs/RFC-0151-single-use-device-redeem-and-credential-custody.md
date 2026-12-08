@@ -1,10 +1,10 @@
-# RFC-0148: Single-use device redeem and Controller credential custody
+# RFC-0151: Single-use device redeem and Controller credential custody
 
 ## Status
 
-**Review**
+**Draft**
 
-Date: 2026-12-02. Moved Draft → Review on owner instruction after the open questions were settled (Owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). Not accepted: no runtime, client, schema or version change is authorized until acceptance.
+Date: 2026-12-02. Draft (renumbered from RFC-0148 to RFC-0151 to avoid colliding with `RFC-0148-watch-resident-model-binding.md`; owner decisions 2026-12-02 (Daniel, "approved", in reply to the recommendations recorded in PR #501)). Not accepted: no runtime, client, schema or version change is authorized until acceptance.
 
 Intent: [controller enrollment portability](../intent/2026-12-02-controller-enrollment-portability.md). Specification and workflows: [controller enrollment portability](../specify/controller-enrollment-portability.md). Evidence: [field notes F2](../docs/evidence/CONTROLLER-ENROLLMENT-FIELD-NOTES-2026-12-02.md).
 
