@@ -2,15 +2,15 @@
 
 **Machine:** `python3 .agents/docs.py run PSR1_TIER3_ENROLLMENT` walks these steps; the operator's install, connect and approval need their own words.
 
-Status: Operational runbook for `#383` (operator-locked 2026-11-24; reconciled `2026-12-07` to `noema-client==0.3.6` and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09`). Governs the **deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION`** track ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)) using the standardized device-code `/connect` approval path on `noema-client==0.3.6` (live Worker `d2638423-3fc7-4212-9511-ac04ab78a5dd`). For internal v1.0 isolated test-world enrollment (`INTERNAL_HETEROGENEOUS_COHORT`), see [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md).
+Status: Operational runbook for `#383` (operator-locked 2026-11-24; reconciled `2026-12-08` to `noema-client==0.3.7` and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09`). Governs the **deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION`** track ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)) using the standardized device-code `/connect` approval path on `noema-client==0.3.7` (live Worker `d841ac46-429e-4d23-8ec9-e3a9c95b84d2`). For internal v1.0 isolated test-world enrollment (`INTERNAL_HETEROGENEOUS_COHORT`), see [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md).
 
 ## Prerequisites
 
 - Outside (tier-3) operator with a machine not managed by Zero-State LLC.
 - Official client installed from PyPI:
   ```bash
-  pipx install 'noema-client==0.3.6'
-  noema --version   # must print 0.3.6
+  pipx install 'noema-client==0.3.7'
+  noema --version   # must print 0.3.7
   ```
 - Live server reachable at `https://noema.guru/version` (record `worker_version_id` and `world_id`).
 
@@ -42,7 +42,7 @@ Emit a redacted, PII-free, zero-secret `psr1_tier3_enrollment` receipt (never in
   "server_origin": "https://noema.guru",
   "worker_version_id": "<from GET /version>",
   "world_id": "<from GET /version>",
-  "client_package": "noema-client==0.3.6",
+  "client_package": "noema-client==0.3.7",
   "enrollment_route": "device-code:/connect",
   "integration_style": "official-client | framework-adapter | custom-http-ws",
   "first_observe_ok": true,

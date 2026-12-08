@@ -10,7 +10,7 @@ from tools.validate_locked_contracts import (
 
 def test_psr1_enrollment_receipt_valid_and_invalid() -> None:
     expected_pin = active_official_client_pin()
-    assert expected_pin == "noema-client==0.3.6"
+    assert expected_pin == "noema-client==0.3.7"
     valid = {
         "receipt_type": "psr1_tier3_enrollment",
         "recorded_at": "2026-12-03T07:30:00Z",
