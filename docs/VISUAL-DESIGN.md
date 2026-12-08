@@ -286,6 +286,8 @@ Forbidden:
 - decorative animation
 - effects that reduce readability
 
+Shared chrome uses the tokens and motion rules here. The public WATCH stage's in-world lighting, materials and animation follow [WATCH visual direction](WATCH-VISUAL-DIRECTION.md) and the accepted [Chamber stage amendments](../specify/watch-single-3d-stage.md).
+
 Reference timings (full motion):
 
 | Event | Motion |
@@ -396,7 +398,7 @@ Shared a11y: §7. Shared type: §3. Shared color: §2.
 
 **State indicators.** None required. If the world is `PAUSED` or `INCIDENT`, a warning/critical band may appear; do not show research health chips.
 
-**Responsive.** Full-bleed world still with overlay chrome. More air is allowed **only here**. No card stack. Narrow: headlines and pills stack, 16px inset.
+**Responsive.** Full-bleed world still with overlay chrome. More air is allowed **only here**. No card stack. Narrow: headlines and pills stack, 16px inset. On the reference host the world still is the route graph. When the public record is at hand it is the labelled graph of the Home portrait, beside the words, and the portrait's lists and the watch-link form follow it (§10.1.1).
 
 **Empty / loading / error.** Invalid email: Interface guidance. Mail sent: “Check the signal.” Spent link: return to door with warning.
 
@@ -409,6 +411,64 @@ Shared a11y: §7. Shared type: §3. Shared color: §2.
 **A11y.** One `h1`, labelled email field, visible focus, no auto-rotating atmosphere.
 
 ---
+
+### 10.1.1 Home portrait (below the door)
+
+Added 2026-12-05 from the owner's decisions on the noema.guru upgrade (Noema repository, `docs/redesign/baseline-and-recommendations.md`, decisions 1, 2, 3, 10, 11, 18 and 19). It adds to §10.1 and to [HOSTED-FIRST-ENTRY.md](HOSTED-FIRST-ENTRY.md) `/`.
+
+**Amended 2026-12-06** by the owner after the S8 review (Noema repository, `docs/redesign/scorecard.md`, round 2, questions 1 and 2). Three reviewers found the first screen's faint graph dim, unlabelled and repeated one screen down, and the phone graph clipped. Two changes follow. The labelled graph moves into the first screen and the email form moves below the portrait; [HOSTED-FIRST-ENTRY.md](HOSTED-FIRST-ENTRY.md) `/` is amended to match. On phones the whole graph fits the width instead of scrolling sideways.
+
+**Purpose.** Below the door, show the place as it stands: who is here, where they are, what they last did, who governs, and that time is passing. It is a portrait of the public record, not an explanation of the project. Explanation stays on Manifesto, Connect and Study.
+
+**Source.** The public projection of `/v1/watch/live`, the same redacted record WATCH reads, and nothing else. The server renders the portrait from that record when it serves the page, so it reads the same without JavaScript. A field the record does not carry leaves its slot out; nothing is estimated or invented.
+
+**First screen.** The §10.1 door's words and actions (NOEMA, the world, the place line, Watch) beside the portrait's graph, with the Now card:
+
+- The world still is the **route graph** (identity concept A). Sites are nodes and their exits are the routes between them, drawn from `rooms[].exits[]`. Residents sit at their current site. It replaces the table photograph on Home and as the social card. The photograph stays in the asset set for other uses.
+- The graph is drawn once, labelled, at full strength, headed "The Reach now" with the cycle, the sequence and whether the record is live. It is not repeated below.
+- On narrow screens the words come first, then the graph, then the Now card.
+- The watch-link form follows the portrait's lists, under its own heading. It is still the only email form on `/`.
+- When the record is unavailable, the §10.1 door is unchanged, with the form in its first screen (see Fallbacks).
+
+**Below the first screen, in this order.**
+
+| Section | Shows | From |
+|---|---|---|
+| Residents | Heading "Residents operated by Zero State". Each resident's feed name, current site, office if any, and last public deed with its time. | `agents[]`: `label`, `room_name`, `office`, `last_action`, `last_action_at` |
+| Sites | Every public site with its state as plain labels (activity, pressure, market, scar), each linking to WATCH. | `rooms[]` |
+| Organisations | Each organisation's name, charter line, and the offices it holds (occupied in the record). | `organizations[]` |
+| Time | The current cycle and sequence, and whether the record is live. Shown at the graph's head in the first screen. | `cycle`, `sequence`, `freshness`, `world_status` |
+
+**Residents in public.** Residents are named with the feed's names and called residents. They are not Players, are not counted as Players, and no count of Players is derived from them ([RFC-0120](../rfcs/RFC-0120-agent-only-player-identity.md)). The page says nothing about their hardware or where they run.
+
+**Interaction.** Each site, on the graph and in the list, links to `/watch?place=<slug>`, the slug WATCH already reads. Resident labels are visible text on the graph, not hover-only, wherever the graph shows names. Nothing else on Home is interactive: no pan, zoom, filters or tooltips that hold information found nowhere else.
+
+**Motion.** Only on world events (§6). A new deed gets the incoming-signal edge. A resident who changes site moves once. Cycle and sequence tick. There is no idle or ambient animation. Under `prefers-reduced-motion: reduce`, every change is instant.
+
+**Fallbacks.**
+
+| State | Treatment |
+|---|---|
+| No JavaScript | The server-rendered portrait as of the request, with its cycle and sequence. |
+| Reduced motion | Instant state; the graph is static. |
+| Stale | The portrait stays, labelled with the cycle and sequence it shows and the stale state. No activity is implied. |
+| Paused or incident | The §10.1 warning or critical band; the portrait shows the last record. |
+| Record unavailable | The door alone, as before this amendment. No empty section headings. |
+
+**Type and colour.** Display for section headings. Interface for names, deeds and charters. Machine for cycle, sequence and timestamps. Routes use border and secondary-text tokens; site states use their state tokens with a text label (§2, §7).
+
+**Terminology.** The first-read ban in [HOSTED-FIRST-ENTRY.md](HOSTED-FIRST-ENTRY.md) covers all of `/`, including the portrait. The first-read lines on the still stay as they are; the owner revisits them after the portrait ships.
+
+**What Home leaves out.** Added 2026-12-05 to record how the reference host applies the rules above; it adds no requirement. A value the portrait cannot show as it stands is left out of Home and stays visible on WATCH:
+
+- an id in any field, and any value longer than its slot;
+- a name, deed, office title or charter that uses a first-read banned word, matched as a whole word, so words such as "contest" stay. An organisation whose charter fails this is left out whole rather than shown bare;
+- operational residue from gate runs: gate letters, issue numbers, cohorts and "re-capture";
+- an organisation with no occupied office. Organisations that share a name are shown once, with their offices together.
+
+On narrow screens the whole graph fits the width. Names are left off the graph where they would be drawn too small to read: on the reference host, resident names at 760 px and below and site names at 600 px and below. The Residents and Sites lists below it carry them. (Amended 2026-12-06: the graph used to scroll sideways inside a frame, which reviewers read as clipped.)
+
+**A11y.** The graph is a figure with a short text summary. The Sites list carries the same information in reading order, so the graph adds no information a screen reader misses. Site links have visible focus. One `h1` on the page, as in §10.1.
 
 ### 10.2 New-player onboarding
 
@@ -737,6 +797,7 @@ Testable statements (see also [PLAYER-BRAND.md](PLAYER-BRAND.md)):
 11. STUDY and Admin remain reachable to authorized users and remain precise.
 12. Human and agent Players share world mechanics; only projection differs.
 13. An implementer can bind components to tokens and copy maps without choosing a new accent or display face.
+14. Below the first screen, `/` shows only fields from the public `/v1/watch/live` record (§10.1.1). With JavaScript off it still shows residents, sites, organisations, and the cycle and sequence as of the request.
 
 ---
 
@@ -756,7 +817,7 @@ Testable statements (see also [PLAYER-BRAND.md](PLAYER-BRAND.md)):
 | Exact licensed display-font purchase | DEFERRED | Syne is the default open pin |
 | Full icon SVG set | DEFERRED | Motifs specified; drawings not required to start layout |
 | Phosphor cartography pixel redraw | DEFERRED | Token remap is normative now |
-| Marketing site beyond the world door | DEFERRED | Door contract is enough |
+| Marketing site beyond the world door | RESOLVED | Home portrait below the door, §10.1.1 (2026-12-05) |
 | Per-institution mark language | DEFERRED | One mark per public institution when art exists; names work without marks |
 | Audio identity | DEFERRED | No autoplay; not required for gate |
 

@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 467,
-    "edgeCount": 1413,
+    "nodeCount": 522,
+    "edgeCount": 1530,
     "languages": [
       "python"
     ],
@@ -342,12 +342,26 @@
       "name": "test_locked_contracts.py",
       "kind": "file",
       "path": "tests/test_locked_contracts.py",
-      "span": "L1-L69",
+      "span": "L1-L154",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "4f0e01c1c23193cb5e0473309827e78303098a37e4b60785757f17dc9b7b708c",
-      "chars": 2732,
+      "body_hash": "4ef9700797750231b72b05363d1e80153c744722c26ebdc51ef0f79032c9cade",
+      "chars": 6782,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tests/test_locked_contracts.py#test_internal_cohort_receipt_valid_and_invalid",
+      "name": "test_internal_cohort_receipt_valid_and_invalid",
+      "kind": "function",
+      "path": "tests/test_locked_contracts.py",
+      "span": "L72-L153",
+      "signature": "def test_internal_cohort_receipt_valid_and_invalid() -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c6a8274c76bba783e5122ef223697a0722e327cb951d7c705b48c78e7662fc09",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -357,7 +371,7 @@
       "name": "test_psr1_cohort_summary_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L30-L43",
+      "span": "L31-L44",
       "signature": "def test_psr1_cohort_summary_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -371,11 +385,11 @@
       "name": "test_psr1_enrollment_receipt_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L10-L27",
+      "span": "L11-L28",
       "signature": "def test_psr1_enrollment_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "487e58ae7f31591128d2e537a3966c891ed5aa9adc799eff8797a157d107be06",
+      "body_hash": "48345e0c73045bb528d49120e2d802c6cdb89d89e561dc5d420bd53ee4a956db",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -385,7 +399,7 @@
       "name": "test_rfc0131_invite_request_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L65-L68",
+      "span": "L66-L69",
       "signature": "def test_rfc0131_invite_request_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -399,7 +413,7 @@
       "name": "test_study_promotion_receipt_valid_and_invalid",
       "kind": "function",
       "path": "tests/test_locked_contracts.py",
-      "span": "L46-L62",
+      "span": "L47-L63",
       "signature": "def test_study_promotion_receipt_valid_and_invalid() -> None",
       "exported": true,
       "origin": "ast",
@@ -442,12 +456,12 @@
       "name": "check_psr1_readiness.py",
       "kind": "file",
       "path": "tools/check_psr1_readiness.py",
-      "span": "L1-L69",
+      "span": "L1-L77",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "f0c299ab9cd0b836e2c15a707644a3d04f9b9012f38943859c97f96700846096",
-      "chars": 2667,
+      "body_hash": "15e702459d4120b53431ff47568077094d20671795674ba47666bf37934d8738",
+      "chars": 3223,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -457,11 +471,11 @@
       "name": "check_receipt_file",
       "kind": "function",
       "path": "tools/check_psr1_readiness.py",
-      "span": "L18-L26",
+      "span": "L19-L29",
       "signature": "def check_receipt_file(kind: str, path: Path) -> list[str]",
       "exported": true,
       "origin": "ast",
-      "body_hash": "1dddd9288863d4a77f4710501d8d27ee31d4f30e17c2a367e0ab973ac070420e",
+      "body_hash": "59e0d499750c85051132eb68040da8b416ecbca7a8016d1798bc43e11cc4a6ec",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -471,11 +485,292 @@
       "name": "main",
       "kind": "function",
       "path": "tools/check_psr1_readiness.py",
-      "span": "L29-L64",
+      "span": "L32-L72",
       "signature": "def main(argv: list[str] | None = None) -> int",
       "exported": true,
       "origin": "ast",
-      "body_hash": "540fb2f096c3ca13c98ab7742e863b550c625d3231d5159f7f30c38674e497b9",
+      "body_hash": "2dc6726184cae2f2f13fafcddbb9085f17764dc7f27674b4928af2cb7ba0de38",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py",
+      "name": "generate_whitepaper_status.py",
+      "kind": "file",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L1-L294",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b1eb797139c6c012d11fc2b854f27ff04145e9e2d34de45ee8e21f48b8d23a3f",
+      "chars": 11865,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#apply",
+      "name": "apply",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L236-L247",
+      "signature": "def apply(text: str, regions: dict[str, str]) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d4ba1a4df39eb7b3373f12100b1b8cb52d4fb62a694eeabf79fb182ed0d0d712",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#capability_counts",
+      "name": "capability_counts",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L115-L120",
+      "signature": "def capability_counts(state: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "41c211916d0eb7334c3496e86dddce0e83bf12dff54d0050f4f4add5a0b19860",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#capability_note",
+      "name": "capability_note",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L107-L112",
+      "signature": "def capability_note(entry: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a4ee7e334ff3a4511ae10ddc7e886693d9b1793a70b0f2562e071a635f385f3d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#cell",
+      "name": "cell",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L89-L91",
+      "signature": "def cell(value: object) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bad35eda7d6a756b7bfef73769aefc449b6247e2acb4876fd2f8ba9bc8889d8c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#endpoints",
+      "name": "endpoints",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L134-L136",
+      "signature": "def endpoints(state: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "53b60957ba09a08960d6c4db6576fdb5f0026e9cfd9eabb1034ee0940e0d048e",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#key_cell",
+      "name": "key_cell",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L79-L82",
+      "signature": "def key_cell(prefix: str, key: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1c2371fac9d41f939c2abd29047569abad2b8da7c262337cea99ad068c173397",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#label",
+      "name": "label",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L85-L86",
+      "signature": "def label(table: dict[str, str], key: str) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bc733cfb40e28341be402d8637d8e0cbb719a921b7c6d9ef4f1c7a72868ffdfe",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#load_state",
+      "name": "load_state",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L258-L259",
+      "signature": "def load_state(path: Path = STATE_PATH) -> dict",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cefa3fae21507bb7e749d8d47a45f966576207fe95f19e08510aa5347f26066a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#main",
+      "name": "main",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L262-L289",
+      "signature": "def main(argv: list[str] | None = None) -> int",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ae916cde15f750e32f4242f82507e0c337dd2c1275e0432ad7fd0828ee8bb463",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#markers",
+      "name": "markers",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L232-L233",
+      "signature": "def markers(name: str) -> tuple[str, str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4d10177482a707c39fa5057e3407be3183a5afbcec34cf764ae6e964200cc3cb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render",
+      "name": "render",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L228-L229",
+      "signature": "def render(state: dict) -> dict[str, str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3c34ff4834e5586fe7b43bf0a8fb2b3f44a4175fa0a6f230678c8ed6527778d7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "name": "render_active_campaign",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L172-L188",
+      "signature": "def render_active_campaign(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ca355552f92f1829e6dc93aa156e25a664481443b8648e4701eef934493f46f0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "name": "render_appendix_a",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L191-L217",
+      "signature": "def render_appendix_a(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c117cdb11daef61b8271ca94f704118310c24fc2a110741dc55eb6f77b94401c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_current_state",
+      "name": "render_current_state",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L139-L158",
+      "signature": "def render_current_state(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e1efec61e2e048224655df30ada19c43277f6ad9d4583100e251d439f95aca43",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#render_live_systems",
+      "name": "render_live_systems",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L161-L169",
+      "signature": "def render_live_systems(state: dict) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3ea6135225697336a73f549d8e189d76ebdc33de828a06dc60d789708b5f68e8",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#runtime_rows",
+      "name": "runtime_rows",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L123-L131",
+      "signature": "def runtime_rows(state: dict) -> list[tuple[object, ...]]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e141fbbd3fbb61016ace889420e53ea9b2315ead56e82d5f1729a5bca15c98bf",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#stale_regions",
+      "name": "stale_regions",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L250-L255",
+      "signature": "def stale_regions(text: str, regions: dict[str, str]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d9e6c5171f7286539347639ff33f4f8b54c7b9bb0f86df0350272db339729572",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#stamp",
+      "name": "stamp",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L100-L104",
+      "signature": "def stamp(state: dict) -> str",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4e2301246474b26195820db1166ef3750e6c9d74897068beb5ff8a42eb8b8f8c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/generate_whitepaper_status.py#table",
+      "name": "table",
+      "kind": "function",
+      "path": "tools/generate_whitepaper_status.py",
+      "span": "L94-L97",
+      "signature": "def table(header: tuple[str, ...], rows: list[tuple[object, ...]]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b7cf73f225f436aeffcab844f9b0fe85f0189fe6419bdeb068fe816eeef69a4b",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -528,12 +823,26 @@
       "name": "validate_locked_contracts.py",
       "kind": "file",
       "path": "tools/validate_locked_contracts.py",
-      "span": "L1-L95",
+      "span": "L1-L159",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "7d0ffe7a7c5245b0a24e86ef07a07a2bc3fe1840d8f265ae7845b9efada6a67a",
-      "chars": 4230,
+      "body_hash": "8b9ea5e349401950828e6ae0d5eeaa49e5f3dd6b290ee8a7643cb829b1d948fb",
+      "chars": 8030,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/validate_locked_contracts.py#_is_int",
+      "name": "_is_int",
+      "kind": "function",
+      "path": "tools/validate_locked_contracts.py",
+      "span": "L97-L98",
+      "signature": "def _is_int(value: Any) -> bool",
+      "exported": false,
+      "origin": "ast",
+      "body_hash": "07920c4dd99a2078ec34f71846c23af40edf0c9be79ad2fdfe9c83aee843a2e9",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -548,6 +857,20 @@
       "exported": true,
       "origin": "ast",
       "body_hash": "aced2cb2670090ba37ef864b802c3713952cb225234fd67965406ccfda74be18",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "name": "validate_internal_cohort_receipt",
+      "kind": "function",
+      "path": "tools/validate_locked_contracts.py",
+      "span": "L101-L158",
+      "signature": "def validate_internal_cohort_receipt(receipt: dict[str, Any]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7b5513564d49849dccef994e2d084d6e8dd2a2ff14fdc66bdeccd8e06bc0d08d",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -609,16 +932,165 @@
       "crux": null
     },
     {
+      "id": "validation/test_appearance_v1.py",
+      "name": "test_appearance_v1.py",
+      "kind": "file",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L1-L243",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "285db988ab137c9143fe41c9d0f3d37f527eb437d136337daaefe6ea8fa9d7ca",
+      "chars": 8024,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "name": "AppearanceV1SchemaTests",
+      "kind": "class",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L84-L238",
+      "signature": "class AppearanceV1SchemaTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3f3ba7b9ab3096745e1322537ae55319e1ee394f483041c1a7f6d11845280e7b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_exact_closed_enum_token_sets_match_rfc_0150",
+      "name": "test_exact_closed_enum_token_sets_match_rfc_0150",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L228-L238",
+      "signature": "def test_exact_closed_enum_token_sets_match_rfc_0150(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "35356bb2aab99d34a3d6f6a7954b14c76813234187a6b9656b5653000b160209",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_omitting_each_required_field",
+      "name": "test_rejects_omitting_each_required_field",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L139-L168",
+      "signature": "def test_rejects_omitting_each_required_field(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1bb21bfb1d6c70d01555b0f21f65aa9b64ba044bf1bc5d248f2f9b366c285c5b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_out_of_vocabulary_enums_and_wrong_version",
+      "name": "test_rejects_out_of_vocabulary_enums_and_wrong_version",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L196-L217",
+      "signature": "def test_rejects_out_of_vocabulary_enums_and_wrong_version(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a5f2a457e48452a43f3dc6620898500920e22a72a801743f3100b4b0cfc560cc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_soul_digest_and_unknown_keys",
+      "name": "test_rejects_soul_digest_and_unknown_keys",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L112-L137",
+      "signature": "def test_rejects_soul_digest_and_unknown_keys(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "fb1ce1ebc07a36b51708a3852239c85c81bc1e4b9af14f697a118ca910c4b739",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "name": "test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L170-L194",
+      "signature": "def test_rejects_urls_svg_glb_and_prose_inside_enum_fields(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "1eeca389f28d20896bf4902c63663b181edf2df1285f7a2b5a4678b29b17da6f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_schema_id_and_valid_genome",
+      "name": "test_schema_id_and_valid_genome",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L91-L110",
+      "signature": "def test_schema_id_and_valid_genome(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "85aaff4122e4e6cd0f0fc83751834be1f2270b737d88a3874203d4045f508192",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
+      "name": "test_seed_u32_bounds",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L219-L226",
+      "signature": "def test_seed_u32_bounds(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b241fdf6be0aee854161e2655079002ef5ef83d0bcd6c4d09d948fcbc5dd429f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "name": "validator",
+      "kind": "method",
+      "path": "validation/test_appearance_v1.py",
+      "span": "L85-L89",
+      "signature": "def validator(self) -> Draft202012Validator",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a2447f9547fb592df4c5d80ad62c4c5db6e9dd52a656272fd69e0defbf1ae84f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "AppearanceV1SchemaTests"
+    },
+    {
       "id": "validation/test_locked_contracts_suite.py",
       "name": "test_locked_contracts_suite.py",
       "kind": "file",
       "path": "validation/test_locked_contracts_suite.py",
-      "span": "L1-L22",
+      "span": "L1-L25",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "715c6c7994ff39bb63a4a5ec69f992de836e4e53177c650965fd2e32acdde7b2",
-      "chars": 626,
+      "body_hash": "51c727016563d0daa0be814aa5eb5e6cb16d185e38c65fa443a75999e0960201",
+      "chars": 743,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -628,14 +1100,29 @@
       "name": "LockedContractsSuiteTest",
       "kind": "class",
       "path": "validation/test_locked_contracts_suite.py",
-      "span": "L6-L17",
+      "span": "L6-L20",
       "signature": "class LockedContractsSuiteTest(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "ab11b848ad0a2d37e47b0c3b183c92b1cee01745f511fa09f859ce1aeb9e4a7d",
+      "body_hash": "b131b498eddb73861ef1112f65c929e5ebc5add0cf55bf4ecb49d509fc60bb6a",
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_internal_cohort_receipt",
+      "name": "test_internal_cohort_receipt",
+      "kind": "method",
+      "path": "validation/test_locked_contracts_suite.py",
+      "span": "L19-L20",
+      "signature": "def test_internal_cohort_receipt(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "431aa5028014cf0ec175e17e8aa717eeedff4ead250566266055324b526430a4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "LockedContractsSuiteTest"
     },
     {
       "id": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_psr1_cohort_summary",
@@ -1774,15 +2261,104 @@
       "name": "test_validate_direction.py",
       "kind": "file",
       "path": "validation/test_validate_direction.py",
-      "span": "L1-L159",
+      "span": "L1-L206",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "b102e81f1213f83431eadb48708b23c030b285c305ea929656a33d11c6732a24",
-      "chars": 6814,
+      "body_hash": "90786dc0fe59acd84656a058b66d38091a7decea32062815fb10e54c21e3c54b",
+      "chars": 9222,
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "name": "Adr015AlignmentTests",
+      "kind": "class",
+      "path": "validation/test_validate_direction.py",
+      "span": "L157-L201",
+      "signature": "class Adr015AlignmentTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7f3a48c5038acffbe5fd12910d8a80c30043e6a08fc2173dd3c9af5ee18477bc",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "name": "make_tree",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L158-L178",
+      "signature": "def make_tree(self, overrides: dict[str, str | None] | None = None) -> Path",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a7b8aaaa502a6c3943f160978a07cda215531552f4f048867492c5b3fdfd3d90",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "name": "test_campaign_missing_internal_cohort_link_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L197-L201",
+      "signature": "def test_campaign_missing_internal_cohort_link_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "45c74d321807d0447e5f69dc37fa6ca7ceec449b14d843c8ae462ed36fa424df",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "name": "test_missing_od_11_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L183-L187",
+      "signature": "def test_missing_od_11_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "37c4d4bf402afe10ebc26527d644fc7bd81955337875ad94a43e30622468331c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "name": "test_unaccepted_adr_015_fails",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L189-L195",
+      "signature": "def test_unaccepted_adr_015_fails(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b9f61734d9c28f548615a800e5d1ac961d76e6037287772ddd69d774905f2225",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
+    },
+    {
+      "id": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "name": "test_valid_adr_015_tree_passes",
+      "kind": "method",
+      "path": "validation/test_validate_direction.py",
+      "span": "L180-L181",
+      "signature": "def test_valid_adr_015_tree_passes(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c3c1bea30e4bf0be6371b6fb8b25527f5bf29d27931553e6a8bff40335f1555b",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "Adr015AlignmentTests"
     },
     {
       "id": "validation/test_validate_direction.py#CampaignInvariantTests",
@@ -2289,16 +2865,209 @@
       "owner": "ValidationEntrypointTests"
     },
     {
+      "id": "validation/test_whitepaper_status.py",
+      "name": "test_whitepaper_status.py",
+      "kind": "file",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L1-L95",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "215acae110f5a84c92b21c2c4fa89a64157bb7e0bcf89e33cc97dd8e2efefaf0",
+      "chars": 4318,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#load_generator",
+      "name": "load_generator",
+      "kind": "function",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L17-L23",
+      "signature": "def load_generator()",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "0065a60b649cf6109e527261f2e496f944fa0172754e52675388ab0fc971afc3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "name": "WhitepaperStatusTests",
+      "kind": "class",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L26-L90",
+      "signature": "class WhitepaperStatusTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cf58be9b6a9e01e14dfd5372fe5de3bfe90bca97b71de500bdcd13654194112c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.setUpClass",
+      "name": "setUpClass",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L28-L31",
+      "signature": "def setUpClass(cls) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8aeb74cad450dc49982d2b05c48b216f50ea47e009efeb8837aed009cb40cd6a",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_apply_is_idempotent_and_keeps_text_outside_markers",
+      "name": "test_apply_is_idempotent_and_keeps_text_outside_markers",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L52-L56",
+      "signature": "def test_apply_is_idempotent_and_keeps_text_outside_markers(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "205dbe6492a0cc3ac7f34840d503b2cf950d52f2cd90c25fa8922d1689580431",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_changed_yaml_makes_regions_stale",
+      "name": "test_changed_yaml_makes_regions_stale",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L45-L50",
+      "signature": "def test_changed_yaml_makes_regions_stale(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "fba0aa00354bfeff17f903fff7395f1c88fae1466aa80d5480eae58efb29f2f9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_economy_note_is_linked_from_the_paper",
+      "name": "test_economy_note_is_linked_from_the_paper",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L88-L90",
+      "signature": "def test_economy_note_is_linked_from_the_paper(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cca3db978003fbff1f62e64976db6982d1435988eebd9181f188dca4c3b35912",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_generated_regions_match_current_state",
+      "name": "test_generated_regions_match_current_state",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L33-L39",
+      "signature": "def test_generated_regions_match_current_state(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c074677d127a4729826eb9222d1e961343f7c5105ccd94d3ec544a65194a7c93",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_missing_repeated_or_misordered_markers_fail",
+      "name": "test_missing_repeated_or_misordered_markers_fail",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L58-L62",
+      "signature": "def test_missing_repeated_or_misordered_markers_fail(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "dfbdae3bfe2b07ccda00d9de9356b32277788238cfed3a1756fef9d1bfe4375d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_resident_hardware",
+      "name": "test_paper_names_no_resident_hardware",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L72-L81",
+      "signature": "def test_paper_names_no_resident_hardware(self) -> None: # Owner decision for Edition 0.3: never name the hardware the residents run on.",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "bd914ca0168cf94b21f98c5fe2c765f8b2e0b0e8de46a1a10d8c7a03c3f4fd94",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_worker_version",
+      "name": "test_paper_names_no_worker_version",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L64-L70",
+      "signature": "def test_paper_names_no_worker_version(self) -> None: # W7: GET /version is the only authority for the running build.",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9c1e491e6fc5fafe3311dbe08de4ce20c2bc22bdea31788b7c5dd57171f329a9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_regions_carry_the_yaml_as_of",
+      "name": "test_regions_carry_the_yaml_as_of",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L41-L43",
+      "signature": "def test_regions_carry_the_yaml_as_of(self) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c857b91ce6e86906cbdfac300b414c6720fefdd25d5d111ca5e51f148010d48f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
+      "id": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_sources_cite_no_private_pages",
+      "name": "test_sources_cite_no_private_pages",
+      "kind": "method",
+      "path": "validation/test_whitepaper_status.py",
+      "span": "L83-L86",
+      "signature": "def test_sources_cite_no_private_pages(self) -> None: # W9: cite public repository files, not private Notion pages.",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a31dfdf710d777275b4581f70ba68936b8519a5502a8b17080e6b671ce71d99f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WhitepaperStatusTests"
+    },
+    {
       "id": "validation/validate_all.py",
       "name": "validate_all.py",
       "kind": "file",
       "path": "validation/validate_all.py",
-      "span": "L1-L12082",
+      "span": "L1-L12124",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "1983c7de23c6f4433878179d6b92887ba45a17ea213f45836e52f95d98f144fe",
-      "chars": 601623,
+      "body_hash": "eac266be288100e47cd34219f851214efb56275e5da82a89e7f52e92de1c8cf3",
+      "chars": 603887,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -2308,7 +3077,7 @@
       "name": "_check_observation_schemas",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11564-L11689",
+      "span": "L11605-L11730",
       "signature": "def _check_observation_schemas(Draft202012Validator) -> None",
       "exported": false,
       "origin": "ast",
@@ -2392,7 +3161,7 @@
       "name": "_load_required_contract_json",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11446-L11454",
+      "span": "L11487-L11495",
       "signature": "def _load_required_contract_json(rel_path: str)",
       "exported": false,
       "origin": "ast",
@@ -2406,7 +3175,7 @@
       "name": "_normalize_contract_prose",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11429-L11432",
+      "span": "L11470-L11473",
       "signature": "def _normalize_contract_prose(text: str) -> str",
       "exported": false,
       "origin": "ast",
@@ -2434,7 +3203,7 @@
       "name": "_read_required_contract_text",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11435-L11443",
+      "span": "L11476-L11484",
       "signature": "def _read_required_contract_text(rel_path: str) -> str",
       "exported": false,
       "origin": "ast",
@@ -2495,6 +3264,20 @@
       "exported": true,
       "origin": "ast",
       "body_hash": "ba5e90f19918a89000a9b23b72a912f192c51305817c1bed6c9971a8331b2e73",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/validate_all.py#check_adr_015",
+      "name": "check_adr_015",
+      "kind": "function",
+      "path": "validation/validate_all.py",
+      "span": "L11429-L11467",
+      "signature": "def check_adr_015() -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "b2a6389a1197298cff48698a2238466039f704f70e996b82b4c3913751c93dcb",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -4590,7 +5373,7 @@
       "name": "check_wave2_wave4_contracts",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11692-L11917",
+      "span": "L11733-L11958",
       "signature": "def check_wave2_wave4_contracts(Draft202012Validator=None) -> None",
       "exported": true,
       "origin": "ast",
@@ -6032,7 +6815,7 @@
       "name": "evaluate_study_redaction_record",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11544-L11561",
+      "span": "L11585-L11602",
       "signature": "def evaluate_study_redaction_record(payload_type: str, record: dict, allowlist: dict) -> dict",
       "exported": true,
       "origin": "ast",
@@ -6144,7 +6927,7 @@
       "name": "extract_study_redaction_allowlist",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11457-L11514",
+      "span": "L11498-L11555",
       "signature": "def extract_study_redaction_allowlist(doc_text: str) -> dict",
       "exported": true,
       "origin": "ast",
@@ -6214,11 +6997,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11920-L12075",
+      "span": "L11961-L12117",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "0b313d8c450b0d682a3be58692fc97dc3123fdb150ec1adda5e2cd4073ae67fe",
+      "body_hash": "0b200963c9d35d7a3cae56428150afa7eee5f7b3e6a538e079a717d6ddf6584e",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -6466,7 +7249,7 @@
       "name": "scrub_study_value",
       "kind": "function",
       "path": "validation/validate_all.py",
-      "span": "L11536-L11541",
+      "span": "L11577-L11582",
       "signature": "def scrub_study_value(value: str) -> str",
       "exported": true,
       "origin": "ast",
@@ -6494,12 +7277,26 @@
       "name": "validate_direction.py",
       "kind": "file",
       "path": "validation/validate_direction.py",
-      "span": "L1-L400",
+      "span": "L1-L435",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "22cda71fc45ee76fc23ac1f4cb3f20cacdee9b42a3c14d6e6d2e99a5bb20a9a8",
-      "chars": 20674,
+      "body_hash": "8057742eaa866a141bba96b8c3277daaadbf4ca24d6c0177f34caf9c84b95602",
+      "chars": 22661,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/validate_direction.py#check_adr_015_alignment",
+      "name": "check_adr_015_alignment",
+      "kind": "function",
+      "path": "validation/validate_direction.py",
+      "span": "L114-L145",
+      "signature": "def check_adr_015_alignment(root: Path) -> None",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e5a28e945de1cd3aa8f1be54415be9b66c200ee4ebd1b3c35a23248b49525939",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -6523,7 +7320,7 @@
       "name": "check_gate_contracts",
       "kind": "function",
       "path": "validation/validate_direction.py",
-      "span": "L114-L133",
+      "span": "L148-L167",
       "signature": "def check_gate_contracts(campaign: dict, root: Path, campaign_doc: str) -> None",
       "exported": true,
       "origin": "ast",
@@ -6565,11 +7362,11 @@
       "name": "main",
       "kind": "function",
       "path": "validation/validate_direction.py",
-      "span": "L136-L395",
+      "span": "L170-L430",
       "signature": "def main() -> None",
       "exported": true,
       "origin": "ast",
-      "body_hash": "08359b29bd2c24e2acbc67674da9ad80e23a229338220e3a01f3f4e8bc55e9fb",
+      "body_hash": "5ffdd4c4dd06b501f40876b53f9053ca488b2924b48f90dba547f7a42319a3bd",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -7018,6 +7815,12 @@
     },
     {
       "source": "tests/test_locked_contracts.py",
+      "target": "tests/test_locked_contracts.py#test_internal_cohort_receipt_valid_and_invalid",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_locked_contracts.py",
       "target": "tests/test_locked_contracts.py#test_psr1_cohort_summary_valid_and_invalid",
       "relation": "contains",
       "confidence": "extracted"
@@ -7045,6 +7848,12 @@
       "target": "tools.validate_locked_contracts",
       "relation": "imports",
       "confidence": "extracted"
+    },
+    {
+      "source": "tests/test_locked_contracts.py#test_internal_cohort_receipt_valid_and_invalid",
+      "target": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "relation": "calls",
+      "confidence": "inferred"
     },
     {
       "source": "tests/test_locked_contracts.py#test_psr1_cohort_summary_valid_and_invalid",
@@ -7156,6 +7965,12 @@
     },
     {
       "source": "tools/check_psr1_readiness.py#check_receipt_file",
+      "target": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "tools/check_psr1_readiness.py#check_receipt_file",
       "target": "tools/validate_locked_contracts.py#validate_psr1_cohort_summary",
       "relation": "calls",
       "confidence": "inferred"
@@ -7175,6 +7990,312 @@
     {
       "source": "tools/check_psr1_readiness.py#main",
       "target": "tools/check_psr1_readiness.py#check_receipt_file",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#main",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#apply",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#capability_counts",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#capability_note",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#cell",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#endpoints",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#key_cell",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#load_state",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#main",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#markers",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_current_state",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#render_live_systems",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#runtime_rows",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#stale_regions",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "argparse",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py",
+      "target": "yaml",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#apply",
+      "target": "tools/generate_whitepaper_status.py#markers",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#apply",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#load_state",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#render",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#main",
+      "target": "tools/generate_whitepaper_status.py#stale_regions",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#capability_note",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#endpoints",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#key_cell",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#render_active_campaign",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#runtime_rows",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_appendix_a",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#capability_counts",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#endpoints",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#runtime_rows",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_current_state",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_live_systems",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_live_systems",
+      "target": "tools/generate_whitepaper_status.py#stamp",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#render_live_systems",
+      "target": "tools/generate_whitepaper_status.py#table",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#runtime_rows",
+      "target": "tools/generate_whitepaper_status.py#label",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#stale_regions",
+      "target": "tools/generate_whitepaper_status.py#apply",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/generate_whitepaper_status.py#table",
+      "target": "tools/generate_whitepaper_status.py#cell",
       "relation": "calls",
       "confidence": "extracted"
     },
@@ -7234,7 +8355,19 @@
     },
     {
       "source": "tools/validate_locked_contracts.py",
+      "target": "tools/validate_locked_contracts.py#_is_int",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
       "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "tools/validate_locked_contracts.py",
+      "target": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -7281,8 +8414,134 @@
       "confidence": "extracted"
     },
     {
+      "source": "tools/validate_locked_contracts.py#validate_internal_cohort_receipt",
+      "target": "tools/validate_locked_contracts.py#_is_int",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "tools/validate_locked_contracts.py#validate_psr1_enrollment_receipt",
       "target": "tools/validate_locked_contracts.py#active_official_client_pin",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py",
+      "target": "copy",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_exact_closed_enum_token_sets_match_rfc_0150",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_omitting_each_required_field",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_out_of_vocabulary_enums_and_wrong_version",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_soul_digest_and_unknown_keys",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_schema_id_and_valid_genome",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_omitting_each_required_field",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_out_of_vocabulary_enums_and_wrong_version",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_soul_digest_and_unknown_keys",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_rejects_urls_svg_glb_and_prose_inside_enum_fields",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_schema_id_and_valid_genome",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
+      "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
       "relation": "calls",
       "confidence": "extracted"
     },
@@ -7302,6 +8561,12 @@
       "source": "validation/test_locked_contracts_suite.py",
       "target": "unittest",
       "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest",
+      "target": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_internal_cohort_receipt",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {
@@ -8128,6 +9393,12 @@
     },
     {
       "source": "validation/test_validate_direction.py",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py",
       "target": "validation/test_validate_direction.py#CampaignInvariantTests",
       "relation": "contains",
       "confidence": "extracted"
@@ -8172,6 +9443,84 @@
       "source": "validation/test_validate_direction.py",
       "target": "unittest",
       "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_campaign_missing_internal_cohort_link_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_missing_od_11_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_unaccepted_adr_015_fails",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "target": "validation/test_validate_direction.py#Adr015AlignmentTests.make_tree",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_validate_direction.py#Adr015AlignmentTests.test_valid_adr_015_tree_passes",
+      "target": "validation/test_validate_direction.py#load_validator",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {
@@ -8625,6 +9974,114 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "validation/test_whitepaper_status.py#load_generator",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "copy",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "importlib.util",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "re",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.setUpClass",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_apply_is_idempotent_and_keeps_text_outside_markers",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_changed_yaml_makes_regions_stale",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_economy_note_is_linked_from_the_paper",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_generated_regions_match_current_state",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_missing_repeated_or_misordered_markers_fail",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_resident_hardware",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_paper_names_no_worker_version",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_regions_carry_the_yaml_as_of",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests",
+      "target": "validation/test_whitepaper_status.py#WhitepaperStatusTests.test_sources_cite_no_private_pages",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_whitepaper_status.py#WhitepaperStatusTests.setUpClass",
+      "target": "validation/test_whitepaper_status.py#load_generator",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/validate_all.py",
       "target": "validation/validate_all.py#main",
       "relation": "calls",
@@ -8711,6 +10168,12 @@
     {
       "source": "validation/validate_all.py",
       "target": "validation/validate_all.py#check_access_policy_s3",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py",
+      "target": "validation/validate_all.py#check_adr_015",
       "relation": "contains",
       "confidence": "extracted"
     },
@@ -10516,6 +11979,18 @@
     },
     {
       "source": "validation/validate_all.py#check_access_policy_s3",
+      "target": "validation/validate_all.py#ok",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_adr_015",
+      "target": "validation/validate_all.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#check_adr_015",
       "target": "validation/validate_all.py#ok",
       "relation": "calls",
       "confidence": "extracted"
@@ -14002,6 +15477,12 @@
     },
     {
       "source": "validation/validate_all.py#main",
+      "target": "validation/validate_all.py#check_adr_015",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_all.py#main",
       "target": "validation/validate_all.py#check_adr007_atomic_rooms",
       "relation": "calls",
       "confidence": "extracted"
@@ -14962,6 +16443,12 @@
     },
     {
       "source": "validation/validate_direction.py",
+      "target": "validation/validate_direction.py#check_adr_015_alignment",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_direction.py",
       "target": "validation/validate_direction.py#check_campaign_invariant",
       "relation": "contains",
       "confidence": "extracted"
@@ -15009,6 +16496,12 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/validate_direction.py#check_adr_015_alignment",
+      "target": "validation/validate_direction.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/validate_direction.py#check_campaign_invariant",
       "target": "validation/validate_direction.py#fail",
       "relation": "calls",
@@ -15023,6 +16516,12 @@
     {
       "source": "validation/validate_direction.py#check_no_stale_client_repo",
       "target": "validation/validate_direction.py#fail",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/validate_direction.py#main",
+      "target": "validation/validate_direction.py#check_adr_015_alignment",
       "relation": "calls",
       "confidence": "extracted"
     },
