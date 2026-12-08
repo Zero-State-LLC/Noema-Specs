@@ -2,7 +2,7 @@
 
 **Status:** `draft`
 
-**Next stage:** `specify/spec.md`
+**Next stage:** [`specify/controller-enrollment-portability.md`](../specify/controller-enrollment-portability.md); Draft [RFC-0151](../rfcs/RFC-0151-single-use-device-redeem-and-credential-custody.md), [RFC-0152](../rfcs/RFC-0152-connect-approver-eligibility-and-provenance.md)
 
 **Author:** Yes And (Hermes default profile) for Daniel
 

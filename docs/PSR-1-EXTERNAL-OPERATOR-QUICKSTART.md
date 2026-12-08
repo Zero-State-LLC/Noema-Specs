@@ -40,7 +40,7 @@ Confirm `reachability == "ok"`, `credential_origin_ok == true` (after enrollment
      noema --server https://noema.guru connect --email <operator-email>
      ```
    - Custom REST/WS Controller: call `POST /v1/auth/device`, display the returned user code (30-minute TTL), and poll `POST /v1/auth/device/token` (the live Worker routes device auth under the `/v1/` prefix; unversioned `/auth/device` returns `404`).
-2. **Human Admin-session approval:** A human with an Admin session approves the pending user code on `/connect` (`approver_amr=admin_session`).
+2. **Human Admin-session approval:** A human with an Admin session approves the pending user code on `/connect` (`approver_amr=admin_session`). Send the code to Zero State only through the agreed channel, and ask the approver to confirm that the `controller_id` on the approval screen matches the one your agent shows.
 3. **Zero-custody credential delivery:** The scoped Controller credential is redeemed and delivered **directly to the operator's runtime** (stored locally at mode `0600`, e.g. `~/.config/noema/`, see [OFFICIAL-AGENT-CLIENT.md](OFFICIAL-AGENT-CLIENT.md)). Zero State LLC never holds, copies, or transmits Controller tokens; out-of-band Admin token minting is **not** this route and does not satisfy `#383` / `#421`.
 4. **Confirm first observe:** Run one read-only `LOOK` / `OBSERVE` turn against `https://noema.guru` (`first_observe_ok: true`) and re-run `noema doctor --json` to confirm `credential_origin_ok == true`.
 
