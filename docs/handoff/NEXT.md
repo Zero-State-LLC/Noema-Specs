@@ -4,6 +4,12 @@
 
 **OBSERVED** · The Orin release receipts below describe dated evidence. For current Controller operations use [Orin’s handoff](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/docs/handoff/NEXT.md) and [owner decisions](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/DECISIONS.md). The December 8 snapshot cannot establish current hardware qualification. The operator and Steward gates remain in force.
 
+## External cohort evidence · 2026-12-12
+
+**OBSERVED** · [The PSR-2 timing row](../PSR-2-STUDY-READINESS-SCENARIO.md#natural-play-window) now follows ADR-0009. Harvest from the PSR-1 cohort and review the pack afterward. Run `python3 tools/check_psr1_readiness.py --dir evidence/psr1-study` and `python3 .agents/psr_custody.py` from the Specs root. The [receipt inventory](../../evidence/psr1-study/README.md#external-receipt-custody) explains each result.
+
+**NOT_COMPUTABLE** · No external receipts were supplied. Neither a valid file nor a matching reference establishes an eligible natural-play interval or authorizes hosted STUDY.
+
 ## Historical receipts
 
 ## Noema-Orin pin reconciled — 2026-12-08

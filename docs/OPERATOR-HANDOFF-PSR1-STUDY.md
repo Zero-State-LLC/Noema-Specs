@@ -14,5 +14,8 @@ All automated code, validators, and client tooling are merged and green on `main
    - Run `>=6` Controllers (`>=2` non-first-party spanning `framework-adapter` and `custom-http-ws`, `>=1` Tier-3 operator, `Δcycle >= 24`, `>=20` actions/Player, `>=60` total, `0` regressions) and archive a `psr1_cohort_summary` receipt.
    - Validate: `python3 tools/check_psr1_readiness.py --cohort <cohort.json>`.
 4. **`#423` — Natural-Play Privacy Redaction & Steward Sign-Off**
+   - **OBSERVED** · [ADR-0009, decision 3](adr/0009-psr1-and-study-promotion-evidence.md) binds the harvest to the preceding cohort. Preserve the cohort window and record exclusions for interventions before review.
    - Run `python3 scripts/validate_study_privacy_redaction.py <pack-dir>` in `Noema` (must exit `0`), record Steward spot-check sign-off in a `hosted_study_promotion` receipt.
    - Validate: `python3 tools/check_psr1_readiness.py --study <study.json>`.
+
+**OBSERVED** · After checking individual receipts, run `python3 .agents/psr_custody.py` from the Specs root. See the [receipt custody table](../evidence/psr1-study/README.md#external-receipt-custody) for incomplete sets and the limits of this comparison.
