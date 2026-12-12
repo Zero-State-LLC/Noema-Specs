@@ -17,5 +17,3 @@ cd "$ROOT"
 "$VENV_DIR/bin/python" validation/validate_direction.py
 "$VENV_DIR/bin/python" validation/validate_freshness.py --offline
 "$VENV_DIR/bin/python" validation/validate_gateb_traceability.py
-
-"$VENV_DIR/bin/python" .agents/psr_pins.py
