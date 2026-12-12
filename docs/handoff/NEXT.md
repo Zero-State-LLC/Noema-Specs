@@ -1,3 +1,11 @@
+## PSR-1 pin maintenance · 2026-12-12
+
+**OBSERVED** · [Current state](../../specs/current-state.v1.yaml) records the production client, Worker and world. The [operator quickstart](../PSR-1-EXTERNAL-OPERATOR-QUICKSTART.md) contains the generated install block. Run `bash validation/run.sh` for the offline check. After reviewing a production update, run `.venv/bin/python .agents/psr_pins.py --compat ../Noema/spec-compat.json --write` with the corresponding runtime checkout. Omit `--write` to compare without editing. The comparison uses the deployed Specs revision and source commit, independent of the moving repository tips.
+
+**OBSERVED** · The Orin release receipts below describe dated evidence. For current Controller operations use [Orin’s handoff](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/docs/handoff/NEXT.md) and [owner decisions](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/DECISIONS.md). The December 8 snapshot cannot establish current hardware qualification. The operator and Steward gates remain in force.
+
+## Historical receipts
+
 ## Noema-Orin pin reconciled — 2026-12-08
 
 - **Pinned Noema-Orin:** `main` `0775c3e` (CI green). Its last code change, `#443`, passed the full review gate on GitHub: `1,423` tests with `noema-client` 0.3.7 source and `1,423` without (`333` skipped). It replaces `5787cfc` in the 2026-12-06 pinned release set below. Source: Noema-Orin `docs/handoff/NEXT.md`, "Cross-repo check (2026-12-08 22:15Z)".
