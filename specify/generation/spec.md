@@ -93,3 +93,5 @@ Run `python3 validation/test_generation_contribution.py` for positive and negati
 Require sustained 72-hour unattended operation, controlled failure recovery, real device and browser evidence, independent review and signed-off migration rehearsal. Compare accounts, permissions, memories, commitments, historical records, institutions and spatial links before and after restore. Preserve the source intact. Stop isolated writers on divergence and replay the prior verified checkpoint and tail under the original version. Any unresolved effect or identity mismatch blocks promotion. No production deployment or rollback is authorized here.
 
 The [offline upgrade profile](offline-upgrade.md) defines the isolated Adaptive to Shared rehearsal, evidence requirements and rollback boundary.
+
+The [Civic access profile](handover.md#civic-access-v1) tests spare power allocation after resident demand is protected.
