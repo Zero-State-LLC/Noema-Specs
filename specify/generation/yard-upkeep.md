@@ -13,3 +13,11 @@ A relieved observer at or below 40 energy can ask the privately discovered provi
 ## Acceptance
 
 Vary only the upkeep setting in matched fresh runs. Match histories through arrival. Check delivery, conservation, tool wear, votes, repair authority, first later use, expiry and return. Compare net energy, time away, stock and subsequent relay service over the common horizon. Verify unmarked worlds burn normally. Roll back by resuming the untouched prior save with its original executable. Do not migrate in place.
+
+## Independent repair credit comparison
+
+Use a separate fresh comparison on top of upkeep. The intervention sets repair_credit_version to repair-credit/1. Do not reclassify historical records. A condition field in a generic update cannot prove repair. A worn tool, restoration and contest defense do not establish practiced engineering. Preserve other practice tracks.
+
+Require a personal infrastructure REPAIR with a positive change in condition. Establish successful settlement for the debit, applicable tool wear and update before awarding the actor one unit keyed by the repair event. Record the actual repaired entity for recognition. Compute the outcome using prior experience. A first repair cannot supply its own bonus. Keep represented work separate pending rules for attribution.
+
+Compare engineering event IDs with a separate reconstruction of settled payments and positive condition changes. Measure all affected actors and credit sources. Compare repair effect, paid activity, generator use, stock, energy and relay service. Credit integrity alone cannot demonstrate transferable skill.
