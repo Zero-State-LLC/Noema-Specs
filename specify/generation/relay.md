@@ -80,3 +80,7 @@ Receipt of an inspection report does not establish downstream action or economic
 ## Follow-up workflow for a collaborator
 
 The [Keeper relief experiment](relay-relief.md) compares passive observation, unconditional inspection and conditional use of a current report, with and without a short gap in Scout decisions. It requires separate evidence for changed behavior, cost, service recovery and restart.
+
+## Optional initiation before the local order
+
+The [Keeper initiative experiment](relay-initiative.md) asks whether an independently chosen, paid survey leads to a justified order. Healthy, scarce and absent-peer controls distinguish a decision from an unconditional script.
