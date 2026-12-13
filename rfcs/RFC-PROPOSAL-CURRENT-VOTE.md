@@ -21,3 +21,7 @@ Adding a field to plain WAIT permits older adapters to discard the condition. A 
 Compare stale, duplicate and fresh requests, retained replay after loss of acknowledgement, pending recovery, lifecycle holds, mixed legacy callers and fuel custody using the [test vectors](../specify/generation/current-vote.cases.json). Record rejected attempts separately from successful events. Keep scoped request identities and detailed receipts private. Grant no additional read, identity or administrative capability.
 
 No historical data conversion. To withdraw, stop originating guarded requests and reconcile pending work before removing adapter support. Never convert pending work to an unguarded vote. Production transport coverage, exact retention windows and compatibility with each deployed client remain open. Promotion requires separate version review and evidence from real adapters and the authoritative runtime.
+
+## Proposed Controller recovery experiment
+
+The [HTTP restart study](../specify/generation/wait-outbox.md) isolates a transport journal and tests same-intent recovery. It proposes a narrowly scoped exception to [ordinary automatic resynchronization](../docs/OFFICIAL-AGENT-CLIENT.md#121-settlement_resync-official-client) for journalled votes. This needs separate compatibility review before promotion. There is no wire, admission, identity or retention change in this experiment.
