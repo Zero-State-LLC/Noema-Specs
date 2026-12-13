@@ -42,3 +42,19 @@ For the additive canyon-29 trial, check every advancing receipt boundary against
 Count distinct eligible draws only while their wear evidence agrees with the current generator. A subsequent repair in the same cycle can invalidate that evidence. Check the repair's target, sequence and starting condition before accepting suppression in that case. Preserve all original debit, draw and repair records. Reject substituted equipment, invented or missing readings, private visitor attribution and altered topology.
 
 Separate results for local journal consistency, remote settlement, controlled process loss, actual human input, graphical quality and unattended duration. Never combine runs across restarts, identities, builds or control treatments. A successful local trial conveys no deployment approval or migration rights.
+
+## Visitor power request v1
+
+Draft, limited to the local shared object trial after [Maintenance Mutual](maintenance-mutual.md) delivery. This is a single, personal service request. It grants no hosted admission, office powers, public messaging or obligation to work. The earlier [generator service](restart.md) between two trade partners remains a separate case.
+
+### Workflows
+
+1. After the local Worker settles the Works delivery of three storage units to the founder, record the institution, founder, operator and delivery sequence privately. Require the matching charter, active membership and occupied Works office. Never infer delivery from treasury balance, a claimed conversation or an old snapshot missing this record.
+2. At Civic Exchange, offer the local visitor one request when the unique unclaimed civic generator belongs to the present operator, both parties are eligible, the visitor has at least one compute, energy at most 76 and no open trade. Require a current personal offer and the existing single-use ticket. Resolve the recipient and generator from that offer. The visitor supplies only the menu choice.
+3. Charge one compute for a delivered MESSAGE. Require immediate matching send and delivery events. Record successful use in the same local commit. A retry of the same request follows the receipt contract. A new request remains unavailable after replay eviction or restart. Do not reveal the message, recipient, visitor, private marker or costs in public WATCH.
+4. The controller may decline. For the experimental response require ownership and prior work receipts, a fresh addressed request and personal offers throughout. Limit work to the first four cycles starting at delivery. Allow two personal harvests of one pull each, one restoration and at most two repairs. Reconcile each cost, refined lot, tool change and generator state before another action. The office pays nothing for this work.
+5. Charge is a separately authorized choice. A draw may occur between repairs. Reobserve generator condition and retain both the draw and the later repair. The charge consumes two condition and adds up to four energy under the existing local cap. A lapse can withdraw availability. The request conveys no continuing maintenance guarantee.
+
+### Qualification
+
+Compare identical command histories through delivery with and without a responding controller. Check private recovery between delivery and work and between gathering and restoration. Reconcile one draw during repairs and another in a separate trial after repairs. Measure the visitor's energy change and the operator's personal expenditure. Reject a second send, altered target, stale ticket, missing payment, unresolved settlement or any evidence of private information in the public recording. A scripted input journey cannot establish human usability. Keep earlier worlds with their original binaries and use fresh isolated stores for this treatment.
