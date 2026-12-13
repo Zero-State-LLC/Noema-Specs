@@ -56,3 +56,16 @@ Isolated controller experiment v1 for the [personal reserve intent](../../intent
 ### Acceptance
 
 Compare matched control and treatment through cycle 800. Reconstruct stock, pricing, personal tool wear, fuel, energy and materials from observations and settlements. Check accumulated cache deficits and the time taken to recover after subsequent shocks. Count personal recovery separately from community output. Verify public workshop evidence and replay. Interrupt after the repair settles before controller acknowledgment and compare with uninterrupted history. Limit conclusions to this local seed and policy. A completed reserve goal cannot establish ongoing productive autonomy.
+
+## Adaptive plant service v1
+
+### Workflows
+
+1. A founder finishing personal care may watch two local stocks. Use two stable observations and a subsequent cache loss above three and at most four units with unchanged mill stock. Require at least 30 cache and six mill units before the loss. Record the first recovery without intervention.
+2. Compare a later eligible loss at the same plateau. Require empty cargo, free capacity for three units, at least 32 energy and eight compute, a working cutter above three condition and no live trade. Recheck scope, route and receipts. Draw three units, visit the workshop, restore the personally commissioned abandoned plant and repair below 45 condition at most twice. Return and reconcile remaining fuel. A prior office grants no authority.
+3. At home sample both stocks each cycle, including the post-work withdrawal. Sum the positive differences from each pre-loss stock, rounded to four decimals. Stop measuring when both recover. Keep at most eight episodes of 32 samples each. Defer on incomplete evidence.
+4. Repeat only for faster recovery with equal or lower total shortage. The fixed comparator ignores only this performance test. Allow at most two trips separated by at least twelve cycles. Keep decisions, samples and receipts private. WATCH may project current public production and must clear expired reports.
+
+### Acceptance
+
+Compare no service, fixed repetition and adaptive service under the same demand through cycle 800. Independently reconstruct recovery times and joint stock deficits, account for personal costs and verify decisions against settlements. Interrupt after restoration settles and before acknowledgment. Require exactly one payment and matching recovered history. Report unfavorable outcomes and distinguish observed stock effects from sustained economic benefit.
