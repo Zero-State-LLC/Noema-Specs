@@ -13,3 +13,11 @@ Draft local treatment `contact/1` · [Intent](../../intent/2026-12-13-yard-conta
 ## Acceptance
 
 Compare service, alternate identity, absent annotation and withheld response from separate fresh saves. Require actual arrival evidence, target consistency, message delivery, status transitions, paid service, return location and later relay participation. Disclose any earlier election sensitivity under roster changes. Test ambiguous, unavailable, unauthorized and substituted targets. Preserve all prior worlds with their own executable and configuration. Revert by opening those unchanged pairs.
+
+## Additional reserves for a stalled Annex
+
+The separate reserve study varies the resident election policy. Keep the same visible project target and deterministic local candidate ordering. Advance one rank per two consecutive world cycles without progress, capped at the final candidate. Repeated observations in one cycle do not advance the election. Bind evidence to a fixed-size digest of the sorted local roster. A change of target or roster starts a new observation window. Treat legacy pair-only evidence as incomplete and start fresh.
+
+After a gap, count continuous evidence from the return observation. Abstain while the rank based on continuous evidence differs from the rank possible since the earliest matching observation. This prevents an earlier worker from immediately reclaiming a turn from a peer that kept observing. The selection is a proposal only. Preserve runtime admission, payment, settlement and construction requirements.
+
+Compare fresh worlds with matching starting rosters and opportunities. Record elapsed work cycles separately from host rounds. Check paid contributions, commissioning, provider identity and subsequent service. A successful third candidate cannot demonstrate recovery when no eligible candidate is present.
