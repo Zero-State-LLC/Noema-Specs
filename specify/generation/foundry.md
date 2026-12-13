@@ -32,3 +32,7 @@ At the origin, bind the first two visible non-owner IDs to the same project ID, 
 A primary with a paid gathering receipt checks its current rank and project again and yields after two elapsed cycles on that binding. Previously gathered materials remain subject to ordinary custody and fuel rules. Differing local histories may produce competing attempts. Only the Worker may settle the independent contribution. A successful contributor may pursue the plant. A timeout does not establish a peer's failure, transfer workshop ownership or grant authority.
 
 Acceptance uses otherwise identical four-person rosters. Pause discretionary decisions while continuing WAIT. With prior scheduling require a recorded stalled control. With backup enabled require one commission in cycle 2 when the primary remains idle or starts in cycle 4. Starting in cycle 0 or 1 must preserve the primary's opportunity. Check identities, one payment, conservation, restart and duplicate receipt delivery. This experiment excludes quorum loss, process death and interruption of an already dispatched contribution.
+
+## Shared local power after fabrication
+
+The optional [grid/1 study](grid.md) extends the settled tool-use goal with a bounded personal reserve objective and a generator available to other residents.
