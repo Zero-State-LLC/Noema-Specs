@@ -117,3 +117,18 @@ Draft isolated occupancy profile `shared/1`. This extends the resident-only rest
 ### Acceptance
 
 Compare an idle visitor and a scripted attendee in fresh worlds with identical inputs. Check project opener, labor, material cost, commissioning, both directions of travel, paid electricity, later resident actions and memory against receipts. Interrupt and restore the stopped world, compare stored state, and advance without the viewer. Test the visitor scope at dispatch and in the menu. Distinguish scripted client input from human usability and local occupancy from hosted participation.
+
+## Civic access v1
+
+Draft local participation profile `civic/1` extends shared participation. It replaces only the Yard restriction on personal recharge. Keep the separate guest service request disabled.
+
+### Workflows
+
+1. The Maintenance Mutual must have delivered its grant. Require a settled founder request, the operator's restoration and both repairs on the same active generator, then at least one paid draw by each resident. Preserve four draws per resident including draws already used.
+2. Offer one visitor draw during that service only when the visitor is present at Civic with room for four energy, the generator is active and the remaining condition after visitor wear and all outstanding draws is at least 35. Count only personal receipts from this service. Reject contradictory histories, duplicate spending and expired offers.
+3. Indicate spare capacity on the private version 3 desk with optional allocation value `surplus/1` only alongside the Civic charge choice. No player or institutional details are sent. Recheck at selection, preparation and admission. Settle through the existing personal recharge command for four energy at two condition. Leave public history and the Yard action unchanged.
+4. On disconnect let the residents continue. Rebuild eligibility using the same history on recovery. Keep previous releases bound to their original saves.
+
+### Acceptance
+
+Compare identical participation and travel with and without the additional draw. Verify resident draws, visitor gain, generator wear and later useful work from settled receipts. Test insufficient reserves, stale and repeated attempts, personal scope and restart. Measure operator and resident outcomes separately from access by a scripted client.
