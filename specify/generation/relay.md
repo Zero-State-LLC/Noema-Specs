@@ -76,3 +76,7 @@ Receipt of an inspection report does not establish downstream action or economic
 3. Keep the existing condition band. Failed allows only unreachable. Degraded allows delayed or immediate. OK allows only immediate. Never reconstruct raw condition from the pair. Never infer delivery, activity or participant intent. Do not include exact condition, report text, private addresses, message identifiers or sender and recipient identities.
 4. The viewer validates structure, bands, location, uniqueness and lifecycle before applying a frame. Missing data clears any earlier capability display. Reversal and reconnect reconstruct the selected public state. A label or an ordinary condition band alone cannot establish capability. Use both a shape and accessible text to distinguish states.
 5. Compare a fresh Worker run to the prior study at corresponding receipts. Validate transitions in both directions at 45 and 60 while general condition stays degraded. Reject impossible fixtures. Confirm old untagged frames still load. Reopen the original edition and recording to roll back. Human recognition and frame performance require separate measurement.
+
+## Follow-up workflow for a collaborator
+
+The [Keeper relief experiment](relay-relief.md) compares passive observation, unconditional inspection and conditional use of a current report, with and without a short gap in Scout decisions. It requires separate evidence for changed behavior, cost, service recovery and restart.
