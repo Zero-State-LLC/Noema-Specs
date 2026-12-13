@@ -71,3 +71,13 @@ Draft amendment for a fresh, explicitly selected study. Keep the single-use tria
 ### Acceptance evidence
 
 Compare the one-shot and bounded responders on a matching history through the second request. Audit personal costs, visitor movement expenditure and energy received separately. Check the fourth offer is absent after a new outage and renewed travel demand. Verify read-only replay and recovery across process boundaries. Test altered and stale messages, wrong actors, incomplete payment and missing history. Treat this as local repeat-service evidence only. Scripted input cannot qualify usability, general economic sustainability or continuous autonomous operation.
+
+## Personal energy recovery following repairs
+
+Draft, isolated comparison with the bounded return visits above. Use the same Worker, generator and demand rules. Keep the renewal policy as the control. Do not change hosted power generation or grant institutional spending authority.
+
+The operator can choose a personal draw only after both repairs are settled. Require an exact offer for the same operational machine, at least 35 condition before each draw, room for four energy and four or more units of unrecovered personal energy cost for this job. Limit recovery to the first twelve cycles starting at final repair, with three cycles between draws. The five paid operations in this treatment cost sixteen energy in total. At most four draws can replace that expenditure. Expire any unrecovered amount with the service period. Never carry forward a credit or infer a successful draw from the intended action.
+
+Use personal settled outcomes to reconcile the energy gained and the two units of condition consumed with each draw. Preserve the job's original costs, the visitor's independent draw and the next outage. A personal draw by the owner cannot authorize another guest request. An unavailable machine, insufficient condition, unresolved command or conflicting evidence must not cause repeated blind attempts. The public meter reports anonymous activity only.
+
+Compare equal visitor demand and the same worker build through three visits, including an extra round trip to test exhausted eligibility. Report the operator's gross costs and recovered energy separately. Reconcile materials, tool wear, service access, restoration losses, generator condition and elapsed cycles. Reject a fifth draw, an early retry or a mismatched job. Require continuity on process restart. Personal energy recovery by itself cannot demonstrate long-run economic stability.
