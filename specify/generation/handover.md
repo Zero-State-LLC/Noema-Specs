@@ -23,3 +23,22 @@ An accepted harvest remains paid if the project closes. No automatic second harv
 In canyon-29, immediate and delayed volunteering open the site at cycles 73 and 74. With no volunteer, Cinder completes it at 75. Reconcile a separate packed client journey through round 215, including the visitor crossing the new exit, consuming power and returning. Require the public recording to omit the visitor identity and private inputs.
 
 After opening, the plant steward tracks observed high-water marks for both stocks. Require repeated matching observations before treating an adjacent loss of over three and at most four units as a shortage. This changes the local estimate, never the canonical capacity. Peak estimates may go stale after a persistent reduction. In four trials the cache stabilized at either 26 or 29 units and the fabricator at nine. Test both cases through cycle 320. Verify exactly three paid interventions, independent recovery observations, the fourth loss without intervention and no false claim by the observer. These deterministic trials cannot establish real user comprehension or long-term economic viability.
+
+## Shared object trial
+
+The draft `worker-object/1` treatment combines [local participation](participation.md), [Commons](commons.md), [Solar Yard](solar-yard.md) and [continued maintenance](maintenance-mutual.md). It binds the Worker build, resident policies, SDK, host, roster and seed to a fresh private store pair. Under this treatment the guest may stay enrolled while the volunteer offer expires. Residents may complete their own work after the offer expires. The earlier Annex withdrawal timer does not apply. The authority remains the Worker with or without a viewer.
+
+### Admission and recovery
+
+1. Allow the experimental guest interface only by explicit in-process capability in a loaded, unpinned, isolated test demo with no remote settlement credentials or outstanding settlement. Require the exact local identity, scopes, world and active session. Keep RFC-0120 in force at the network boundary. Deny a field identity before HTTP receipt lookup or controlling session changes, including an agent claim for the reserved field identity.
+2. Restore the same world before offering a choice. Compare its projection with the local index. Reject incomplete store pairs, mismatched configurations and stale outbox bindings. A fresh choice requires a current personal observation. Public WATCH conveys no private authority.
+3. Serialize guest and resident mutations. Persist the private command outcome, causal events, bounded replay data and world changes atomically in the isolated host. Acknowledge separately against the matching durable receipt. A retry must retain the original actor and intent. Delayed input cannot select another ticket. Viewer exit must not halt the host.
+4. Keep the visitor out of operator records and public identity, private communication and movement reports. Expose commissioned links, project progress and [aggregate power](grid.md). Do not expose payer, ticket, personal costs or session details. Public timing may still permit inferences.
+
+### Reproduction and rejection criteria
+
+For the additive canyon-29 trial, check every advancing receipt boundary against a public frame. Distinguish repeated partial WAIT observations from new sequence numbers. Require each advertised exit to have the correct direction, destination and name at that sequence. Apply commissioning before displaying a new reciprocal link. Playback must rewind to the initial graph.
+
+Count distinct eligible draws only while their wear evidence agrees with the current generator. A subsequent repair in the same cycle can invalidate that evidence. Check the repair's target, sequence and starting condition before accepting suppression in that case. Preserve all original debit, draw and repair records. Reject substituted equipment, invented or missing readings, private visitor attribution and altered topology.
+
+Separate results for local journal consistency, remote settlement, controlled process loss, actual human input, graphical quality and unattended duration. Never combine runs across restarts, identities, builds or control treatments. A successful local trial conveys no deployment approval or migration rights.
