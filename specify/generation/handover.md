@@ -159,3 +159,19 @@ A paid restoration excludes expiry. Close a restored service on actual abandonme
 ### Acceptance
 
 Exercise the deadline on both sides with an absent operator, retry a failed transition, compare observation to direct execution and recover the stopped object. Prove that completed service still protects all draws and that subsequent work leaves terminal evidence unchanged. Keep preceding studies on their pinned builds.
+
+## Personal reserve after missed service
+
+### Workflows
+
+In an isolated Civic study, the operator may temporarily lose sight of a personal restoration offer. Keep authoritative actions and resources unchanged. Compare zero, two and four consecutive missing cycles from delivery. A missing option grants no implied action and must not trigger repeated payments.
+
+The founder can close a paid request as deferred when the personal waiting period ends without any draw. Keep the request, observed loss and service outcome separate from the new objective. The four-cycle Worker deadline releases restrictions. The founder’s longer observation window accommodates charging and cooldown when work succeeds.
+
+For the bounded alternative, require a locally observed continuing outage, a zero-draw deferred request, empty personal cargo, 30 energy and two adjacent observations of stable stocks of at least 30 materials in the cache and six in production. Spend only from the founder’s personal budget. Limit acquisition to two personal cache harvests of three materials each. Apply the existing harvesting price and wear, and count only confirmed personal fuel debits on WAIT. Aim for 40 energy, within the 32 cycles beginning sixteen cycles after delivery. Recheck surplus before spending. Stop on changed terms, insufficient evidence, conflicting receipts, refusal or deadline. Do not invent credit, retry a paid request, treat deferred service as successful or claim adaptive plant readiness from this lower balance.
+
+The isolated host must independently verify settled expiry, grant, request, no prior draws or restoration, personal ownership and remaining expenditure at proposal and execution. Keep its private ledger outside the controller. The Worker remains authoritative for every effect.
+
+### Acceptance
+
+Compare the unchanged policy and the fallback at identical exposure. Require the same authoritative prefix through the intervention. Inspect resident termination, delayed completion, energy, supplies, operator costs, wear, draw counts and replay. Distinguish loss of an observation from absence of an operator or failure of the Worker. Measure downstream work separately from an increased budget.
