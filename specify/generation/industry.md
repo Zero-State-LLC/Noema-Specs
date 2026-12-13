@@ -61,16 +61,16 @@ This optional Orin strategy runs on industry/1 in a new isolated world. Identity
 
 Enroll eighteen participants before time advances. Three initial stockists and three subsequent groups of four each request fifteen units per actor. Release the later groups at cycles 45, 90 and 135 in the host only. Compare the keeper against the original caretaker under identical scheduling and against a keeper without later orders. Stop at cycle 180. Require three separate restorations with renewed demand, none in the quiet arm, all later orders filled by the horizon and at least twelve energy remaining. Restart after the first fuel payment and second restoration before acknowledgment. Check for identical replies, unchanged world state, bounded memory and conserved budgets. Compare completion cycles, retained cargo, credited production and personal costs separately. More restorations alone cannot establish improved economic performance.
 
-## Experience-dependent duty · annex proficiency/1
+## Experience-dependent duty · annex proficiency/2
 
 The experimental annex steward is an alternative private policy in the isolated industry study. Bind its role to the annex controller. A cooperative steward has no new action grant. Do not change Worker permissions or prices, alter the existing keeper's memory or upgrade a live actor in place.
 
-Proficiency v1 is scoped by world, genesis, actor, role, origin, annex and assigned node. At each applicable decision require all of the following before selecting a lower departure threshold.
+Proficiency v2 is scoped by world, genesis, actor, role, origin, annex and assigned node. At each applicable decision require all of the following before selecting a lower departure threshold.
 
 - A personally purchased lot of five at the origin with two energy and one compute paid, followed by five ordered personal one-unit fuel settlements earning ten energy in total.
 - A subsequent observed abandonment offer, shortage and paid restoration of that node, matching the standard three-unit quote.
 - A settled personal improvement of this producer in this annex. The current ordinary repair quote must still match three energy and two compute. Require a usable descent, an empty hold and five available storage slots.
-- The refill completion, repair and restoration are each at most 24 world cycles old. Retain one batch of five burns and bounded evidence references. Replacement lots displace prior refill evidence. Reject conflicting receipts. Default to the ordinary policy when evidence cannot qualify. No grade, experience or title confers authority.
+- The refill completion, repair and restoration are each at most 24 world cycles old. Date the refill from the fifth settled WAIT observation. Receiving that outcome later cannot extend its lifetime. On reading a v1 cache discard the old eligibility evidence and preserve identity, pending work and underlying histories. Retain one batch of five burns and bounded evidence references. Replacement lots displace prior refill evidence. Reject conflicting receipts. Default to the ordinary policy when evidence cannot qualify. No grade, experience or title confers authority.
 
 Level 1 can defer departure from 45 to 30 energy. Level 0 uses 45. Preserve the twelve-energy reserve and urgent stabilization rule in both. This is a predefined strategy conditioned on experience. The resident does not estimate an optimal threshold. An inspection, intent or level alone cannot demonstrate successful use.
 
