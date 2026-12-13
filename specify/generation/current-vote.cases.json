@@ -1,0 +1,29 @@
+{
+  "profile": "wait-if-current/1",
+  "valid_arguments": [
+    {"expected_cycle": 0},
+    {"expected_cycle": 147},
+    {"expected_cycle": 9007199254740991}
+  ],
+  "invalid_arguments": [
+    null, [], {}, {"expected_cycle": null}, {"expected_cycle": false},
+    {"expected_cycle": "147"}, {"expected_cycle": -1}, {"expected_cycle": 1.5},
+    {"expected_cycle": 9007199254740992}, {"expected_cycle": 147, "cycles": 1}
+  ],
+  "initial_cycle": 147,
+  "fresh_quorum": [
+    {"expected_cycle": 147, "wait_until_cycle": null, "outcome": "WAIT"},
+    {"expected_cycle": 147, "wait_until_cycle": 146, "outcome": "WAIT"},
+    {"expected_cycle": 147, "wait_until_cycle": 147, "outcome": "WAIT"},
+    {"expected_cycle": 147, "wait_until_cycle": 148, "outcome": "STALE_HEAD"},
+    {"expected_cycle": 147, "wait_until_cycle": 150, "outcome": "STALE_HEAD"},
+    {"expected_cycle": 146, "wait_until_cycle": 147, "outcome": "STALE_HEAD"},
+    {"expected_cycle": 148, "wait_until_cycle": 147, "outcome": "STALE_HEAD"}
+  ],
+  "other_cases": {
+    "malformed": "INVALID_REQUEST",
+    "tempo_pinned": "FORBIDDEN",
+    "same_key_changed_intent_with_receipts": "IDEMPOTENCY_CONFLICT",
+    "retained_exact_retry_after_commit": "original_outcome"
+  }
+}
