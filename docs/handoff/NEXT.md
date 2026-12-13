@@ -10,6 +10,16 @@
 
 **NOT_COMPUTABLE** · No external receipts were supplied. Neither a valid file nor a matching reference establishes an eligible natural-play interval or authorizes hosted STUDY.
 
+## Isolated PSR-2 lineage · 2026-12-12
+
+**OBSERVED** · The [rehearsal audit](../../.agents/psr_lineage.py) checks a single event-only trajectory after the Worker has validated the artifacts. Run `python3 -m unittest discover -s .agents -p test_psr_lineage.py -v` to exercise the [24 join cases](../../.agents/test_psr_lineage.py). The existing CI discovery step includes them.
+
+**OBSERVED** · For this comparison, call `audit(source, events, ledger, analysis, candidate, lab, manifest)` with the original eligibility input, the selected settled events, the eligibility ledger, the Observatory analysis run, one anomaly candidate, the Lab result and the bundle manifest. Each eligible Observation points to one distinct event in this selection. The comparison reconciles total and per-Player counts, retained exclusions, matching opt-in and Steward receipt references, trajectory identity and bundle parents. An incompatible input raises `ValueError` before the function returns counts.
+
+**OBSERVED** · In an isolated three-Player rehearsal, 280 eligible Observations linked to 280 events. Marking one input ineligible produced 279 eligible rows and one explicit exclusion. The three detector names persisted while the selected candidate digest changed. The scenario’s [evidence floors](../PSR-2-STUDY-READINESS-SCENARIO.md#evidence-floors) remain unchanged.
+
+**NOT_COMPUTABLE** · This comparison cannot establish external consent, operator independence, causal attribution, or a promotion decision. The Worker still owns eligibility, canonical digest verification and replay. See [ADR-015](../adr/0015-internal-engineering-acceptance-and-scope-realignment.md).
+
 ## Historical receipts
 
 ## Noema-Orin pin reconciled — 2026-12-08
