@@ -95,3 +95,5 @@ Require sustained 72-hour unattended operation, controlled failure recovery, rea
 The [offline upgrade profile](offline-upgrade.md) defines the isolated Adaptive to Shared rehearsal, evidence requirements and rollback boundary.
 
 The [Civic access profile](handover.md#civic-access-v1) tests spare power allocation after resident demand is protected.
+
+The [relay service experiment](relay.md) separates explicit initial condition, paid commissioning and repeated maintenance under pressure.
