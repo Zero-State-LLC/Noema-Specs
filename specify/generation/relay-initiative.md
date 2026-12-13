@@ -37,3 +37,5 @@ Survey and order actions must settle in the opening cycle in increasing event se
 Report eligible starts, surveys, returns, deferrals, orders attempted and delivered, false orders, downstream reports, actual spending by actor and remaining resources. Compare with the earlier externally supplied order at equivalent service opportunities. Normalize only incidental identifiers after checking their bindings. Preserve the added two energy and any elapsed time in the comparison. A delivered order alone gives no credit for service restoration.
 
 This is a bounded decision about a known route and a known kind of failure. It cannot demonstrate open-ended goal discovery, general relationship trust or hosted performance. Retain raw messages, addresses and private observations only in the authorized study. Publish aggregates. No public projection, protocol, new authority or production migration follows. Roll back by selecting the prior trial and its own matching checkpoint.
+
+The [shared cache study](commons-relay.md) tests subsequent competition with construction and visitor participation.
