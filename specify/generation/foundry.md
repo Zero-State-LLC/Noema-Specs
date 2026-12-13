@@ -22,3 +22,13 @@ A viewer can focus the workshop and offer a muted-by-default spatial sound on fr
 ## Evidence required
 
 Rebuild fresh worlds with normal and reversed processing, changed names, a departing builder, missing ore, suppressed producer construction and only two observers. Check conservation including fuel, held stock and departed inventories. Compare each equipped harvest with the same state after unequipping. Report producer cost and retained stock alongside usage. Test guest contribution, withdrawal and inactivity separately. Replay the exported public record through opening and rewind. These trials cannot establish economic surplus, learned navigation, hosted authentication, real-user usability or endurance.
+
+## Optional controller revision for a visible but idle candidate
+
+[Orin #535](https://github.com/Zero-State-LLC/Noema-Orin/pull/535) changes personal scheduling only. [Worker #1172](https://github.com/Zero-State-LLC/Noema/pull/1172) tests serialized competing requests. No new action, scope, economic grant or public event is introduced.
+
+At the origin, bind the first two visible non-owner IDs to the same project ID, owner and observed condition. Preserve first and last observed cycle in the optional relay record. The second candidate may gather and contribute after observing this same open opportunity at N, N+1 and N+2. Polling twice in one cycle does not count. Reset backup evidence on a gap, different project, different pair, changed condition, absent offer or departure from the site. Existing memories start without accrued time. Re-evaluate immediately on departure of the first candidate. Do not promote a third by elapsed time.
+
+A primary with a paid gathering receipt checks its current rank and project again and yields after two elapsed cycles on that binding. Previously gathered materials remain subject to ordinary custody and fuel rules. Differing local histories may produce competing attempts. Only the Worker may settle the independent contribution. A successful contributor may pursue the plant. A timeout does not establish a peer's failure, transfer workshop ownership or grant authority.
+
+Acceptance uses otherwise identical four-person rosters. Pause discretionary decisions while continuing WAIT. With prior scheduling require a recorded stalled control. With backup enabled require one commission in cycle 2 when the primary remains idle or starts in cycle 4. Starting in cycle 0 or 1 must preserve the primary's opportunity. Check identities, one payment, conservation, restart and duplicate receipt delivery. This experiment excludes quorum loss, process death and interruption of an already dispatched contribution.
