@@ -101,3 +101,19 @@ After six settled personal plant restorations following the Mutual delivery, the
 Require the matched paid delivery before the owner starts. Within four cycles starting at delivery the owner may harvest twice, restore once and repair twice under the existing personal prices. Each action requires current eligibility. The founder waits for evidence of both repairs. The founder may take up to four full four-energy draws through cycle 15 after delivery. Owner recovery remains limited to actual repair and gathering expenditure under the twelve-cycle rule. Each resident must wait at least three cycles between their own draws. Each draw requires at least 35 condition beforehand and consumes two. A lapse or expiry ends access. A refusal cannot trigger another request.
 
 Match delivery to both command and resulting settled events. Test interruption between committing the message and recording its acknowledgement. Require exactly one payment and delivery across recovery. Compare same-seed total energy by actor, cargo, wear, plant service, demand, offline duration and remaining idle time. Public output reports existing generator activity only. Private correspondence, individual budgets and controller memory stay private. One successful request cannot qualify open-ended initiative.
+
+## Shared visitor and resident service v1
+
+Draft isolated occupancy profile `shared/1`. This extends the resident-only restriction above for a visitor who uses the Yard. Existing personal generator call studies remain separate. Keep the selected profile and controller inputs bound to one world across restart.
+
+### Workflows
+
+1. Start the three resident controllers and one local participant identity. The host continues when the client disconnects. Every participant uses the same Worker object, topology, inventory, prices, permissions and settlement journal.
+2. At Civic Exchange the participant may volunteer under the existing handover terms. Recheck availability at each step. If a participant does nothing, let residents commission the site. Travel and electricity require separate current offers and explicit choices. A menu selection is never evidence of movement or payment.
+3. For this experiment the participant may charge only at the Yard. The Civic generator serves the resident power workflow. Reject visitor generator requests and civic draws at the host even if a menu is stale. This temporary restriction avoids double allocation while the two service histories have separate spending rules. Membership grants no visitor privileges.
+4. Permit resident service in the presence of the designated human-controlled visitor. Reject a mismatched controller, conflicting identity, visitor service letter or prior guest service marker. A visitor move is never resident survey evidence. Retain the existing repair and power limits. After service the steward may pursue [adaptive maintenance](maintenance-mutual.md).
+5. Show only public projection data in history. Keep personal menu, correspondence, energy and controller decisions private. On reattachment obtain a new ticket from the host.
+
+### Acceptance
+
+Compare an idle visitor and a scripted attendee in fresh worlds with identical inputs. Check project opener, labor, material cost, commissioning, both directions of travel, paid electricity, later resident actions and memory against receipts. Interrupt and restore the stopped world, compare stored state, and advance without the viewer. Test the visitor scope at dispatch and in the menu. Distinguish scripted client input from human usability and local occupancy from hosted participation.
