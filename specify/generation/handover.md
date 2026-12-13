@@ -132,3 +132,18 @@ Draft local participation profile `civic/1` extends shared participation. It rep
 ### Acceptance
 
 Compare identical participation and travel with and without the additional draw. Verify resident draws, visitor gain, generator wear and later useful work from settled receipts. Test insufficient reserves, stale and repeated attempts, personal scope and restart. Measure operator and resident outcomes separately from access by a scripted client.
+
+## Authoritative power reservations v1
+
+An isolated Civic world can opt into `power_version=reserve/1` at creation. Never infer this profile from a saved balance. Keep previous worlds on the release that created them.
+
+### Workflows
+
+1. Bind a single private service record to the delivered Mutual grant, current operator, founder, owned generator and acknowledged direct request. Bind the first six settled Annex plant restorations after the grant. Require the founder to be present with empty cargo and 12 to 40 energy. No visitor message opens this service.
+2. Record the paid operator restoration and two repairs before charging. Store ordered event references and remaining condition in Worker state. Preserve four personal draws per resident. Deny unrelated draws, cargo conversion to power, cell refills, excess repairs, dismantling and ownership changes against that generator during the service. Require the real office and both participants to remain eligible.
+3. Use the Civic access terms for the single spare draw. The Worker MUST enforce them during observation and command execution, including callers without a desk. Record the draw on successful settlement only. A replay MUST NOT spend capacity again or change historical receipts. An uncertain result grants no new allowance.
+4. Close on abandonment. Persist the record with the object across disconnects, compaction and restart. Never expose it in public projection. The host may constrain input and compare receipts but cannot grant the right to charge.
+
+### Acceptance
+
+Prove direct refusal before repairs, after use and after expiry. Exercise failed settlement, retries, wrong role and insufficient capacity. Compare recovered state to settled event references and the previous matched experiment, including later maintenance. Check both the private command surface and WATCH.
