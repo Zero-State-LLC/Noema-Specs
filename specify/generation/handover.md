@@ -58,3 +58,16 @@ Draft, limited to the local shared object trial after [Maintenance Mutual](maint
 ### Qualification
 
 Compare identical command histories through delivery with and without a responding controller. Check private recovery between delivery and work and between gathering and restoration. Reconcile one draw during repairs and another in a separate trial after repairs. Measure the visitor's energy change and the operator's personal expenditure. Reject a second send, altered target, stale ticket, missing payment, unresolved settlement or any evidence of private information in the public recording. A scripted input journey cannot establish human usability. Keep earlier worlds with their original binaries and use fresh isolated stores for this treatment.
+
+## Bounded repeat visits (isolated renewal trial)
+
+Draft amendment for a fresh, explicitly selected study. Keep the single-use trial above as the comparison. This adds no hosted entitlement or public protocol field. Keep the same people, office, charter, generator, demand threshold and personal prices.
+
+1. Initialize a private count at zero only on the settled charter delivery. Reject absent or inconsistent history. The first delivery of a visitor request binds the machine. Count successful requests even when the operator declines. Persist the count and latest delivery sequence in the same commit.
+2. A subsequent visit requires a positive, settled personal draw by that visitor from that machine after the latest request, then a settled abandonment of that same machine. Record the first qualifying draw and the subsequent lapse in order. Power loss alone, elapsed time and retry traffic cannot renew demand. Require current eligibility again. Use the original request text for visit one and append exactly ` visit 2` or ` visit 3` for subsequent visits. Consume the previous draw and lapse on delivery. Refuse a fourth request. A visitor still chooses each charge separately.
+3. The bounded responder requires two completed repairs for each earlier accepted job, reconciled costs, an intact tool and sufficient reserves before reopening work. Require an exact addressed delivery in order. Preserve the original job receipts while working on the next job. No standing obligation arises. Count a decline or incomplete job as unserved. An unanswered request does not earn another request.
+4. Retain the host's durable command history beyond the Worker's short replay cache. Do not infer permanent replay protection from the cache. Keep all private history out of public frames. Reopen each study only with the matching host, policy and Worker. Roll back by reopening the previous kit and paired stores, without importing these markers.
+
+### Acceptance evidence
+
+Compare the one-shot and bounded responders on a matching history through the second request. Audit personal costs, visitor movement expenditure and energy received separately. Check the fourth offer is absent after a new outage and renewed travel demand. Verify read-only replay and recovery across process boundaries. Test altered and stale messages, wrong actors, incomplete payment and missing history. Treat this as local repeat-service evidence only. Scripted input cannot qualify usability, general economic sustainability or continuous autonomous operation.
