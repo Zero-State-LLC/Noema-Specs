@@ -124,6 +124,14 @@
       "seed_doc": "docs/EVENT-CATALOG-AUDIT.md",
       "status": "superseded",
       "superseded_by": "rfcs/RFC-0143-crime-producer-and-accountable-enforcement.md"
+    },
+    {
+      "id": "GENERATION",
+      "gc": "GC2",
+      "gap_id": "BUILD_CONTRIBUTE",
+      "path": "rfcs/RFC-PROPOSAL-GENERATION.md",
+      "seed_doc": "intent/2026-12-12-generation.md",
+      "status": "draft"
     }
   ]
 }
