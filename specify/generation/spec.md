@@ -1,4 +1,5 @@
 # NOEMA generation 1.0 · isolated contract proposal
+**Status:** Draft
 
 **Draft for RFC review.** [Intent](../../intent/2026-12-12-generation.md) · [RFC proposal](../../rfcs/RFC-PROPOSAL-GENERATION.md). Nothing here activates a new wire field or changes a hosted permission. The accepted RFCs, [constitution](../../CONTEXT.md) and public protocols remain in force. Labels below distinguish observed source from proposed behavior. No deployment or operational result is asserted.
 
