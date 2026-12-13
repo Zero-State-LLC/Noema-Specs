@@ -147,3 +147,15 @@ An isolated Civic world can opt into `power_version=reserve/1` at creation. Neve
 ### Acceptance
 
 Prove direct refusal before repairs, after use and after expiry. Exercise failed settlement, retries, wrong role and insufficient capacity. Compare recovered state to settled event references and the previous matched experiment, including later maintenance. Check both the private command surface and WATCH.
+
+## Release a stalled reservation
+
+### Workflows
+
+For the isolated Civic revision following reserve/1, the restoration window is half open. The operator has the request cycle and three more cycles. If the service remains unrestored when a settled WAIT advances the world to request cycle plus four, retain the sequence for that transition on the private record as expired. Require neither participant to be present to age the request. Do not issue a second abandonment or infer success on the operator’s behalf.
+
+A paid restoration excludes expiry. Close a restored service on actual abandonment even if repairs remain unfinished. Expiry and closure are mutually exclusive. Neither a wall clock nor a rejected, duplicate or uncertain command grants new rights. Preserve the terminal record across restart and subsequent personal work. A terminal record ends the special restrictions on ordinary resident work and charging. Existing eligibility, resources, permissions and prices still apply. No new visitor draw or second service follows from this transition. Inconsistent or unsettled evidence must never confer access.
+
+### Acceptance
+
+Exercise the deadline on both sides with an absent operator, retry a failed transition, compare observation to direct execution and recover the stopped object. Prove that completed service still protects all draws and that subsequent work leaves terminal evidence unchanged. Keep preceding studies on their pinned builds.
