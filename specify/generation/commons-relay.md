@@ -24,3 +24,5 @@ The initial maintenance horizon ends after cycle 120. Keep both identities in th
 2. Reconcile every public service band with the Worker and exclude participant identity, messages and controller state. Distinguish automated Godot input from human usability evidence.
 3. Reject a roster substitution, missing vote, stale offer, duplicated consumption or unauthorized repair. Verify a process restart at an acknowledged boundary and test a lost acknowledgement separately.
 4. Preserve a version-bound pair of stores and the matching build. Reject divergent checkpoints. Roll back by returning to the original archive and its own untouched stores. No production migration, credentials or new external authority.
+
+The optional [succession experiment](relay-succession.md) studies delivered reassignment and personal fuel after the original duty.
