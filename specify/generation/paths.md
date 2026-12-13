@@ -49,3 +49,25 @@ An isolated Works operator with a personally settled out-and-back journey and a 
 On recurrent outage, prioritize at most one unambiguous recent lead from the present operator. Bind the sender to the office and the delivered message to the current service interval. Use only currently quoted personal travel and retain the conservative return reserve. Never execute text. An independent comparison uses a unique power-related word in a visible destination name. Ignore invalid leads. Continue ordinary search if the expected site is missing or different. A usable charger still requires a personal current offer. Record a verified round trip only after paying both directions.
 
 Measure time and energy to first completed alternative-site check, total exploration, coverage, compute, power gained and failed advice. Compare to the unassisted survey on the same seed. Include both a name-only arm and a restart between payment and acknowledgement. Keep claims and budgets private. Do not count matching a place name as evidence of teaching.
+
+## Destination kinds · wayfinding/1
+
+In the isolated cooperative foundry with paths/1 the Worker adds `destination_kind` to each personal `observation.location.exits[]` row. This is a derived property of a currently visible reciprocal edge. It has no separate store or independent writer. Do not expose internal site evidence on WATCH. Keep historical records immutable. Use the matching controller and Worker versions for a saved run.
+
+| Value | Destination evidence |
+|---|---|
+| entry | World entry room |
+| transit | Installed transit junction |
+| foundry | Installed foundry with its visible ore seam |
+| workshop | Open annex connected to its parent with its completed public workshop |
+| solar_yard | Open Yard connected to its parent with its completed public generator |
+| other | No supported designation established |
+
+The type describes a place. It does not grant entry, reveal current stock or authorize a draw. A generator can be unclaimed. An incomplete or ambiguous facility provides no affirmative designation. Existing path validation suppresses hidden or nonreciprocal exits.
+
+### Workflows
+
+1. In this profile require a complete type vector. Reject missing, mixed or unrecognized metadata at the controller boundary. Outside the profile retain handling of historical untagged packets. Never invent an ID by translating a display name.
+2. Select a unique intended type, check any remembered ID, reciprocal link, unique direction and destination, current personal offer and reserve. Decline ambiguous evidence. The name may be absent, translated or wrong. Treat alternate charging sites as hypotheses until personally observed.
+3. Submit the ordinary action. The Worker validates and settles it. Accept arrival only from the corresponding paid receipt, including after interruption. The prior route lesson remains useful for testing historical evidence. When local type information suffices a resident can prioritize a site without buying advice.
+4. Rehearse with the same seed, topology, principals and initial budgets. Compare labeled, all names omitted and misleading exit-name arms from admission through cycle 800. Filter both current observations and returned observation packets for all residents. Validate tags against the commissioned world and compare actions, controller history and public playback after restart. This exercise does not establish independence from unrelated labels on recipes or project offers.
