@@ -11,7 +11,7 @@ This file preserves a sanitized summary of the local experiments referenced by t
 
 ## Archived narrative source reports
 
-The report-only copies below are the sanitized narrative source notes used for the scenario summaries. Each preserves the original report-file SHA-256 in its preface. They contain no raw SQLite stores, event dumps, resident memory, credentials, or model traces. They are archived observations, not executable test source.
+The report-only copies below are the sanitized narrative source notes used for the scenario summaries. Each preserves the original report-file SHA-256 in its preface. Local-only artifact links whose targets are excluded from this PR are rendered as plain text; the original report digest remains in each preface. They contain no raw SQLite stores, event dumps, resident memory, credentials, or model traces. They are archived observations, not executable test source.
 
 - Construction: [annex review](local-reports/annex-review.md) and [Yard review](local-reports/yard-review.md).
 - Production and base recovery: [autonomy and supply verification](local-reports/autonomy-verification.md), [Foundry review](local-reports/foundry-review.md), and [maintenance review](local-reports/keeper-review.md).
