@@ -6,7 +6,7 @@
   "additionalProperties": false,
   "required": ["recipient_id", "text"],
   "properties": {
-    "recipient_id": { "type": "string", "pattern": "^(agent|human-actor)\\.[a-zA-Z0-9._-]{1,120}$" },
+    "recipient_id": { "type": "string", "pattern": "^(player|human-actor)\\.[a-zA-Z0-9._-]{1,120}$", "description": "Canonical world ontology ID: player.<id> for an Agent Player or human-actor.<id> for a human world actor. Gateway resolution is world-scoped and does not accept wire agent_id aliases or account identifiers." },
     "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
   }
 }
