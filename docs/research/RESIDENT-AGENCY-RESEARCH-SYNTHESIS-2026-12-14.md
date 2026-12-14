@@ -70,5 +70,5 @@ Repeat stochastic trials and report intervals or full per-seed outcomes. Determi
 - Zhou et al. (2024), *SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents*, arXiv:2310.11667.
 - Wang et al. (2024), *SOTOPIA-π: Interactive Learning of Socially Intelligent Language Agents*, ACL 2024.
 - Zheng et al. (2022), *The AI Economist: Taxation policy design via two-level deep multiagent reinforcement learning*, Science.
-- Liu et al. (2026), *Agent Planning Benchmark: A Diagnostic Framework for Planning Capabilities in LLM Agents*, arXiv:2606.04874 (preprint; verify publication status before relying on it as peer-reviewed evidence).
+- Sun et al. (2026), *Agent Planning Benchmark: A Diagnostic Framework for Planning Capabilities in LLM Agents*, arXiv:2606.04874 (preprint; verify publication status before relying on it as peer-reviewed evidence).
 
