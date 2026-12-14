@@ -60,6 +60,8 @@ A local scripted guest exercised the terminal participation adapter while the lo
 
 The M0 duration audit at 2026-12-14 04:58 UTC found four distinct trials still sampling and four stale; none had reached 72 hours. The active trials also showed long gaps since their last non-WAIT action. They were not reset or combined. Their age is not proof of useful autonomous operation.
 
+A later read-only audit at 2026-12-14 18:42 UTC returned the same exit-1 qualification state: four sampling, four stale, no 72-hour pass. The active profiles then reported Commons 129,824.05 seconds / 2,073 cycles / 2,006 idle cycles; Continuity 125,139.26 / 1,915 / 1,311; Exchange 133,304.71 / 2,178 / 2,150; Upkeep 139,256.36 / 2,235 / 2,018. Each had zero peak unsettled events. This is additional duration evidence only and does not establish useful work.
+
 Local process-exit, reopen, replay, and receipt-retry scenarios are represented in the annex, cooperative, relief, and runtime qualification reports. Network partitions, uncertain hosted commits, multi-service outages, hardware restart, and hosted recovery were not exercised. A/J/I remain release gates.
 
 ## Research source inventory
