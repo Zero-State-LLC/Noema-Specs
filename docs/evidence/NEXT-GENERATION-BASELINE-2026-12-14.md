@@ -54,6 +54,17 @@ Fresh `python3 -B duration_audit.py` in this checkout returned exit 1 because qu
 
 Each reported zero unsettled events. Duration and settlement integrity alone do not establish useful autonomous work. Do not restart, merge, or mix these pinned trial histories.
 
+Follow-up read-only `python3 -B duration_audit.py` at `2026-12-14 18:42 UTC` returned exit 1. The same four studies remained sampling and four were stale; none had passed 72 hours. The active studies reported:
+
+| Profile | Elapsed seconds | Cycles | Last non-WAIT cycle | Current idle cycles | Unsettled peak |
+|---|---:|---:|---:|---:|---:|
+| Commons | 129,824.05 | 2,073 | 67 | 2,006 | 0 |
+| Continuity | 125,139.26 | 1,915 | 604 | 1,311 | 0 |
+| Exchange | 133,304.71 | 2,178 | 28 | 2,150 | 0 |
+| Upkeep | 139,256.36 | 2,235 | 217 | 2,018 | 0 |
+
+This adds elapsed time only; all four remain mostly idle since their last non-WAIT action. Useful-work and stability gates remain open.
+
 ## Scenario evidence map
 
 Because the integration checkout has no remote, its original test code, logs, and SQLite stores are not directly fetchable from this PR. A sanitized summary of the recorded observations, local provenance, report digests, and limitations is archived in [LOCAL-TRIAL-ARCHIVE-2026-12-14.md](LOCAL-TRIAL-ARCHIVE-2026-12-14.md). That file is an archival record, not raw receipt data or rerunnable source. The following evidence remains bounded and is distinguished from release proof:
