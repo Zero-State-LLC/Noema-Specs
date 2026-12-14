@@ -16,7 +16,7 @@ Resume the full user-authorized Noema next-generation initiative (original reque
 
 ## Evidence at checkpoint
 
-The evidence register and source trial reports are in Specs `docs/evidence/` (see M0 baseline report). M0's exact-head CI passed (run 49364892286), and its evidence PR is merged. The evidence register distinguishes implementation, specification, tests, operations and uncertainty; read it before making capability claims.
+The evidence register is [NEXT-GENERATION-BASELINE-2026-12-14.md](../evidence/NEXT-GENERATION-BASELINE-2026-12-14.md); source trial reports are indexed in [LOCAL-TRIAL-ARCHIVE-2026-12-14.md](../evidence/LOCAL-TRIAL-ARCHIVE-2026-12-14.md). M0's exact-head CI passed (run 49364892286), and its evidence PR is merged. The evidence register distinguishes implementation, specification, tests, operations and uncertainty; read it before making capability claims.
 
 Measured local autonomous samples were 129,824–139,256 seconds each, with no individual sample reaching 72 hours; all four were stale at the latest audit. All four reported zero peak unsettled events. These separate runs are not a continuous soak and cannot satisfy Scenario I. Do not add their durations together. Fresh audit exited 1 because qualification failed.
 
@@ -47,16 +47,17 @@ No production migration, deployment, destructive data operation or continuous 72
 
 ## One Mind decisions and current parallel work
 
-The One Mind hub records a private live-world identity and retired-world constraints. Do not copy its identifiers into public project documentation. Before any live operation, verify the target through an authorized private operational channel; no live operation is authorized here. Its active Noema/client migration decision says to port unique Noema/client changes onto current main rather than merge stale Noema/client branches.
+The One Mind hub records a private live-world identity and retired-world constraints. Do not copy its identifiers into public project documentation. Before any live operation, verify the target through an authorized private operational channel; no live operation is authorized here. Its active Noema/client migration decision says to port unique Noema/client changes onto current main rather than merge stale Noema/client branches. During preparation, an earlier public draft briefly contained those private identifiers. The current PR branch was reset to a sanitized commit based on Specs main; no credentials or tokens were involved. Treat the earlier disclosure as public and do not reproduce the identifiers.
 
-This session produced three open draft Specs PRs:
-- [#597 handoff](https://github.com/Zero-State-LLC/Noema-Specs/pull/597): source-pinned resume checkpoint.
-- [#598 research synthesis](https://github.com/Zero-State-LLC/Noema-Specs/pull/598): non-normative evidence-to-requirements memo.
-- [#599 human participation intent](https://github.com/Zero-State-LLC/Noema-Specs/pull/599): intent-first record for the conflict between user objective and RFC-0120. It does not revise RFC-0120 or authorize runtime changes.
+This session produced four open draft Specs PRs:
+- [#597 handoff](https://github.com/Zero-State-LLC/Noema-Specs/pull/597), sanitized single-file branch based on current main; exact-head build passed at `07e5e21`.
+- [#598 research synthesis](https://github.com/Zero-State-LLC/Noema-Specs/pull/598), focused non-normative evidence-to-requirements memo; exact-head build passed at `b8dd676`. This is not the complete Swarm A research program.
+- [#599 human participation intent](https://github.com/Zero-State-LLC/Noema-Specs/pull/599), intent-first record for the conflict between user objective and RFC-0120. Its corrected next-stage path avoids overwriting the existing WATCH spec. Exact-head build passed at `d7c4b76`. It does not revise RFC-0120 or authorize runtime changes.
+- [#600 shared inhabitation spec](https://github.com/Zero-State-LLC/Noema-Specs/pull/600), a separate workflow/acceptance draft based on #599's intent branch; build status is pending. It remains non-normative.
 
 Three bounded workstreams are active/recent:
 - Swarm C current-main source review is complete. No safe topology code should land before contract acceptance. Existing `BUILD.CONSTRUCT` is room-bound and `BUILD.CONNECT` only links existing reciprocal exits; draft #594 is not normative and its human-actor proposal conflicts with RFC-0120. The reviewer proposed a transaction/replay-tested expansion slice after service/funding contracts are resolved.
-- Swarm D/F produced [Noema-Orin PR #592](https://github.com/Zero-State-LLC/Noema-Orin/pull/592), protocol-only paired held-out skill-transfer evaluation, based on main `c8e66070d279b8312450bc0a7699542cfef633c5`. It has not been executed and CI was not run; it proves no skill gain.
+- Swarm D/F produced [Noema-Orin PR #592](https://github.com/Zero-State-LLC/Noema-Orin/pull/592), titled “docs(agency): define held-out skill transfer evaluation”, based on main `c8e66070d279b8312450bc0a7699542cfef633c5`, exact head `1a3dc63727185f12325c7f667d66449557dec2f1`. It has not been executed and proves no skill gain. Exact-head CI currently fails `git diff --check` for trailing whitespace in the new protocol file; owner is correcting.
 - Swarm G/H/I completed local WATCH revalidation on isolated branch `astra/watch-revalidation` at `c3a725afd0f97bae8eff3ba9b329189292807f2b`. `./check.sh`, four exports, and 12 callback cases each for current pinned source, Linux pack and Web pack passed in headless/native Godot. It fixes denied-target scene withdrawal, simulated-world labels, stale route accessibility, and late/malformed responses. Full report: `workspace-local/projects/noema-generation/godot-revalidation/PUBLIC-WATCH.md`. No upstream Noema-Godot remote exists; lookup returned 404, so not integrated upstream. No Worker/DO/browser/WebGL verification: local loopback is EPERM, Chromium failed before WebGL.
 
 ## Project management
