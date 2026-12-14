@@ -9,7 +9,7 @@ This file preserves a sanitized summary of the local experiments referenced by t
 - Worker action bundle used by several annex, recovery, and patrol reviews: SHA-256 `b23919674737785f038ec5c7365a8c14decf03c4eaaf7b774f144b8a91de2fcf`. The reports identify distinct policy/SDK revisions where they differed.
 - The local controllers were deterministic policies, not model inference. The harness used synthetic lab principals and local SQLite. The reported tests used isolated stores; no hosted world or actual person was involved.
 
-## A/H — Construction and connected expansion
+## Construction and expansion
 
 The annex report records three passing `node annex.test.mjs` cases, including admission checks and process exits before dispatch, during settlement, and after the world transaction committed. A separate local run with a third seed built the fixed annex: the world moved from ten to eleven rooms, the route became reciprocal, and the workshop and production node reached condition 100. A process exit before acknowledgment was followed by reopening the same store pair; retry returned the stored receipt and left the committed world head unchanged. Both SQLite databases passed integrity checks and ended with matching checkpoints, no pending outbox item, and no unsettled records.
 
@@ -22,7 +22,7 @@ Archived source report SHA-256:
 - `yard-review.md`: `cce3fac9049973cf315d8b3ca22ede43296c582e3c8deb98892b01752ffd76e7`
 - `annex.test.mjs`: `51975747ba9ff94496d741d0a2cd93c4388d486e6792a2ff4ee46c713639300f`
 
-## B/C — Production and collaborator recovery
+## Production and collaborator recovery
 
 The Foundry review describes seven independent local stores at cycle 12. The ordinary, suppressed-offer, and builder-left arms each made two tools; the no-ore arm made none. Gross output and held inventory did not establish a net surplus. A later resident took over one unfinished workshop after the builder-left condition. The deterministic policy was supplied a known recipe and landmark routes; route discovery and skill invention were not tested.
 
@@ -33,7 +33,7 @@ Archived source report SHA-256:
 - `relief-review.md`: `8f768dc4d7b39e14cab45746f6b98c50522a00bdc3295850c0191ee948c79b38`
 - `relief.test.mjs`: `dc8627bd5e21632ec4679bc31b2e6b42ba377efbc48d415a4a867593a317e0c2`
 
-## D — Skill procedure comparison
+## Skill procedure comparison
 
 The prior four-seed patrol comparison reported the same route and costs for the learned and notice-informed nonlearning arms: three actions (harvest, move, repair), 7 energy, 3 compute, and final condition 100. The inspection-first arm used five actions and 9 energy. A fresh held-out probe, based on local integration source commit `0d651805f85ab2ec53df9c6e67de8205555699ca` and harness commit `50a639f4f77efbd6ad9f7f3b352e57c28522807f`, reproduced the 9/7/7 energy comparison. It safely abstained on a different genesis and admission-only synthetic target/site/source mismatches; none of the altered probes was submitted to the Worker.
 
@@ -43,7 +43,7 @@ Archived source report SHA-256:
 - `patrol-review.md`: `e5ca0c23288b7f239d76f2806cfc6d158d01aab29a497323a466fdbbc7d246dc`
 - `patrol.mjs`: `107e4629692c93c0aa5c02b69f3c8cb68ec3268d4b3e3bb154c3a2adcfd97064`
 
-## E/F — Institution and maintenance service
+## Institution and maintenance service
 
 The cooperative report records four passing cases. In one five-resident local trial, the cooperative formed and supplied material used to commission an annex; two offer-suppression controls ended without delivery or a completed gantry. Charges and the treasury's one-unit-in/one-unit-out accounting were checked against local settled receipts. This was one service. Succession, longevity, comparative benefit, and hosted continuity remain unqualified.
 
@@ -54,7 +54,7 @@ Archived source report SHA-256:
 - `keeper-review.md`: `1b9d875cf107f497b97151b0e34867bec3ddd73e0bc66179387336f2b6eec902`
 - `cooperative.test.mjs`: `0bdb8d7b60c6978a7a1898b7e29b5d4112251b489b70ab25a3941979beea9d2c`
 
-## G/J — Human participation, duration, and recovery
+## Participation, duration, and recovery
 
 A local scripted guest exercised the terminal participation adapter while the local viewer observed the public projection; the guest commissioned and traversed the annex. This was not an actual human usability session, authenticated hosted participation, or browser run.
 
