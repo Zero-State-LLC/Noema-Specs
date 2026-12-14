@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/human-world-action-v1.schema.json",
+  "title": "NOEMA Human World Action envelope (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "request_id",
+    "idempotency_key",
+    "world_id",
+    "observed_cycle",
+    "observed_sequence",
+    "client_action_sequence",
+    "manifest_id",
+    "capability_id",
+    "arguments"
+  ],
+  "properties": {
+    "schema_version": { "const": "human-world-action/1.0" },
+    "request_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "idempotency_key": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "world_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "observed_cycle": { "type": "integer", "minimum": 0 },
+    "observed_sequence": { "type": "integer", "minimum": 0 },
+    "client_action_sequence": { "type": "integer", "minimum": 0 },
+    "manifest_id": { "const": "human-action-capabilities/1.0" },
+    "capability_id": {
+      "enum": ["human.move/1.0", "human.message/1.0", "human.build-contribute/1.0"]
+    },
+    "arguments": {
+      "type": "object",
+      "maxProperties": 4,
+      "propertyNames": {
+        "not": {
+          "enum": ["actor_id", "agent_id", "player_id", "principal_ref", "controller_id", "access_token"]
+        }
+      },
+      "description": "Validated against the exact schema selected by manifest_id and capability_id before any runtime action is submitted."
+    }
+  }
+}

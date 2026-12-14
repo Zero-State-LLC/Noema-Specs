@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/human-move-arguments-v1.schema.json",
+  "title": "NOEMA human MOVE arguments (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["exit_id"],
+  "properties": {
+    "exit_id": { "type": "string", "pattern": "^exit\\.[a-zA-Z0-9._-]{1,120}$" }
+  }
+}

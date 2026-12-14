@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/human-action-capabilities-v1.schema.json",
+  "title": "NOEMA Human World Action Capability Manifest (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "manifest_id", "capabilities"],
+  "properties": {
+    "schema_version": { "const": "human-action-capabilities/1.0" },
+    "manifest_id": { "const": "human-action-capabilities/1.0" },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capability_id", "verb", "arguments_schema_id"],
+            "properties": {
+              "capability_id": { "const": "human.move/1.0" },
+              "verb": { "const": "MOVE" },
+              "arguments_schema_id": { "const": "human-move-arguments/1.0" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capability_id", "verb", "arguments_schema_id"],
+            "properties": {
+              "capability_id": { "const": "human.message/1.0" },
+              "verb": { "const": "MESSAGE" },
+              "arguments_schema_id": { "const": "human-message-arguments/1.0" }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["capability_id", "verb", "arguments_schema_id"],
+            "properties": {
+              "capability_id": { "const": "human.build-contribute/1.0" },
+              "verb": { "const": "BUILD" },
+              "arguments_schema_id": { "const": "human-build-contribute-arguments/1.0" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Roadmap
 
+## Separately authorized next-generation initiative
+
+The owner has authorized a broad generational upgrade alongside preserving the existing hosted world. Its M0–M11 sequence, workstream owners, explicit current status, and release demonstrations are tracked in the [NOEMA Next-Generation Initiative roadmap](GENERATION-ROADMAP.md). The initiative remains discovery and isolated contract drafting: it does not revise accepted RFCs, claim runtime implementation, or permit production migration. Its identity and topology proposals require their listed reviews before implementation activation.
+
 ## Current direction — integrate what is already built
 
 The authoritative near-term Campaign is [Population and Study Readiness](POPULATION-AND-STUDY-READINESS.md) (#361). It closes the two remaining BLOCKED integration edges in evidence order: compatibility-at-scale (Gate PSR-1, criteria on #363), then hosted STUDY evidence readiness (Gate PSR-2, criteria on #362). It adds no breadth and no production delta at opening.

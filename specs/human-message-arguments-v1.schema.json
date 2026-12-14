@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/human-message-arguments-v1.schema.json",
+  "title": "NOEMA human MESSAGE arguments (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recipient_id", "text"],
+  "properties": {
+    "recipient_id": { "type": "string", "pattern": "^(agent|human-actor)\\.[a-zA-Z0-9._-]{1,120}$" },
+    "text": { "type": "string", "minLength": 1, "maxLength": 2000 }
+  }
+}

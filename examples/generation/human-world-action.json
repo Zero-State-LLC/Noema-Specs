@@ -1,0 +1,15 @@
+{
+  "schema_version": "human-world-action/1.0",
+  "request_id": "human-req-14-0003",
+  "idempotency_key": "human-idem-14-build-3",
+  "world_id": "world.integration-candidate",
+  "observed_cycle": 14,
+  "observed_sequence": 88,
+  "client_action_sequence": 3,
+  "manifest_id": "human-action-capabilities/1.0",
+  "capability_id": "human.build-contribute/1.0",
+  "arguments": {
+    "operation": "BUILD_CONTRIBUTE",
+    "entity_id": "entity.project-annex-1"
+  }
+}

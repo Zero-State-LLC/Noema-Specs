@@ -189,6 +189,9 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0151](RFC-0151-single-use-device-redeem-and-credential-custody.md) | **Draft** | Single-use atomic device redeem, `ALREADY_REDEEMED` with revoke-on-replay, hash-only device codes, client storage preflight; no redelivery window |
 | [RFC-0152](RFC-0152-connect-approver-eligibility-and-provenance.md) | **Draft** | CONNECT approver eligibility (any `authorizer` HumanPrincipal or Admin), `approver_role`/`approver_amr` provenance, approve/deny/preview rate limits, PSR-1 approver-role rule |
 
-## Required review lenses
+## Required review lenses| [RFC-0153](RFC-0153-human-world-actors.md) | **Draft — owner/security review required** | Explicitly consented human world actors distinct from Agent Players; proposed amendment to RFC-0120, no activation |
+| [RFC-0154](RFC-0154-versioned-world-topology.md) | **Draft — runtime/client review required** | Versioned rooms, templates, exits, bounded resident-built expansion, event sync and replay; no activation |
+
+
 
 Compatibility, data impact, research impact, security impact, migration, validation evidence, rollback, and documentation updates.

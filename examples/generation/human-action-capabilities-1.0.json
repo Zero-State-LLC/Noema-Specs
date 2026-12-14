@@ -1,0 +1,21 @@
+{
+  "schema_version": "human-action-capabilities/1.0",
+  "manifest_id": "human-action-capabilities/1.0",
+  "capabilities": [
+    {
+      "capability_id": "human.move/1.0",
+      "verb": "MOVE",
+      "arguments_schema_id": "human-move-arguments/1.0"
+    },
+    {
+      "capability_id": "human.message/1.0",
+      "verb": "MESSAGE",
+      "arguments_schema_id": "human-message-arguments/1.0"
+    },
+    {
+      "capability_id": "human.build-contribute/1.0",
+      "verb": "BUILD",
+      "arguments_schema_id": "human-build-contribute-arguments/1.0"
+    }
+  ]
+}

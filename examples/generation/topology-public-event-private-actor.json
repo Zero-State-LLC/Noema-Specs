@@ -1,0 +1,22 @@
+{
+  "schema_version": "topology-event-public/1.0",
+  "event_type": "TOPOLOGY_COMMITTED",
+  "world_id": "world.integration-candidate-ñ-𐐷",
+  "genesis_id": "genesis.integration-candidate.v1",
+  "sequence": 204,
+  "base_sequence": 203,
+  "prior_revision": 3,
+  "topology_revision": 4,
+  "operation": "COMMISSION",
+  "project_id": "project.annex-workshop-1",
+  "room_ids": [
+    "room.annex.workshop"
+  ],
+  "exit_ids": [
+    "exit.hall-to-workshop",
+    "exit.workshop-to-hall"
+  ],
+  "template_catalog_id": "frontier-rooms/1.0",
+  "limit_profile_id": "bounded-expansion/1.0",
+  "topology_digest": "sha256:167e540aab39d3b012a1a92b4f494d59d67098d9a715c28904b50ed98ea60abd"
+}

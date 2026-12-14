@@ -1,0 +1,108 @@
+{
+  "schema_version": "world-topology/1.0",
+  "canonicalization_version": "noema-cjson-jcs-digest/v1",
+  "hash_algorithm": "sha256",
+  "world_id": "world.integration-candidate-ñ-𐐷",
+  "genesis_id": "genesis.integration-candidate.v1",
+  "topology_revision": 4,
+  "event_sequence": 204,
+  "template_catalog_id": "frontier-rooms/1.0",
+  "limit_profile_id": "bounded-expansion/1.0",
+  "audience_scope": "public",
+  "complete_for_scope": true,
+  "regions": [
+    {
+      "region_id": "region.perihelion",
+      "kind": "district",
+      "visibility": "public"
+    },
+    {
+      "region_id": "region.annex",
+      "parent_region_id": "region.perihelion",
+      "kind": "site",
+      "visibility": "public"
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": "room.perihelion.hall",
+      "region_id": "region.perihelion",
+      "template_id": "civic.hall/1.0",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation_degrees": 0,
+      "footprint": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "status": "commissioned",
+      "visibility": "public",
+      "service_ids": [
+        "service.civic-meeting"
+      ]
+    },
+    {
+      "room_id": "room.annex.workshop",
+      "region_id": "region.annex",
+      "template_id": "industrial.workshop/1.0",
+      "anchor": {
+        "x": 2,
+        "y": 0,
+        "z": 0
+      },
+      "rotation_degrees": 0,
+      "footprint": [
+        {
+          "x": 2,
+          "y": 0,
+          "z": 0
+        },
+        {
+          "x": 3,
+          "y": 0,
+          "z": 0
+        }
+      ],
+      "status": "commissioned",
+      "visibility": "public",
+      "service_ids": [
+        "service.fabrication"
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "exit_id": "exit.hall-to-workshop",
+      "from_room_id": "room.perihelion.hall",
+      "from_port": "east-1",
+      "to_room_id": "room.annex.workshop",
+      "to_port": "west-1",
+      "traversable": true,
+      "visibility": "public"
+    },
+    {
+      "exit_id": "exit.workshop-to-hall",
+      "from_room_id": "room.annex.workshop",
+      "from_port": "west-1",
+      "to_room_id": "room.perihelion.hall",
+      "to_port": "east-1",
+      "traversable": true,
+      "visibility": "public"
+    }
+  ],
+  "entry_room_ids": [
+    "room.perihelion.hall"
+  ],
+  "topology_digest": "sha256:167e540aab39d3b012a1a92b4f494d59d67098d9a715c28904b50ed98ea60abd"
+}

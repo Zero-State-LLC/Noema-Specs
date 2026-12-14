@@ -1,0 +1,14 @@
+{
+  "schema_version": "world-expansion-limits/1.0",
+  "profile_id": "bounded-expansion/1.0",
+  "max_active_rooms": 128,
+  "max_total_cells": 8192,
+  "max_cells_per_project": 64,
+  "max_concurrent_projects": 8,
+  "max_topology_proposals_per_cycle": 16,
+  "max_resource_cost_per_project": [
+    { "resource_id": "resource.alloy", "max_quantity": 250 },
+    { "resource_id": "resource.circuit", "max_quantity": 64 },
+    { "resource_id": "resource.energy", "max_quantity": 1000 }
+  ]
+}

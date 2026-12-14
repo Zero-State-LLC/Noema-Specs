@@ -1,5 +1,16 @@
 # Specification Checklist
 
+## Next-generation M1 proposal package — draft only
+
+- [x] Record the reviewed identity and topology contract gaps in `intent/2026-12-14-shared-inhabitation-and-world-expansion.md`.
+- [x] Draft RFC-0153 with separate HumanPrincipal, Human World Actor, consent, expiry, action binding, data, security and migration requirements.
+- [x] Draft RFC-0154 with versioned topology, template catalog, finite limit profile, commit event, topology digest, audience projection and recovery requirements.
+- [x] Add closed proposal schemas and positive fixtures for human actor/action, topology, templates, limits, and topology commit event.
+- [x] Add proposal-level positive and negative shape/semantic tests; these do not establish runtime conformance.
+- [ ] Owner, identity, privacy, security, runtime, client, and independent review of RFC-0153 and RFC-0154.
+- [ ] Event-catalog/runtime-manifest integration, authoritative runtime implementation, Godot live projection, isolated migration/rollback, and independently verified A/J demonstrations.
+- [ ] Production or user activation after all review, reliability, and operational gates; not authorized by these drafts.
+
 ## Required structure
 
 - [x] Root files, protocols, research, ADRs, validation entrypoint.

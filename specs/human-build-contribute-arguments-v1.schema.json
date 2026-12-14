@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/human-build-contribute-arguments-v1.schema.json",
+  "title": "NOEMA human BUILD_CONTRIBUTE arguments (proposal)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["operation", "entity_id"],
+  "properties": {
+    "operation": { "const": "BUILD_CONTRIBUTE" },
+    "entity_id": { "type": "string", "pattern": "^entity\\.[a-zA-Z0-9._-]{1,120}$" }
+  }
+}

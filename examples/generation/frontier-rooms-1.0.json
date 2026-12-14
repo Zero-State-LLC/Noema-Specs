@@ -1,0 +1,21 @@
+{
+  "catalog_id": "frontier-rooms/1.0",
+  "templates": [
+    {
+      "template_id": "civic.hall/1.0",
+      "cells": [{ "x": 0, "y": 0, "z": 0 }, { "x": 1, "y": 0, "z": 0 }],
+      "ports": [
+        { "port_id": "east-1", "offset": { "x": 2, "y": 0, "z": 0 }, "normal": "east", "class": "pedestrian", "max_connections": 1 },
+        { "port_id": "west-1", "offset": { "x": 0, "y": 0, "z": 0 }, "normal": "west", "class": "pedestrian", "max_connections": 1 }
+      ]
+    },
+    {
+      "template_id": "industrial.workshop/1.0",
+      "cells": [{ "x": 0, "y": 0, "z": 0 }, { "x": 1, "y": 0, "z": 0 }],
+      "ports": [
+        { "port_id": "west-1", "offset": { "x": 0, "y": 0, "z": 0 }, "normal": "west", "class": "pedestrian", "max_connections": 1 },
+        { "port_id": "east-1", "offset": { "x": 2, "y": 0, "z": 0 }, "normal": "east", "class": "pedestrian", "max_connections": 1 }
+      ]
+    }
+  ]
+}

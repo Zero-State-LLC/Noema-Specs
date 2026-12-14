@@ -1,0 +1,27 @@
+{
+  "schema_version": "human-world-actor/1.0",
+  "actor_id": "human-actor.h7K3pN9qV2xL",
+  "actor_type": "human",
+  "world_id": "world.integration-candidate",
+  "principal_ref": "principal-ref.4a3667542eb5f7de82105a69018f2c43",
+  "consent": {
+    "version": "human-world-consent/1.0",
+    "world_inhabitation": true,
+    "display_identity": {
+      "public": false,
+      "display_id": "display.q8Mn6rT1"
+    },
+    "research_export": false,
+    "recorded_at": { "cycle": 12, "sequence": 77 }
+  },
+  "status": "active",
+  "session_grant": {
+    "session_epoch": 1,
+    "issued_at": { "cycle": 12, "sequence": 77 },
+    "issued_at_unix_ms": 1797200000000,
+    "expires_at_cycle": 24,
+    "expires_at_unix_ms": 1797203600000,
+    "capability_ids": ["human.move/1.0", "human.message/1.0", "human.build-contribute/1.0"]
+  },
+  "recorded_at": { "cycle": 12, "sequence": 77 }
+}
