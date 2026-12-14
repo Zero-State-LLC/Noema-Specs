@@ -8,9 +8,9 @@ This is an offline engineering experiment for scenarios F and J. No new identiti
 
 | Policy | Outages | Paid returns | Last delivery by group | Later lots retained | Bonus output | Operator materials | Final energy |
 |---|---|---|---|---:|---:|---:|---:|
-| [One return](study-one-restoration.json) | 39, 70 | 45 | 55, 110, 167 | 144 | 93 | 6 | 12 |
-| [Keeper](study-upkeep.json) | 39, 61, 110, 149 | 45, 92, 135 | 54, 119, 169 | 144 | 121.6228 | 47 | 19 |
-| [Keeper without new orders](study-idle-mill.json) | 39 | None | None | 0 | 62.6228 | 18 | 68 |
+| One return | 39, 70 | 45 | 55, 110, 167 | 144 | 93 | 6 | 12 |
+| Keeper | 39, 61, 110, 149 | 45, 92, 135 | 54, 119, 169 | 144 | 121.6228 | 47 | 19 |
+| Keeper without new orders | 39 | None | None | 0 | 62.6228 | 18 | 68 |
 
 Each active arm delivered 180 gross units. The later stockists burned 36 as fuel. The keeper spent 12 on the plant and 35 on personal fuel. Its energy reconciles as 80 − 131 + 70 = 19. The quieter arm spent 15 units on fuel despite no recurring service. The keeper's 28.6228 extra attributed units did not offset the additional 41 operator materials on a simple count. Gross output excludes base regeneration. Some industry delivery is fractional. The trial does not establish a net gain or continuous service.
 
@@ -32,13 +32,13 @@ The separate 260-round capture ends one cycle later. It contains 376 public proj
 
 ## Discovery and limits
 
-The [early exit](early-exit.json) pilot delivered 150 of 180 and the [early charge](early-charge.json) pilot completed all orders at 179 but missed the third return. [Separating inspection from fuel](premature-inspection.json) still wasted a trip too soon after service and allowed charging to interrupt an inspected return. The final policy waits at least twelve cycles after its own service before arming a new inspection, completes procurement before considering new fuel and protects low-condition repairs. Pilot builds differed. Use the matched study for comparisons.
+The early exit pilot delivered 150 of 180 and the early charge pilot completed all orders at 179 but missed the third return. Separating inspection from fuel still wasted a trip too soon after service and allowed charging to interrupt an inspected return. The final policy waits at least twelve cycles after its own service before arming a new inspection, completes procurement before considering new fuel and protects low-condition repairs. Pilot builds differed. Use the matched study for comparisons.
 
 All trials here use canyon-29, a fixed roster order, known construction roles and a hand-authored deterministic policy. The sequence is a development case. Neither robustness on unseen workloads nor learned generalization follows. No model inference, GPU, privileged credentials or live account data were required. To roll back, stop the isolated harness and return to the prior study archive. Keep private databases with their original versions. No shared database was migrated.
 
 ## Follow-up on service timing and experience
 
-[Compare the twelve worlds](service-report.html). The development trial used departures at 45 energy. [A later departure at 36](pilot-floor36.json) and [one at 30](pilot-floor30.json) apply only after restoration. The latter brought the last delivery forward from 169 to 154 with 85 fuel instead of 35. This additional consumption increases the need for successful replenishment. Using jasper-426 instead of canyon-29 gave identical numeric series across [one return](jasper-once.json), [keeper](jasper-upkeep.json) and [the 30-energy trial](jasper-floor30.json) compared with their original arms. The different seed is weak evidence for robustness here.
+Compare the twelve worlds. The development trial used departures at 45 energy. A later departure at 36 and one at 30 apply only after restoration. The latter brought the last delivery forward from 169 to 154 with 85 fuel instead of 35. This additional consumption increases the need for successful replenishment. Using jasper-426 instead of canyon-29 gave identical numeric series across one return, keeper and the 30-energy trial compared with their original arms. The different seed is weak evidence for robustness here.
 
 The follow-up changes order release by ±15 cycles and preserves the observation window after the last release. The additional experience-dependent arm uses private settlement history from the resident's own route. It can adopt the longer shift temporarily after replenishing fuel and demonstrating paid restoration and repair. It never receives the later order schedule. The harness independently joins each qualifying repair to the prior repair, restoration, harvest charge, stock transfer and five fuel debits. The report exposes numerical measurements and references only. No receipt contents or raw identities are embedded.
 
