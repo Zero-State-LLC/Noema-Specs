@@ -11,14 +11,15 @@ This file preserves a sanitized summary of the local experiments referenced by t
 
 ## Archived narrative source reports
 
-The report-only copies below are the sanitized narrative source notes used for the scenario summaries. They preserve the original report-file SHA-256 in each preface and contain no raw SQLite stores, event dumps, resident memory, credentials, or model traces. These are archived observations, not executable test source.
+The report-only copies below are the sanitized narrative source notes used for the scenario summaries. Each preserves the original report-file SHA-256 in its preface. They contain no raw SQLite stores, event dumps, resident memory, credentials, or model traces. They are archived observations, not executable test source.
 
 - Construction: [annex review](local-reports/annex-review.md) and [Yard review](local-reports/yard-review.md).
-- Production: [Foundry review](local-reports/foundry-review.md) and [maintenance review](local-reports/keeper-review.md).
-- Recovery: [collaborative recovery review](local-reports/relief-review.md).
+- Production and base recovery: [autonomy and supply verification](local-reports/autonomy-verification.md), [Foundry review](local-reports/foundry-review.md), and [maintenance review](local-reports/keeper-review.md).
+- Collaborator recovery: [relief review](local-reports/relief-review.md).
 - Skill procedure: [patrol review](local-reports/patrol-review.md).
 - Institution: [cooperative review](local-reports/cooperative-review.md).
-- Human input: the local guest findings are summarized here; no live human usability report exists.
+- Human input: [local Guest participation review](local-reports/field-review.md); no live human usability report exists.
+- Research synthesis: [focused methods and evaluation note](local-reports/research.md).
 
 The original integration harness and executable test files remain local-only; report copies make the recorded claims reviewable but do not permit independent reruns. The isolated held-out skill test is summarized in this archive with exact local source/harness SHAs; its test source is likewise not in this PR.
 
