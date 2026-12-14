@@ -1,6 +1,6 @@
 # Research synthesis for persistent resident agency (2026-12-14)
 
-**Status:** non-normative research memo. It proposes evaluation requirements; it does not change runtime authority, contracts, or claim that Noema has implemented these capabilities.
+**Status:** non-normative, focused, non-exhaustive research memo. It proposes evaluation requirements; it does not change runtime authority, contracts, or claim that Noema has implemented these capabilities. This memo is an initial slice of Swarm A, not completion of the requested research program. The [M0 baseline evidence](../evidence/NEXT-GENERATION-BASELINE-2026-12-14.md) is the source-pinned current-state starting point; HTN/GOAP, contract-net/blackboard/stigmergic coordination, cybernetics/autopoiesis, broader continual-learning work, and Orin hardware research remain open.
 
 ## Evidence and interpretation
 
@@ -25,7 +25,7 @@ The labels below follow `research/claims-policy.md`. “OBSERVED” describes a 
 
 - **OBSERVED — SOTOPIA.** SOTOPIA provides interactive, goal-directed social scenarios and a multi-dimension evaluation framework. It exposes negotiation and social goal completion as testable behaviors, but its scenario scores do not directly establish durable relationships or institutional value in a persistent simulation. [Benchmark paper](https://arxiv.org/abs/2310.11667)
 - **OBSERVED — SOTOPIA-π.** Its authors report an interactive training method and results for a 7B model approaching an expert model on their social goal-completion metric; the paper also reports weaknesses in LLM-based evaluation of social intelligence. This supports using structured scenarios while independently checking claims against scenario state and outcomes. [ACL 2024 paper](https://aclanthology.org/2024.acl-long.698/)
-- **OBSERVED — The AI Economist.** This two-level multi-agent reinforcement-learning work evaluates tax-policy learning in a designed spatiotemporal economy and reports improved welfare/equality-productivity tradeoffs over specified baselines. Its evidence is for that simulator and objective, not a transferable policy for Noema or proof that currency alone yields useful economic behavior. [Science paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9067926/)
+- **OBSERVED — The AI Economist.** This two-level multi-agent reinforcement-learning work evaluates tax-policy learning in a designed spatiotemporal economy and reports improved welfare/equality-productivity tradeoffs over specified baselines. Its evidence is for that simulator and objective, not a transferable policy for Noema or proof that currency alone yields useful economic behavior. [Science Advances paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC9067926/)
 
 **INFERRED for Noema:** score collaboration by settled shared outcomes, contribution/recovery, commitments kept, and improvement over individual-agent and information-matched controls. Score an institution or market by a persistent service or allocation effect: delivered goods, access time, infrastructure reliability, unmet demand, distribution, and resource provenance. Evaluate across multiple seeds, scarcity patterns, network topologies, and governance rules. Use human or external adjudication for subjective social dimensions; do not let an agent’s narrative or an LLM-only judge certify its own success.
 
@@ -69,6 +69,6 @@ Repeat stochastic trials and report intervals or full per-seed outcomes. Determi
 - Wang et al. (2023), *Voyager: An Open-Ended Embodied Agent with Large Language Models*, arXiv:2305.16291.
 - Zhou et al. (2024), *SOTOPIA: Interactive Evaluation for Social Intelligence in Language Agents*, arXiv:2310.11667.
 - Wang et al. (2024), *SOTOPIA-π: Interactive Learning of Socially Intelligent Language Agents*, ACL 2024.
-- Zheng et al. (2022), *The AI Economist: Taxation policy design via two-level deep multiagent reinforcement learning*, Science.
+- Zheng et al. (2022), *The AI Economist: Taxation policy design via two-level deep multiagent reinforcement learning*, Science Advances 8(18):eabk2607, DOI 10.1126/sciadv.abk2607.
 - Sun et al. (2026), *Agent Planning Benchmark: A Diagnostic Framework for Planning Capabilities in LLM Agents*, arXiv:2606.04874 (preprint; verify publication status before relying on it as peer-reviewed evidence).
 
