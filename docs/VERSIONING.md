@@ -52,13 +52,13 @@
 
 The [issuer/target logical contract](../specify/study-admin-ui/contracts-draft/api-proposal/ISSUER-TARGET-CONTRACT.md) refines proposed normative issuer and initial target behavior under [RFC-0131](../rfcs/RFC-0131-study-access-control-plane.md), which remains **Draft and unaccepted** (`StudyAdminDO` scaffolding in `Zero-State-LLC/Noema` is **feature-flagged disabled** behind `STUDY_ADMIN_UI_ENABLED` unset/fail-closed in hosted `wrangler.toml` and awaits real redacted ledger export wiring per [ADR-0011](adr/0011-whitepaper-parity-and-edition-governance.md) and [OWNER-DECISIONS-2026-12-01.md](integration/OWNER-DECISIONS-2026-12-01.md) `OD-08`). This is a proposed contract change, not merely presentation hygiene. It registers **no new version domain** and changes no existing product, world, protocol, catalog, schema or runtime pin. The catalogue’s `study-access/0.1` remains an **unregistered proposal**, not a released or compatible runtime version; D08/full D01–D10 qualification remains unresolved. Actual wire/schema/version negotiation and any required version/migration review MUST be completed under the RFC process before their acceptance; this disposition MUST NOT be used as registration, compatibility clearance or implementation authority.
 
-## Runtime pinning
 ## Draft generation candidates (not accepted or deployed)
 
 The M1 proposals [RFC-0153](../rfcs/RFC-0153-human-world-actors.md) and [RFC-0154](../rfcs/RFC-0154-versioned-world-topology.md) define candidate identifiers `human-world-actor/1.0`, `human-world-action/1.0`, `world-topology/1.0`, `topology-event/1.0`, `frontier-rooms/1.0`, and `world-expansion-limits/1.0`. These identifiers are proposal candidates only. They MUST NOT appear as accepted runtime pins, authorize new actions, reinterpret event history, or be advertised by any deployment before their RFCs, schemas, event catalog, runtime manifest, migration, and conformance suites are accepted and implemented.
 
-The candidate topology snapshot pins world genesis, topology revision, canonical event sequence, audience scope, template catalog, and finite world-limit profile. The candidate human actor grant is separate from Agent Player identity and uses explicit, revocable, world-bound sessions; platform credential expiry and canonical world-cycle semantics remain distinct.
+The candidate topology snapshot pins world genesis, topology revision, canonical event sequence, audience scope, template catalog, and finite per-world limits. The candidate human actor grant is separate from Agent Player identity and uses explicit, revocable, world-bound sessions; platform credential expiry and canonical world-cycle semantics remain distinct.
 
+## Runtime pinning
 
 Running instances MUST expose a [runtime manifest](../specs/runtime-manifest.schema.json) binding product, spec, world rules, protocol, catalog, seed digest, configuration digest, cycle, ledger head, and snapshot head. Application upgrades MUST NOT silently change world semantics; incompatible rules require explicit migration or a new `world_version`. See [DEPLOYMENT.md](DEPLOYMENT.md) and [OPERATIONS.md](OPERATIONS.md).
 
