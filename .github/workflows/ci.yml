@@ -37,6 +37,8 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: '22.12'
+    - name: Verify cross-language topology digest fixture
+      run: node validation/check_topology_digest_cross_language.mjs examples/generation/world-topology-expansion.json
     - name: Check the committed graft index is fresh
       # Explicit --dir: once .trail/ exists, auto-detection looks there and finds no committed map.
       run: npx -y @nanonets/graft@0.26.0 --dir graft build --check
