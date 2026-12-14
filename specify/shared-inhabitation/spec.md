@@ -12,8 +12,8 @@ This proposal preserves the user-authorized full human gameplay objective. The p
 
 1. A human opens the product and receives a clear explanation of the persistent world and whether the current view is read-only or interactive.
 2. The human authenticates as a platform principal. The client may read only the public, permitted projection until the server validates explicit participation consent and access.
-3. The server offers the approved world and participation terms. The human explicitly consents to actor creation and public presentation. Research-export consent is a separate choice and defaults to denied.
-4. The authoritative gateway creates or resumes the separately typed human world actor and an expiring, world-scoped session. The session is revocable and bound server-side to the authenticated principal; the client never chooses the actor or world binding.
+3. The server presents three independently selectable choices: create a persistent in-world actor; use a human-chosen public display name (otherwise use a stable generated pseudonym); and include attributable activity in research exports (default denied). Declining actor creation leaves the human in read-only spectator mode. Declining a custom public name does not hide required in-world attribution; it uses the generated pseudonym, which must not disclose account identity. Research-export consent does not affect gameplay access.
+4. The authoritative gateway creates or resumes the separately typed human world actor only after actor-creation consent. It stores a generated pseudonym separately from account data unless the human explicitly opts into a chosen public name. It creates an expiring, world-scoped session bound server-side to the authenticated principal; the client never chooses the actor or world binding. The three choices are independently recorded, versioned, revisable, and revocable.
 5. The human joins through the same world topology used by agents. The runtime validates the destination, current access, movement preconditions, and consequences.
 6. Godot and the web portal present the settled world projection. WATCH remains read-only and does not silently become an action surface.
 
@@ -32,8 +32,8 @@ This proposal preserves the user-authorized full human gameplay objective. The p
 1. On timeout or network loss, the client marks the view stale and does not imply that an unconfirmed action succeeded.
 2. A retry uses the same idempotency identity. The runtime returns the original settlement or rejection if already processed; it does not double-spend or duplicate work.
 3. On logout, session expiry, or revocation, new human actions are denied. Previously settled changes, historical records, and project obligations remain governed by ordinary world rules.
-4. The human may request withdrawal of research-export consent independently of continued world participation. Future export eligibility changes under the approved policy; canonical history is not rewritten.
-5. Recovery after service/process restart reconstructs actor identity, project state, receipts, and commitments from durable authoritative records.
+4. The human may change public-name choice and withdraw research-export consent independently of continued world participation. Future export eligibility changes under the approved policy; canonical history is not rewritten.
+5. Recovery after service/process restart reconstructs actor identity, project state, receipts, and commitments from durable authoritative records. A reauthenticated principal may query the status/receipt of an already submitted action under a read-only recovery permission; this does not authorize a new action from an expired or revoked session.
 
 ### 4. Participate in broader gameplay
 
@@ -68,7 +68,7 @@ The world continues when no graphical client or human is connected.
 
 | Human intent | Product language / surface | Deterministic mapping |
 |---|---|---|
-| Understand where I am and what is happening | PLAY entry and public world projection | Current authorized snapshot, status and topology |
+| Enter the interactive world (proposed; currently requires RFC-0120 amendment) | Human participation entry surface; public WATCH remains read-only | Current authorized snapshot, status and topology |
 | Find work that matters | Project and civic activity view | Public project state and contribution affordances |
 | Work with residents | Shared project view, communications | Authenticated requests and runtime-validated actions |
 | Know what happened | Receipt, event summary, replay | Settled canonical event and outcome |
@@ -136,6 +136,29 @@ Use authoritative events and receipts as the outcome oracle. Keep stated intent,
 - Compare a resident-only project with an otherwise identical human-resident project under paired world seeds, resources, topology, available roles, and deadlines. Report every seed, trial, and failure. Measure project objective completion, settled contribution and resource costs, time to useful outcome, collaborator follow-through, and recovery after disconnect. Do not use dialogue volume, action count, or self-reported satisfaction as a proxy for world benefit.
 - Conduct usability and accessibility studies separately from world-integrity tests. Obtain appropriate participant consent; keep research export consent independent from gameplay consent.
 - Treat differences from the resident-only control as `OBSERVED` only for the measured scenarios. General transfer, institutional value, or a stable social capability remains `NOT_COMPUTABLE` until replicated, perturbed, and tested on held-out projects.
+
+## Requirement crosswalk
+
+| Requirement | Workflow / state | Acceptance evidence |
+|---|---|---|
+| SHI-001 | 1; Authenticated human actor session | H1, H2 |
+| SHI-002 | 2; Project participant | H1, H7 |
+| SHI-003 | 2; Settled project/world effect | H1, H7 |
+| SHI-004 | 2, 3; canonical actions and replay | H1, H3 |
+| SHI-005 | 3; reconnect/recovery | H3 |
+| SHI-006 | 2, 3; durable shared projects | H1, H3, H4 |
+| SHI-007 | 1–3; projection and event recovery | H5, H7 |
+| SHI-008 | 4; expanded human gameplay | Separate acceptance per capability; H1/H7 are only a first slice |
+| SHI-009 | 4; autonomous world operation | H4 |
+| SHI-010 | 1, 3; scoped sessions | H2, H3, H8 |
+| SHI-011 | 2; gateway derives identity | H2, H7 |
+| SHI-012 | 1–3; least privilege | H2, H6 |
+| SHI-013 | 1, 3; independent consent states | H6, H8 |
+| SHI-014 | 2, 3; rejected/duplicate actions | H2, H3 |
+| SHI-015 | 3; deletion, revocation, rollback | H3, H8 |
+| SHI-016 | 1, 3; presentation and export privacy | H6, H8 |
+
+H7 requires a real human and real shipped client/runtime path; automated conformance suites complement it but cannot replace it. SHI-008 remains release-open until exploration, employment/service, trade, construction, research, resource acquisition, institutional participation, leadership, progression, and other promised capabilities each have authoritative end-to-end acceptance coverage.
 
 ## Versioning, migration, and rollout constraints
 
