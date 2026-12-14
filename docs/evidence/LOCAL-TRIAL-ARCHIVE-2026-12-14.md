@@ -9,6 +9,19 @@ This file preserves a sanitized summary of the local experiments referenced by t
 - Worker action bundle used by several annex, recovery, and patrol reviews: SHA-256 `b23919674737785f038ec5c7365a8c14decf03c4eaaf7b774f144b8a91de2fcf`. The reports identify distinct policy/SDK revisions where they differed.
 - The local controllers were deterministic policies, not model inference. The harness used synthetic lab principals and local SQLite. The reported tests used isolated stores; no hosted world or actual person was involved.
 
+## Archived narrative source reports
+
+The report-only copies below are the sanitized narrative source notes used for the scenario summaries. They preserve the original report-file SHA-256 in each preface and contain no raw SQLite stores, event dumps, resident memory, credentials, or model traces. These are archived observations, not executable test source.
+
+- Construction: [annex review](local-reports/annex-review.md) and [Yard review](local-reports/yard-review.md).
+- Production: [Foundry review](local-reports/foundry-review.md) and [maintenance review](local-reports/keeper-review.md).
+- Recovery: [collaborative recovery review](local-reports/relief-review.md).
+- Skill procedure: [patrol review](local-reports/patrol-review.md).
+- Institution: [cooperative review](local-reports/cooperative-review.md).
+- Human input: the local guest findings are summarized here; no live human usability report exists.
+
+The original integration harness and executable test files remain local-only; report copies make the recorded claims reviewable but do not permit independent reruns. The isolated held-out skill test is summarized in this archive with exact local source/harness SHAs; its test source is likewise not in this PR.
+
 ## Construction and expansion
 
 The annex report records three passing `node annex.test.mjs` cases, including admission checks and process exits before dispatch, during settlement, and after the world transaction committed. A separate local run with a third seed built the fixed annex: the world moved from ten to eleven rooms, the route became reciprocal, and the workshop and production node reached condition 100. A process exit before acknowledgment was followed by reopening the same store pair; retry returned the stored receipt and left the committed world head unchanged. Both SQLite databases passed integrity checks and ended with matching checkpoints, no pending outbox item, and no unsettled records.
