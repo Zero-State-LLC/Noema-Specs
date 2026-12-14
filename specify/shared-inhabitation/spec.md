@@ -127,6 +127,16 @@ The accepted versioned contract must define the exact transition semantics, even
 
 Scenario H1 is a minimum vertical slice. It does not establish full employment, trade, construction, research, governance, progression, or all mandatory end-to-end release scenarios.
 
+## Evaluation strategy
+
+Use authoritative events and receipts as the outcome oracle. Keep stated intent, a request, acceptance, settlement, and project/world effect separately observable.
+
+- Contract fixtures cover allowed and denied capabilities, consent, actor/world binding, project rules, invalid/stale requests, duplicate idempotency keys, resource shortage, and session expiry/revocation.
+- Isolated end-to-end trials run H1–H6 through the same Gateway, authoritative runtime, durable store, event stream, and client projection used by the candidate release. Inject restart and network failures and compare replayed state and ordered receipts.
+- Compare a resident-only project with an otherwise identical human-resident project under paired world seeds, resources, topology, available roles, and deadlines. Report every seed, trial, and failure. Measure project objective completion, settled contribution and resource costs, time to useful outcome, collaborator follow-through, and recovery after disconnect. Do not use dialogue volume, action count, or self-reported satisfaction as a proxy for world benefit.
+- Conduct usability and accessibility studies separately from world-integrity tests. Obtain appropriate participant consent; keep research export consent independent from gameplay consent.
+- Treat differences from the resident-only control as `OBSERVED` only for the measured scenarios. General transfer, institutional value, or a stable social capability remains `NOT_COMPUTABLE` until replicated, perturbed, and tested on held-out projects.
+
 ## Versioning, migration, and rollout constraints
 
 - Human actor ontology, action capabilities, event records, permissions, observation projection, session contract, project contract, and client synchronization require explicit version boundaries in the affected contract domains.
