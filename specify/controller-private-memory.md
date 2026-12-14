@@ -118,3 +118,17 @@ These are proposal criteria, not reported test results.
 - What encryption-at-rest and key lifecycle guarantees can all supported Controller deployments satisfy?
 - Is a standalone `controller-memory/1` version domain needed, or can the schema be pinned within the Controller package?
 - What privacy/consent rules apply to backups when a Controller changes owner or execution environment?
+
+
+## Draft authoring verification
+
+**Run:** [GitHub Actions CI run 49214741902](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49214741902), associated with PR head commit `9d8d2b77cda15b109101d2c182c8eeae76830d49`, completed successfully on 2026-12-14. Repository collaboration automation run 49214741998 also completed successfully.
+
+CI evidence includes:
+
+- `bash validation/run.sh`: 83 repository tests passed.
+- Specification validation: required structure, 453 schemas, 928 example JSON/JSONL files, internal Markdown links, claim/consciousness policy, contract quality markers, seed, negative fixtures, and conformance suites passed.
+- `python3 .agents/machine.py check`: passed (12 states, 16 actions; core digest `sha256:0cd970aa2533`).
+- Document lifecycle/procedure and committed graft-index freshness checks passed.
+
+These are repository checks on the Draft proposal. They do not test or demonstrate a Controller memory implementation, migration, runtime behavior, production state, or any of the candidate acceptance criteria above. The workflow's graft check reported the wiring graph in sync while its optional meaning tier remained unbuilt; it did not fail CI.
