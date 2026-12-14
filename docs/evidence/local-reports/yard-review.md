@@ -2,13 +2,13 @@
 
 # Solar Yard engineering build
 
-[Linux kit](../Noema-Yard-linux.tar.gz) · [Launch guide](yard-guide.md) · [Web spectator](../Noema-Yard-web.zip) · [Fingerprints](yard-artifacts.sha256)
+Linux kit · Launch guide · Web spectator · Fingerprints
 
 This is a local research build. Residents commissioned a twelfth room under a second independent building contract, used it, and returned home. The visitor benefited from the same new facility. The room remains reachable after service lapses. A new site is predefined south of the exchange. General site selection, unlimited development, institutional staffing and sustained service remain open.
 
 ## Measured outcomes
 
-The shared release candidate for this experiment uses Worker 40d1a3a, Orin 0d89a97, candidate SDK 22c6d58 and Godot 2ada42f. Compare [five equal-cycle trials](yard-costs.jsonl) at cycle 105. One seed, canyon-29. Clocks and order are controlled. No estimated population effect.
+The shared release candidate for this experiment uses Worker 40d1a3a, Orin 0d89a97, candidate SDK 22c6d58 and Godot 2ada42f. Compare five equal-cycle trials at cycle 105. One seed, canyon-29. Clocks and order are controlled. No estimated population effect.
 
 | Personal offers | Rooms | Opening cycle | Service lost | Architect at home | Contributor at home |
 |---|---:|---:|---:|---:|---:|
@@ -26,7 +26,7 @@ The first trial deferred because the equipped operator expected a one-energy rou
 
 Run ./package-commons.sh yard with the pinned worktrees. The packaged scripts also support ./start.sh compare. Verify the extracted SHA256SUMS before use. The Worker typecheck, 112 local and 117 compatibility checks passed. Orin passed 138 policy tests with the site-capable SDK. The current SDK skipped five site-dependent tests. The changes require no new credentials. Local principals never confer hosted authority.
 
-The [timed guest run](yard-journey.json) used a packed Linux client with automated pointer and keyboard input, not a person evaluating the UI. Power came from the new site. The owner stayed active without the viewer and resumed to round 215. WATCH replayed 285 snapshots from ten rooms to twelve, ending at 531, then rewound. Y inspects the project or deck. Public draws remain anonymous. The two services have separate histories. The 22 horizontal exits and stable deck spacing were checked headlessly. No interactive browser or GPU visual review. The Web export requires the read-only feed. The adapter and WebAssembly passed in-process checks only.
+The timed guest run used a packed Linux client with automated pointer and keyboard input, not a person evaluating the UI. Power came from the new site. The owner stayed active without the viewer and resumed to round 215. WATCH replayed 285 snapshots from ten rooms to twelve, ending at 531, then rewound. Y inspects the project or deck. Public draws remain anonymous. The two services have separate histories. The 22 horizontal exits and stable deck spacing were checked headlessly. No interactive browser or GPU visual review. The Web export requires the read-only feed. The adapter and WebAssembly passed in-process checks only.
 
 ## Recovery and audit
 
