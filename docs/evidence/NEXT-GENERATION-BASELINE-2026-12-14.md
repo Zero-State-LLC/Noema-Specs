@@ -72,7 +72,15 @@ The detailed local source is `autonomy-verification.md`, `research.md`, and the 
 
 ## Research and uncertainty
 
-`research.md` evaluates Generative Agents, Voyager, Reflexion, MemGPT, SOTOPIA, Contract Net, blackboards, TERMES, AI Economist, organizational/cybernetic ideas, and defines paired tests with independent runtime oracles. It correctly treats research claims as scoped to their demonstrated environments. This baseline does not constitute a systematic current literature review or an Orin hardware benchmark.
+The local research synthesis `research.md` evaluates Generative Agents, Voyager, Reflexion, MemGPT, SOTOPIA, Contract Net, blackboards, TERMES, AI Economist, and organizational/cybernetic ideas. It defines paired tests with independent runtime oracles and scopes claims to the environments studied.
+
+A focused current literature update adds three useful evaluation cautions:
+
+- [AMA-Bench (2026)](https://arxiv.org/abs/2602.22769) studies memory on agent-environment trajectories and reports limitations involving causal/objective information and similarity retrieval. For Noema this motivates tests over linked observations, goals, actions, settled consequences, and corrections. The paper evaluates memory QA; it does not demonstrate durable world agency.
+- [LongMINT (2026)](https://arxiv.org/abs/2605.18565) stresses interference from interconnected, frequently updated information and aggregation across evidence. This motivates historical as-of queries, contradictory updates, cross-session restarts, and multi-source questions. Its benchmark does not establish Noema-specific memory performance.
+- [Vending-Bench 2](https://andonlabs.com/evals/vending-bench-2) adds long-running supplier negotiation, delayed deliveries, and adversarial quotes. [Epoch AI's review](https://epoch.ai/benchmarks/vending-bench-2/review) flags changing live supplier inputs and a time-step structure that constrains agent turns; the benchmark also exposes paths to exploit its scoring setup. Noema should therefore evaluate conserved resources and realized services, waiting time, downtime, fairness/rights, and total costs, with adversarial exploit checks—not ending balance alone.
+
+These are evidence-informed requirements, not claims that Noema has implemented them. This baseline is not a systematic literature review or an Orin hardware benchmark.
 
 Unknown or unverified: deployed runtime identity and configuration, production storage and rollback state, actual NVIDIA Jetson model/OS/driver stack, device inference throughput and power/thermal behavior, current end-to-end latency/cost, current full-main test results across all repositories, browser-hosted rendering, visual quality by independent human review, and the existence/configuration of a Noema-Godot upstream repository.
 
