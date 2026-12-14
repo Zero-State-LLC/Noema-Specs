@@ -1,0 +1,28 @@
+# validation/test_world_topology_v1.py
+
+- catalog_errors · function · L29-L38 — def catalog_errors(catalog: dict) -> list[str]
+- limit_profile_errors · function · L41-L43 — def limit_profile_errors(profile: dict) -> list[str]
+- snapshot_recovers_invalidation · function · L46-L58 — def snapshot_recovers_invalidation(snapshot: dict, event: dict, audience_scope: str) -> bool
+- _rotate · function · L61-L67 — def _rotate(x: int, y: int, degrees: int) -> tuple[int, int]
+- _rotate_normal · function · L70-L75 — def _rotate_normal(normal: str, degrees: int) -> str
+- semantic_errors · function · L78-L206 — def semantic_errors(doc: dict, limits: dict[str, int]) -> list[str]
+- WorldTopologyV1Tests · class · L209-L357 — class WorldTopologyV1Tests(unittest.TestCase)
+- setUp · method · L210-L214 — def setUp(self) -> None
+- test_expansion_fixture_is_schema_and_semantically_valid · method · L216-L227 — def test_expansion_fixture_is_schema_and_semantically_valid(self) -> None
+- test_commit_event_matches_snapshot_revision_sequence_and_digest · method · L229-L249 — def test_commit_event_matches_snapshot_revision_sequence_and_digest(self) -> None
+- test_invalidation_recovery_rejects_sequence_gap_and_mismatched_snapshot · method · L251-L263 — def test_invalidation_recovery_rejects_sequence_gap_and_mismatched_snapshot(self) -> None
+- test_cross_language_digest_vector_contains_unicode · method · L265-L266 — def test_cross_language_digest_vector_contains_unicode(self) -> None
+- test_public_projection_never_contains_canonical_actor_identity · method · L268-L274 — def test_public_projection_never_contains_canonical_actor_identity(self) -> None
+- test_duplicate_catalog_and_profile_ids_are_rejected_semantically · method · L276-L285 — def test_duplicate_catalog_and_profile_ids_are_rejected_semantically(self) -> None
+- test_self_exit_is_rejected · method · L287-L290 — def test_self_exit_is_rejected(self) -> None
+- test_negative_overlap_is_rejected · method · L292-L297 — def test_negative_overlap_is_rejected(self) -> None
+- test_negative_disconnected_commission_is_rejected · method · L299-L303 — def test_negative_disconnected_commission_is_rejected(self) -> None
+- test_negative_private_room_in_public_projection_is_rejected · method · L305-L309 — def test_negative_private_room_in_public_projection_is_rejected(self) -> None
+- test_negative_unknown_template_is_rejected · method · L311-L315 — def test_negative_unknown_template_is_rejected(self) -> None
+- test_negative_duplicate_room_identity_is_rejected · method · L317-L320 — def test_negative_duplicate_room_identity_is_rejected(self) -> None
+- test_negative_dangling_exit_is_rejected · method · L322-L325 — def test_negative_dangling_exit_is_rejected(self) -> None
+- test_negative_non_coincident_ports_are_rejected · method · L327-L334 — def test_negative_non_coincident_ports_are_rejected(self) -> None
+- test_negative_exit_to_uncommissioned_room_is_rejected · method · L336-L339 — def test_negative_exit_to_uncommissioned_room_is_rejected(self) -> None
+- test_negative_unknown_parent_region_is_rejected · method · L341-L344 — def test_negative_unknown_parent_region_is_rejected(self) -> None
+- test_schema_rejects_unbounded_geometry_and_unknown_fields · method · L346-L354 — def test_schema_rejects_unbounded_geometry_and_unknown_fields(self) -> None
+- test_negative_quota_breach_is_rejected · method · L356-L357 — def test_negative_quota_breach_is_rejected(self) -> None
