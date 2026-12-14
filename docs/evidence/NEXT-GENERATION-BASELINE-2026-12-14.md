@@ -56,20 +56,20 @@ Each reported zero unsettled events. Duration and settlement integrity alone do 
 
 ## Scenario evidence map
 
-The detailed local source is `autonomy-verification.md`, `research.md`, and the linked experiment reports in `LEDGER.md`. Independent audit distinguished these from full release proof:
+Because the integration checkout has no remote, its original test code, logs, and SQLite stores are not directly fetchable from this PR. A sanitized summary of the recorded observations, local provenance, report digests, and limitations is archived in [LOCAL-TRIAL-ARCHIVE-2026-12-14.md](LOCAL-TRIAL-ARCHIVE-2026-12-14.md). That file is an archival record, not raw receipt data or rerunnable source. The following evidence remains bounded and is distinguished from release proof:
 
 | Required demo | Current bounded evidence | Missing for release claim |
 |---|---|---|
-| A — autonomous construction | Fixed annex/Yard builds, local authoritative events, topology/replay and process restart checks (`annex-review.md`, `yard-review.md`) | General site/design selection, collision/structural validation, resource-funded construction under varied seeds, hosted settlement, and durable service utility. |
-| B — supply chain | Bounded scripted production/stocking (`foundry-review.md`, `keeper-review.md`) | Endogenous demand, net useful output, attributable consumption/benefit, sustained viability and costs. |
-| C — collaborative recovery | Controlled builder departure and reassignment (`relief-review.md`, `patrol-review.md`) | General obstacle classification, negotiation/replanning, broader collaborator failures and diverse tasks. |
-| D — skill development | Persisted repair procedure lowered measured cost 9→7 (`patrol-review.md`) | A notice-guided nonlearning control also scored 7; no incremental skill-learning advantage or broad held-out transfer. |
-| E — institutional formation | One fixed cooperative/service trial (`cooperative-review.md`) | Succession, authority revocation, longevity, load, benefit comparison and hosted continuity. |
-| F — autonomous maintenance | Bounded maintenance trial with documented resource tradeoffs (`keeper-review.md`) | Continuous service under endogenous degradation/demand and net benefit against a passive baseline. |
-| G — human-resident cooperation | Scripted local guest input while world continued (`continuity.md`) | Real human usability, authenticated hosted guest, and end-to-end participation review. |
-| H — world expansion | Fixed additional rooms with connected local topology and replay (`annex-review.md`, `yard-review.md`) | Generalized dynamic topology generation, adversarial invalid-layout cases, and held-out expansion. |
+| A — autonomous construction | Fixed annex/Yard builds, local authoritative events, topology/replay and process restart checks ([construction/expansion archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#a-h-construction-and-connected-expansion)) | General site/design selection, collision/structural validation, resource-funded construction under varied seeds, hosted settlement, and durable service utility. |
+| B — supply chain | Bounded scripted production/stocking ([production archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#bc-production-and-collaborator-recovery) and [maintenance archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#ef-institution-and-maintenance-service)) | Endogenous demand, net useful output, attributable consumption/benefit, sustained viability and costs. |
+| C — collaborative recovery | Controlled builder departure and reassignment ([recovery archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#bc-production-and-collaborator-recovery) and [skill archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#d-skill-procedure-comparison)) | General obstacle classification, negotiation/replanning, broader collaborator failures and diverse tasks. |
+| D — skill development | Persisted repair procedure lowered measured cost 9→7 ([skill archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#d-skill-procedure-comparison)) | A notice-guided nonlearning control also scored 7; no incremental skill-learning advantage or broad held-out transfer. |
+| E — institutional formation | One fixed cooperative/service trial ([institution archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#ef-institution-and-maintenance-service)) | Succession, authority revocation, longevity, load, benefit comparison and hosted continuity. |
+| F — autonomous maintenance | Bounded maintenance trial with documented resource tradeoffs ([maintenance archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#ef-institution-and-maintenance-service)) | Continuous service under endogenous degradation/demand and net benefit against a passive baseline. |
+| G — human-resident cooperation | Scripted local guest input while world continued ([participation archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#gj-human-participation-duration-and-recovery)) | Real human usability, authenticated hosted guest, and end-to-end participation review. |
+| H — world expansion | Fixed additional rooms with connected local topology and replay ([construction/expansion archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#a-h-construction-and-connected-expansion)) | Generalized dynamic topology generation, adversarial invalid-layout cases, and held-out expansion. |
 | I — 72-hour operation | Four separate live sampling trials, none yet at the duration gate | 72 hours plus useful-work, stability, pathological-behavior, memory-growth and recovery gates. |
-| J — failure recovery | Local process termination/reopen/replay checks (`object-interruption.jsonl`, `verification.md`) | Network partition, ambiguous remote commit, multi-service outage, hardware restart and hosted recovery. |
+| J — failure recovery | Local process termination/reopen/replay checks ([recovery archive](LOCAL-TRIAL-ARCHIVE-2026-12-14.md#gj-human-participation-duration-and-recovery)) | Network partition, ambiguous remote commit, multi-service outage, hardware restart and hosted recovery. |
 
 ## Research and uncertainty
 
