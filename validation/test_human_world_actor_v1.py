@@ -22,6 +22,7 @@ ARGUMENT_SCHEMAS = {
     "human-message-arguments/1.0": json.loads((ROOT / "specs/human-message-arguments-v1.schema.json").read_text()),
     "human-build-contribute-arguments/1.0": json.loads((ROOT / "specs/human-build-contribute-arguments-v1.schema.json").read_text()),
 }
+MESSAGE_ACTION = json.loads((ROOT / "examples/generation/human-world-message-action.json").read_text())
 
 
 def grant_is_current(grant: dict, world_cycle: int, unix_ms: int) -> bool:
@@ -55,6 +56,10 @@ class HumanWorldActorV1Tests(unittest.TestCase):
     def test_server_bound_human_action_envelope_is_valid(self) -> None:
         Draft202012Validator(ACTION_SCHEMA).validate(ACTION)
         Draft202012Validator(MANIFEST_SCHEMA).validate(MANIFEST)
+        Draft202012Validator(ACTION_SCHEMA).validate(MESSAGE_ACTION)
+        self.assertTrue(request_fits_grant(MESSAGE_ACTION, FIXTURE["session_grant"], MANIFEST))
+        Draft202012Validator(ARGUMENT_SCHEMAS["human-message-arguments/1.0"]).validate(MESSAGE_ACTION["arguments"])
+        self.assertEqual("player.Atlas", MESSAGE_ACTION["arguments"]["recipient_id"])
 
     def test_action_capability_and_closed_arguments_are_bound_to_grant(self) -> None:
         grant = FIXTURE["session_grant"]
@@ -111,9 +116,15 @@ class HumanWorldActorV1Tests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Draft202012Validator(SCHEMA).validate(case)
 
-    def test_duplicate_action_allowlist_is_rejected(self) -> None:
+    def test_duplicate_capability_grant_is_rejected(self) -> None:
         case = copy.deepcopy(FIXTURE)
-        case["session_grant"]["allowed_actions"] = ["MOVE", "MOVE"]
+        case["session_grant"]["capability_ids"] = ["human.move/1.0", "human.move/1.0"]
+        with self.assertRaises(ValidationError):
+            Draft202012Validator(SCHEMA).validate(case)
+
+    def test_unknown_capability_grant_is_rejected(self) -> None:
+        case = copy.deepcopy(FIXTURE)
+        case["session_grant"]["capability_ids"].append("human.teleport/1.0")
         with self.assertRaises(ValidationError):
             Draft202012Validator(SCHEMA).validate(case)
 
