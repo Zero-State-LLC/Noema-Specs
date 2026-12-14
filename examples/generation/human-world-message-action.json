@@ -1,0 +1,15 @@
+{
+  "schema_version": "human-world-action/1.0",
+  "request_id": "human-req-14-0004",
+  "idempotency_key": "human-idem-14-message-4",
+  "world_id": "world.integration-candidate",
+  "observed_cycle": 14,
+  "observed_sequence": 88,
+  "client_action_sequence": 4,
+  "manifest_id": "human-action-capabilities/1.0",
+  "capability_id": "human.message/1.0",
+  "arguments": {
+    "recipient_id": "player.Atlas",
+    "text": "I can help with the annex."
+  }
+}
