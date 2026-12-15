@@ -7,7 +7,7 @@ This addendum refreshes source pins and scope for [the 2026-12-14 M0 baseline](N
 | Repository | Default branch | Current SHA | Evidence status |
 |---|---|---|---|
 | [Noema AGENTS.md](https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/AGENTS.md) | `main` | `acfac76f5070f826e7ff382357aa92141df45321` | Same pin as the Dec 14 baseline. Its own `AGENTS.md` describes the authoritative Python Chamber and hosted Worker, agents-only hosted inhabit, human WATCH, and warns against playing world-01. |
-| [Noema-Specs AGENTS.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/AGENTS.md) | `main` | `adafab6507b66548fdee10198ef35fda916ca546` | Dec 14 baseline pin `4268334b3442396285f127049961b0a3a2039e15` is stale. Its `AGENTS.md` requires intent-first specification work and prohibits runtime implementation in this repository. |
+| [Noema-Specs AGENTS.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/289df195c82e6c82521176bfcb7c5503e9d8f948/AGENTS.md) | `main` | `289df195c82e6c82521176bfcb7c5503e9d8f948` | Dec 14 baseline pin `4268334b3442396285f127049961b0a3a2039e15` is stale. Its `AGENTS.md` requires intent-first specification work and prohibits runtime implementation in this repository. |
 | [Noema-Orin AGENTS.md](https://github.com/Zero-State-LLC/Noema-Orin/blob/c8e66070d279b8312450bc0a7699542cfef633c5/AGENTS.md) | `main` | `c8e66070d279b8312450bc0a7699542cfef633c5` | Same pin as the Dec 14 baseline. Its `AGENTS.md` bounds Orin to controller/agency, separates hosted and offline operation, and prohibits unauthorized live cutover. |
 | [noema-client AGENTS.md](https://github.com/Zero-State-LLC/noema-client/blob/7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8/AGENTS.md) | `main` | `7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8` | Same pin as the Dec 14 baseline. Its `AGENTS.md` says the SDK is not the Player or world engine and must not introduce world semantics. |
 | [Noema-Godot](https://github.com/Zero-State-LLC/Noema-Godot) | — | — | Repository lookup returned 404. The local WATCH client is not an upstream repository and has no confirmed remote default branch. |
@@ -30,16 +30,16 @@ Relevant primary sources at the pinned revisions:
 
 - [Noema construction.ts at `acfac76`](https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/src/construction.ts)
 - [Noema world-actions.ts at `acfac76`](https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/src/world-actions.ts)
-- [Specs RFC-0071 at `adafab6`](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/rfcs/RFC-0071-connect-dest.md)
-- [Specs RFC-0078 at `adafab6`](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/rfcs/RFC-0078-route-link-cycle.md)
-- [Specs RFC-0077 at `adafab6`](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/rfcs/RFC-0077-archive-annex-cycle.md)
+- [Specs RFC-0071 at `289df195`](https://github.com/Zero-State-LLC/Noema-Specs/blob/289df195c82e6c82521176bfcb7c5503e9d8f948/rfcs/RFC-0071-connect-dest.md)
+- [Specs RFC-0078 at `adafab6`](https://github.com/Zero-State-LLC/Noema-Specs/blob/289df195c82e6c82521176bfcb7c5503e9d8f948/rfcs/RFC-0078-route-link-cycle.md)
+- [Specs RFC-0077 at `adafab6`](https://github.com/Zero-State-LLC/Noema-Specs/blob/289df195c82e6c82521176bfcb7c5503e9d8f948/rfcs/RFC-0077-archive-annex-cycle.md)
 
 ## Current proposals and review status
 
 Read-only GitHub metadata and CI evidence at this checkpoint:
 
-- Specs [#602](https://github.com/Zero-State-LLC/Noema-Specs/pull/602) is open and ready for review, based on current Specs main `adafab6507b66548fdee10198ef35fda916ca546`. Exact-head CI run [49460149301](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49460149301) passed. It is process-only intent and introduces no implementation authority.
-- Specs [#603](https://github.com/Zero-State-LLC/Noema-Specs/pull/603) remains draft at `8bca21a108d94094879aa3f18700436b056bcb93`, based on current Specs main. Exact-head CI run [49462369728](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49462369728) passed and independent read-only review found no remaining issue. It is still a proposal; required RFCs, version registrations and accepted executable contracts are not complete.
+- Specs [#602](https://github.com/Zero-State-LLC/Noema-Specs/pull/602) was independently reviewed and merged as process-only intent at `289df195c82e6c82521176bfcb7c5503e9d8f948`. Exact-head CI run [49460149301](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49460149301) passed. It introduces no implementation authority.
+- Specs [#603](https://github.com/Zero-State-LLC/Noema-Specs/pull/603) remains draft at `8bca21a108d94094879aa3f18700436b056bcb93`, based on the prior main `adafab6507b66548fdee10198ef35fda916ca546` and now one commit behind after #602 merged. Exact-head CI run [49462369728](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49462369728) passed and independent read-only review found no remaining issue. It is still a proposal; required RFCs, version registrations and accepted executable contracts are not complete.
 - Specs [#597](https://github.com/Zero-State-LLC/Noema-Specs/pull/597) is open/draft at `a173db09e54503ff5e44681d06de118cc9304388`; exact-head CI run [49466458473](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49466458473) passed. Its base commit `87b5e226f9ceb54016d67f2257370ade6dd17142` is behind current main. Reconcile the branch before review/merge.
 - Orin [#593](https://github.com/Zero-State-LLC/Noema-Orin/pull/593) is open/ready at `a21fb84a1a20875cc6c16d85357d7f486bf0a0b6`, based on `c8e66070d279b8312450bc0a7699542cfef633c5`. Its two exact-head CI checks passed and independent review found no remaining issue. It measures deterministic route/replanning behavior in a synthetic fixture only.
 
