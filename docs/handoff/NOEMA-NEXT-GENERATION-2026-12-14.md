@@ -175,3 +175,36 @@ The Noema project context imports active decision DEC-010, “Models (Jev or any
 - In the documented synthetic fixture, 5 seeds × 5 scenarios × 2 policies (25 cases per policy, 50 total): existing route completed 10/10 multi-step goals, 5/5 changed-precondition, 5/5 denial-recovery and 5/5 unavailable-collaborator cases; it abstained on 5/5 unsolvable cases. The fixed-destination control completed 5/10 multi-step goals, 0/5 changed-precondition and 0/5 collaborator cases, and correctly abstained on all unsolvable cases. Denial recovery required 10 rejected attempts total, including 5 repeated attempts before an observation change. Scenario-specific deterministic fixture cost totals are recorded in `docs/agency/phase2/ROUTE-REPLANNING-EVALUATION.md` in PR #593.
 - This is evidence for bounded route selection/replanning under deterministic synthetic fixtures only. It is not a capability gain in the deployed resident fleet and says nothing about live-world effectiveness, resident utility, energy, inference compute, latency, or Jetson capacity. The seeds vary direction labels on the same small topology; they are not broad stochastic evidence. Use this as an evaluation baseline and preserve the disclosed limits.
 - The independent skill-transfer experiment remains a separate local isolated candidate and has not produced accepted current-main or product evidence yet. Do not combine its results with PR #593.
+
+
+## Current handoff checkpoint — 2026-12-15 05:20 UTC
+
+This section supersedes prior PR/base/workstream statuses where they differ. It does not change the complete initiative objective or release bar.
+
+### Scope and canonical source pins
+
+- Shared human participation remains out of scope for now. The human-facing world experience is WATCH-only; HumanPrincipals remain non-inhabiting. Demo G is deferred. In-scope demonstrations are A–F and H–J. Existing authorized RFC-0120 platform roles remain governed by RFC-0120.
+- Current default-branch pins observed at this checkpoint: Noema `acfac76f5070f826e7ff382357aa92141df45321`; Noema-Specs `4c3ccc36cd278db773d975f9c4be538bc959b856`; Noema-Orin `c8e66070d279b8312450bc0a7699542cfef633c5`; noema-client `7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8`. `Zero-State-LLC/Noema-Godot` still returns 404; the local client has no confirmed upstream.
+- The refreshed M0 evidence addendum [#604](https://github.com/Zero-State-LLC/Noema-Specs/pull/604) merged at `4c3ccc36cd278db773d975f9c4be538bc959b856), after exact-head CI run [49469845463](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49469845463) and independent review. It preserves the Dec 14 baseline and records its own main pin as a point-in-time pre-merge source observation. M0 remains incomplete.
+
+### Contracts and implementation dependency
+
+- [#602](https://github.com/Zero-State-LLC/Noema-Specs/pull/602) merged as process-only intent at `289df195c82e6c82521176bfcb7c5503e9d8f948`; exact-head CI [49460149301](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49460149301) passed and independent review cleared.
+- [#603](https://github.com/Zero-State-LLC/Noema-Specs/pull/603) merged as a nonnormative workflow proposal at `de44d32b0d7eca58fb1ed5b3ed4151696d8cbe5d`; exact-head CI [49469280206](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49469280206) passed and independent review cleared. Neither merge creates versioned actions/events/schemas or runtime authority.
+- A canonical M1 topology/construction RFC and executable contract package is now being drafted on an isolated Specs branch. Preserve accepted RFC-0071/0077/0078 boundaries: existing CONNECT/link semantics cannot create exits; dynamic topology must be separately versioned. No runtime topology changes until the contract is accepted.
+
+### Current evaluation and soak evidence
+
+- The local held-out skill candidate at `projects/noema-generation/integration-heldout-eval`, commit `6e15cde47c5bfb1efab211f43f1a1c2bb20d80f9`, is isolated and not current-main evidence. Four deterministic seeds: ordinary and notice-informed controls 4/4 at 5 energy/3 compute; A-trained learned procedure 0/4, returning `pending`. The harness verifies a settled receipt then manually deletes a pending marker from a copied learned-arm memory snapshot. This is evaluator-only normalization, not canonical recovery. No transfer benefit is demonstrated; independent wording review found no remaining issue.
+- Read-only duration audit at 2026-12-15 05:06 UTC found Commons (46.47h), Continuity (45.17h), Exchange (47.42h), Upkeep (49.07h) still sampling; Handover, Industry, Provision and Utilities stale. None met 72h; all reported peak unsettled 0. The four sampling streams were idle 1,935–2,773 cycles since last successful non-WAIT action. No run was restarted or modified. Recheck after earliest end times and assess useful work independently.
+- Orin [#593](https://github.com/Zero-State-LLC/Noema-Orin/pull/593) remains open/ready/unmerged at `a21fb84a1a20875cc6c16d85357d7f486bf0a0b6`, exact CI and independent review passed; synthetic route/replanning evidence only. Orin physical hardware is not available on this WSL2 host.
+
+### Resume sequence
+
+1. Read current Linear project **P-ZER-12**; the latest status update records merged #602/#603/#604, the 72-hour audit, WATCH-only scope and remaining gates. M0–M11 remain incomplete.
+2. Review and validate the in-progress canonical M1 topology/construction contract package. Keep runtime implementation dependent on accepted versioned contracts.
+3. Keep the existing duration streams untouched; use the read-only audit after their earliest end times.
+4. Continue independent workstreams in isolated branches with explicit file ownership, evidence and exact-head verification. Preserve resident histories, untracked paths and offline/live boundaries.
+5. Keep browser/WebGL qualification, dedicated Godot upstream, actual Orin benchmarks, in-scope A–F/H–J demonstrations, 72-hour useful-work qualification, failure recovery and migration rehearsal open until demonstrated.
+
+No production deployment, live-world mutation, destructive migration, or unapproved expenditure occurred at this checkpoint.
