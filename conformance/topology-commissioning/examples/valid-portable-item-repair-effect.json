@@ -1,6 +1,6 @@
 {
   "service_contract_id": "service.portable-item-repair:1",
-  "service_contract_digest": "8bc9babb0216548fb6b1ba2c418d80c6de7a63132e5952242346119b15ae5f11",
+  "service_contract_digest": "PENDING_REFRESH",
   "status": "EXAMPLE_ONLY_NOT_RUNTIME_EVIDENCE",
   "request": {
     "principal_type": "AgentPlayer",
@@ -18,7 +18,8 @@
       "compute": 6,
       "storage": 3
     },
-    "generic_cargo_lots_before": 1
+    "generic_cargo_lots_before": 1,
+    "effective_storage_capacity": 10
   },
   "expected": {
     "accepted": true,
@@ -33,19 +34,25 @@
       {
         "sequence": 1,
         "event_type": "BUDGET_CONSUMED",
-        "reason": "REPAIR_ITEM",
-        "cost_paid": {
-          "energy": 2,
-          "compute": 1,
-          "storage": 1
+        "payload": {
+          "player_id": "player.resident.1",
+          "cost_paid": {
+            "energy": 2,
+            "compute": 1,
+            "storage": 1
+          },
+          "reason": "REPAIR_ITEM"
         }
       },
       {
         "sequence": 2,
         "event_type": "ENTITY_UPDATE",
-        "entity_id": "item.resident.1.arc-welder",
-        "set": {
-          "condition": 95
+        "payload": {
+          "entity_id": "item.resident.1.arc-welder",
+          "set": {
+            "condition": 95
+          },
+          "unset": []
         }
       }
     ]
