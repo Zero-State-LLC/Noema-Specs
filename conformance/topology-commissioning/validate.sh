@@ -59,7 +59,7 @@ require(set(service_registry) == {"schema_version", "status", "admitted", "propo
         and service_registry["admitted"] == [],
         "FACILITY_SERVICE_CATALOG_UNEXPECTEDLY_ADMITTED")
 require(service_contract["status"] == "DRAFT_UNACCEPTED"
-        and service_contract["service_contract_id"] == "service.portable-item-repair/1"
+        and service_contract["service_contract_id"] == "service.portable-item-repair:1"
         and service_contract["effect"]["condition_delta"] == 35,
         "FACILITY_SERVICE_PROPOSAL_INVALID")
 proposal_rows = {row["service_contract_id"]: row for row in service_registry["proposals"]}
