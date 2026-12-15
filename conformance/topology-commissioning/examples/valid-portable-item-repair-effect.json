@@ -1,6 +1,6 @@
 {
   "service_contract_id": "service.portable-item-repair/1",
-  "service_contract_digest": "8882cb7b3a4910fa8bee7edb7ad8676db1194b46b6816b57e1205ba2aa04eae0",
+  "service_contract_digest": "0004b8dd5545cf9e003f5892773a98cb55cabc553e58d066da087ea67d6afa48",
   "status": "EXAMPLE_ONLY_NOT_RUNTIME_EVIDENCE",
   "request": {
     "principal_type": "AgentPlayer",
