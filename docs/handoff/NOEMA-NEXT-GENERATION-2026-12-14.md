@@ -53,7 +53,7 @@ The One Mind hub records a private live-world identity and retired-world constra
 
 ### Specs
 
-- [#597 handoff](https://github.com/Zero-State-LLC/Noema-Specs/pull/597) remains a draft on current main. Exact-head CI passed at `24188b6639e06bf9e30b3f845940dc269120c218`; this document is being refreshed now, so recheck the latest head and CI before using this checkpoint.
+- [#597 handoff](https://github.com/Zero-State-LLC/Noema-Specs/pull/597) remains an open draft based on current Specs main `87b5e226f9ceb54016d67f2257370ade6dd17142`. At handoff refresh, head `b9b26f849933fe40e45ceb6832da9d3ed0b1014a` exact-head CI run 49451576827 completed successfully. Any later edit to this file requires rechecking the new PR head and CI before treating its status as verified.
 - [#594 topology/shared-inhabitation contracts](https://github.com/Zero-State-LLC/Noema-Specs/pull/594) and [#595 memory RFC](https://github.com/Zero-State-LLC/Noema-Specs/pull/595) remain open drafts based on old Specs main `4268334b3442396285f127049961b0a3a2039e15`. Their CI passed at recorded heads, but reconcile to current main and review the RFC-0120 human actor conflict before treating the drafts as normative or implementing them.
 - [#596 M0 evidence](https://github.com/Zero-State-LLC/Noema-Specs/pull/596) is merged at current Specs main `87b5e226f9ceb54016d67f2257370ade6dd17142`; exact-head CI passed.
 - [#598 research synthesis](https://github.com/Zero-State-LLC/Noema-Specs/pull/598) is a non-normative draft at `89d878c22ce37b2f8cce03a6c2c69ca80de54ff8`; exact-head CI passed (run 49451204349), and independent review verified evidence labels and bibliography corrections. It covers selected memory benchmarks, HTN/GOAP, contract-net/blackboard/stigmergy, organizational cybernetics/autopoiesis with caveats, and current official Orin support boundaries. This is still focused and incomplete, not completion of Swarm A.
@@ -71,7 +71,7 @@ The One Mind hub records a private live-world identity and retired-world constra
 
 ### Current board and resume actions
 
-- Linear project P-ZER-12 has a refreshed summary/status, source pins, current PR states, evidence limits, safety boundary, and resume order. Continue to update it when PR heads/checks change.
+- Linear project [P-ZER-12](https://linear.app/zer0state/project/noema-0454865ca733) tracks all M0–M11 milestones, A–L workstream issues ZER-121–132, and explicit blockers ZER-133–135. At 2026-12-15 03:15 UTC, A, B, D, F, G, I, K and L are marked In Progress; C, E, H and J are Todo. These are issue-tracking states, not acceptance evidence; no milestone has met its exit criteria. Blockers: actual Orin device access/inventory (ZER-133), authorized Noema-Godot repository plus browser-capable runner (ZER-134), and isolated 72-hour environment (ZER-135). The board summary and status update are current through #597 CI run 49451576827.
 - Resolve remaining #594/#595 contract conflicts and review; finish #598 exact-head CI and independent review; keep #600 draft until contract/privacy/auth review is complete.
 - Continue independent research and evaluation work, obtain real browser/WebGL and actual Orin hardware access/measurements, and build the construction vertical slice only after contracts are accepted.
 - Preserve the full scope: M0–M11, workstreams A–L, demonstrations A–J, 72-hour soak, migration/rollback, security, recovery, human participation, integrated Godot and independent release qualification.
