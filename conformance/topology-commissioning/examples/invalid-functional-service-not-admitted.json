@@ -55,7 +55,7 @@
     "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
     "capability_mode": "FUNCTIONAL",
     "service_contract_id": "service.portable-item-repair:1",
-    "service_contract_digest": "8bc9babb0216548fb6b1ba2c418d80c6de7a63132e5952242346119b15ae5f11"
+    "service_contract_digest": "61c0f6a3e479b4b1ebab2df9d698bc867d9a281088b630e1959cc55b08367faa"
   },
   "event": {
     "schema_version": "world-event/1.0",
@@ -165,7 +165,7 @@
         "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
         "capability_mode": "FUNCTIONAL",
         "service_contract_id": "service.portable-item-repair:1",
-        "service_contract_digest": "8bc9babb0216548fb6b1ba2c418d80c6de7a63132e5952242346119b15ae5f11"
+        "service_contract_digest": "61c0f6a3e479b4b1ebab2df9d698bc867d9a281088b630e1959cc55b08367faa"
       }
     ],
     "accessible_anchor_area_ids": [
