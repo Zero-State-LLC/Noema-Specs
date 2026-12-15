@@ -52,7 +52,8 @@
     "area_id": "area.annex.1",
     "state": "PROPOSED",
     "template_id": "template.other",
-    "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "capability_mode": "NONFUNCTIONAL"
   },
   "event": {
     "schema_version": "world-event/1.0",
@@ -148,7 +149,8 @@
         "area_id": "area.annex.1",
         "state": "PROPOSED",
         "template_id": "template.test.archive-annex",
-        "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "capability_mode": "NONFUNCTIONAL"
       }
     ],
     "accessible_anchor_area_ids": [

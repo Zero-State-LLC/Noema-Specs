@@ -2515,21 +2515,15 @@
             "FUNDED",
             "IN_PROGRESS",
             "VALIDATING",
-            "COMMISSIONED",
-            "REJECTED",
-            "CANCELLED",
-            "BLOCKED",
-            "FAILED"
+            "BLOCKED"
           ]
         },
         "to_state": {
           "enum": [
-            "PROPOSED",
             "AUTHORIZED",
             "FUNDED",
             "IN_PROGRESS",
             "VALIDATING",
-            "COMMISSIONED",
             "REJECTED",
             "CANCELLED",
             "BLOCKED",
@@ -2543,9 +2537,23 @@
         "transition_revision": {
           "type": "integer",
           "minimum": 1
+        },
+        "blocked_from_state": {
+          "enum": [
+            "PROPOSED",
+            "AUTHORIZED",
+            "FUNDED",
+            "IN_PROGRESS",
+            "VALIDATING"
+          ]
+        },
+        "project_revision_before": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "required": [
+        "project_revision_before",
         "contract_version",
         "event_catalog_version",
         "schema_digest",
@@ -2562,6 +2570,72 @@
         "to_state",
         "reason_code",
         "transition_revision"
+      ],
+      "allOf": [
+        {
+          "$ref": "https://specs.noema.dev/event-types.0.4.json#/$defs/project_state_transition"
+        },
+        {
+          "if": {
+            "properties": {
+              "to_state": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "to_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "blocked_from_state"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "from_state": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "from_state"
+            ]
+          },
+          "then": {
+            "required": [
+              "blocked_from_state"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "from_state": {
+                "not": {
+                  "const": "BLOCKED"
+                }
+              },
+              "to_state": {
+                "not": {
+                  "const": "BLOCKED"
+                }
+              }
+            },
+            "required": [
+              "from_state",
+              "to_state"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "blocked_from_state"
+              ]
+            }
+          }
+        }
       ]
     },
     "event_variant_TOPOLOGY_PROJECT_STATE_CHANGED": {
@@ -2853,9 +2927,18 @@
             "$ref": "https://specs.noema.dev/event-types.0.4.json#/$defs/id"
           },
           "uniqueItems": true
+        },
+        "from_project_state": {
+          "const": "VALIDATING"
+        },
+        "project_revision_before": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "required": [
+        "project_revision_before",
+        "from_project_state",
         "contract_version",
         "event_catalog_version",
         "schema_digest",
@@ -2920,6 +3003,460 @@
         },
         {
           "$ref": "#/$defs/event_variant_TOPOLOGY_COMMISSIONED"
+        }
+      ]
+    },
+    "project_state_transition": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "PROPOSED"
+            },
+            "to_state": {
+              "const": "AUTHORIZED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "PROPOSED"
+            },
+            "to_state": {
+              "const": "REJECTED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "PROPOSED"
+            },
+            "to_state": {
+              "const": "CANCELLED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "PROPOSED"
+            },
+            "to_state": {
+              "const": "BLOCKED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "PROPOSED"
+            },
+            "to_state": {
+              "const": "FAILED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "AUTHORIZED"
+            },
+            "to_state": {
+              "const": "FUNDED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "AUTHORIZED"
+            },
+            "to_state": {
+              "const": "REJECTED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "AUTHORIZED"
+            },
+            "to_state": {
+              "const": "CANCELLED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "AUTHORIZED"
+            },
+            "to_state": {
+              "const": "BLOCKED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "AUTHORIZED"
+            },
+            "to_state": {
+              "const": "FAILED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "FUNDED"
+            },
+            "to_state": {
+              "const": "IN_PROGRESS"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "FUNDED"
+            },
+            "to_state": {
+              "const": "CANCELLED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "FUNDED"
+            },
+            "to_state": {
+              "const": "BLOCKED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "FUNDED"
+            },
+            "to_state": {
+              "const": "FAILED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "IN_PROGRESS"
+            },
+            "to_state": {
+              "const": "VALIDATING"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "IN_PROGRESS"
+            },
+            "to_state": {
+              "const": "CANCELLED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "IN_PROGRESS"
+            },
+            "to_state": {
+              "const": "BLOCKED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "IN_PROGRESS"
+            },
+            "to_state": {
+              "const": "FAILED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "VALIDATING"
+            },
+            "to_state": {
+              "const": "IN_PROGRESS"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "VALIDATING"
+            },
+            "to_state": {
+              "const": "CANCELLED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "VALIDATING"
+            },
+            "to_state": {
+              "const": "BLOCKED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "VALIDATING"
+            },
+            "to_state": {
+              "const": "FAILED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "PROPOSED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "AUTHORIZED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "FUNDED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "IN_PROGRESS"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "VALIDATING"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "REJECTED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "CANCELLED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "from_state": {
+              "const": "BLOCKED"
+            },
+            "to_state": {
+              "const": "FAILED"
+            }
+          },
+          "required": [
+            "from_state",
+            "to_state"
+          ]
         }
       ]
     }

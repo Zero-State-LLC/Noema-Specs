@@ -17,7 +17,7 @@ The harness validates the direct additive relationship: every v0.2 event binding
 | T03 | Fund with available, unreserved integer resources | `FUNDED`; one reservation per requirement |
 | T04 | Advance valid work across committed cycles | `IN_PROGRESS`; shells are non-traversable/non-functional |
 | T05 | Validate graph with explicit connected directed edges and policy-valid reciprocal edge | `VALIDATING` receipt binds exact graph/revision/pins |
-| T06 | Commission at matching revisions with all checks passing | One atomic revision increments; all graph/facilities active; durable CommissionRecord |
+| T06 | Commission at matching revisions with all checks passing | One atomic revision increments; all graph/facilities active; durable CommissionRecord; only the dedicated event commissions |
 | T07 | Replay T01–T06 from exact bytes and pins | Same canonical state, event sequence and ledger balances |
 | T08 | Reconnect client from snapshot sequence N and contiguous events N+1..M | Projection matches canonical IDs/revision; no invented entity |
 | T09 | Retry same project/funding action idempotency key | Original result; no duplicate project/reservation/debit |
@@ -52,7 +52,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | Fixture/check | Acceptance cases covered |
 |---|---|
 | `valid-one-room-annex.json` | T01 proposal envelope, T05 graph shape, schema/envelope composition |
-| `valid-commissioned-topology.json` | T06 atomic commission record/event binding and version pins |
+| `valid-commissioned-topology.json` | T06 atomic commission record/event binding and version pins; facility is explicitly nonfunctional because no service catalog is admitted |
 | `invalid-human-mutation.json` | T11 exact `NO_PLAYER_MUTATION_SCOPE` |
 | `invalid-dangling-edge.json` | T14 exact `DANGLING_PORT` |
 | `invalid-existing-area-collision.json` | T14 existing ID collision |
@@ -61,6 +61,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-closed-base-route.json` | T14 a commissioned but closed base edge cannot supply a traversable path |
 | `invalid-commission-record-entity-id.json` | CommissionRecord activated IDs must equal commissioned topology delta IDs |
 | `invalid-commissioned-entity-state.json` | Commission event cannot name entities that are not commissioned |
+| `invalid-functional-service-not-admitted.json` | A pinned but unadmitted service cannot make a facility functional |
 | `invalid-commission-port-state.json` | Every activated port must be commissioned |
 | `invalid-project-event-binding.json` | Event project ID/revision must equal the project record |
 | `invalid-proposed-topology-base-revision.json` | Proposal topology base must equal the event-before and project-expected revision |
@@ -74,13 +75,13 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-root-area-duplicate.json`, `invalid-root-port-duplicate.json`, `invalid-root-edge-duplicate.json`, `invalid-root-facility-duplicate.json` | Optional root summaries must exactly match one topology-delta entity |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
-The remaining T02–T04, T07–T10, T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures. Their implementation evidence remains a release gate.
+The remaining T02–T04, T07–T10 (including an admitted measurable service), T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures alone. Their implementation evidence remains a release gate.
 
 ## Fixture shape
 
 Positive examples are `examples/valid-one-room-annex.json` and `examples/valid-commissioned-topology.json`. Schema-valid negative examples and their exact semantic codes are listed in `examples/expectations.json`; schema failure or an unrelated rejection does not satisfy a negative case.
 
-The example topology uses a single new atomic area, two ports, two explicit directed edges, and one facility template placeholder. The placeholder service contract must be replaced by an admitted catalog pin before the example can assert functionality.
+The example topology uses a single new atomic area, two ports, two explicit directed edges, and one explicitly `NONFUNCTIONAL` structure. The draft registry `specs/facility-service-registry.json` deliberately has no admitted facility service. `FUNCTIONAL` facilities require service ID and digest pins; that alone is insufficient without an admitted contract and a measurable authoritative service effect. The validator also exercises the transition matrix, blocked-stage resume rule, terminal immutability, and illegal stage jumps.
 
 ## Required implementation evidence
 

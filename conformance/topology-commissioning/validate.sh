@@ -22,6 +22,11 @@ event_types_04 = json.loads((root / "specs/event-types.0.4.json").read_text())
 catalog_02 = json.loads((root / "specs/event-catalog-0.2.schema.json").read_text())
 catalog_04 = json.loads((root / "specs/event-catalog-0.4.schema.json").read_text())
 catalog_registry = json.loads((root / "specs/event-catalog-registry.json").read_text())
+service_registry = json.loads((root / "specs/facility-service-registry.json").read_text())
+admitted_services = {
+    row["service_contract_id"]: row["service_contract_digest"]
+    for row in service_registry["admitted"]
+}
 for document in (schema, world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04):
     Draft202012Validator.check_schema(document)
 registry = Registry()
@@ -43,6 +48,12 @@ def require(condition, code):
     if not condition:
         raise ConformanceError(code)
 
+
+require(set(service_registry) == {"schema_version", "status", "admitted", "proposals"}
+        and service_registry["schema_version"] == "noema.facility-service-registry/1"
+        and service_registry["status"] == "DRAFT_UNACCEPTED"
+        and service_registry["admitted"] == [],
+        "FACILITY_SERVICE_CATALOG_UNEXPECTEDLY_ADMITTED")
 
 # Catalog proposal admission and compatibility checks. Candidate schemas are
 # validated directly for review, but the live negotiation registry remains closed.
@@ -160,6 +171,104 @@ for catalog_event in candidate_events_fixture["validation_samples"]:
 require(len(topology_event_types) == 5 and catalog_event_count == 6 and legacy_event_count >= 1,
         "CATALOG_FIXTURE_COVERAGE")
 
+PROJECT_STATE_TRANSITIONS = {
+    "PROPOSED": {"AUTHORIZED", "REJECTED", "CANCELLED", "BLOCKED", "FAILED"},
+    "AUTHORIZED": {"FUNDED", "REJECTED", "CANCELLED", "BLOCKED", "FAILED"},
+    "FUNDED": {"IN_PROGRESS", "CANCELLED", "BLOCKED", "FAILED"},
+    "IN_PROGRESS": {"VALIDATING", "CANCELLED", "BLOCKED", "FAILED"},
+    "VALIDATING": {"IN_PROGRESS", "CANCELLED", "BLOCKED", "FAILED"},
+    "BLOCKED": {"PROPOSED", "AUTHORIZED", "FUNDED", "IN_PROGRESS", "VALIDATING",
+                "REJECTED", "CANCELLED", "FAILED"},
+}
+PROJECT_TERMINAL_STATES = {"COMMISSIONED", "REJECTED", "CANCELLED", "FAILED"}
+PROJECT_RESUMABLE_STATES = {"PROPOSED", "AUTHORIZED", "FUNDED", "IN_PROGRESS", "VALIDATING"}
+
+
+def validate_project_transition(payload, project):
+    source, target = payload["from_state"], payload["to_state"]
+    require(target in PROJECT_STATE_TRANSITIONS.get(source, set()),
+            "ILLEGAL_PROJECT_STATE_TRANSITION")
+    blocked_from = payload.get("blocked_from_state")
+    if target == "BLOCKED":
+        require(source != "BLOCKED" and blocked_from == source,
+                "BLOCKED_SOURCE_STAGE_MISMATCH")
+    elif source == "BLOCKED":
+        require(blocked_from in PROJECT_RESUMABLE_STATES,
+                "BLOCKED_RESUME_STAGE_MISSING")
+        if target in PROJECT_RESUMABLE_STATES:
+            require(target == blocked_from, "BLOCKED_RESUME_STAGE_MISMATCH")
+        else:
+            require(target in {"REJECTED", "CANCELLED", "FAILED"},
+                    "INVALID_BLOCKED_RESOLUTION")
+    else:
+        require(blocked_from is None, "UNEXPECTED_BLOCKED_SOURCE_STAGE")
+    require(payload["topology_revision_before"] == payload["topology_revision_after"],
+            "STATE_TRANSITION_CHANGED_TOPOLOGY")
+    require(payload["project_revision"] == payload["project_revision_before"] + 1
+            and payload["project_revision"] == payload["transition_revision"],
+            "TRANSITION_REVISION_MISMATCH")
+    require(project["revision"] == payload["project_revision"]
+            and project["state"] == target,
+            "PROJECT_TRANSITION_RESULT_MISMATCH")
+    require(project["expected_topology_revision"] == payload["topology_revision_after"],
+            "PROJECT_TRANSITION_TOPOLOGY_MISMATCH")
+    if target == "BLOCKED":
+        require(project.get("blocked_from_state") == source,
+                "BLOCKED_PROJECT_STAGE_MISMATCH")
+    else:
+        require("blocked_from_state" not in project,
+                "BLOCKED_STAGE_NOT_CLEARED")
+
+
+def verify_project_transition_matrix():
+    def payload(source, target, blocked_from=None):
+        value = {
+            "from_state": source, "to_state": target,
+            "project_revision_before": 1, "project_revision": 2, "transition_revision": 2,
+            "topology_revision_before": 4, "topology_revision_after": 4,
+        }
+        if blocked_from is not None:
+            value["blocked_from_state"] = blocked_from
+        return value
+
+    def project(target, blocked_from=None):
+        value = {"revision": 2, "state": target, "expected_topology_revision": 4}
+        if blocked_from is not None:
+            value["blocked_from_state"] = blocked_from
+        return value
+
+    def accepted(source, target, blocked_from=None):
+        validate_project_transition(payload(source, target, blocked_from),
+                                    project(target, source if target == "BLOCKED" else None))
+    def rejected(source, target, code, blocked_from=None):
+        try:
+            validate_project_transition(payload(source, target, blocked_from), project(target))
+        except ConformanceError as error:
+            require(error.code == code, "TRANSITION_WRONG_REJECTION:" + error.code)
+        else:
+            raise SystemExit("invalid project transition accepted: " + source + " -> " + target)
+
+    accepted("PROPOSED", "AUTHORIZED")
+    accepted("AUTHORIZED", "BLOCKED", "AUTHORIZED")
+    accepted("BLOCKED", "AUTHORIZED", "AUTHORIZED")
+    rejected("PROPOSED", "IN_PROGRESS", "ILLEGAL_PROJECT_STATE_TRANSITION")
+    rejected("PROPOSED", "COMMISSIONED", "ILLEGAL_PROJECT_STATE_TRANSITION")
+    rejected("BLOCKED", "IN_PROGRESS", "BLOCKED_RESUME_STAGE_MISMATCH", "AUTHORIZED")
+    rejected("COMMISSIONED", "FAILED", "ILLEGAL_PROJECT_STATE_TRANSITION")
+    return 7
+
+
+for catalog_event in candidate_events_fixture["validation_samples"]:
+    if catalog_event["event_type"] == "TOPOLOGY_PROJECT_STATE_CHANGED":
+        transition = catalog_event["payload"]
+        transition_project = {
+            "revision": transition["project_revision"],
+            "state": transition["to_state"],
+            "expected_topology_revision": transition["topology_revision_after"],
+        }
+        validate_project_transition(transition, transition_project)
+
+
 def validate_semantics(data):
     principal = data["principal"]
     require(principal["principal_type"] == "AgentPlayer", "NO_PLAYER_MUTATION_SCOPE")
@@ -183,6 +292,13 @@ def validate_semantics(data):
         and payload["cost_profile_digest"] == project["cost_profile_digest"],
         "PROJECT_COST_PIN_MISMATCH",
     )
+    if event["event_type"] == "TOPOLOGY_PROJECT_STATE_CHANGED":
+        validate_project_transition(payload, project)
+    if event["event_type"] == "TOPOLOGY_COMMISSIONED":
+        require(payload["from_project_state"] == "VALIDATING",
+                "COMMISSION_NOT_FROM_VALIDATING")
+        require(payload["project_revision"] == payload["project_revision_before"] + 1,
+                "COMMISSION_PROJECT_REVISION_NOT_INCREMENTED")
     if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED":
         require(payload["proposal_digest"] == project["proposal_digest"],
                 "PROPOSAL_DIGEST_MISMATCH")
@@ -246,6 +362,18 @@ def validate_semantics(data):
     ports = delta["existing_ports"] + delta["ports"]
     edges = delta["existing_edges"] + delta["edges"]
     facilities = delta["facilities"]
+    for facility in facilities:
+        if facility["capability_mode"] == "FUNCTIONAL":
+            require(bool(facility.get("service_contract_id"))
+                    and bool(facility.get("service_contract_digest")),
+                    "FUNCTIONAL_FACILITY_MISSING_SERVICE_PIN")
+            require(admitted_services.get(facility["service_contract_id"])
+                    == facility["service_contract_digest"],
+                    "SERVICE_CONTRACT_NOT_ADMITTED")
+        else:
+            require("service_contract_id" not in facility
+                    and "service_contract_digest" not in facility,
+                    "NONFUNCTIONAL_FACILITY_CLAIMS_SERVICE")
     all_ids += [p["port_id"] for p in ports]
     all_ids += [e["edge_id"] for e in edges]
     all_ids += [f["facility_id"] for f in facilities]
@@ -335,6 +463,19 @@ def validate_schema(data, label):
     require(not errors, "SCHEMA_INVALID:" + label + ":" + ";".join(error.message for error in errors))
 
 
+schema_transition_pairs = {
+    (variant["properties"]["from_state"]["const"], variant["properties"]["to_state"]["const"])
+    for variant in event_types_04["$defs"]["project_state_transition"]["anyOf"]
+}
+semantic_transition_pairs = {
+    (source, target)
+    for source, targets in PROJECT_STATE_TRANSITIONS.items()
+    for target in targets
+}
+require(schema_transition_pairs == semantic_transition_pairs,
+        "TRANSITION_MATRIX_SCHEMA_SEMANTICS_DIVERGE")
+transition_case_count = verify_project_transition_matrix()
+
 # The two success fixtures validate against both the pinned envelope and the
 # candidate closed payload schema. The commission fixture checks pin equality.
 for name in ("valid-one-room-annex.json", "valid-commissioned-topology.json"):
@@ -372,6 +513,17 @@ tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
 del tampered["topology_delta"]
 require(any(validator.iter_errors(tampered)), "MISSING_TOPOLOGY_DELTA_ACCEPTED")
 tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
+functional = tampered["topology_delta"]["facilities"][0]
+functional["capability_mode"] = "FUNCTIONAL"
+functional.pop("service_contract_id", None)
+functional.pop("service_contract_digest", None)
+require(any(validator.iter_errors(tampered)), "FUNCTIONAL_FACILITY_WITHOUT_SERVICE_PIN_ACCEPTED")
+tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
+nonfunctional = tampered["topology_delta"]["facilities"][0]
+nonfunctional["service_contract_id"] = "service.archive-index.v1"
+nonfunctional["service_contract_digest"] = "a" * 64
+require(any(validator.iter_errors(tampered)), "NONFUNCTIONAL_FACILITY_WITH_SERVICE_PIN_ACCEPTED")
+tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
 del tampered["commission_record"]
 require(any(validator.iter_errors(tampered)), "COMMISSION_RECORD_NOT_REQUIRED")
 tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
@@ -385,7 +537,9 @@ else:
 
 print("RFC-0153 draft conformance: 2 schema-valid positives, "
       + str(len(expectations)) + " exact semantic negatives, "
-      "6 schema negatives, commission pin mismatch rejected; "
+      + str(transition_case_count) + " lifecycle transition cases, "
+      "functional service pin required/nonfunctional claim rejected, "
+      "6+ schema negatives, commission pin mismatch rejected; "
       + str(catalog_event_count) + " candidate 0.4 events ("
       + str(legacy_event_count) + " preserved 0.2, 5 topology), "
       "0.3 reserved and draft 0.4 live negotiation refused")

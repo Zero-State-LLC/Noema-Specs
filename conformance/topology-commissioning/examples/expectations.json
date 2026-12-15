@@ -23,5 +23,6 @@
   "invalid-root-area-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
   "invalid-root-port-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
   "invalid-root-edge-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
-  "invalid-root-facility-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH"
+  "invalid-root-facility-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
+  "invalid-functional-service-not-admitted.json": "SERVICE_CONTRACT_NOT_ADMITTED"
 }

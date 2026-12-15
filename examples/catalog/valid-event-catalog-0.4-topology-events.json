@@ -71,7 +71,7 @@
         "contract_version": "resident-built-topology/1",
         "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
         "project_id": "project.test.1",
-        "project_revision": 1,
+        "project_revision": 2,
         "topology_revision_before": 4,
         "topology_revision_after": 4,
         "template_id": "template.test.annex",
@@ -83,7 +83,8 @@
         "to_state": "AUTHORIZED",
         "reason_code": "AUTHORIZATION_GRANTED",
         "transition_revision": 2,
-        "event_catalog_version": "event-catalog/0.4"
+        "event_catalog_version": "event-catalog/0.4",
+        "project_revision_before": 1
       },
       "provenance": {
         "actor_kind": "AgentPlayer",
@@ -195,7 +196,9 @@
         ],
         "activated_facility_ids": [
           "facility.annex.1"
-        ]
+        ],
+        "from_project_state": "VALIDATING",
+        "project_revision_before": 1
       },
       "provenance": {
         "transition_kind": "deterministic_system",

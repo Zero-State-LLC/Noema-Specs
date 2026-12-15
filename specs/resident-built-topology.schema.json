@@ -130,6 +130,15 @@
         "updated_cycle": {
           "type": "integer",
           "minimum": 0
+        },
+        "blocked_from_state": {
+          "enum": [
+            "PROPOSED",
+            "AUTHORIZED",
+            "FUNDED",
+            "IN_PROGRESS",
+            "VALIDATING"
+          ]
         }
       },
       "required": [
@@ -149,6 +158,32 @@
         "reservation_ids",
         "created_cycle",
         "updated_cycle"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "blocked_from_state"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "blocked_from_state"
+              ]
+            }
+          }
+        }
       ]
     },
     "area": {
@@ -317,6 +352,12 @@
         },
         "service_contract_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
+        },
+        "capability_mode": {
+          "enum": [
+            "FUNCTIONAL",
+            "NONFUNCTIONAL"
+          ]
         }
       },
       "required": [
@@ -324,7 +365,56 @@
         "area_id",
         "state",
         "template_id",
-        "template_digest"
+        "template_digest",
+        "capability_mode"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "capability_mode": {
+                "const": "FUNCTIONAL"
+              }
+            },
+            "required": [
+              "capability_mode"
+            ]
+          },
+          "then": {
+            "required": [
+              "service_contract_id",
+              "service_contract_digest"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_mode": {
+                "const": "NONFUNCTIONAL"
+              }
+            },
+            "required": [
+              "capability_mode"
+            ]
+          },
+          "then": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "service_contract_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "service_contract_digest"
+                  ]
+                }
+              ]
+            }
+          }
+        }
       ]
     },
     "commission_record": {

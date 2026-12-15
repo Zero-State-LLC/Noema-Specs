@@ -18,7 +18,7 @@ The contract is implementation-neutral. Acceptance does not assert runtime or Go
 
 ### Draft event-catalog version decision
 
-Accepted RFC-0077 and RFC-0078 each state “No `event-catalog/0.3`” for their GC2-S18 and GC2-S19 slices. Their accepted text and behavior remain unchanged. This draft records the scoped interpretation that those clauses prohibit registering or using exactly `event-catalog/0.3` in those accepted slices; they do not silently acquire new topology behavior. To avoid reusing the prohibited version, `event-catalog/0.3` is reserved and remains unregistered. The new closed topology event types in this RFC propose candidate `event-catalog/0.4`, composed as a direct additive extension from the existing 0.2 event catalog for this separate capability. This is an explicit, reversible draft architecture decision, not an accepted registry entry, deployed pin, or compatibility claim for 0.3. Existing worlds remain on their negotiated catalog; no automatic migration occurs. The concrete draft artifacts are `specs/event-types.0.4.json` and `specs/event-catalog-0.4.schema.json`, tracked as a proposal in `specs/event-catalog-registry.json`. The new event bindings share the five payload schemas referenced by this contract; the candidate catalog preserves all 32 bindings from 0.2 unchanged. Exact catalog negotiation is fail-closed: 0.3, any unknown pin, and draft 0.4 MUST be rejected for live ledger admission; 0.2 MUST reject topology events. After RFC-0153 acceptance, registry admission and implementation remain separate required steps. No existing world is auto-upgraded, and replay keeps each historical event under its original catalog. A client lacking the exact negotiated version MUST refuse incompatible event application; a snapshot is usable only through a separately supported compatible projection, not as a fallback that drops or reinterprets events.
+Accepted RFC-0077 and RFC-0078 each state “No `event-catalog/0.3`” for their GC2-S18 and GC2-S19 slices. Their accepted text and behavior remain unchanged. This draft records the scoped interpretation that those clauses prohibit registering or using exactly `event-catalog/0.3` in those accepted slices; they do not silently acquire new topology behavior. To avoid reusing the prohibited version, `event-catalog/0.3` is reserved and remains unregistered. The new closed topology event types in this RFC propose candidate `event-catalog/0.4`, composed as a direct additive extension from the existing 0.2 event catalog for this separate capability. This is an explicit, reversible draft architecture decision, not an accepted registry entry, deployed pin, or compatibility claim for 0.3. Existing worlds remain on their negotiated catalog; no automatic migration occurs. The concrete draft artifacts are `specs/event-types.0.4.json` and `specs/event-catalog-0.4.schema.json`, tracked as a proposal in `specs/event-catalog-registry.json`. Facility services are tracked separately in `specs/facility-service-registry.json`; its empty `admitted` set is deliberate and means this draft admits no functional facility service. The new event bindings share the five payload schemas referenced by this contract; the candidate catalog preserves all 32 bindings from 0.2 unchanged. Exact catalog negotiation is fail-closed: 0.3, any unknown pin, and draft 0.4 MUST be rejected for live ledger admission; 0.2 MUST reject topology events. After RFC-0153 acceptance, registry admission and implementation remain separate required steps. No existing world is auto-upgraded, and replay keeps each historical event under its original catalog. A client lacking the exact negotiated version MUST refuse incompatible event application; a snapshot is usable only through a separately supported compatible projection, not as a fallback that drops or reinterprets events.
 
 ## Proposed change
 
@@ -39,11 +39,26 @@ Generated geometry and presentation metadata MAY be attached as non-authoritativ
 
 Topology creation MUST NOT be represented by or normalized to `BUILD.CONNECT`. It is a distinct operation admitted only by the candidate contract and its versioned closed operation/template catalogs. Existing actions remain unchanged until an accepted RFC and runtime deployment explicitly negotiate the new contract.
 
-A project follows these states:
+A project follows this successful path:
 
-`PROPOSED → AUTHORIZED → FUNDED → IN_PROGRESS → VALIDATING → COMMISSIONED`
+`PROPOSED → AUTHORIZED → FUNDED → IN_PROGRESS → VALIDATING`
 
-It MAY instead terminate as `REJECTED`, `CANCELLED`, `BLOCKED`, or `FAILED`. State transitions are World Engine reductions driven by valid admitted actions, deterministic cycle processes, or explicit existing operator procedures that are recorded under their own authority. Model output cannot directly transition project state.
+Only the dedicated atomic `TOPOLOGY_COMMISSIONED` event may transition `VALIDATING → COMMISSIONED`; a generic project-state event MUST NOT commission a project. The complete state-change relation is closed and exhaustive:
+
+| From | Allowed next state(s) | Required guard |
+|---|---|---|
+| `PROPOSED` | `AUTHORIZED`, `REJECTED`, `CANCELLED`, `BLOCKED`, `FAILED` | Authorization rechecks current scopes/quota; rejection, cancellation, block, and failure carry their applicable deterministic reason/provenance. |
+| `AUTHORIZED` | `FUNDED`, `REJECTED`, `CANCELLED`, `BLOCKED`, `FAILED` | Funding atomically reserves the pinned available resources; authorization is rechecked. |
+| `FUNDED` | `IN_PROGRESS`, `CANCELLED`, `BLOCKED`, `FAILED` | At least one valid task is admitted; settlement remains exactly-once. |
+| `IN_PROGRESS` | `VALIDATING`, `CANCELLED`, `BLOCKED`, `FAILED` | All required tasks report complete before validation begins. |
+| `VALIDATING` | `IN_PROGRESS`, `CANCELLED`, `BLOCKED`, `FAILED` | Return to work only for a fixable validation finding with a new task/revision; otherwise fail or block under the pinned reason policy. Commissioning is exclusively the dedicated event below. |
+| `BLOCKED` | the recorded `blocked_from_state`, `REJECTED`, `CANCELLED`, `FAILED` | Resume only at the exact saved stage after rechecking its preconditions and current authorization; terminal resolution records why resumption is impossible or unwanted. |
+
+When entering `BLOCKED`, `blocked_from_state` MUST equal the source state and be persisted on the project. A transition out of `BLOCKED` MUST name that same stage; resumption clears the saved field. No other transition is legal. `REJECTED`, `CANCELLED`, `FAILED`, and `COMMISSIONED` are terminal and immutable. Self-transitions, skipped stages, regressions, generic commission, and transitions from a terminal state MUST be rejected without changing project, topology, or resource state.
+
+Every `TOPOLOGY_PROJECT_STATE_CHANGED` event binds `project_revision_before` and the resulting `project_revision`; `project_revision` and `transition_revision` MUST each equal `project_revision_before + 1`. State-only transitions preserve topology revision (`topology_revision_before = topology_revision_after`). A commission event is valid only from `VALIDATING`; its `project_revision_before` MUST match the current project revision; it increments project revision once and topology revision once in the same atomic commit, or changes neither. Event replay MUST re-evaluate this table in order.
+
+State transitions are World Engine reductions driven by valid admitted actions, deterministic cycle processes, or explicit existing operator procedures recorded under their own authority. Model output cannot directly transition project state.
 
 A project proposal identifies (a) a bounded need/outcome, (b) parent area and candidate site, (c) closed template IDs and versions, (d) all intended areas/ports/edges/facilities, (e) required roles/tasks, (f) a resource estimate using a pinned cost profile, and (g) permission requirements. The proposal is inert. Authorization is re-evaluated against the exact current world revision at admission and must bind that revision or a deterministic conflict rule.
 
@@ -80,7 +95,7 @@ Construction work advances only through valid authoritative tasks and actions. P
 
 Commissioning is one atomic canonical transition: all entities/edges/facilities become active together, or none do. The transition MUST compare-and-swap the expected topology revision and project revision. Any conflict, validation failure, missing asset/template, stale permission, or persistence failure leaves the active topology unchanged and records a deterministic blocked/failure outcome. Commissioning creates an immutable CommissionRecord. No project may claim success before commit.
 
-A commissioned facility is functional only when its class references a versioned service contract already admitted by the runtime. This RFC does not make a decorative facility functional by assertion. If an implementation lacks an admitted service definition, the template cannot be commissioned as a functional facility; the service contract is an explicit dependency/open question, not a fabricated capability.
+Every facility MUST declare `capability_mode` as `FUNCTIONAL` or `NONFUNCTIONAL`. A `FUNCTIONAL` facility MUST pin both `service_contract_id` and `service_contract_digest`; that admitted contract MUST define deterministic inputs, outputs, permissions, costs, idempotency, and an externally measurable world effect. A `NONFUNCTIONAL` facility MUST omit those pins and MUST NOT be presented as providing an in-world service. Neither a label nor a service pin by itself admits a capability. The service catalog and at least one useful, measurable facility service are not defined or admitted by this draft; no current conformance fixture may claim a functional service, and no release may claim useful resident-built infrastructure until a versioned service contract is admitted and its effect is demonstrated in the authoritative runtime.
 
 ### 7. Events, replay, and recovery
 
@@ -111,7 +126,8 @@ A migration MUST be additive, staged in an isolated world, content-addressed and
 The contract is acceptable only when:
 - all schemas compose with the pinned `world-event/1.0` envelope, use closed event-specific payloads, and validate positive and negative fixtures;
 - owner acceptance of the scoped 0.3 reservation and candidate 0.4 decision; 0.4 must not be registered or implemented from this draft alone;
-- deterministic conformance cases cover lifecycle, topology invariants, permissions, reservation settlement, idempotency, event order, atomic commission, replay, reconnect, gaps, stale revisions, bounded growth, cancellation, failure and rollback;
+- deterministic conformance cases cover the exhaustive transition matrix and guards, topology invariants, permissions, reservation settlement, idempotency, event order, atomic commission, replay, reconnect, gaps, stale revisions, bounded growth, cancellation, failure and rollback;
+- a service catalog admits at least one deterministic facility contract with a measurable authoritative effect, exercised end to end before useful construction is accepted;
 - accepted RFC numbers, schema/catalog IDs, version registry, reducer ownership and event projection/redaction rules are cross-linked;
 - runtime and Godot maintainers independently map every normative requirement to tests/evidence before implementation is called complete; and
 - owner acceptance records the RFC decision.

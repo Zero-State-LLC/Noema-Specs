@@ -42,7 +42,7 @@ Areas are atomic nodes. Ports and directed edges are explicit. Bidirectionality 
 
 ### Project lifecycle
 
-`PROPOSED → AUTHORIZED → FUNDED → IN_PROGRESS → VALIDATING → COMMISSIONED`, with deterministic terminal/recovery states `REJECTED`, `CANCELLED`, `BLOCKED`, and `FAILED`. Only the World Engine transitions state. Project revisions and expected topology revision prevent stale commission.
+`PROPOSED → AUTHORIZED → FUNDED → IN_PROGRESS → VALIDATING`; only atomic `TOPOLOGY_COMMISSIONED` may move `VALIDATING → COMMISSIONED`. The exact allowed transition pairs and guards are the closed table in RFC-0153 and the machine-enforced `event-types.0.4.json` schema. `BLOCKED` stores the exact stage to resume; generic commission, skipped stages, regressions, self-transitions, terminal-state changes, or mismatched resume stages are rejected. Project revisions and expected topology revision prevent stale commission.
 
 ### Security and permissions
 
@@ -50,7 +50,7 @@ Player action authority is required for each distinct scope: project, site, topo
 
 ### Costs and facilities
 
-Cost amounts and resource types are pinned by a future accepted template/cost catalog; this RFC deliberately does not invent current costs or capability. Reservations are bound to project/source/resource and settled once. A facility cannot be called functional without an admitted deterministic service contract.
+Cost amounts and resource types are pinned by a future accepted template/cost catalog; this RFC deliberately does not invent current costs or capability. Reservations are bound to project/source/resource and settled once. A facility declares `FUNCTIONAL` or `NONFUNCTIONAL`; functional facilities require an admitted service contract ID and digest, while nonfunctional structures carry no service claim. This draft admits no service catalog; a measurable service contract and authoritative effect remain release blockers.
 
 ### Events and replay
 
