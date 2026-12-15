@@ -66,6 +66,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-template-id-binding.json`, `invalid-template-version-binding.json`, `invalid-template-digest-binding.json` | Event template ID/version/digest equals the project pin |
 | `invalid-cost-profile-id-binding.json`, `invalid-cost-profile-digest-binding.json` | Event cost profile ID/digest equals the project pin |
 | `invalid-proposal-digest-binding.json` | Proposal event digest equals the immutable project proposal digest |
+| `invalid-root-area-duplicate.json`, `invalid-root-port-duplicate.json`, `invalid-root-edge-duplicate.json`, `invalid-root-facility-duplicate.json` | Optional root summaries must exactly match one topology-delta entity |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
 The remaining T02–T04, T07–T10, T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures. Their implementation evidence remains a release gate.
