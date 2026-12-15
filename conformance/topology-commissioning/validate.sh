@@ -74,6 +74,13 @@ for variant in event_types_02["allOf"][1]["oneOf"]:
 for name, definition in event_types_02["$defs"].items():
     require(event_types_04["$defs"].get(name) == definition, "V0_2_PAYLOAD_DEFINITION_CHANGED:" + name)
 require(
+    event_types_04["x-noema-event-types"][:32] == event_types_02["x-noema-event-types"],
+    "V0_2_EVENT_METADATA_CHANGED",
+)
+for name in ("id", "digest"):
+    require(event_types_04["$defs"][name] == schema["$defs"][name],
+            "SHARED_TOPOLOGY_SCALAR_DEFINITION_MISMATCH:" + name)
+require(
     schema["$defs"]["event"]["allOf"][1].get("$ref")
     == "https://specs.noema.dev/event-types.0.4.json#/$defs/topology_event",
     "TOPOLOGY_CONTRACT_BINDINGS_NOT_SHARED",
@@ -121,7 +128,7 @@ topology_event_types = {
     "TOPOLOGY_COMMISSIONED",
 }
 legacy_event_count = 0
-for catalog_event in candidate_events_fixture["events"]:
+for catalog_event in candidate_events_fixture["validation_samples"]:
     catalog_validator_04.validate(catalog_event)
     catalog_event_count += 1
     if catalog_event["event_type"] in topology_event_types:
