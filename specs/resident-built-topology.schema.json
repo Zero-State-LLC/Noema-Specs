@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specs.noema.dev/resident-built-topology.schema.json",
   "title": "NOEMA resident-built topology and commissioning candidate contract",
-  "description": "Draft candidate; not accepted. Uses the pinned world-event/1.0 envelope. The event-catalog/0.3 proposal is blocked pending explicit owner reconciliation with RFC-0077/78.",
+  "description": "Draft candidate; not accepted. Uses the pinned world-event/1.0 envelope. Topology events propose candidate event-catalog/0.4; event-catalog/0.3 is reserved and unregistered. This draft decision does not change accepted RFC-0077/78 or claim 0.3 compatibility.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -10,7 +10,7 @@
       "const": "resident-built-topology/1"
     },
     "event_catalog_version": {
-      "const": "event-catalog/0.3"
+      "const": "event-catalog/0.4"
     },
     "project": {
       "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
@@ -381,7 +381,7 @@
           "const": "resident-built-topology/1"
         },
         "event_catalog_version": {
-          "const": "event-catalog/0.3"
+          "const": "event-catalog/0.4"
         },
         "schema_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
@@ -696,7 +696,7 @@
           "const": "resident-built-topology/1"
         },
         "event_catalog_version": {
-          "const": "event-catalog/0.3"
+          "const": "event-catalog/0.4"
         },
         "schema_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
@@ -773,7 +773,7 @@
           "const": "resident-built-topology/1"
         },
         "event_catalog_version": {
-          "const": "event-catalog/0.3"
+          "const": "event-catalog/0.4"
         },
         "schema_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
@@ -873,7 +873,7 @@
           "const": "resident-built-topology/1"
         },
         "event_catalog_version": {
-          "const": "event-catalog/0.3"
+          "const": "event-catalog/0.4"
         },
         "schema_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
@@ -963,7 +963,7 @@
           "const": "resident-built-topology/1"
         },
         "event_catalog_version": {
-          "const": "event-catalog/0.3"
+          "const": "event-catalog/0.4"
         },
         "schema_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
@@ -1040,7 +1040,7 @@
           "const": "resident-built-topology/1"
         },
         "event_catalog_version": {
-          "const": "event-catalog/0.3"
+          "const": "event-catalog/0.4"
         },
         "schema_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
