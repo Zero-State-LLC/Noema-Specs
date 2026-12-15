@@ -20,7 +20,8 @@
     },
     "generic_cargo_lots_before": 1,
     "effective_storage_capacity": 10,
-    "target_item_id": "item.resident.1.arc-welder"
+    "target_item_id": "item.resident.1.arc-welder",
+    "principal_id": "player.resident.1"
   },
   "expected": {
     "accepted": true,
