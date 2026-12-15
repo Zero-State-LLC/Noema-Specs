@@ -191,6 +191,15 @@ require(any(validator.iter_errors(tampered)), "MISSING_COST_PIN_ACCEPTED")
 tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
 del tampered["event"]["occurred_at"]
 require(any(validator.iter_errors(tampered)), "WORLD_EVENT_ENVELOPE_NOT_ENFORCED")
+tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
+del tampered["project"]
+require(any(validator.iter_errors(tampered)), "MISSING_PROJECT_ACCEPTED")
+tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
+del tampered["topology_delta"]
+require(any(validator.iter_errors(tampered)), "MISSING_TOPOLOGY_DELTA_ACCEPTED")
+tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
+del tampered["commission_record"]
+require(any(validator.iter_errors(tampered)), "COMMISSION_RECORD_NOT_REQUIRED")
 tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
 tampered["commission_record"]["template_digest"] = "0" * 64
 try:
@@ -202,5 +211,5 @@ else:
 
 print("RFC-0153 draft conformance: 2 schema-valid positives, "
       + str(len(expectations)) + " exact semantic negatives, "
-      "3 schema negatives, commission pin mismatch rejected")
+      "6 schema negatives, commission pin mismatch rejected")
 PY
