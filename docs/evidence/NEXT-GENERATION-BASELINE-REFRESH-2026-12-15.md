@@ -56,3 +56,23 @@ The local evaluator plus the existing probe/repeat tests passed on the isolated 
 M0 remains incomplete. Remaining work includes a broader source-pinned implementation/spec/stub/deployment/operations audit across all discovered repositories, refreshed non-destructive monitoring of any existing 72-hour trials, and a complete evidence-rated research/evaluation program. M1 remains incomplete: #602/#603 are not accepted semantic contracts. Browser/WebGL qualification, independent visual/usability review, actual Orin hardware benchmarks, integrated A–F/H–J demonstrations, a new verified continuous 72-hour run, controlled failure recovery, representative-data migration rehearsal, rollback verification and operational qualification remain open.
 
 No production deployment, live-world mutation, destructive migration, or unapproved expenditure occurred in producing this refresh.
+
+
+## Controlled duration streams — read-only point-in-time audit
+
+At 2026-12-15 05:06 UTC, `integration-live/duration_audit.py` was run once to read the existing controlled trial streams. It passed pinned manifest/hash checks, opened both SQLite stores per profile in read-only mode and used read transactions; it does not resume or join streams. Exit code 1 means gates remain unmet. No store or stream was restarted or modified.
+
+Four profiles were still sampling and four were stale. None had `duration_gate=true`; all reported `peak_unsettled=0`.
+
+| Profile | State | Elapsed | Last non-WAIT cycle | Idle cycles | Store size | Earliest 72 h |
+|---|---|---:|---:|---:|---:|---|
+| Commons | sampling | 46.47 h | 67 | 2,630 | 57,712,640 B | 2026-12-16 06:38 UTC |
+| Continuity | sampling | 45.17 h | 604 | 1,935 | 53,968,896 B | 2026-12-16 07:56 UTC |
+| Exchange | sampling | 47.42 h | 28 | 2,773 | 47,505,408 B | 2026-12-16 05:40 UTC |
+| Upkeep | sampling | 49.07 h | 217 | 2,641 | 285,020,160 B | 2026-12-16 04:01 UTC |
+| Handover | stale | 1.90 h | 40 | 0 | 1,708,032 B | — |
+| Industry | stale | 5.82 h | 27 | 305 | 10,080,256 B | — |
+| Provision | stale | 3.20 h | 49 | 66 | 2,752,512 B | — |
+| Utilities | stale | 13.54 h | 1 | 800 | 10,391,552 B | — |
+
+The sampling streams have long intervals without successful non-WAIT actions; wall-clock duration alone will not qualify useful autonomous operation. Do not restart or alter them to improve apparent progress. Recheck after each earliest end time using the same read-only audit, then evaluate useful work, pathologies, memory growth, and recovery independently.
