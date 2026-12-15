@@ -46,7 +46,29 @@ def validate_semantics(data):
         and payload["project_revision"] == project["revision"],
         "PROJECT_EVENT_BINDING_MISMATCH",
     )
+    require(event["world_id"] == project["world_id"], "PROJECT_WORLD_MISMATCH")
+    require(
+        payload["template_id"] == project["template_id"]
+        and payload["template_version"] == project["template_version"]
+        and payload["template_digest"] == project["template_digest"],
+        "PROJECT_TEMPLATE_PIN_MISMATCH",
+    )
+    require(
+        payload["cost_profile_id"] == project["cost_profile_id"]
+        and payload["cost_profile_digest"] == project["cost_profile_digest"],
+        "PROJECT_COST_PIN_MISMATCH",
+    )
+    if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED":
+        require(payload["proposal_digest"] == project["proposal_digest"],
+                "PROPOSAL_DIGEST_MISMATCH")
     delta = data["topology_delta"]
+    require(
+        all(area["world_id"] == project["world_id"] for area in delta["areas"]),
+        "AREA_WORLD_MISMATCH",
+    )
+    if "area" in data:
+        require(data["area"]["world_id"] == project["world_id"],
+                "AREA_WORLD_MISMATCH")
     require(
         delta["base_topology_revision"] == payload["topology_revision_before"]
         and project["expected_topology_revision"] == delta["base_topology_revision"],
