@@ -32,6 +32,9 @@
     },
     "event": {
       "$ref": "#/$defs/event"
+    },
+    "topology_delta": {
+      "$ref": "#/$defs/topology_delta"
     }
   },
   "required": [
@@ -459,6 +462,58 @@
         "event_catalog_version",
         "schema_digest",
         "payload"
+      ]
+    },
+    "topology_delta": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base_topology_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "existing_area_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/area"
+          },
+          "minItems": 1
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          },
+          "minItems": 2
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          },
+          "minItems": 1
+        },
+        "facilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facility"
+          }
+        }
+      },
+      "required": [
+        "base_topology_revision",
+        "existing_area_ids",
+        "areas",
+        "ports",
+        "edges",
+        "facilities"
       ]
     }
   }
