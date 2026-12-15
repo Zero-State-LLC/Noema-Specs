@@ -61,6 +61,11 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-proposed-topology-base-revision.json` | Proposal topology base must equal the event-before and project-expected revision |
 | `invalid-commission-topology-base-revision.json` | Commission topology base must equal its event-before revision |
 | `invalid-commission-topology-revision-step.json` | Commission advances topology revision exactly once |
+| `invalid-event-world-binding.json` | Event world ID equals the project world ID |
+| `invalid-area-world-binding.json` | Every new area belongs to the project world |
+| `invalid-template-id-binding.json`, `invalid-template-version-binding.json`, `invalid-template-digest-binding.json` | Event template ID/version/digest equals the project pin |
+| `invalid-cost-profile-id-binding.json`, `invalid-cost-profile-digest-binding.json` | Event cost profile ID/digest equals the project pin |
+| `invalid-proposal-digest-binding.json` | Proposal event digest equals the immutable project proposal digest |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
 The remaining T02–T04, T07–T10, T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures. Their implementation evidence remains a release gate.
