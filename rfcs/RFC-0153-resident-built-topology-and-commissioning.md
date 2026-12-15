@@ -14,7 +14,11 @@ The accepted construction slices permit constructing entities in existing rooms.
 
 This RFC adds a separate, versioned topology expansion contract; it does not change the meaning of `BUILD.CONNECT`, `route_link.dest_room_id`, RFC-0071, RFC-0077, or RFC-0078. The World Engine remains the only canonical writer. Proposals, designs, client geometry, model outputs, WATCH data, and HumanPrincipal requests are not world truth. Only authenticated Agent Players may own/execute in-world project actions under their existing scoped authority. Human shared participation and HumanPrincipal mutation scope are excluded; RFC-0120 and existing WATCH/CONNECT boundaries remain unchanged.
 
-The contract is implementation-neutral. Acceptance does not assert runtime or Godot implementation. Candidate identifier: `resident-built-topology/1`; candidate event catalog extension: `event-catalog/0.3`. These identifiers become pins only if this RFC is accepted and schemas are admitted through the normal review path.
+The contract is implementation-neutral. Acceptance does not assert runtime or Godot implementation. Candidate identifier: `resident-built-topology/1`. This draft also proposes topology event types that would require a compatible immutable event-catalog pin; it does **not** register or authorize a live pin.
+
+### Accepted event-catalog boundary — blocking owner decision
+
+Accepted RFC-0077 and RFC-0078 each state “No `event-catalog/0.3`” while specifying their narrow GC2-S18 and GC2-S19 slices. Their accepted text is preserved and is not silently reinterpreted by this draft. This proposal needs new event types that are not present in `event-catalog/0.2`. The owner must explicitly decide whether the RFC-0077/78 exclusion is scoped to those slices and permits a future `event-catalog/0.3` for this distinct topology capability, or whether that exclusion remains broad and this proposed event set must be deferred or assigned another reviewed version strategy. Until that decision is recorded, `event-catalog/0.3` remains a blocked candidate; this RFC cannot claim compatibility with RFC-0077/78 or enter an accepted pin.
 
 ## Proposed change
 
@@ -80,9 +84,11 @@ A commissioned facility is functional only when its class references a versioned
 
 ### 7. Events, replay, and recovery
 
-Candidate `event-catalog/0.3` adds closed, schema-defined events sufficient to reconstruct proposal and project state, reservations, validation, atomic topology activation, and terminal failure/cancellation. Minimum event concepts are `TOPOLOGY_PROJECT_PROPOSED`, `TOPOLOGY_PROJECT_STATE_CHANGED`, `TOPOLOGY_RESERVATION_SETTLED`, `TOPOLOGY_VALIDATION_RECORDED`, and `TOPOLOGY_COMMISSIONED`; exact names and payload schemas are proposed in the accompanying schema. Event types are immutable after admission. No event may be added to an existing released catalog in place.
+This draft proposes five topology event types: `TOPOLOGY_PROJECT_PROPOSED`, `TOPOLOGY_PROJECT_STATE_CHANGED`, `TOPOLOGY_RESERVATION_SETTLED`, `TOPOLOGY_VALIDATION_RECORDED`, and `TOPOLOGY_COMMISSIONED`. These are candidate extension types only; the catalog-version decision above blocks registration until the owner records it. The accompanying schema defines each event as an extension of the pinned `world-event/1.0` envelope and gives each type a closed `payload` schema. It does not add envelope fields: `schema_version`, `event_id`, `event_type`, `world_id`, `cycle`, `sequence`, `occurred_at`, `actor_id`, `payload`, `provenance`, `previous_digest`, and `digest` retain their existing meanings. `actor_id` is required by this extension; it is a Player ID for Player-originated transitions and null only for deterministic system transitions whose provenance declares `transition_kind=deterministic_system`.
 
-Every event MUST carry existing World Event envelope fields and bind `world_id`, cycle, contiguous sequence, actor (nullable only for deterministic system transitions), project/entity IDs, prior and resulting topology/project revisions, exact contract/catalog/template/cost-profile pins, and provenance required by replay. Payloads MUST contain no hidden data in a public event stream; permissioned projections redact endpoints and private project details without changing the canonical event.
+Every closed event payload MUST include `contract_version`, the candidate catalog version, `schema_digest`, `project_id` and revision, before/after topology revisions, `template_id`/`template_version`/`template_digest`, and `cost_profile_id`/`cost_profile_digest`. Each event-specific payload has a fixed property set and required fields; unknown payload fields and missing pins are invalid. Event payloads MUST contain no hidden data in a public event stream; permissioned projections redact endpoints and private project details without changing the canonical event.
+
+`CommissionRecord` MUST bind those same contract, catalog, schema, template, and cost-profile pins, as well as the project/revision, prior and resulting topology revisions, activated area/edge/facility IDs, validation digest, event sequence, commission event ID, and commission event digest. Validation MUST verify equality with the committed `TOPOLOGY_COMMISSIONED` event. Event digests and provenance follow the existing World Event and Replay contracts.
 
 Replay MUST use the recorded initial snapshot, world/rules versions, event catalog, contract/schema/template/cost profile digests, deterministic scheduler and ordered action inputs. Missing pins or payload bytes make replay not computable; replay MUST NOT substitute current catalogs. Recovery resumes from committed event/snapshot heads. A crash before atomic commission leaves no partial active topology; a crash after commit replays the commission exactly once. Idempotency and writer fencing follow existing World Engine and Replay contracts.
 
@@ -103,7 +109,8 @@ A migration MUST be additive, staged in an isolated world, content-addressed and
 ### 11. Acceptance and conformance
 
 The contract is acceptable only when:
-- all schemas are closed and validate positive and negative fixtures;
+- all schemas compose with the pinned `world-event/1.0` envelope, use closed event-specific payloads, and validate positive and negative fixtures;
+- the owner explicitly resolves the accepted RFC-0077/78 `No event-catalog/0.3` boundary before any event-catalog version is registered;
 - deterministic conformance cases cover lifecycle, topology invariants, permissions, reservation settlement, idempotency, event order, atomic commission, replay, reconnect, gaps, stale revisions, bounded growth, cancellation, failure and rollback;
 - accepted RFC numbers, schema/catalog IDs, version registry, reducer ownership and event projection/redaction rules are cross-linked;
 - runtime and Godot maintainers independently map every normative requirement to tests/evidence before implementation is called complete; and
@@ -124,7 +131,7 @@ Executable cases are in [topology-commissioning conformance](../conformance/topo
 
 ## Compatibility
 
-Additive contract and catalog family only. Existing `BUILD.CONNECT` remains dest-only. Existing event catalog versions are unchanged. No client/runtime compatibility is claimed until negotiated pins are deployed and verified.
+No compatibility claim is made while the event-catalog decision is unresolved. If explicitly accepted, the event addition requires an immutable catalog version and full catalog composition; existing event catalog versions and historical meanings remain unchanged. Existing `BUILD.CONNECT` remains dest-only. No client/runtime compatibility is claimed until negotiated pins are deployed and verified.
 
 ## Data impact
 
