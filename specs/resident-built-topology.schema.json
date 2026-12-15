@@ -44,7 +44,9 @@
     "contract_version",
     "event_catalog_version",
     "event",
-    "principal"
+    "principal",
+    "project",
+    "topology_delta"
   ],
   "$defs": {
     "id": {
@@ -1127,5 +1129,31 @@
         "activated_facility_ids"
       ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "properties": {
+              "event_type": {
+                "const": "TOPOLOGY_COMMISSIONED"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          }
+        },
+        "required": [
+          "event"
+        ]
+      },
+      "then": {
+        "required": [
+          "commission_record"
+        ]
+      }
+    }
+  ]
 }
