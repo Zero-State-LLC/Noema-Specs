@@ -9,7 +9,8 @@ import json
 import sys
 from pathlib import Path
 
-from jsonschema import Draft202012Validator, FormatChecker, RefResolver
+from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
 
 root = Path(sys.argv[1])
 examples = root / "conformance/topology-commissioning/examples"
@@ -17,11 +18,10 @@ schema = json.loads((root / "specs/resident-built-topology.schema.json").read_te
 world_event_schema = json.loads((root / "specs/world-event.schema.json").read_text())
 Draft202012Validator.check_schema(schema)
 Draft202012Validator.check_schema(world_event_schema)
-resolver = RefResolver.from_schema(
-    schema,
-    store={world_event_schema["$id"]: world_event_schema},
+registry = Registry().with_resource(
+    world_event_schema["$id"], Resource.from_contents(world_event_schema)
 )
-validator = Draft202012Validator(schema, resolver=resolver, format_checker=FormatChecker())
+validator = Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
 
 
 class ConformanceError(Exception):
