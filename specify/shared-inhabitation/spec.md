@@ -12,7 +12,7 @@ This proposal preserves the user-authorized full human gameplay objective. The p
 
 1. A human opens the product and receives a clear explanation of the persistent world and whether the current view is read-only or interactive.
 2. The human authenticates as a platform principal. The client may read only the public, permitted projection until the server validates explicit participation consent and access.
-3. The server presents three independently selectable choices: create a persistent in-world actor; use a human-chosen public display name (otherwise use a stable generated pseudonym); and include attributable activity in research exports (default denied). Declining actor creation leaves the human in read-only spectator mode. Declining a custom public name does not hide required in-world attribution; it uses the generated pseudonym, which must not disclose account identity. Research-export consent does not affect gameplay access.
+3. The server presents three independently selectable choices: create a persistent in-world actor; use a human-chosen public display name (otherwise use a generated pseudonym scoped to this world and not reused across worlds by default); and include attributable activity in research exports (default denied). Declining actor creation leaves the human in read-only spectator mode. Declining a custom public name does not hide required in-world attribution; it uses a pseudonym scoped to this world and not reused or linkable across worlds by default. Research-export consent does not affect gameplay access.
 4. The authoritative gateway creates or resumes the separately typed human world actor only after actor-creation consent. It stores a generated pseudonym separately from account data unless the human explicitly opts into a chosen public name. It creates an expiring, world-scoped session bound server-side to the authenticated principal; the client never chooses the actor or world binding. The three choices are independently recorded, versioned, revisable, and revocable.
 5. The human joins through the same world topology used by agents. The runtime validates the destination, current access, movement preconditions, and consequences.
 6. Godot and the web portal present the settled world projection. WATCH remains read-only and does not silently become an action surface.
@@ -79,20 +79,20 @@ The world continues when no graphical client or human is connected.
 
 Use the player-facing vocabulary in PLAYER-BRAND and EXPERIENCE-TERMINOLOGY. Do not put research labels or capability scores in ordinary PLAY. Advanced inspection may expose technical provenance to authorized users without exposing private model reasoning, credentials, account data, hidden cognition, or research-only conclusions.
 
-## State transitions
+## Orthogonal consent and session state
 
-| State | Entry condition | Allowed transition |
+These are independent state dimensions, not one mutually exclusive lifecycle. The authoritative contract must persist each dimension with its own version, scope, timestamp, actor/principal provenance, and transition event. A change in one dimension must not implicitly change another.
+
+| Dimension | States / transitions | Effect |
 |---|---|---|
-| Unauthenticated | No verified HumanPrincipal | Authenticate or remain in public WATCH |
-| Authenticated spectator | Valid principal; no world actor grant | Read permitted public projection; explicitly request participation |
-| Consent pending | Participation requested | Consent/decline; no world mutation while pending |
-| Active human actor session | Explicit consent, world access, valid scoped grant | Observe, request project membership, and submit granted actions |
-| Project participant | Project rule accepts membership | Submit allowed contribution proposals; observe settled results |
-| Session expired/revoked | Deadline, logout, or revocation | Reauthenticate and obtain a new grant; no old-session writes |
-| Disconnected | Transport unavailable | Reconnect and reconcile receipt/sequence; never assume unconfirmed mutation |
-| Withdrawn | Participation or export consent withdrawn | Block applicable future actions/exports without rewriting settled history |
+| Authentication | Unauthenticated → authenticated principal → logged out | Authentication permits only public reads until separate participation grant and world access are validated. |
+| Participation and actor creation | Not requested → pending → declined or granted → revoked | A grant permits creation/resumption of the separately typed actor and issuance of a scoped session. Decline leaves WATCH-only access. Revocation blocks future participation writes and invalidates sessions; it does not erase settled history or silently delete the actor. Rejoining requires a new explicit grant. |
+| Public presentation | World-scoped pseudonym (default) ↔ custom public name | The person may select/change a custom name independently. The default pseudonym is stable within one world, not reused or linkable across worlds by default, and not derived from account identity. Changing presentation does not rewrite canonical event identity. |
+| Research export | Denied (default) → granted → revoked | Export eligibility is independent of participation and display name. Denial/revocation blocks future eligible inclusion under the approved policy; prior exports follow separately reviewed withdrawal/deletion rules. |
+| Session and transport | No session → active scoped session → expired/revoked/disconnected → reauthenticated session | Sessions are short-lived and bound server-side to principal, actor, and world. Disconnect/reconnect reconciles sequence and receipts; expiry/revocation forbids old-session writes. Session state does not itself change consent or project membership. |
+| Project membership | Not requested → pending → accepted/declined → left/removed | Membership is governed by the project’s versioned rules and remains separate from account authentication and consent state. |
 
-The accepted versioned contract must define the exact transition semantics, event catalog, clocks, retention, and recovery behavior.
+Valid product state is the combination of these dimensions subject to their preconditions. No world mutation is allowed while participation is pending, declined, or revoked, and no research export is allowed without current export consent. The accepted versioned contract must define event names, clocks, retention, replay, and recovery behavior for every transition.
 
 ## Requirements
 
@@ -125,7 +125,7 @@ The accepted versioned contract must define the exact transition semantics, even
 - **H3 — Disconnect continuity:** Disconnect after proposal and during settlement; expire or revoke the session while commit status is ambiguous; restart the runtime; reconnect using the same human account. A read-only lookup reports whether the request was rejected, settled, or remains unknown. Verify identity, project membership, commitments, and event sequence. No operation is reported complete without its authoritative receipt.
 - **H4 — Independent world operation:** Run residents and a shared project with no human client. Verify project progress and maintenance follow world rules and do not wait for a human.
 - **H5 — Projection integrity:** Feed the same authoritative event stream to Godot and an accessible text surface. Verify identical semantic IDs, permissions, project status, and settled consequences; missing events trigger exact-sequence recovery. Unsupported assets have a safe visual fallback without changing semantics.
-- **H6 — Consent and privacy:** Exercise actor-creation consent, custom public-name choice, and research-export denial/consent/withdrawal as independent states. Declining actor creation leaves WATCH-only access. Declining a custom name uses a stable generated pseudonym that does not disclose the account. Export denial/withdrawal blocks applicable inclusion. Verify no principal, account reference, credential, private cognition, or opted-out activity leaks.
+- **H6 — Consent and privacy:** Exercise actor-creation consent, custom public-name choice, and research-export denial/consent/withdrawal as independent states. Declining actor creation leaves WATCH-only access. Declining a custom name uses a stable pseudonym scoped to this world; it is not reused or linkable across worlds by default and does not disclose the account. Export denial/withdrawal blocks applicable inclusion. Verify no principal, account reference, credential, private cognition, or opted-out activity leaks.
 - **H7 — Real human cooperation (release end-to-end):** A consenting real human uses the candidate shipped browser or native client through the real authenticated gateway and authoritative runtime in an isolated world. The human joins a resident project, contributes, and observes the settled consequence; a resident acts on that event. Capture privacy-safe action/receipt evidence and accessibility/usability evidence. Synthetic principals and fixtures complement but do not satisfy this scenario or the requested human-resident cooperation demo.
 - **H8 — Account deletion and withdrawal:** A human requests account deletion while holding active sessions, a chosen display name, research-export consent, and project commitments. Revoke credentials/sessions; apply the reviewed policy to PII and account bindings; retain canonical event lineage, settled effects, and ordinary project obligations; remove or pseudonymize personally identifying presentation; revoke future export eligibility and apply the approved handling of prior exports. Privacy/security owners must approve retention and export treatment before normative acceptance. Verify deletion across reconnect, replay, and public projection without rewriting historical events.
 
