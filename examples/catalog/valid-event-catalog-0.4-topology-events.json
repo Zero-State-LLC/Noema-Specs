@@ -1,7 +1,7 @@
 {
   "candidate_catalog": "event-catalog/0.4",
   "status": "DRAFT_UNACCEPTED",
-  "events": [
+  "validation_samples": [
     {
       "schema_version": "world-event/1.0",
       "event_id": "evt.tc.001",
