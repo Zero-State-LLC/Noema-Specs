@@ -67,7 +67,7 @@ Additive schema fields may be allowed only when `additionalProperties` and versi
 Changing Frontier scoring constants, mutation semantics, novelty axis definitions, or canonicalization rules MUST create a new relevant version identity (`director_version` / axes / catalog pin). See [releases/v0.2/MIGRATION.md](releases/v0.2/MIGRATION.md).
 
 - **Draft topology contract candidate (not a runtime pin):** `resident-built-topology/1`, proposed by [RFC-0153](../rfcs/RFC-0153-resident-built-topology-and-commissioning.md).
-- **Blocked event-catalog proposal:** `event-catalog/0.3` is proposed only if the owner explicitly resolves the accepted RFC-0077/78 “No `event-catalog/0.3`” clauses; it is not registered, accepted, released, or a runtime pin. Until that decision and catalog admission, worlds remain on their existing event catalog.
+- **Draft topology catalog decision:** `event-catalog/0.3` is reserved and unregistered. Accepted RFC-0077/78 remain unchanged; their literal “No `event-catalog/0.3`” clauses continue to govern GC2-S18/S19. RFC-0153 proposes its new topology event types in candidate `event-catalog/0.4`, as a direct additive extension from 0.2 for this distinct capability. This is draft-only, unaccepted, unreleased, and not a runtime pin; it makes no compatibility claim for 0.3. Existing worlds stay on their negotiated catalog unless separately migrated through an accepted, versioned plan.
 
 ## Extension Points
 
