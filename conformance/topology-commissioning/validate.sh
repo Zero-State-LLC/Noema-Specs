@@ -82,19 +82,42 @@ require(request["condition_before"] < request["max_condition"]
             request["condition_before"] + service_contract["effect"]["condition_delta"],
         ),
         "SERVICE_EFFECT_CONDITION_MISMATCH")
+cost = service_contract["cost"]
+storage_after = min(
+    request["effective_storage_capacity"],
+    max(0, int(request["budget_before"]["storage"]))
+    + cost["generic_cargo_lots_consumed"],
+)
 require(expected_effect["budget_after"] == {
-    "energy": request["budget_before"]["energy"] - service_contract["cost"]["energy"],
-    "compute": request["budget_before"]["compute"] - service_contract["cost"]["compute"],
-    "storage": request["budget_before"]["storage"] + 1,
+    "energy": request["budget_before"]["energy"] - cost["energy"],
+    "compute": request["budget_before"]["compute"] - cost["compute"],
+    "storage": storage_after,
 } and expected_effect["generic_cargo_lots_after"]
-        == request["generic_cargo_lots_before"] - service_contract["cost"]["generic_cargo_lots_consumed"],
+        == request["generic_cargo_lots_before"] - cost["generic_cargo_lots_consumed"],
         "SERVICE_EFFECT_RESOURCE_MISMATCH")
-require(expected_effect["events"] == [
-    {"sequence": 1, "event_type": "BUDGET_CONSUMED", "reason": "REPAIR_ITEM",
-     "cost_paid": {"energy": 2, "compute": 1, "storage": 1}},
-    {"sequence": 2, "event_type": "ENTITY_UPDATE",
-     "entity_id": "item.resident.1.arc-welder", "set": {"condition": 95}},
-], "SERVICE_EFFECT_EVENT_MISMATCH")
+bindings = {
+    "$principal_id": request["item_owner"],
+    "$target_item_id": request["target_item_id"],
+    "$condition_after": expected_effect["condition_after"],
+}
+def resolve_service_template(value):
+    if isinstance(value, dict):
+        return {key: resolve_service_template(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [resolve_service_template(item) for item in value]
+    if isinstance(value, str) and value in bindings:
+        return bindings[value]
+    return value
+
+contract_events = [
+    {
+        "sequence": index,
+        "event_type": event["event_type"],
+        "payload": resolve_service_template(event["payload"]),
+    }
+    for index, event in enumerate(service_contract["event_sequence"], start=1)
+]
+require(expected_effect["events"] == contract_events, "SERVICE_EFFECT_EVENT_MISMATCH")
 
 # Catalog proposal admission and compatibility checks. Candidate schemas are
 # validated directly for review, but the live negotiation registry remains closed.
