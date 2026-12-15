@@ -49,16 +49,31 @@ No production migration, deployment, destructive data operation or continuous 72
 
 The One Mind hub records a private live-world identity and retired-world constraints. Do not copy its identifiers into public project documentation. Before any live operation, verify the target through an authorized private operational channel; no live operation is authorized here. Its active Noema/client migration decision says to port unique Noema/client changes onto current main rather than merge stale Noema/client branches. During preparation, an earlier public draft briefly contained those private identifiers. The current PR branch was reset to a sanitized commit based on Specs main; no credentials or tokens were involved. Treat the earlier disclosure as public and do not reproduce the identifiers.
 
-This session produced four open draft Specs PRs:
-- [#597 handoff](https://github.com/Zero-State-LLC/Noema-Specs/pull/597), sanitized single-file branch based on current main; exact-head build passed at `07e5e21`.
-- [#598 research synthesis](https://github.com/Zero-State-LLC/Noema-Specs/pull/598), focused non-normative evidence-to-requirements memo; exact-head build passed at `b8dd676`. This is not the complete Swarm A research program.
-- [#599 human participation intent](https://github.com/Zero-State-LLC/Noema-Specs/pull/599), intent-first record for the conflict between user objective and RFC-0120. Its corrected next-stage path avoids overwriting the existing WATCH spec. Exact-head build passed at `d7c4b76`. It does not revise RFC-0120 or authorize runtime changes.
-- [#600 shared inhabitation spec](https://github.com/Zero-State-LLC/Noema-Specs/pull/600), a separate workflow/acceptance draft based on #599's intent branch; build status is pending. It remains non-normative.
+## Current PR and workstream status — 2026-12-15 02:49 UTC
 
-Three bounded workstreams are active/recent:
-- Swarm C current-main source review is complete. No safe topology code should land before contract acceptance. Existing `BUILD.CONSTRUCT` is room-bound and `BUILD.CONNECT` only links existing reciprocal exits; draft #594 is not normative and its human-actor proposal conflicts with RFC-0120. The reviewer proposed a transaction/replay-tested expansion slice after service/funding contracts are resolved.
-- Swarm D/F produced [Noema-Orin PR #592](https://github.com/Zero-State-LLC/Noema-Orin/pull/592), titled “docs(agency): define held-out skill transfer evaluation”, based on main `c8e66070d279b8312450bc0a7699542cfef633c5`, exact head `1a3dc63727185f12325c7f667d66449557dec2f1`. It has not been executed and proves no skill gain. Exact-head CI currently fails `git diff --check` for trailing whitespace in the new protocol file; owner is correcting.
-- Swarm G/H/I completed local WATCH revalidation on isolated branch `astra/watch-revalidation` at `c3a725afd0f97bae8eff3ba9b329189292807f2b`. `./check.sh`, four exports, and 12 callback cases each for current pinned source, Linux pack and Web pack passed in headless/native Godot. It fixes denied-target scene withdrawal, simulated-world labels, stale route accessibility, and late/malformed responses. Full report: `workspace-local/projects/noema-generation/godot-revalidation/PUBLIC-WATCH.md`. No upstream Noema-Godot remote exists; lookup returned 404, so not integrated upstream. No Worker/DO/browser/WebGL verification: local loopback is EPERM, Chromium failed before WebGL.
+### Specs
+
+- [#597 handoff](https://github.com/Zero-State-LLC/Noema-Specs/pull/597) remains a draft on current main. Exact-head CI passed at `24188b6639e06bf9e30b3f845940dc269120c218`; this document is being refreshed now, so recheck the latest head and CI before using this checkpoint.
+- [#594 topology/shared-inhabitation contracts](https://github.com/Zero-State-LLC/Noema-Specs/pull/594) and [#595 memory RFC](https://github.com/Zero-State-LLC/Noema-Specs/pull/595) remain open drafts based on old Specs main `4268334b3442396285f127049961b0a3a2039e15`. Their CI passed at recorded heads, but reconcile to current main and review the RFC-0120 human actor conflict before treating the drafts as normative or implementing them.
+- [#596 M0 evidence](https://github.com/Zero-State-LLC/Noema-Specs/pull/596) is merged at current Specs main `87b5e226f9ceb54016d67f2257370ade6dd17142`; exact-head CI passed.
+- [#598 research synthesis](https://github.com/Zero-State-LLC/Noema-Specs/pull/598) is a non-normative draft at `96ad5c6e442b4521cd6c5cdd4f899556e2291369`. It now covers selected memory benchmarks, HTN/GOAP, contract-net/blackboard/stigmergy, organizational cybernetics/autopoiesis with caveats, and official Orin software support boundaries. CI run 49449878104 was in progress at 02:49 UTC; recheck before relying on it. This is still a focused, incomplete research synthesis, not completion of Swarm A.
+- [#599 human participation intent](https://github.com/Zero-State-LLC/Noema-Specs/pull/599) is closed as superseded. Its exact intent blob was verified identical inside #600.
+- [#600 shared inhabitation specification](https://github.com/Zero-State-LLC/Noema-Specs/pull/600) is the single open draft review unit containing the intent and feature spec. At `b5ce23a68a84b26c1551c8f562cfe1d3a2c19956`, it models participation, public presentation, research export, session, and project membership as orthogonal state dimensions and defaults pseudonyms to world-scoped/non-linkable across worlds. Exact-head Specs CI run 49449417864 passed. The candidate human identity/action design remains blocked on reviewed RFC-0153/RFC-0154 reconciliation and explicit RFC-0120/auth/privacy acceptance; the draft authorizes no implementation.
+
+### Orin, Godot, and runtime evidence
+
+- Noema-Orin [#592 held-out skill-transfer protocol](https://github.com/Zero-State-LLC/Noema-Orin/pull/592) remains a docs-only draft at `855f81a812faa94c713c0dfeebb92c55f064b7db`, based on current Orin main. Synthetic foundation CI run 49375987063 and route-refusal qualification run 49375987088 both passed. They validate repository checks, not the held-out study; the protocol remains unexecuted and no skill benefit is demonstrated.
+- Local Godot 4.7.2 checks, four exports, and source/Linux/Web-pack callback cases passed. Browser/WebGL runtime, visual/performance review and live Worker/DO integration remain unverified; the dedicated upstream repository remains unavailable.
+- Held-out skill probe: baseline/control/learned resource costs were 9/7/7; the learned arm tied the information-matched control. The single-target fixture does not test target generalization.
+- Runtime source review: construction remains room-bound and does not create canonical topology. There is no validated multi-resident supply chain or useful economic outcome demonstration.
+- No individual autonomous sample reached 72 hours; separate runs cannot be combined. No production migration, deployment, destructive operation, or live-world operation has occurred.
+
+### Current board and resume actions
+
+- Linear project P-ZER-12 has a refreshed summary/status, source pins, current PR states, evidence limits, safety boundary, and resume order. Continue to update it when PR heads/checks change.
+- Resolve remaining #594/#595 contract conflicts and review; finish #598 exact-head CI and independent review; keep #600 draft until contract/privacy/auth review is complete.
+- Continue independent research and evaluation work, obtain real browser/WebGL and actual Orin hardware access/measurements, and build the construction vertical slice only after contracts are accepted.
+- Preserve the full scope: M0–M11, workstreams A–L, demonstrations A–J, 72-hour soak, migration/rollback, security, recovery, human participation, integrated Godot and independent release qualification.
 
 ## Project management
 
