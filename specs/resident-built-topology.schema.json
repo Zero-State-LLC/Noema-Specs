@@ -645,6 +645,14 @@
           "items": {
             "$ref": "#/$defs/edge"
           }
+        },
+        "accessible_anchor_area_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
       },
       "required": [
@@ -655,7 +663,8 @@
         "edges",
         "facilities",
         "existing_ports",
-        "existing_edges"
+        "existing_edges",
+        "accessible_anchor_area_ids"
       ]
     },
     "principal": {
