@@ -66,6 +66,8 @@ Additive schema fields may be allowed only when `additionalProperties` and versi
 
 Changing Frontier scoring constants, mutation semantics, novelty axis definitions, or canonicalization rules MUST create a new relevant version identity (`director_version` / axes / catalog pin). See [releases/v0.2/MIGRATION.md](releases/v0.2/MIGRATION.md).
 
+- **Draft contract candidate (not a runtime pin):** `resident-built-topology/1` and candidate `event-catalog/0.3`, proposed by [RFC-0153](../rfcs/RFC-0153-resident-built-topology-and-commissioning.md). No world may claim these pins until RFC acceptance, schema/catalog admission, and explicit runtime negotiation.
+
 ## Extension Points
 
 Non-normative future guidance; this section does not change the contracts or dated outcomes above.
