@@ -11,10 +11,10 @@
     "expected_topology_revision": 4,
     "template_id": "template.test.annex",
     "template_version": "1.0.0",
-    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "cost_profile_id": "cost.test.annex",
-    "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "cost_profile_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
     "reservation_ids": [],
     "created_cycle": 10,
     "updated_cycle": 12,
@@ -79,7 +79,7 @@
         }
       ]
     },
-    "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "design_digest": "sha256:0730f67041454ba2abf7d56ca309fe9410cc2eed5185870a29a8ba4b97dff2bc",
     "authorization_decision": null,
     "tasks": [],
     "collaborators": [],
@@ -99,7 +99,7 @@
     "capacity": 4,
     "access_policy_id": "access.public",
     "template_id": "template.test.annex",
-    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "placement": {
       "frame_id": "frame.world.test",
       "x": 1,
@@ -134,10 +134,10 @@
     "area_id": "area.annex.1",
     "state": "COMMISSIONED",
     "template_id": "template.test.archive-annex",
-    "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "template_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
     "capability_mode": "FUNCTIONAL",
     "service_contract_id": "service.portable-item-repair:1",
-    "service_contract_digest": "61c0f6a3e479b4b1ebab2df9d698bc867d9a281088b630e1959cc55b08367faa"
+    "service_contract_digest": "sha256:61c0f6a3e479b4b1ebab2df9d698bc867d9a281088b630e1959cc55b08367faa"
   },
   "event": {
     "schema_version": "world-event/1.0",
@@ -151,18 +151,18 @@
     "payload": {
       "contract_version": "resident-built-topology/1",
       "event_catalog_version": "event-catalog/0.4",
-      "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "schema_digest": "sha256:ddc6c20de1696e9693f93afa39e63e568a98c6cab866ca1963b2f507b1edd24d",
       "project_id": "project.test.1",
       "project_revision": 2,
       "topology_revision_before": 4,
       "topology_revision_after": 5,
       "template_id": "template.test.annex",
       "template_version": "1.0.0",
-      "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "cost_profile_id": "cost.test.annex",
-      "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "cost_profile_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
       "commission_id": "commission.test.1",
-      "validation_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "validation_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
       "topology_revision": 5,
       "activated_area_ids": [
         "area.annex.1"
@@ -186,10 +186,10 @@
         "expected_topology_revision": 4,
         "template_id": "template.test.annex",
         "template_version": "1.0.0",
-        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "cost_profile_id": "cost.test.annex",
-        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-        "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cost_profile_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
         "reservation_ids": [],
         "created_cycle": 10,
         "updated_cycle": 12,
@@ -254,7 +254,7 @@
             }
           ]
         },
-        "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "design_digest": "sha256:0730f67041454ba2abf7d56ca309fe9410cc2eed5185870a29a8ba4b97dff2bc",
         "authorization_decision": null,
         "tasks": [],
         "collaborators": [],
@@ -262,14 +262,16 @@
         "outcome": null,
         "proposal_revision": 1,
         "design_revision": 1
-      }
+      },
+      "canonicalization_version": "noema-cjson-jcs-digest/v1",
+      "hash_algorithm": "sha256"
     },
     "provenance": {
       "transition_kind": "deterministic_system",
       "transition_id": "topology-commission-cycle-12"
     },
-    "previous_digest": "1111111111111111111111111111111111111111111111111111111111111111",
-    "digest": "9999999999999999999999999999999999999999999999999999999999999999"
+    "previous_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "digest": "sha256:eed866deeb65ce165f589617956198cb5404b0db3d392c6901849e9c6a179067"
   },
   "topology_delta": {
     "base_topology_revision": 4,
@@ -288,7 +290,7 @@
         "capacity": 4,
         "access_policy_id": "access.public",
         "template_id": "template.test.annex",
-        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "placement": {
           "frame_id": "frame.world.test",
           "x": 1,
@@ -348,10 +350,10 @@
         "area_id": "area.annex.1",
         "state": "COMMISSIONED",
         "template_id": "template.test.archive-annex",
-        "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "template_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
         "capability_mode": "FUNCTIONAL",
         "service_contract_id": "service.portable-item-repair:1",
-        "service_contract_digest": "61c0f6a3e479b4b1ebab2df9d698bc867d9a281088b630e1959cc55b08367faa"
+        "service_contract_digest": "sha256:61c0f6a3e479b4b1ebab2df9d698bc867d9a281088b630e1959cc55b08367faa"
       }
     ],
     "accessible_anchor_area_ids": [
@@ -379,17 +381,29 @@
         "max_floor": 16
       },
       "collision_rule": "half-open-cell-rectangles-no-overlap",
-      "existing_area_placements": [
-        {
-          "area_id": "area.origin",
-          "x": 0,
-          "z": 0,
-          "floor": 0,
-          "width": 1,
-          "depth": 1,
-          "rotation_quarters": 0
-        }
-      ]
+      "source_snapshot": {
+        "snapshot_id": "snapshot.world.test.4",
+        "world_id": "world.test",
+        "topology_revision": 4,
+        "area_placements": [
+          {
+            "area_id": "area.origin",
+            "x": 0,
+            "z": 0,
+            "floor": 0,
+            "width": 1,
+            "depth": 1,
+            "rotation_quarters": 0
+          }
+        ],
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256",
+        "snapshot_canonical_json": "{\"area_placements\":[{\"area_id\":\"area.origin\",\"depth\":1,\"floor\":0,\"rotation_quarters\":0,\"width\":1,\"x\":0,\"z\":0}],\"snapshot_id\":\"snapshot.world.test.4\",\"topology_revision\":4,\"world_id\":\"world.test\"}",
+        "snapshot_digest": "sha256:81504776fb97803bb9f1c053a20077fc24ab1a35133d660d3d758b10634a4d42"
+      },
+      "canonicalization_version": "noema-cjson-jcs-digest/v1",
+      "hash_algorithm": "sha256",
+      "frame_digest": "sha256:458fd1714ab06e5184d318338245efa517f2a582faf96c64415fc15748920dc0"
     },
     "area_room_mappings": [
       {
@@ -444,17 +458,18 @@
     "activated_facility_ids": [
       "facility.annex.1"
     ],
-    "validation_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "validation_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
     "event_sequence": 105,
     "contract_version": "resident-built-topology/1",
     "event_catalog_version": "event-catalog/0.4",
-    "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "schema_digest": "sha256:ddc6c20de1696e9693f93afa39e63e568a98c6cab866ca1963b2f507b1edd24d",
     "template_id": "template.test.annex",
     "template_version": "1.0.0",
-    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "cost_profile_id": "cost.test.annex",
-    "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "cost_profile_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
     "commission_event_id": "event.topology-commissioned.1",
-    "commission_event_digest": "9999999999999999999999999999999999999999999999999999999999999999"
+    "commission_event_digest": "sha256:eed866deeb65ce165f589617956198cb5404b0db3d392c6901849e9c6a179067",
+    "world_id": "world.test"
   }
 }

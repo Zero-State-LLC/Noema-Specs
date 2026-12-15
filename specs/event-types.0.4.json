@@ -2455,6 +2455,34 @@
           "type": "integer",
           "minimum": 2,
           "maximum": 262144
+        },
+        "canonicalization_version": {
+          "const": "noema-cjson-jcs-digest/v1"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
+        },
+        "proposal_canonical_json": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 262144
+        },
+        "design_canonical_json": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 262144
+        },
+        "source_snapshot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_snapshot_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "spatial_frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "spatial_frame_digest": {
+          "$ref": "#/$defs/digest"
         }
       },
       "required": [
@@ -2480,7 +2508,15 @@
         "content_encoding",
         "content_retention",
         "proposal_canonical_bytes",
-        "design_canonical_bytes"
+        "design_canonical_bytes",
+        "canonicalization_version",
+        "hash_algorithm",
+        "proposal_canonical_json",
+        "design_canonical_json",
+        "source_snapshot_id",
+        "source_snapshot_digest",
+        "spatial_frame_id",
+        "spatial_frame_digest"
       ]
     },
     "event_variant_TOPOLOGY_PROJECT_PROPOSED": {
@@ -2488,7 +2524,8 @@
       "type": "object",
       "required": [
         "event_type",
-        "payload"
+        "payload",
+        "actor_id"
       ],
       "properties": {
         "event_type": {
@@ -2496,6 +2533,13 @@
         },
         "payload": {
           "$ref": "#/$defs/TOPOLOGY_PROJECT_PROPOSED_payload"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
       }
     },
@@ -2588,6 +2632,18 @@
         },
         "project_after": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
+        },
+        "canonicalization_version": {
+          "const": "noema-cjson-jcs-digest/v1"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
+        },
+        "proposal_digest": {
+          "$ref": "https://specs.noema.dev/event-types.0.4.json#/$defs/digest"
+        },
+        "design_digest": {
+          "$ref": "https://specs.noema.dev/event-types.0.4.json#/$defs/digest"
         }
       },
       "required": [
@@ -2608,7 +2664,11 @@
         "to_state",
         "reason_code",
         "transition_revision",
-        "project_after"
+        "project_after",
+        "canonicalization_version",
+        "hash_algorithm",
+        "proposal_digest",
+        "design_digest"
       ],
       "allOf": [
         {
@@ -2682,7 +2742,8 @@
       "type": "object",
       "required": [
         "event_type",
-        "payload"
+        "payload",
+        "actor_id"
       ],
       "properties": {
         "event_type": {
@@ -2690,6 +2751,13 @@
         },
         "payload": {
           "$ref": "#/$defs/TOPOLOGY_PROJECT_STATE_CHANGED_payload"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
       }
     },
@@ -2763,6 +2831,12 @@
         },
         "project_after": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
+        },
+        "canonicalization_version": {
+          "const": "noema-cjson-jcs-digest/v1"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
         }
       },
       "required": [
@@ -2784,7 +2858,9 @@
         "source_ref",
         "settlement_state",
         "ledger_revision",
-        "project_after"
+        "project_after",
+        "canonicalization_version",
+        "hash_algorithm"
       ]
     },
     "event_variant_TOPOLOGY_RESERVATION_SETTLED": {
@@ -2792,7 +2868,8 @@
       "type": "object",
       "required": [
         "event_type",
-        "payload"
+        "payload",
+        "actor_id"
       ],
       "properties": {
         "event_type": {
@@ -2800,6 +2877,13 @@
         },
         "payload": {
           "$ref": "#/$defs/TOPOLOGY_RESERVATION_SETTLED_payload"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
       }
     },
@@ -2860,6 +2944,12 @@
             "minLength": 1
           },
           "uniqueItems": true
+        },
+        "canonicalization_version": {
+          "const": "noema-cjson-jcs-digest/v1"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
         }
       },
       "required": [
@@ -2877,7 +2967,9 @@
         "cost_profile_digest",
         "validation_digest",
         "valid",
-        "issue_codes"
+        "issue_codes",
+        "canonicalization_version",
+        "hash_algorithm"
       ]
     },
     "event_variant_TOPOLOGY_VALIDATION_RECORDED": {
@@ -2885,7 +2977,8 @@
       "type": "object",
       "required": [
         "event_type",
-        "payload"
+        "payload",
+        "actor_id"
       ],
       "properties": {
         "event_type": {
@@ -2893,6 +2986,13 @@
         },
         "payload": {
           "$ref": "#/$defs/TOPOLOGY_VALIDATION_RECORDED_payload"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
       }
     },
@@ -2980,6 +3080,12 @@
         },
         "project_after": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
+        },
+        "canonicalization_version": {
+          "const": "noema-cjson-jcs-digest/v1"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
         }
       },
       "required": [
@@ -3003,7 +3109,9 @@
         "activated_area_ids",
         "activated_edge_ids",
         "activated_facility_ids",
-        "project_after"
+        "project_after",
+        "canonicalization_version",
+        "hash_algorithm"
       ]
     },
     "event_variant_TOPOLOGY_COMMISSIONED": {
@@ -3011,7 +3119,8 @@
       "type": "object",
       "required": [
         "event_type",
-        "payload"
+        "payload",
+        "actor_id"
       ],
       "properties": {
         "event_type": {
@@ -3019,6 +3128,13 @@
         },
         "payload": {
           "$ref": "#/$defs/TOPOLOGY_COMMISSIONED_payload"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
       }
     },
@@ -3030,7 +3146,7 @@
     },
     "digest": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^sha256:[a-f0-9]{64}$"
     },
     "topology_event": {
       "title": "RFC-0153 topology event subset",
@@ -3528,7 +3644,9 @@
         "template_version",
         "template_digest",
         "cost_profile_id",
-        "cost_profile_digest"
+        "cost_profile_digest",
+        "canonicalization_version",
+        "hash_algorithm"
       ],
       "properties": {
         "contract_version": {
@@ -3582,6 +3700,12 @@
         },
         "cost_profile_digest": {
           "$ref": "#/$defs/digest"
+        },
+        "canonicalization_version": {
+          "const": "noema-cjson-jcs-digest/v1"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
         }
       }
     },
@@ -3590,7 +3714,8 @@
       "type": "object",
       "required": [
         "event_type",
-        "payload"
+        "payload",
+        "actor_id"
       ],
       "properties": {
         "event_type": {
@@ -3598,6 +3723,13 @@
         },
         "payload": {
           "$ref": "#/$defs/TOPOLOGY_PROJECT_REVISED_payload"
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
       }
     }

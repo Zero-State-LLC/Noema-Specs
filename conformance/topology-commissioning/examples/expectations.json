@@ -27,5 +27,6 @@
   "invalid-functional-service-not-admitted.json": "SERVICE_CONTRACT_NOT_ADMITTED",
   "invalid-spatial-footprint-collision.json": "SPATIAL_COLLISION",
   "invalid-spatial-out-of-bounds.json": "SPATIAL_OUT_OF_BOUNDS",
-  "invalid-spatial-edge-not-adjacent.json": "SPATIAL_EDGE_NOT_ADJACENT"
+  "invalid-spatial-edge-not-adjacent.json": "SPATIAL_EDGE_NOT_ADJACENT",
+  "invalid-spatial-snapshot-tampered.json": "SPATIAL_SNAPSHOT_BYTES_MISMATCH"
 }

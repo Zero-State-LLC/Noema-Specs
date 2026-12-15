@@ -49,8 +49,13 @@ The harness validates the direct additive relationship: every v0.2 event binding
 | T29 | Candidate footprint overlaps a pinned pre-existing area placement | Reject with `SPATIAL_COLLISION`; no project or world mutation |
 | T30 | Candidate footprint exceeds the pinned integer-grid bounds | Reject with `SPATIAL_OUT_OF_BOUNDS` before resource reservation |
 | T31 | A port/edge does not occupy the exact transformed boundary adjacency | Reject with `SPATIAL_EDGE_NOT_ADJACENT`; no edge or exit is active |
+| T32 | Existing placement bytes are changed without changing the retained authoritative snapshot bytes/digest | Reject with `SPATIAL_SNAPSHOT_BYTES_MISMATCH`; source topology remains unchanged |
 
 Run the semantic conformance check with `bash conformance/topology-commissioning/validate.sh`. It validates the draft schema and every fixture against the currently pinned `world-event/1.0` envelope, requires closed event payloads and replay pins, checks commission-record equality, and asserts exact semantic rejection codes for structurally valid negative fixtures. It does not implement reducer, persistence, idempotency, permission, settlement, or client behavior; those require isolated runtime integration evidence. Repository CI invokes the check as a dedicated step after installing `validation/requirements-validation.txt`.
+
+The JCS checks reconstruct canonical bytes and SHA-256 values using the topology digest profile and the RFC-0003 Replay constraints: UTF-16 property ordering, UTF-8 output, I-JSON duplicate/non-finite/unsafe-value rejection, and integer-only replay quantities. Vectors cover supplementary-plane key ordering, integer serialization, and string escaping. Positive and negative vectors independently recompute schema, event-envelope, proposal, design, source-snapshot, and spatial-frame digests; copied digest strings are not accepted as evidence. The retained proposal/design JCS text and source-snapshot placement bytes are checked against parsed values. These checks qualify the contract fixtures only, not any deployed runtime implementation.
+
+Gate A remains unpassed. These fixtures check schema and draft semantic shapes; template/cost references are opaque and no executable catalogs are admitted. Gate B separately requires owner-accepted closed catalogs, registry admission, and isolated authoritative runtime evidence.
 
 ## Static fixture coverage
 

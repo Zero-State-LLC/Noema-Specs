@@ -57,7 +57,7 @@
     },
     "digest": {
       "type": "string",
-      "pattern": "^[a-f0-9]{64}$"
+      "pattern": "^sha256:[a-f0-9]{64}$"
     },
     "project": {
       "type": "object",
@@ -582,10 +582,14 @@
         },
         "commission_event_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
+        },
+        "world_id": {
+          "$ref": "#/$defs/id"
         }
       },
       "required": [
         "commission_id",
+        "world_id",
         "project_id",
         "project_revision",
         "prior_topology_revision",
@@ -765,7 +769,11 @@
             "axis",
             "origin",
             "bounds",
-            "collision_rule"
+            "collision_rule",
+            "source_snapshot",
+            "frame_digest",
+            "canonicalization_version",
+            "hash_algorithm"
           ],
           "properties": {
             "frame_id": {
@@ -839,51 +847,63 @@
             "collision_rule": {
               "const": "half-open-cell-rectangles-no-overlap"
             },
-            "existing_area_placements": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                  "area_id",
-                  "x",
-                  "z",
-                  "floor",
-                  "width",
-                  "depth",
-                  "rotation_quarters"
-                ],
-                "properties": {
-                  "area_id": {
-                    "$ref": "#/$defs/id"
+            "canonicalization_version": {
+              "const": "noema-cjson-jcs-digest/v1"
+            },
+            "hash_algorithm": {
+              "const": "sha256"
+            },
+            "frame_digest": {
+              "$ref": "#/$defs/digest"
+            },
+            "source_snapshot": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "snapshot_id",
+                "world_id",
+                "topology_revision",
+                "area_placements",
+                "canonicalization_version",
+                "hash_algorithm",
+                "snapshot_canonical_json",
+                "snapshot_digest"
+              ],
+              "properties": {
+                "snapshot_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "world_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "topology_revision": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "area_placements": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 4096,
+                  "items": {
+                    "$ref": "#/$defs/area_placement"
                   },
-                  "x": {
-                    "type": "integer"
-                  },
-                  "z": {
-                    "type": "integer"
-                  },
-                  "floor": {
-                    "type": "integer"
-                  },
-                  "width": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 64
-                  },
-                  "depth": {
-                    "type": "integer",
-                    "minimum": 1,
-                    "maximum": 64
-                  },
-                  "rotation_quarters": {
-                    "type": "integer",
-                    "minimum": 0,
-                    "maximum": 3
-                  }
+                  "uniqueItems": true
+                },
+                "canonicalization_version": {
+                  "const": "noema-cjson-jcs-digest/v1"
+                },
+                "hash_algorithm": {
+                  "const": "sha256"
+                },
+                "snapshot_canonical_json": {
+                  "type": "string",
+                  "minLength": 2,
+                  "maxLength": 1048576
+                },
+                "snapshot_digest": {
+                  "$ref": "#/$defs/digest"
                 }
-              },
-              "uniqueItems": true
+              }
             }
           }
         },
@@ -1252,7 +1272,8 @@
           "minimum": 0
         },
         "actor_id": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "Server-derived actor identity injected from the authenticated Controller session. This normalized internal operation is not the client request."
         },
         "kind": {
           "enum": [
@@ -2069,6 +2090,482 @@
           "$ref": "#/$defs/id"
         }
       }
+    },
+    "area_placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area_id",
+        "x",
+        "z",
+        "floor",
+        "width",
+        "depth",
+        "rotation_quarters"
+      ],
+      "properties": {
+        "area_id": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "floor": {
+          "type": "integer"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "rotation_quarters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        }
+      }
+    },
+    "spatial_frame_source_digest_subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snapshot_id",
+        "world_id",
+        "topology_revision",
+        "area_placements"
+      ],
+      "properties": {
+        "snapshot_id": {
+          "$ref": "#/$defs/id"
+        },
+        "world_id": {
+          "$ref": "#/$defs/id"
+        },
+        "topology_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "area_placements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/area_placement"
+          }
+        }
+      }
+    },
+    "operation_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "operation_id",
+        "idempotency_key",
+        "world_id",
+        "project_id",
+        "expected_project_revision",
+        "expected_topology_revision",
+        "kind",
+        "capability",
+        "payload"
+      ],
+      "properties": {
+        "version": {
+          "const": "topology-operation/1"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "world_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "expected_project_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expected_topology_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "PROJECT_PROPOSE",
+            "PROJECT_AUTHORIZE",
+            "PROJECT_FUND",
+            "COLLABORATOR_JOIN",
+            "COLLABORATOR_LEAVE",
+            "TASK_ASSIGN",
+            "TASK_ACCEPT",
+            "TASK_PROGRESS",
+            "TASK_COMPLETE",
+            "PROJECT_CANCEL",
+            "PROJECT_VALIDATE",
+            "PROJECT_COMMISSION"
+          ]
+        },
+        "capability": {
+          "enum": [
+            "topology.project.propose",
+            "topology.project.authorize",
+            "topology.project.fund",
+            "topology.project.collaborate",
+            "topology.project.assign",
+            "topology.task.work",
+            "topology.project.cancel",
+            "topology.project.validate",
+            "topology.project.commission"
+          ]
+        },
+        "payload": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/operation_propose_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_authorize_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_fund_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_collaborator_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_collaborator_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_task_assign_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_task_id_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_task_progress_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_task_complete_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_cancel_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_empty_payload"
+            },
+            {
+              "$ref": "#/$defs/operation_empty_payload"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_PROPOSE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.propose"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_propose_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_AUTHORIZE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.authorize"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_authorize_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_FUND"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.fund"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_fund_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "COLLABORATOR_JOIN"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.collaborate"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_collaborator_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "COLLABORATOR_LEAVE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.collaborate"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_collaborator_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TASK_ASSIGN"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.assign"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_task_assign_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TASK_ACCEPT"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.task.work"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_task_id_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TASK_PROGRESS"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.task.work"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_task_progress_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "TASK_COMPLETE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.task.work"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_task_complete_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_CANCEL"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.cancel"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_cancel_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_VALIDATE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.validate"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_empty_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_COMMISSION"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability": {
+                "const": "topology.project.commission"
+              },
+              "payload": {
+                "$ref": "#/$defs/operation_empty_payload"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "PROJECT_PROPOSE"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "expected_project_revision": {
+                "const": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "expected_project_revision": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ],
+      "description": "Untrusted client request envelope. actor_id is forbidden; the authoritative adapter derives actor identity from its authenticated session."
     }
   },
   "allOf": [
