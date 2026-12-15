@@ -1,5 +1,5 @@
 {
-  "service_contract_id": "service.portable-item-repair/1",
+  "service_contract_id": "service.portable-item-repair:1",
   "service_contract_digest": "0004b8dd5545cf9e003f5892773a98cb55cabc553e58d066da087ea67d6afa48",
   "status": "EXAMPLE_ONLY_NOT_RUNTIME_EVIDENCE",
   "request": {
