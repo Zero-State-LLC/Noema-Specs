@@ -1,0 +1,208 @@
+{
+  "candidate_catalog": "event-catalog/0.4",
+  "status": "DRAFT_UNACCEPTED",
+  "events": [
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.tc.001",
+      "event_type": "TRADE_CANCELLED",
+      "world_id": "world-sc-01",
+      "cycle": 12,
+      "sequence": 14,
+      "occurred_at": "2026-08-12T18:00:14Z",
+      "actor_id": "agent.nacre",
+      "payload": {
+        "trade_id": "trade.7",
+        "by": "agent.nacre",
+        "reason": "CANCELLED"
+      },
+      "provenance": {
+        "protocol": "agent-protocol/v1",
+        "source": "rfc-0127-trade-cancelled",
+        "catalog_version": "event-catalog/0.2"
+      },
+      "previous_digest": "sha256:96c7ea4a94e7012adf11a060fa22585a086bd0e548b2b6c8bc7cc7bc37e5e667",
+      "digest": "sha256:7c1d0e2f3a4b5c6d7e8f90123456789abcdef0123456789abcdef0123456789a"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.proposed",
+      "event_type": "TOPOLOGY_PROJECT_PROPOSED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 1,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "event_catalog_version": "event-catalog/0.4",
+        "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "parent_area_id": "area.origin",
+        "expected_topology_revision": 4,
+        "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.state.changed",
+      "event_type": "TOPOLOGY_PROJECT_STATE_CHANGED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 2,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "from_state": "PROPOSED",
+        "to_state": "AUTHORIZED",
+        "reason_code": "AUTHORIZATION_GRANTED",
+        "transition_revision": 2,
+        "event_catalog_version": "event-catalog/0.4"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.reservation.settled",
+      "event_type": "TOPOLOGY_RESERVATION_SETTLED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 3,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "reservation_id": "reservation.example",
+        "resource_id": "resource.steel",
+        "amount": 2,
+        "source_ref": "source.store",
+        "settlement_state": "CONSUMED",
+        "ledger_revision": 3,
+        "event_catalog_version": "event-catalog/0.4"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.validation.recorded",
+      "event_type": "TOPOLOGY_VALIDATION_RECORDED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 4,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "validation_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "valid": true,
+        "issue_codes": [],
+        "event_catalog_version": "event-catalog/0.4"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "event.topology-commissioned.1",
+      "event_type": "TOPOLOGY_COMMISSIONED",
+      "world_id": "world.test",
+      "cycle": 12,
+      "sequence": 105,
+      "occurred_at": "2026-12-15T12:02:00Z",
+      "actor_id": null,
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "event_catalog_version": "event-catalog/0.4",
+        "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_id": "project.test.1",
+        "project_revision": 2,
+        "topology_revision_before": 4,
+        "topology_revision_after": 5,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "commission_id": "commission.test.1",
+        "validation_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "topology_revision": 5,
+        "activated_area_ids": [
+          "area.annex.1"
+        ],
+        "activated_edge_ids": [
+          "edge.origin.annex",
+          "edge.annex.origin"
+        ],
+        "activated_facility_ids": [
+          "facility.annex.1"
+        ]
+      },
+      "provenance": {
+        "transition_kind": "deterministic_system",
+        "transition_id": "topology-commission-cycle-12"
+      },
+      "previous_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+      "digest": "9999999999999999999999999999999999999999999999999999999999999999"
+    }
+  ]
+}
