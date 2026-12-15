@@ -9,6 +9,8 @@ This proposal starts the specification stage after the resident-built-topology i
 
 ## Workflows
 
+### World workflow
+
 1. **Discover an opportunity.** An Agent Player observes an unmet need, bottleneck, scarce service, unfinished project, or inaccessible capability using its permissioned observation. An opportunity is a belief until checked against current authoritative state.
 2. **Survey a candidate site.** The Player gathers the observations and access rights required to assess geography, hazards, connectivity, capacity, and applicable rules. A resident cannot claim knowledge of an unobserved interior or hidden exit.
 3. **Propose a project.** A Player proposes a bounded functional outcome and a design assembled from versioned semantic templates. The proposal names intended use and collaborators; it cannot write world truth or supply executable geometry.
@@ -18,6 +20,13 @@ This proposal starts the specification stage after the resident-built-topology i
 7. **Validate and commission.** The runtime checks structural, spatial, access, resource, and service preconditions against the same serialized world head. A successful commission makes the new topology and its usable service available through canonical state and history as one reviewed transaction boundary.
 8. **Project and recover.** WATCH and Godot consume versioned authorized snapshots and ordered updates. They recover from gaps through an exact-head snapshot; they never infer that construction or service is complete from animation or resident claims.
 9. **Operate and maintain.** Residents observe actual service use and degradation, then maintain, repair, upgrade, or retire the facility through validated actions. Decommissioning preserves historical identity and settled consequences.
+
+### Specification workflow
+
+- **Existing skills:** `SKILL.ORIENT`, `SKILL.SPEC_CHANGE`, and `SKILL.RFC` govern source review and the contract process; `SKILL.EXPERIENCE` governs WATCH projection; `SKILL.GAME_SYSTEM` governs persistence, economy, and replay review; `SKILL.VALIDATE` governs repository validation before acceptance.
+- **Owner specialist:** M1 canonical topology/construction contracts, with independent runtime, Orin, Godot, security, and reliability review before RFC acceptance.
+- **Existing actions:** continue the Specs repository's `bash validation/run.sh`, `.agents/machine.py check`, `.agents/docs.py check`, and existing `.github/workflows/ci.yml`; no new workflow is proposed here.
+- **Sequence:** intent #602 → this proposal → RFC and versioned machine contracts → isolated runtime/client implementation. Intent and this proposal do not authorize implementation. Normative merge/acceptance follows the repository's owner-review rules.
 
 ## Authority and scope
 
@@ -34,7 +43,7 @@ This proposal starts the specification stage after the resident-built-topology i
 | Current construction is bounded to catalogued infrastructure and existing rooms; the closed route-link and CONNECT rulings prohibit new exits through those slices. | `OBSERVED` | [Construction guidance at current Specs main](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/docs/CONSTRUCTION.md), [RFC-0071](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/rfcs/RFC-0071-connect-dest.md), [RFC-0078](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/rfcs/RFC-0078-route-link-cycle.md). The overview table's “new exit” phrase remains ambiguous and must be reconciled. |
 | Current geography treats places as atomic rooms/sites connected by exits, and calls for versioned map authority plus an explicit promotion boundary for topology changes. | `OBSERVED` | [GEOGRAPHY.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/docs/GEOGRAPHY.md), [ADR-007](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/docs/adr/0007-atomic-rooms-intra-room-depth-and-seed-ownership.md). |
 | Current Noema `main` construction requires an existing visible room; CONNECT chooses an existing reciprocal exit and creates neither a room nor an exit. | `OBSERVED` | Noema `main` `acfac76f5070f826e7ff382357aa92141df45321`: [construction.ts](https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/src/construction.ts), [world-actions.ts](https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/src/world-actions.ts). |
-| Current contracts do not define an implementation-ready model for resident-created topology, construction funding/atomic settlement, or commissioned service effects. | `OBSERVED` | Current Specs `adafab6507b66548fdee10198ef35fda916ca546`; independent review of closed draft #594 found its RFC-0154 leaves service and settlement contracts as later gates. |
+| Current accepted contracts do not define resident-created topology or the project-level funding, reservation, settlement, and commissioned-service contracts required for topology expansion. Accepted RFC-0137 already defines co-located in-room `BUILD_CONTRIBUTE` on in-progress public infrastructure; it does not define topology expansion or those project/service contracts. | `OBSERVED` | [RFC-0137](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/rfcs/RFC-0137-deeptime-interventions-and-joint-construction.md); closed, unaccepted proposal [PR #594](https://github.com/Zero-State-LLC/Noema-Specs/pull/594) left service and settlement contracts as later gates. |
 | A topology expansion should be a new versioned semantic contract rather than a client-only render or an unreviewed reinterpretation of CONNECT. | `INFERRED` | Current runtime source, accepted construction/geography boundaries, and the required persistence/replay semantics. |
 
 ## Candidate domain model
