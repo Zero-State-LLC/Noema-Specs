@@ -28,13 +28,13 @@ This specification gives concrete workflows for the intent record (#602) and wor
 1. Negotiate declared contract, event catalog, projection, and snapshot versions.
 2. Apply a permissioned snapshot at ledger sequence N.
 3. Apply ordered events N+1 onward, deduplicating event IDs and requiring contiguous sequence.
-4. On gap, unsupported version, conflicting digest, or reconnect, stop consequential projection updates and request authoritative resnapshot/replay.
+4. On a gap, conflicting digest, or reconnect, stop consequential projection updates and request authoritative resnapshot/replay. On an unsupported catalog/version, fail closed; resume only after negotiating an explicitly compatible projection, otherwise refuse synchronization.
 5. Keep proposed/in-progress geometry visually distinct from active topology. Only `TOPOLOGY_COMMISSIONED` makes topology navigable/rendered as canonical.
 6. Unknown assets use a labeled fallback keyed by canonical entity ID; client visuals cannot add exits, capabilities, or service.
 
 ## Normative contract summary
 
-The normative requirements are in RFC-0153. Machine-readable shapes in [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) compose topology event payloads with the existing `world-event/1.0` envelope. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
+The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and five topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 draft-only and 0.3 reserved/unregistered. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
 
 ### Topology model
 
@@ -54,7 +54,7 @@ Cost amounts and resource types are pinned by a future accepted template/cost ca
 
 ### Events and replay
 
-The proposed event family is catalog 0.3 and must be closed/versioned before runtime implementation. Each event binds actor/system provenance, ordered sequence, project/entity identity, revisions, and content digests/pins. Historical ledgers are never rewritten. Missing historical input means replay not computable, not fallback to a current catalog.
+The proposed event family is candidate catalog 0.4 (`event-catalog/0.3` is reserved/unregistered). The candidate has closed bindings in `event-types.0.4.json` and a composed ledger schema; neither can admit runtime events until RFC-0153 acceptance and registry admission. Each event binds actor/system provenance, ordered sequence, project/entity identity, revisions, and content digests/pins. Historical ledgers are never rewritten. Missing historical input means replay not computable, not fallback to a current catalog.
 
 ### Growth and compatibility
 
