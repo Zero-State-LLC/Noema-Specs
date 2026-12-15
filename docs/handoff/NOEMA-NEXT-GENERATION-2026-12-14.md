@@ -185,7 +185,7 @@ This section supersedes prior PR/base/workstream statuses where they differ. It 
 
 - Shared human participation remains out of scope for now. The human-facing world experience is WATCH-only; HumanPrincipals remain non-inhabiting. Demo G is deferred. In-scope demonstrations are A–F and H–J. Existing authorized RFC-0120 platform roles remain governed by RFC-0120.
 - Current default-branch pins observed at this checkpoint: Noema `acfac76f5070f826e7ff382357aa92141df45321`; Noema-Specs `4c3ccc36cd278db773d975f9c4be538bc959b856`; Noema-Orin `c8e66070d279b8312450bc0a7699542cfef633c5`; noema-client `7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8`. `Zero-State-LLC/Noema-Godot` still returns 404; the local client has no confirmed upstream.
-- The refreshed M0 evidence addendum [#604](https://github.com/Zero-State-LLC/Noema-Specs/pull/604) merged at `4c3ccc36cd278db773d975f9c4be538bc959b856), after exact-head CI run [49469845463](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49469845463) and independent review. It preserves the Dec 14 baseline and records its own main pin as a point-in-time pre-merge source observation. M0 remains incomplete.
+- The refreshed M0 evidence addendum [#604](https://github.com/Zero-State-LLC/Noema-Specs/pull/604) merged at `4c3ccc36cd278db773d975f9c4be538bc959b856`, after exact-head CI run [49469845463](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49469845463) and independent review. It preserves the Dec 14 baseline and records its own main pin as a point-in-time pre-merge source observation. M0 remains incomplete.
 
 ### Contracts and implementation dependency
 
