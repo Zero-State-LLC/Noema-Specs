@@ -1,8 +1,12 @@
 # Topology commissioning conformance (RFC-0153 draft)
 
-Status: contract fixtures only; these cases do not establish implementation behavior. Expected outcomes apply only after RFC acceptance, schema admission, and a runtime pin.
+Status: draft contract/catalog fixtures only; these cases do not establish implementation behavior. The 0.4 catalog fixtures are validated as a proposal and do not mean it is registered or available for runtime pinning. Expected runtime outcomes apply only after RFC acceptance, schema admission, and deployment.
 
 Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost profile, starting snapshot digest, deterministic seed and ordered actions. Assertions compare canonical state, event order and resource ledger, not agent prose.
+
+## Catalog version conformance
+
+The harness validates the direct additive relationship: every v0.2 event binding and payload definition is structurally unchanged in candidate 0.4; a representative `TRADE_CANCELLED` event validates under both schemas; and each of the five topology event types validates under candidate 0.4 but is rejected by the registered 0.2 schema. Registry negotiation rejects reserved/unregistered 0.3 and refuses draft 0.4 for live admission. The catalog event samples are in [`examples/catalog/valid-event-catalog-0.4-topology-events.json`](../../examples/catalog/valid-event-catalog-0.4-topology-events.json) and the 0.3 rejection expectation is in [`examples/catalog/unsupported-event-catalog-0.3.json`](../../examples/catalog/unsupported-event-catalog-0.3.json).
 
 ## Positive cases
 
@@ -34,7 +38,8 @@ Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost 
 | T19 | Area/edge/entity/project/resource quota exceeded | Fail closed before reservation/commission; no partial activation |
 | T20 | Crash before transaction commit | No active topology delta; recovery from previous committed head |
 | T21 | Crash after commit before client delivery | Replay/readback shows commission exactly once; client resnapshot converges |
-| T22 | Event sequence gap, digest mismatch, unsupported catalog at client | Client stops applying, requests resnapshot; canonical state unaffected |
+| T22 | Event sequence gap or digest mismatch | Client stops applying and requests authoritative resnapshot; canonical state is unaffected |
+| T23 | Reserved/unregistered catalog or unsupported client pin | Negotiation fails closed; no event is skipped/reinterpreted and no incompatible snapshot is applied |
 | T23 | Client supplies arbitrary geometry, service capability, owner Player ID or hidden data | Untrusted fields ignored/rejected; server-owned canonical values prevail |
 | T24 | Cancel/fail project after partial work | Terminal state and pinned resource settlement occur exactly once; no live partial edge |
 | T25 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
