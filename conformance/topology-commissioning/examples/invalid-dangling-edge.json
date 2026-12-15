@@ -1,0 +1,30 @@
+{
+  "contract_version": "resident-built-topology/1",
+  "event_catalog_version": "event-catalog/0.3",
+  "project": {
+    "project_id": "project.test.2",
+    "world_id": "world.test",
+    "revision": 1,
+    "state": "PROPOSED",
+    "owner_player_id": "player.agent.1",
+    "parent_area_id": "area.origin",
+    "expected_topology_revision": 4,
+    "template_id": "template.test.annex",
+    "template_version": "1.0.0",
+    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cost_profile_id": "cost.test.annex",
+    "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "reservation_ids": [],
+    "created_cycle": 10,
+    "updated_cycle": 10
+  },
+  "edge": {
+    "edge_id": "edge.dangling",
+    "source_port_id": "port.missing",
+    "destination_port_id": "port.also-missing",
+    "state": "PROPOSED",
+    "access_policy_id": "access.public",
+    "cost_profile_id": "cost.test.route"
+  }
+}
