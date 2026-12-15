@@ -63,12 +63,12 @@ require(service_contract["status"] == "DRAFT_UNACCEPTED"
         and service_contract["effect"]["condition_delta"] == 35,
         "FACILITY_SERVICE_PROPOSAL_INVALID")
 proposal_rows = {row["service_contract_id"]: row for row in service_registry["proposals"]}
-require(proposal_rows.get(service_contract["service_contract_id"]) == {
-    "service_contract_id": service_contract["service_contract_id"],
-    "service_contract_digest": service_digest,
-    "status": "DRAFT_UNACCEPTED",
-    "spec_path": "specs/facility-services/portable-item-repair-1.0.json",
-}, "FACILITY_SERVICE_PROPOSAL_DIGEST_MISMATCH")
+proposal_row = proposal_rows.get(service_contract["service_contract_id"])
+require(proposal_row is not None, "FACILITY_SERVICE_PROPOSAL_MISSING")
+require(proposal_row.get("service_contract_id") == service_contract["service_contract_id"], "FACILITY_SERVICE_PROPOSAL_ID_MISMATCH")
+require(proposal_row.get("service_contract_digest") == service_digest, "FACILITY_SERVICE_PROPOSAL_DIGEST_MISMATCH")
+require(proposal_row.get("status") == "DRAFT_UNACCEPTED", "FACILITY_SERVICE_PROPOSAL_STATUS_MISMATCH")
+require(proposal_row.get("spec_path") == "specs/facility-services/portable-item-repair-1.0.json", "FACILITY_SERVICE_PROPOSAL_PATH_MISMATCH")
 service_effect = json.loads((examples / "valid-portable-item-repair-effect.json").read_text())
 expected_effect, request = service_effect["expected"], service_effect["request"]
 require(service_effect["service_contract_id"] == service_contract["service_contract_id"]
