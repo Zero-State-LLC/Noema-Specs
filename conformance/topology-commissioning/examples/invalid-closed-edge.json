@@ -45,7 +45,7 @@
     "reciprocal_edge_id": "edge.annex.origin",
     "access_policy_id": "access.public",
     "cost_profile_id": "cost.test.route",
-    "traversal_state": "OPEN"
+    "traversal_state": "CLOSED"
   },
   "facility": {
     "facility_id": "facility.annex.1",
