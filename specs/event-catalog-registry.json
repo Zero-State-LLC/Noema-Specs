@@ -20,7 +20,7 @@
     {
       "catalog_version": "event-catalog/0.3",
       "status": "RESERVED_UNREGISTERED",
-      "reason": "The owner-approved draft interpretation for RFC-0153 reserves 0.3 globally to honor accepted RFC-0077/78 exclusions in GC2-S18/S19 and prevent ambiguous assignment. No 0.3 schema, producer pin, or compatibility promise exists."
+      "reason": "RFC-0153's draft decision reserves 0.3 globally to honor accepted RFC-0077/78 exclusions in GC2-S18/S19 and prevent ambiguous assignment. No 0.3 schema, producer pin, or compatibility promise exists."
     }
   ],
   "proposals": [
