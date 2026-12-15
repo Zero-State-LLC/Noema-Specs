@@ -4,7 +4,7 @@
 
 **Draft — owner acceptance required.** This RFC proposes a new world semantic contract. It is not accepted authority, implementation evidence, a runtime pin, or permission to mutate any hosted world. Human shared participation is explicitly out of scope.
 
-Intent: [resident-built topology intent](../intent/resident-built-topology.md) (merged by #602). Workflow: [resident-built topology specification](../specify/resident-built-topology/spec.md) (merged by #603).
+Intent: [resident-built topology intent](../intent/2026-12-14-resident-built-topology.md) (merged by #602). Workflow: [resident-built topology specification](../specify/resident-built-topology/spec.md) (merged by #603).
 
 ## Problem
 
