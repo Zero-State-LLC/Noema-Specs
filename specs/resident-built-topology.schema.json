@@ -436,6 +436,12 @@
           "$ref": "https://specs.noema.dev/world-event.schema.json"
         },
         {
+          "required": [
+            "actor_id",
+            "provenance"
+          ]
+        },
+        {
           "oneOf": [
             {
               "type": "object",
@@ -545,6 +551,9 @@
           },
           "else": {
             "properties": {
+              "actor_id": {
+                "$ref": "#/$defs/id"
+              },
               "provenance": {
                 "type": "object",
                 "properties": {
@@ -560,6 +569,25 @@
             "required": [
               "provenance"
             ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "TOPOLOGY_PROJECT_PROPOSED"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actor_id": {
+                "$ref": "#/$defs/id"
+              }
+            }
           }
         }
       ]
