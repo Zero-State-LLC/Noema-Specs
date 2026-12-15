@@ -19,7 +19,8 @@
       "storage": 3
     },
     "generic_cargo_lots_before": 1,
-    "effective_storage_capacity": 10
+    "effective_storage_capacity": 10,
+    "target_item_id": "item.resident.1.arc-welder"
   },
   "expected": {
     "accepted": true,
