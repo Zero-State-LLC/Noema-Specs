@@ -159,3 +159,10 @@ The handoff checkpoint commit `daf2badd0430710f1a70a09f98a2dedd080ad510` passed 
 ### One Mind decision reconciliation — 2026-12-15
 
 The Noema project context imports active decision DEC-010, “Models (Jev or any other) never create ground truth,” dated 2026-09-26. The linked One Mind decision record fetch shows a blank page with only decision metadata, so no broader rationale is inferred. This is consistent with the architecture here: resident/model proposals, observations, beliefs and explanations are not canonical outcomes; consequential state is grounded by the authoritative runtime's validated actions and settled records. Source: [DEC-010](https://app.notion.com/p/3f43e8ba2f5c8183a047d4b5e2943de2).
+
+
+### WATCH client verification update — 2026-12-15
+
+- Local Noema-Godot experiment branch `astra/fabrication` now contains test-only commit `af797f326b84d2292365e1036f7e9525bddcc1cc`. It adds deterministic coverage for the public feed adapter's 10-second timeout abort, cleanup and fail-closed callback. The pre-existing untracked `graft/` was preserved. This checkout has no configured remote; the dedicated upstream repo has not been verified as created, so this is not an upstream PR or integrated release artifact.
+- The focused Node test and `git diff --check` passed. Full `./check.sh` ran in an isolated temporary copy with Godot 4.7.2 and passed model/scene/replay/inspect/elevation/institution/industry/fabrication/workshop-audio tests and Web, Linux, Windows and macOS exports. Compressed archive integrity passed. Web export outputs: WASM 39,514,754 bytes; PCK 59,612 bytes; JS 279,815 bytes. A local gzip -9 measurement of the WASM was 10,084,297 bytes; this is not a measured CDN/browser transfer.
+- Browser runtime remains unqualified. Playwright Chromium is blocked by the sandbox (`Operation not permitted`); Firefox 161 segfaults headless and with the available display. No paid/external runner was provisioned. Treat the successful headless/export suite as client build evidence only, not live authoritative integration, browser functionality, FPS, or visual-quality proof.
