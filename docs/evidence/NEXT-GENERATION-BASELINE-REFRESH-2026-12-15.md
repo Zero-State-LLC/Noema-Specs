@@ -6,11 +6,13 @@ This addendum refreshes source pins and scope for [the 2026-12-14 M0 baseline](N
 
 | Repository | Default branch | Current SHA | Evidence status |
 |---|---|---|---|
-| [Noema](https://github.com/Zero-State-LLC/Noema) | `main` | `acfac76f5070f826e7ff382357aa92141df45321` | Same pin as the Dec 14 baseline. Its own `AGENTS.md` describes the authoritative Python Chamber and hosted Worker, agents-only hosted inhabit, human WATCH, and warns against playing world-01. |
-| [Noema-Specs](https://github.com/Zero-State-LLC/Noema-Specs) | `main` | `adafab6507b66548fdee10198ef35fda916ca546` | Dec 14 baseline pin `4268334b3442396285f127049961b0a3a2039e15` is stale. Its `AGENTS.md` requires intent-first specification work and prohibits runtime implementation in this repository. |
-| [Noema-Orin](https://github.com/Zero-State-LLC/Noema-Orin) | `main` | `c8e66070d279b8312450bc0a7699542cfef633c5` | Same pin as the Dec 14 baseline. Its `AGENTS.md` bounds Orin to controller/agency, separates hosted and offline operation, and prohibits unauthorized live cutover. |
-| [noema-client](https://github.com/Zero-State-LLC/noema-client) | `main` | `7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8` | Same pin as the Dec 14 baseline. Its `AGENTS.md` says the SDK is not the Player or world engine and must not introduce world semantics. |
+| [Noema AGENTS.md](https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/AGENTS.md) | `main` | `acfac76f5070f826e7ff382357aa92141df45321` | Same pin as the Dec 14 baseline. Its own `AGENTS.md` describes the authoritative Python Chamber and hosted Worker, agents-only hosted inhabit, human WATCH, and warns against playing world-01. |
+| [Noema-Specs AGENTS.md](https://github.com/Zero-State-LLC/Noema-Specs/blob/adafab6507b66548fdee10198ef35fda916ca546/AGENTS.md) | `main` | `adafab6507b66548fdee10198ef35fda916ca546` | Dec 14 baseline pin `4268334b3442396285f127049961b0a3a2039e15` is stale. Its `AGENTS.md` requires intent-first specification work and prohibits runtime implementation in this repository. |
+| [Noema-Orin AGENTS.md](https://github.com/Zero-State-LLC/Noema-Orin/blob/c8e66070d279b8312450bc0a7699542cfef633c5/AGENTS.md) | `main` | `c8e66070d279b8312450bc0a7699542cfef633c5` | Same pin as the Dec 14 baseline. Its `AGENTS.md` bounds Orin to controller/agency, separates hosted and offline operation, and prohibits unauthorized live cutover. |
+| [noema-client AGENTS.md](https://github.com/Zero-State-LLC/noema-client/blob/7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8/AGENTS.md) | `main` | `7c9cae9e2bbb62e33d94163f2d048c7e6afe7ad8` | Same pin as the Dec 14 baseline. Its `AGENTS.md` says the SDK is not the Player or world engine and must not introduce world semantics. |
 | [Noema-Godot](https://github.com/Zero-State-LLC/Noema-Godot) | — | — | Repository lookup returned 404. The local WATCH client is not an upstream repository and has no confirmed remote default branch. |
+
+The GitHub organization search for repository name/description `Noema` returned these four repositories only. This search is discovery evidence, not proof that no additional private or unindexed related repository exists. The requested `Noema-Godot` repository lookup independently returned 404.
 
 These are repository metadata/source pins, not deployed-runtime identity. The local experiment checkouts remain separate from these current default branches and must not be described as current-main qualification.
 
