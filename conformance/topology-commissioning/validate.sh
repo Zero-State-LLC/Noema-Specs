@@ -127,6 +127,26 @@ topology_event_types = {
     "TOPOLOGY_VALIDATION_RECORDED",
     "TOPOLOGY_COMMISSIONED",
 }
+observed_types = [event["event_type"] for event in candidate_events_fixture["validation_samples"]]
+expected_types = [
+    "TRADE_CANCELLED",
+    "TOPOLOGY_PROJECT_PROPOSED",
+    "TOPOLOGY_PROJECT_STATE_CHANGED",
+    "TOPOLOGY_RESERVATION_SETTLED",
+    "TOPOLOGY_VALIDATION_RECORDED",
+    "TOPOLOGY_COMMISSIONED",
+]
+require(observed_types == expected_types, "CATALOG_FIXTURE_EVENT_SET_MISMATCH")
+require(
+    [event_type for event_type in observed_types if event_type not in topology_event_types]
+    == ["TRADE_CANCELLED"],
+    "CATALOG_FIXTURE_LEGACY_EVENT_MISMATCH",
+)
+require(
+    [event_type for event_type in observed_types if event_type in topology_event_types]
+    == expected_types[1:],
+    "CATALOG_FIXTURE_TOPOLOGY_EVENT_SET_MISMATCH",
+)
 legacy_event_count = 0
 for catalog_event in candidate_events_fixture["validation_samples"]:
     catalog_validator_04.validate(catalog_event)
