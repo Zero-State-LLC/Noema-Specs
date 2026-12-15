@@ -41,20 +41,37 @@ def validate_semantics(data):
     event = data["event"]
     project = data["project"]
     payload = event["payload"]
+    require(
+        payload["project_id"] == project["project_id"]
+        and payload["project_revision"] == project["revision"],
+        "PROJECT_EVENT_BINDING_MISMATCH",
+    )
+    delta = data["topology_delta"]
+    require(
+        delta["base_topology_revision"] == payload["topology_revision_before"]
+        and project["expected_topology_revision"] == delta["base_topology_revision"],
+        "TOPOLOGY_REVISION_BINDING_MISMATCH",
+    )
     if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED":
+        require(payload["topology_revision_after"] == payload["topology_revision_before"],
+                "PROPOSAL_CHANGED_TOPOLOGY_REVISION")
         require(event["actor_id"] == principal["principal_id"] == project["owner_player_id"],
                 "ACTOR_OWNER_MISMATCH")
         require(project["state"] == "PROPOSED", "PROJECT_EVENT_STATE_MISMATCH")
     if event["event_type"] == "TOPOLOGY_COMMISSIONED":
         require(project["state"] == "COMMISSIONED", "PROJECT_EVENT_STATE_MISMATCH")
-
-    delta = data["topology_delta"]
-    if event["event_type"] == "TOPOLOGY_COMMISSIONED":
+        require(
+            payload["topology_revision_after"] == payload["topology_revision_before"] + 1
+            and payload["topology_revision"] == payload["topology_revision_after"],
+            "TOPOLOGY_REVISION_NOT_INCREMENTED",
+        )
         for area in delta["areas"]:
             require(area["state"] == "COMMISSIONED", "COMMISSION_ENTITY_STATE_MISMATCH")
         for edge in delta["edges"]:
             require(edge["state"] == "COMMISSIONED" and edge["traversal_state"] == "OPEN",
                     "COMMISSION_ENTITY_STATE_MISMATCH")
+        for port in delta["ports"]:
+            require(port["state"] == "COMMISSIONED", "COMMISSION_ENTITY_STATE_MISMATCH")
         for facility in delta["facilities"]:
             require(facility["state"] == "COMMISSIONED", "COMMISSION_ENTITY_STATE_MISMATCH")
     existing_areas = delta["existing_area_ids"]
