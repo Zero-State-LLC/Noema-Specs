@@ -3,7 +3,7 @@
 **Kind:** cross-repository semantic specification  
 **Status:** Draft; proposed by [RFC-0153](../../rfcs/RFC-0153-resident-built-topology-and-commissioning.md)  
 **Candidate contract:** `resident-built-topology/1` (not accepted or released)  
-**Blocked event-catalog proposal:** `event-catalog/0.3` only if the owner explicitly resolves the accepted RFC-0077/78 exclusion; not registered, accepted, or released  
+**Draft catalog decision:** `event-catalog/0.3` is reserved/unregistered; topology events propose candidate `event-catalog/0.4`, not accepted or released  
 **Authority:** World Engine only. Godot/WATCH are projections. No human shared participation.
 
 This specification gives concrete workflows for the intent record (#602) and workflow (#603). It does not assert implementation. Existing topology is not migrated or modified. Accepted RFC-0071, RFC-0077 and RFC-0078 remain controlling: `BUILD.CONNECT` stamps a destination on an existing public reciprocal route_link; it never creates an exit.
@@ -34,7 +34,7 @@ This specification gives concrete workflows for the intent record (#602) and wor
 
 ## Normative contract summary
 
-The normative requirements are in RFC-0153. Machine-readable shapes in [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) compose topology event payloads with the existing `world-event/1.0` envelope. The draft catalog decision is blocked by the explicit `No event-catalog/0.3` statements in accepted RFC-0077/78; see the decision gate in RFC-0153. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
+The normative requirements are in RFC-0153. Machine-readable shapes in [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) compose topology event payloads with the existing `world-event/1.0` envelope. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
 
 ### Topology model
 
