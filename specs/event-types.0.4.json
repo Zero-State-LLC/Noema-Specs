@@ -2435,16 +2435,26 @@
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
         },
         "proposal": {
-          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/canonical_document"
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/proposal"
         },
         "design": {
-          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/canonical_document"
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/design"
         },
         "content_encoding": {
           "const": "application/json; canonicalization=RFC8785"
         },
         "content_retention": {
           "const": "permanent-world-history"
+        },
+        "proposal_canonical_bytes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144
+        },
+        "design_canonical_bytes": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 262144
         }
       },
       "required": [
@@ -2468,7 +2478,9 @@
         "proposal",
         "design",
         "content_encoding",
-        "content_retention"
+        "content_retention",
+        "proposal_canonical_bytes",
+        "design_canonical_bytes"
       ]
     },
     "event_variant_TOPOLOGY_PROJECT_PROPOSED": {
@@ -3509,7 +3521,14 @@
         "project_revision_before",
         "project_revision",
         "reason_code",
-        "project_after"
+        "project_after",
+        "topology_revision_before",
+        "topology_revision_after",
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest"
       ],
       "properties": {
         "contract_version": {
@@ -3538,6 +3557,31 @@
         },
         "project_after": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
         }
       }
     },

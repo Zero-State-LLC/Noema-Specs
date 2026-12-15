@@ -21,7 +21,11 @@
     "proposal": {
       "need": "Construct a useful annex.",
       "expected_outcome": "Provide persistent usable annex space.",
-      "evidence_refs": []
+      "evidence_refs": [],
+      "priority": 50,
+      "deadline_policy": {
+        "kind": "NONE"
+      }
     },
     "design": {
       "schema": "topology-design/1",
@@ -30,17 +34,50 @@
           "area_id": "area.annex.1",
           "placement": {
             "frame_id": "frame.world.test",
-            "x": 2,
+            "x": 1,
             "z": 0,
             "rotation_quarters": 0,
             "footprint_width": 2,
-            "footprint_depth": 2
+            "footprint_depth": 2,
+            "floor": 0
           }
         }
       ],
-      "ports": [],
-      "edges": [],
-      "facilities": []
+      "ports": [
+        {
+          "port_id": "port.origin.annex",
+          "area_id": "area.origin",
+          "side": "EAST",
+          "offset": 0
+        },
+        {
+          "port_id": "port.annex.origin",
+          "area_id": "area.annex.1",
+          "side": "WEST",
+          "offset": 0
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge.origin.annex",
+          "source_port_id": "port.origin.annex",
+          "destination_port_id": "port.annex.origin",
+          "reciprocal_edge_id": "edge.annex.origin"
+        },
+        {
+          "edge_id": "edge.annex.origin",
+          "source_port_id": "port.annex.origin",
+          "destination_port_id": "port.origin.annex",
+          "reciprocal_edge_id": "edge.origin.annex"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "facility.annex.1",
+          "area_id": "area.annex.1",
+          "template_id": "template.test.archive-annex"
+        }
+      ]
     },
     "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
     "authorization_decision": null,
@@ -65,7 +102,7 @@
     "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "placement": {
       "frame_id": "frame.world.test",
-      "x": 2,
+      "x": 1,
       "z": 0,
       "rotation_quarters": 0,
       "footprint_width": 2,
@@ -76,7 +113,11 @@
   "port": {
     "port_id": "port.origin.annex",
     "area_id": "area.origin",
-    "state": "COMMISSIONED"
+    "state": "COMMISSIONED",
+    "boundary": {
+      "side": "EAST",
+      "offset": 0
+    }
   },
   "edge": {
     "edge_id": "edge.origin.annex",
@@ -153,7 +194,11 @@
         "proposal": {
           "need": "Construct a useful annex.",
           "expected_outcome": "Provide persistent usable annex space.",
-          "evidence_refs": []
+          "evidence_refs": [],
+          "priority": 50,
+          "deadline_policy": {
+            "kind": "NONE"
+          }
         },
         "design": {
           "schema": "topology-design/1",
@@ -162,17 +207,50 @@
               "area_id": "area.annex.1",
               "placement": {
                 "frame_id": "frame.world.test",
-                "x": 2,
+                "x": 1,
                 "z": 0,
                 "rotation_quarters": 0,
                 "footprint_width": 2,
-                "footprint_depth": 2
+                "footprint_depth": 2,
+                "floor": 0
               }
             }
           ],
-          "ports": [],
-          "edges": [],
-          "facilities": []
+          "ports": [
+            {
+              "port_id": "port.origin.annex",
+              "area_id": "area.origin",
+              "side": "EAST",
+              "offset": 0
+            },
+            {
+              "port_id": "port.annex.origin",
+              "area_id": "area.annex.1",
+              "side": "WEST",
+              "offset": 0
+            }
+          ],
+          "edges": [
+            {
+              "edge_id": "edge.origin.annex",
+              "source_port_id": "port.origin.annex",
+              "destination_port_id": "port.annex.origin",
+              "reciprocal_edge_id": "edge.annex.origin"
+            },
+            {
+              "edge_id": "edge.annex.origin",
+              "source_port_id": "port.annex.origin",
+              "destination_port_id": "port.origin.annex",
+              "reciprocal_edge_id": "edge.origin.annex"
+            }
+          ],
+          "facilities": [
+            {
+              "facility_id": "facility.annex.1",
+              "area_id": "area.annex.1",
+              "template_id": "template.test.archive-annex"
+            }
+          ]
         },
         "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
         "authorization_decision": null,
@@ -211,7 +289,7 @@
         "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         "placement": {
           "frame_id": "frame.world.test",
-          "x": 2,
+          "x": 1,
           "z": 0,
           "rotation_quarters": 0,
           "footprint_width": 2,
@@ -224,12 +302,20 @@
       {
         "port_id": "port.origin.annex",
         "area_id": "area.origin",
-        "state": "COMMISSIONED"
+        "state": "COMMISSIONED",
+        "boundary": {
+          "side": "EAST",
+          "offset": 0
+        }
       },
       {
         "port_id": "port.annex.origin",
         "area_id": "area.annex.1",
-        "state": "COMMISSIONED"
+        "state": "COMMISSIONED",
+        "boundary": {
+          "side": "WEST",
+          "offset": 0
+        }
       }
     ],
     "edges": [
@@ -300,7 +386,39 @@
           "rotation_quarters": 0
         }
       ]
-    }
+    },
+    "area_room_mappings": [
+      {
+        "world_id": "world.test",
+        "topology_revision": 6,
+        "area_id": "area.origin",
+        "room_id": "room.origin"
+      },
+      {
+        "world_id": "world.test",
+        "topology_revision": 6,
+        "area_id": "area.annex.1",
+        "room_id": "room.annex.1"
+      }
+    ],
+    "edge_exit_mappings": [
+      {
+        "world_id": "world.test",
+        "topology_revision": 6,
+        "edge_id": "edge.origin.annex",
+        "exit_id": "edge.origin.annex",
+        "from_room_id": "room.origin",
+        "to_room_id": "room.annex.1"
+      },
+      {
+        "world_id": "world.test",
+        "topology_revision": 6,
+        "edge_id": "edge.annex.origin",
+        "exit_id": "edge.annex.origin",
+        "from_room_id": "room.annex.1",
+        "to_room_id": "room.origin"
+      }
+    ]
   },
   "principal": {
     "principal_type": "AgentPlayer",

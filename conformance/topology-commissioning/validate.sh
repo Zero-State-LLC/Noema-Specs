@@ -56,7 +56,7 @@ def require(condition, code):
 case_table = (root / "conformance/topology-commissioning/README.md").read_text()
 case_ids = re.findall(r"^\|\s*(T[0-9]{2})\s*\|", case_table, re.MULTILINE)
 require(len(case_ids) == len(set(case_ids)), "DUPLICATE_CONFORMANCE_CASE_ID")
-require(case_ids == [f"T{i:02d}" for i in range(1, 29)],
+require(case_ids == [f"T{i:02d}" for i in range(1, 32)],
         "NONCONTIGUOUS_CONFORMANCE_CASE_IDS")
 
 
@@ -70,6 +70,8 @@ require(service_contract["status"] == "DRAFT_UNACCEPTED"
         and service_contract["effect"]["condition_delta"] == 35,
         "FACILITY_SERVICE_PROPOSAL_INVALID")
 proposal_rows = {row["service_contract_id"]: row for row in service_registry["proposals"]}
+catalog_proposal = next(row for row in catalog_registry["proposals"] if row["catalog_version"] == "event-catalog/0.4")
+require(catalog_proposal["type_count"] == 38, "CANDIDATE_0_4_REGISTRY_TYPE_COUNT")
 proposal_row = proposal_rows.get(service_contract["service_contract_id"])
 require(proposal_row is not None, "FACILITY_SERVICE_PROPOSAL_MISSING")
 require(proposal_row.get("service_contract_id") == service_contract["service_contract_id"], "FACILITY_SERVICE_PROPOSAL_ID_MISMATCH")
@@ -429,6 +431,34 @@ def validate_semantics(data):
     new_ids = [area["area_id"] for area in new_areas]
     require(not (set(new_ids) & set(existing_areas)), "EXISTING_AREA_ID_COLLISION")
 
+    # Deterministic spatial-grid/1 projection: pre-existing placements are part
+    # of the pinned snapshot; candidate rectangles are checked before graph admission.
+    frame = delta["spatial_frame"]
+    existing_placements = frame["existing_area_placements"]
+    require({row["area_id"] for row in existing_placements} == set(existing_areas),
+            "SPATIAL_FRAME_AREA_SET_MISMATCH")
+    placements = {}
+    for row in existing_placements:
+        placements[row["area_id"]] = (row["x"], row["z"], row["width"], row["depth"], row["floor"])
+    for area in new_areas:
+        place = area["placement"]
+        require(place["frame_id"] == frame["frame_id"], "SPATIAL_FRAME_UNBOUND")
+        width, depth = place["footprint_width"], place["footprint_depth"]
+        if place["rotation_quarters"] % 2:
+            width, depth = depth, width
+        placements[area["area_id"]] = (place["x"], place["z"], width, depth, place["floor"])
+    bounds = frame["bounds"]
+    occupied = []
+    for area_id, (x, z, width, depth, floor) in placements.items():
+        require(bounds["min_x"] <= x and x + width - 1 <= bounds["max_x"]
+                and bounds["min_z"] <= z and z + depth - 1 <= bounds["max_z"]
+                and bounds["min_floor"] <= floor <= bounds["max_floor"],
+                "SPATIAL_OUT_OF_BOUNDS")
+        for other_id, (ox, oz, ow, od, other_floor) in occupied:
+            overlap = floor == other_floor and x < ox + ow and ox < x + width and z < oz + od and oz < z + depth
+            require(not overlap, "SPATIAL_COLLISION")
+        occupied.append((area_id, (x, z, width, depth, floor)))
+
     known_areas = set(existing_areas) | set(new_ids)
     for area in new_areas:
         require(area["parent_area_id"] in known_areas, "UNKNOWN_PARENT_AREA")
@@ -482,6 +512,46 @@ def validate_semantics(data):
 
     add_edges(delta["existing_edges"], base=True)
     add_edges(delta["edges"], base=False)
+
+    # Port sides are world-frame sides after the design's quarter-turn transform.
+    def port_boundary(port):
+        x, z, width, depth, floor = placements[port["area_id"]]
+        side, offset = port["boundary"]["side"], port["boundary"]["offset"]
+        side_length = width if side in ("NORTH", "SOUTH") else depth
+        require(0 <= offset < side_length, "SPATIAL_PORT_OFFSET_OUT_OF_RANGE")
+        return {
+            "NORTH": (x + offset, z, floor),
+            "EAST": (x + width, z + offset, floor),
+            "SOUTH": (x + offset, z + depth, floor),
+            "WEST": (x, z + offset, floor),
+        }[side]
+    for edge in edges:
+        source = port_by_id[edge["source_port_id"]]
+        target = port_by_id[edge["destination_port_id"]]
+        require(port_boundary(source) == port_boundary(target), "SPATIAL_EDGE_NOT_ADJACENT")
+
+    area_map_rows = delta["area_room_mappings"]
+    area_room = {row["area_id"]: row["room_id"] for row in area_map_rows}
+    require(len(area_room) == len(area_map_rows)
+            and set(area_room) == known_areas
+            and len(set(area_room.values())) == len(area_room),
+            "AREA_ROOM_MAPPING_NOT_BIJECTIVE")
+    require(all(row["world_id"] == project["world_id"] for row in area_map_rows),
+            "AREA_ROOM_MAPPING_WORLD_MISMATCH")
+    edge_rows = delta["edge_exit_mappings"]
+    edge_map = {row["edge_id"]: row for row in edge_rows}
+    expected_edge_ids = {edge["edge_id"] for edge in edges}
+    require(len(edge_map) == len(edge_rows) and set(edge_map) == expected_edge_ids,
+            "EDGE_EXIT_MAPPING_SET_MISMATCH")
+    for edge in edges:
+        mapping = edge_map[edge["edge_id"]]
+        source_area = port_by_id[edge["source_port_id"]]["area_id"]
+        target_area = port_by_id[edge["destination_port_id"]]["area_id"]
+        require(mapping["world_id"] == project["world_id"]
+                and mapping["exit_id"] == edge["edge_id"]
+                and mapping["from_room_id"] == area_room[source_area]
+                and mapping["to_room_id"] == area_room[target_area],
+                "EDGE_EXIT_MAPPING_BINDING_MISMATCH")
 
     reached, pending = set(anchors), list(anchors)
     while pending:
@@ -549,6 +619,7 @@ semantic_transition_pairs = {
 require(schema_transition_pairs == semantic_transition_pairs,
         "TRANSITION_MATRIX_SCHEMA_SEMANTICS_DIVERGE")
 transition_case_count = verify_project_transition_matrix()
+revised_event = next(event for event in candidate_events_fixture["validation_samples"] if event["event_type"] == "TOPOLOGY_PROJECT_REVISED")
 
 # The two success fixtures validate against both the pinned envelope and the
 # candidate closed payload schema. The commission fixture checks pin equality.
@@ -556,6 +627,49 @@ for name in ("valid-one-room-annex.json", "valid-commissioned-topology.json"):
     data = load_case(name)
     validate_schema(data, name)
     validate_semantics(data)
+
+# Quarter-turn transform changes rectangular footprint bounds before port
+# adjacency is evaluated. The chosen world-frame port offsets remain exact.
+rotated = copy.deepcopy(load_case("valid-one-room-annex.json"))
+rotated_placement = {
+    "frame_id": rotated["topology_delta"]["spatial_frame"]["frame_id"],
+    "x": 1, "z": 0, "rotation_quarters": 1,
+    "footprint_width": 2, "footprint_depth": 1, "floor": 0,
+}
+rotated["area"]["placement"] = copy.deepcopy(rotated_placement)
+rotated["topology_delta"]["areas"][0]["placement"] = copy.deepcopy(rotated_placement)
+for design in (
+    rotated["project"]["design"],
+    rotated["event"]["payload"]["design"],
+    rotated["event"]["payload"]["project_after"]["design"],
+):
+    design["areas"][0]["placement"] = copy.deepcopy(rotated_placement)
+validate_schema(rotated, "rotated-quarter-turn")
+validate_semantics(rotated)
+
+# Revision events must be exact successors and retain their pinned project basis.
+def validate_project_revision_event(event):
+    payload = event["payload"]
+    snapshot = payload["project_after"]
+    require(payload["project_revision"] == payload["project_revision_before"] + 1,
+            "PROJECT_REVISED_REVISION_NOT_SUCCESSOR")
+    require(snapshot["revision"] == payload["project_revision"]
+            and snapshot["project_id"] == payload["project_id"]
+            and snapshot["template_digest"] == payload["template_digest"]
+            and snapshot["cost_profile_digest"] == payload["cost_profile_digest"]
+            and payload["topology_revision_before"] == payload["topology_revision_after"],
+            "PROJECT_REVISED_SNAPSHOT_PIN_MISMATCH")
+validate_project_revision_event(revised_event)
+stale_revised_event = copy.deepcopy(revised_event)
+stale_revised_event["payload"]["project_revision"] += 1
+stale_revised_event["payload"]["project_after"]["revision"] += 1
+try:
+    validate_project_revision_event(stale_revised_event)
+except ConformanceError as error:
+    require(error.code == "PROJECT_REVISED_REVISION_NOT_SUCCESSOR",
+            "PROJECT_REVISED_STALE_REVISION_VECTOR_MISMATCH")
+else:
+    raise SystemExit("stale project revision event accepted")
 
 # Every negative fixture is structurally valid. The exact rejection code must
 # match its reviewed expectation; an unrelated schema or parsing error fails.
@@ -608,6 +722,138 @@ except ConformanceError as error:
     require(error.code == "COMMISSION_RECORD_PIN_MISMATCH", "COMMISSION_RECORD_TAMPER_NOT_DETECTED")
 else:
     raise SystemExit("commission record pin tampering accepted")
+
+# Cross-artifact catalog and revision-event invariants. These are contract checks,
+# not runtime admission evidence.
+candidate_catalog_row = next(
+    row for row in catalog_registry["proposals"]
+    if row["catalog_version"] == "event-catalog/0.4"
+)
+require(candidate_catalog_row["type_count"] == 38
+        and len(event_types_04["allOf"][1]["oneOf"]) == 38
+        and len(topology_event_types) == 6,
+        "EVENT_CATALOG_COUNT_DRIFT")
+required_topology_names = {
+    "TOPOLOGY_PROJECT_PROPOSED", "TOPOLOGY_PROJECT_STATE_CHANGED",
+    "TOPOLOGY_PROJECT_REVISED", "TOPOLOGY_RESERVATION_SETTLED",
+    "TOPOLOGY_VALIDATION_RECORDED", "TOPOLOGY_COMMISSIONED",
+}
+require(topology_event_types == required_topology_names
+        and "six topology event types" in (root / "rfcs/RFC-0153-resident-built-topology-and-commissioning.md").read_text()
+        and "**38** candidate" in (root / "docs/EVENT-CATALOG.md").read_text()
+        and "six topology types" in (root / "specify/resident-built-topology/spec.md").read_text()
+        and "six topology event types" in case_table,
+        "EVENT_CATALOG_CROSS_ARTIFACT_DRIFT")
+require("38 types" in (root / "docs/VERSIONING.md").read_text(), "VERSIONING_CATALOG_COUNT_DRIFT")
+revised_event = next(
+    event for event in candidate_events_fixture["validation_samples"]
+    if event["event_type"] == "TOPOLOGY_PROJECT_REVISED"
+)
+revised_payload = revised_event["payload"]
+require(revised_payload["project_revision"] == revised_payload["project_revision_before"] + 1
+        and revised_payload["project_after"]["revision"] == revised_payload["project_revision"]
+        and revised_payload["project_after"]["template_digest"] == revised_payload["template_digest"]
+        and revised_payload["project_after"]["cost_profile_digest"] == revised_payload["cost_profile_digest"],
+        "PROJECT_REVISED_SNAPSHOT_PIN_MISMATCH")
+tampered_revision = copy.deepcopy(revised_event)
+del tampered_revision["payload"]["cost_profile_digest"]
+require(bool(list(catalog_validator_04.iter_errors(tampered_revision))),
+        "PROJECT_REVISED_MISSING_COST_PIN_ACCEPTED")
+
+# Exercise closed operation payloads and capability binding, plus the static
+# permission/idempotency/revision decision table. This oracle does not prove a
+# deployed authorizer; runtime gate evidence remains separate.
+operation_validator = Draft202012Validator(
+    {"$schema": "https://json-schema.org/draft/2020-12/schema",
+     "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/operation"},
+    registry=registry,
+)
+valid_operation = {
+    "version": "topology-operation/1",
+    "operation_id": "op.project.propose.1",
+    "idempotency_key": "idem.project.propose.1",
+    "world_id": "world.test",
+    "project_id": "project.test.1",
+    "expected_project_revision": 0,
+    "expected_topology_revision": 4,
+    "actor_id": "player.agent.1",
+    "kind": "PROJECT_PROPOSE",
+    "capability": "topology.project.propose",
+    "payload": {
+        "proposal": candidate_events_fixture["validation_samples"][1]["payload"]["proposal"],
+        "design": candidate_events_fixture["validation_samples"][1]["payload"]["design"],
+        "parent_area_id": "area.origin",
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "a" * 64,
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "b" * 64,
+    },
+}
+operation_validator.validate(valid_operation)
+wrong_capability = copy.deepcopy(valid_operation)
+wrong_capability["capability"] = "topology.project.commission"
+require(bool(list(operation_validator.iter_errors(wrong_capability))),
+        "OPERATION_KIND_CAPABILITY_MISMATCH_ACCEPTED")
+open_payload = copy.deepcopy(valid_operation)
+open_payload["payload"]["unregistered_field"] = True
+require(bool(list(operation_validator.iter_errors(open_payload))),
+        "OPERATION_PAYLOAD_NOT_CLOSED")
+def evaluate_operation(op, *, granted, current_revision, current_topology_revision, previous_by_key):
+    require(op["capability"] in granted.get(op["actor_id"], set()), "OPERATION_SCOPE_DENIED")
+    require(op["expected_project_revision"] == current_revision, "STALE_PROJECT_REVISION")
+    require(op["expected_topology_revision"] == current_topology_revision, "STALE_TOPOLOGY_REVISION")
+    idem = (op["world_id"], op["actor_id"], op["idempotency_key"])
+    prior = previous_by_key.get(idem)
+    if prior is not None:
+        return prior
+    result = {"accepted": True, "operation_id": op["operation_id"]}
+    previous_by_key[idem] = result
+    return result
+denied = copy.deepcopy(valid_operation)
+try:
+    evaluate_operation(denied, granted={}, current_revision=0, current_topology_revision=4, previous_by_key={})
+except ConformanceError as error:
+    require(error.code == "OPERATION_SCOPE_DENIED", "UNAUTHORIZED_SCOPE_VECTOR_MISMATCH")
+else:
+    raise SystemExit("unauthorized operation vector accepted")
+stale = copy.deepcopy(valid_operation)
+stale["expected_project_revision"] = 1
+try:
+    evaluate_operation(stale, granted={"player.agent.1": {"topology.project.propose"}},
+                       current_revision=0, current_topology_revision=4, previous_by_key={})
+except ConformanceError as error:
+    require(error.code == "STALE_PROJECT_REVISION", "STALE_REVISION_VECTOR_MISMATCH")
+else:
+    raise SystemExit("stale revision operation vector accepted")
+seen_operations = {}
+first_result = evaluate_operation(valid_operation,
+    granted={"player.agent.1": {"topology.project.propose"}},
+    current_revision=0, current_topology_revision=4, previous_by_key=seen_operations)
+retry = copy.deepcopy(valid_operation)
+retry["operation_id"] = "op.project.propose.retry"
+retry_result = evaluate_operation(retry,
+    granted={"player.agent.1": {"topology.project.propose"}},
+    current_revision=0, current_topology_revision=4, previous_by_key=seen_operations)
+require(first_result == retry_result and len(seen_operations) == 1,
+        "DUPLICATE_IDEMPOTENCY_VECTOR_NOT_STABLE")
+stale_topology = copy.deepcopy(valid_operation)
+stale_topology["expected_topology_revision"] = 3
+try:
+    evaluate_operation(stale_topology,
+        granted={"player.agent.1": {"topology.project.propose"}},
+        current_revision=0, current_topology_revision=4, previous_by_key={})
+except ConformanceError as error:
+    require(error.code == "STALE_TOPOLOGY_REVISION", "STALE_TOPOLOGY_VECTOR_MISMATCH")
+else:
+    raise SystemExit("stale topology revision operation vector accepted")
+def canonical_fixture_bytes(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":")).encode("utf-8")
+proposed_event = candidate_events_fixture["validation_samples"][1]["payload"]
+require(proposed_event["proposal_canonical_bytes"] == len(canonical_fixture_bytes(proposed_event["proposal"]))
+        and proposed_event["design_canonical_bytes"] == len(canonical_fixture_bytes(proposed_event["design"])),
+        "PROPOSAL_DESIGN_CANONICAL_BYTE_COUNT_MISMATCH")
 
 print("RFC-0153 draft conformance: 2 topology schema-valid positives, "
       + str(len(expectations)) + " exact semantic negatives, "

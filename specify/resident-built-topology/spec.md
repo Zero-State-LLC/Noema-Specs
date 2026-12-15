@@ -34,11 +34,11 @@ This specification gives concrete workflows for the intent record (#602) and wor
 
 ## Normative contract summary
 
-The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and five topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 draft-only and 0.3 reserved/unregistered. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
+The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and six topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 draft-only and 0.3 reserved/unregistered. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
 
 ### Topology model
 
-Areas are atomic nodes. Ports and directed edges are explicit. Bidirectionality is two explicit reciprocal directed edges. No edge is inferred from proximity, geometry, route_link, or a client. Commissioned ordinary expansion must be reachable from existing public topology; sealed special locations require a specifically pinned template and access policy. No dangling endpoint, self-edge, duplicate ID, implicit reciprocity, or hidden endpoint disclosure is valid.
+Areas are atomic nodes with deterministic spatial footprints; ports and directed edges are explicit. Bidirectionality is two explicit reciprocal directed edges. No edge is inferred from proximity, geometry, route_link, or a client. Commissioned ordinary expansion must be reachable from existing public topology; sealed special locations require a specifically pinned template and access policy. No dangling endpoint, self-edge, duplicate ID, implicit reciprocity, or hidden endpoint disclosure is valid.
 
 ### Project lifecycle
 
@@ -60,15 +60,11 @@ The proposed event family is candidate catalog 0.4 (`event-catalog/0.3` is reser
 
 Every world opts into finite limits for areas, edges, entities, projects, resources, and projection payloads. Limits are enforced before reservation and at commission. Existing worlds remain on current pins until an explicit staged migration; IDs, memories, events, commitments and permissions remain intact.
 
-## Open questions
+## Decisions and implementation follow-ups
 
-1. How will topology facilities map into existing room-scoped runtime service actions, starting with the candidate workshop repair service, and which area/facility templates should be enabled after that adapter is tested?
-2. What finite default quota values fit measured world/runtime constraints? A runtime benchmark must set values before acceptance of an executable catalog.
-3. Which existing event payload/reducer patterns support atomic multi-entity activation, or is one new commission event required? Maintain one event batch and one canonical transaction.
-4. What exact action envelope and authorization capability names can be added without contradicting frozen v0.1 action/help guarantees?
-5. Which deterministic structural/collision representation is available to the runtime and projection layer?
-6. What cost profile and settlement semantics apply to each initial template?
-7. What migration negotiation behavior can existing deployed clients support?
+The action envelope and capability matrix are closed in `topology-operation/1`; proposal creation uses server-bound `project_id` and expected project revision 0, while later writes bind the current revision. `spatial-grid/1` is the integer 4 m grid with explicit placements for all pre-existing areas, fixed world-frame boundary ports, half-open footprint collision, and exact mapped edge/exit relationships. Each topology event has one shared closed payload schema; candidate 0.4 contains 38 types (the 32 unchanged v0.2 bindings plus six topology events). The durable project revision event is `TOPOLOGY_PROJECT_REVISED` and carries the complete snapshot plus common topology/template/cost pins.
+
+Implementation qualification still needs measured world quotas/cost profiles, atomic reducer/persistence evidence, service adapter evidence, and deployed-client migration negotiation tests. Those do not block semantic contract definition, but they remain Gate B/C requirements.
 
 ## Workflows used
 

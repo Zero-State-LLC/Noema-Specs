@@ -6,7 +6,7 @@ Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost 
 
 ## Catalog version conformance
 
-The harness validates the direct additive relationship: every v0.2 event binding and payload definition is structurally unchanged in candidate 0.4; a representative `TRADE_CANCELLED` event validates under both schemas; and each of the five topology event types validates under candidate 0.4 but is rejected by the registered 0.2 schema. Registry negotiation rejects reserved/unregistered 0.3 and refuses draft 0.4 for live admission. The catalog event samples are in [`examples/catalog/valid-event-catalog-0.4-topology-events.json`](../../examples/catalog/valid-event-catalog-0.4-topology-events.json) and the 0.3 rejection expectation is in [`examples/catalog/unsupported-event-catalog-0.3.json`](../../examples/catalog/unsupported-event-catalog-0.3.json).
+The harness validates the direct additive relationship: every v0.2 event binding and payload definition is structurally unchanged in candidate 0.4; a representative `TRADE_CANCELLED` event validates under both schemas; and each of the six topology event types validates under candidate 0.4 but is rejected by the registered 0.2 schema. Registry negotiation rejects reserved/unregistered 0.3 and refuses draft 0.4 for live admission. The catalog event samples are in [`examples/catalog/valid-event-catalog-0.4-topology-events.json`](../../examples/catalog/valid-event-catalog-0.4-topology-events.json) and the 0.3 rejection expectation is in [`examples/catalog/unsupported-event-catalog-0.3.json`](../../examples/catalog/unsupported-event-catalog-0.3.json).
 
 ## Positive cases
 
@@ -45,6 +45,10 @@ The harness validates the direct additive relationship: every v0.2 event binding
 | T26 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
 | T27 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
 | T28 | A task/collaborator/contribution revision emits `TOPOLOGY_PROJECT_REVISED` with a complete next-revision snapshot; replay reconstructs state | Project/task records and settled evidence are retained in the authoritative event ledger |
+
+| T29 | Candidate footprint overlaps a pinned pre-existing area placement | Reject with `SPATIAL_COLLISION`; no project or world mutation |
+| T30 | Candidate footprint exceeds the pinned integer-grid bounds | Reject with `SPATIAL_OUT_OF_BOUNDS` before resource reservation |
+| T31 | A port/edge does not occupy the exact transformed boundary adjacency | Reject with `SPATIAL_EDGE_NOT_ADJACENT`; no edge or exit is active |
 
 Run the semantic conformance check with `bash conformance/topology-commissioning/validate.sh`. It validates the draft schema and every fixture against the currently pinned `world-event/1.0` envelope, requires closed event payloads and replay pins, checks commission-record equality, and asserts exact semantic rejection codes for structurally valid negative fixtures. It does not implement reducer, persistence, idempotency, permission, settlement, or client behavior; those require isolated runtime integration evidence. Repository CI invokes the check as a dedicated step after installing `validation/requirements-validation.txt`.
 

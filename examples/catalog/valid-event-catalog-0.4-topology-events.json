@@ -70,7 +70,11 @@
           "proposal": {
             "need": "Construct a useful annex.",
             "expected_outcome": "Provide persistent usable annex space.",
-            "evidence_refs": []
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
           },
           "design": {
             "schema": "topology-design/1",
@@ -79,11 +83,12 @@
                 "area_id": "area.annex.1",
                 "placement": {
                   "frame_id": "frame.world.test",
-                  "x": 2,
+                  "x": 1,
                   "z": 0,
                   "rotation_quarters": 0,
                   "footprint_width": 2,
-                  "footprint_depth": 2
+                  "footprint_depth": 2,
+                  "floor": 0
                 }
               }
             ],
@@ -103,7 +108,11 @@
         "proposal": {
           "need": "Construct a useful annex.",
           "expected_outcome": "Provide persistent usable annex space.",
-          "evidence_refs": []
+          "evidence_refs": [],
+          "priority": 50,
+          "deadline_policy": {
+            "kind": "NONE"
+          }
         },
         "design": {
           "schema": "topology-design/1",
@@ -126,7 +135,9 @@
           "facilities": []
         },
         "content_encoding": "application/json; canonicalization=RFC8785",
-        "content_retention": "permanent-world-history"
+        "content_retention": "permanent-world-history",
+        "proposal_canonical_bytes": 163,
+        "design_canonical_bytes": 233
       },
       "provenance": {
         "actor_kind": "AgentPlayer",
@@ -182,7 +193,11 @@
           "proposal": {
             "need": "Construct a useful annex.",
             "expected_outcome": "Provide persistent usable annex space.",
-            "evidence_refs": []
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
           },
           "design": {
             "schema": "topology-design/1",
@@ -191,11 +206,12 @@
                 "area_id": "area.annex.1",
                 "placement": {
                   "frame_id": "frame.world.test",
-                  "x": 2,
+                  "x": 1,
                   "z": 0,
                   "rotation_quarters": 0,
                   "footprint_width": 2,
-                  "footprint_depth": 2
+                  "footprint_depth": 2,
+                  "floor": 0
                 }
               }
             ],
@@ -268,7 +284,11 @@
           "proposal": {
             "need": "Construct a useful annex.",
             "expected_outcome": "Provide persistent usable annex space.",
-            "evidence_refs": []
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
           },
           "design": {
             "schema": "topology-design/1",
@@ -277,11 +297,12 @@
                 "area_id": "area.annex.1",
                 "placement": {
                   "frame_id": "frame.world.test",
-                  "x": 2,
+                  "x": 1,
                   "z": 0,
                   "rotation_quarters": 0,
                   "footprint_width": 2,
-                  "footprint_depth": 2
+                  "footprint_depth": 2,
+                  "floor": 0
                 }
               }
             ],
@@ -396,7 +417,11 @@
           "proposal": {
             "need": "Construct a useful annex.",
             "expected_outcome": "Provide persistent usable annex space.",
-            "evidence_refs": []
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
           },
           "design": {
             "schema": "topology-design/1",
@@ -405,11 +430,12 @@
                 "area_id": "area.annex.1",
                 "placement": {
                   "frame_id": "frame.world.test",
-                  "x": 2,
+                  "x": 1,
                   "z": 0,
                   "rotation_quarters": 0,
                   "footprint_width": 2,
-                  "footprint_depth": 2
+                  "footprint_depth": 2,
+                  "floor": 0
                 }
               }
             ],
@@ -471,7 +497,11 @@
           "proposal": {
             "need": "Construct a useful annex.",
             "expected_outcome": "Provide persistent usable annex space.",
-            "evidence_refs": []
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
           },
           "design": {
             "schema": "topology-design/1",
@@ -480,11 +510,12 @@
                 "area_id": "area.annex.1",
                 "placement": {
                   "frame_id": "frame.world.test",
-                  "x": 2,
+                  "x": 1,
                   "z": 0,
                   "rotation_quarters": 0,
                   "footprint_width": 2,
-                  "footprint_depth": 2
+                  "footprint_depth": 2,
+                  "floor": 0
                 }
               }
             ],
@@ -500,7 +531,14 @@
           "outcome": null,
           "proposal_revision": 1,
           "design_revision": 1
-        }
+        },
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
       },
       "provenance": {
         "actor_kind": "AgentPlayer",

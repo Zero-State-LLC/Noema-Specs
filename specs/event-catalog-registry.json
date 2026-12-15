@@ -27,7 +27,7 @@
     {
       "catalog_version": "event-catalog/0.4",
       "status": "DRAFT_UNACCEPTED",
-      "type_count": 37,
+      "type_count": 38,
       "composed_schema": "specs/event-catalog-0.4.schema.json",
       "binding_source": "specs/event-types.0.4.json",
       "direct_additive_extension_of": "event-catalog/0.2",

@@ -24,5 +24,8 @@
   "invalid-root-port-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
   "invalid-root-edge-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
   "invalid-root-facility-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
-  "invalid-functional-service-not-admitted.json": "SERVICE_CONTRACT_NOT_ADMITTED"
+  "invalid-functional-service-not-admitted.json": "SERVICE_CONTRACT_NOT_ADMITTED",
+  "invalid-spatial-footprint-collision.json": "SPATIAL_COLLISION",
+  "invalid-spatial-out-of-bounds.json": "SPATIAL_OUT_OF_BOUNDS",
+  "invalid-spatial-edge-not-adjacent.json": "SPATIAL_EDGE_NOT_ADJACENT"
 }
