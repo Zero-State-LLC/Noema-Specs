@@ -40,11 +40,26 @@ Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost 
 | T25 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
 | T26 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
 
-Run the dependency-free semantic example check with `bash conformance/topology-commissioning/validate.sh`. It checks proposal pins, IDs, endpoint references, reciprocal edges, parent references, proposed state, and reachability. It is not a reducer, persistence, permission engine, or full JSON Schema validator; runtime acceptance still requires the integration cases below. Repository CI invokes it as a dedicated check.
+Run the semantic conformance check with `bash conformance/topology-commissioning/validate.sh`. It validates the draft schema and every fixture against the currently pinned `world-event/1.0` envelope, requires closed event payloads and replay pins, checks commission-record equality, and asserts exact semantic rejection codes for structurally valid negative fixtures. It does not implement reducer, persistence, idempotency, permission, settlement, or client behavior; those require isolated runtime integration evidence. Repository CI invokes the check as a dedicated step after installing `validation/requirements-validation.txt`.
+
+## Static fixture coverage
+
+| Fixture/check | Acceptance cases covered |
+|---|---|
+| `valid-one-room-annex.json` | T01 proposal envelope, T05 graph shape, schema/envelope composition |
+| `valid-commissioned-topology.json` | T06 atomic commission record/event binding and version pins |
+| `invalid-human-mutation.json` | T11 exact `NO_PLAYER_MUTATION_SCOPE` |
+| `invalid-dangling-edge.json` | T14 exact `DANGLING_PORT` |
+| `invalid-existing-area-collision.json` | T14 existing ID collision |
+| `invalid-closed-edge.json` | T14 no open traversable proposed path |
+| `invalid-inprogress-base-route.json` | T14 an in-progress base edge cannot supply a traversable path |
+| Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
+
+The remaining T02–T04, T07–T10, T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures. Their implementation evidence remains a release gate.
 
 ## Fixture shape
 
-A valid canonical example is `examples/valid-one-room-annex.json`. Invalid examples are `examples/invalid-dangling-edge.json` and `examples/invalid-human-mutation.json`. Each fixture declares expected accept/reject reason and does not prescribe an implementation-specific HTTP status.
+Positive examples are `examples/valid-one-room-annex.json` and `examples/valid-commissioned-topology.json`. Schema-valid negative examples and their exact semantic codes are listed in `examples/expectations.json`; schema failure or an unrelated rejection does not satisfy a negative case.
 
 The example topology uses a single new atomic area, two ports, two explicit directed edges, and one facility template placeholder. The placeholder service contract must be replaced by an admitted catalog pin before the example can assert functionality.
 
