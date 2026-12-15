@@ -123,17 +123,36 @@ A migration MUST be additive, staged in an isolated world, content-addressed and
 
 ### 11. Acceptance and conformance
 
-The contract is acceptable only when:
-- all schemas compose with the pinned `world-event/1.0` envelope, use closed event-specific payloads, and validate positive and negative fixtures;
-- owner acceptance of the scoped 0.3 reservation and candidate 0.4 decision; 0.4 must not be registered or implemented from this draft alone;
-- deterministic conformance cases cover the exhaustive transition matrix and guards, topology invariants, permissions, reservation settlement, idempotency, event order, atomic commission, replay, reconnect, gaps, stale revisions, bounded growth, cancellation, failure and rollback;
-- a service catalog admits at least one deterministic facility contract with a measurable authoritative effect, exercised end to end before useful construction is accepted;
-- accepted RFC numbers, schema/catalog IDs, version registry, reducer ownership and event projection/redaction rules are cross-linked;
-- runtime and Godot maintainers independently map every normative requirement to tests/evidence before implementation is called complete; and
-- owner acceptance records the RFC decision.
+Acceptance proceeds through three separate gates. Passing a gate does not imply the next gate.
 
-Executable cases are in [topology-commissioning conformance](../conformance/topology-commissioning/README.md). The candidate machine-readable contract is [resident-built-topology.schema.json](../specs/resident-built-topology.schema.json).
+#### Gate A — semantic RFC acceptance
 
+The semantic contract may be accepted only when:
+
+- all candidate schemas compose with the pinned `world-event/1.0` envelope, use closed event-specific payloads, and validate positive and negative fixtures;
+- the version decision is explicitly owner-accepted: `event-catalog/0.3` stays reserved/unregistered and `event-catalog/0.4` remains a draft candidate until the registry gate;
+- project, collaborator, task, resource, outcome, geometry, action/permission, movement/observation, replay, migration, and client synchronization semantics are fully defined without implementation-defined behavior;
+- exact conformance cases cover lifecycle/state transitions, task and collaborator revisions, topology invariants, permissions, reservation settlement, idempotency, event order, atomic commission, replay, reconnect, gaps, stale revisions, bounded growth, cancellation, failure, and rollback; and
+- the owner records the RFC decision.
+
+Gate A grants no runtime operation, event-catalog registry entry, live negotiation, deployment, migration, facility service, or claim of useful construction.
+
+#### Gate B — isolated registry and runtime admission
+
+After Gate A, admission of the candidate catalog or any facility service requires:
+
+- registry admission of exact accepted versions and content digests;
+- a runtime-maintainer mapping from every normative requirement to authoritative reducer, persistence, permissions, accounting, and recovery behavior;
+- isolated tests of action admission, full project/task/collaborator replay, reservation conservation, atomic commissioning, crash recovery, migration compatibility, event redaction, and Godot projection; and
+- independent review and exact-head CI for the admitted contract and its runtime adapter.
+
+No existing world changes pins automatically. A draft contract or static fixture cannot pass this gate.
+
+#### Gate C — useful-facility release qualification
+
+A release may claim a facility is functional only after an isolated authoritative end-to-end trial demonstrates its admitted service effect and its resource/service outcome is measurable, repeatable, replayable, and available to other authorized inhabitants. The candidate repair-effect fixture is not such a trial. Construction release also requires a usable connected area that survives restart, reconnect, and historical replay.
+
+The conformance README and implementation plan must map every case to the gate it supports. Schema-only coverage supports Gate A; it does not prove reducer behavior, persistence, settlement, replay, service utility, or Godot projection.
 ## Alternatives
 
 | Alternative | Reason rejected |
