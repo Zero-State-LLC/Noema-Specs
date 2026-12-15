@@ -1,79 +1,189 @@
 #!/usr/bin/env bash
 set -euo pipefail
-python3 - <<'PY'
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+PYTHON="${NOEMA_VALIDATION_VENV:-$ROOT/.venv}/bin/python"
+if [[ ! -x "$PYTHON" ]]; then PYTHON="$(command -v python3)"; fi
+"$PYTHON" - "$ROOT" <<'PY'
+import copy
 import json
+import sys
 from pathlib import Path
 
-root = Path("conformance/topology-commissioning/examples")
+from jsonschema import Draft202012Validator, FormatChecker, RefResolver
 
-def reject(message):
-    raise ValueError(message)
+root = Path(sys.argv[1])
+examples = root / "conformance/topology-commissioning/examples"
+schema = json.loads((root / "specs/resident-built-topology.schema.json").read_text())
+world_event_schema = json.loads((root / "specs/world-event.schema.json").read_text())
+Draft202012Validator.check_schema(schema)
+Draft202012Validator.check_schema(world_event_schema)
+resolver = RefResolver.from_schema(
+    schema,
+    store={world_event_schema["$id"]: world_event_schema},
+)
+validator = Draft202012Validator(schema, resolver=resolver, format_checker=FormatChecker())
 
-def validate(data):
-    if data.get("contract_version") != "resident-built-topology/1":
-        reject("missing candidate contract pin")
-    if data.get("event_catalog_version") != "event-catalog/0.3":
-        reject("missing candidate event catalog pin")
-    if not isinstance(data.get("event"), dict):
-        reject("proposal event missing")
-    delta = data.get("topology_delta")
-    if not isinstance(delta, dict):
-        reject("topology_delta missing")
-    areas, ports, edges = delta.get("areas", []), delta.get("ports", []), delta.get("edges", [])
-    facilities = delta.get("facilities", [])
-    ids = []
-    for key, rows in (("area_id", areas), ("port_id", ports), ("edge_id", edges), ("facility_id", facilities)):
-        ids.extend(row.get(key) for row in rows)
-    if None in ids or len(ids) != len(set(ids)):
-        reject("missing or duplicate canonical entity id")
 
-    existing = set(delta.get("existing_area_ids", []))
-    area_by_id = {a["area_id"]: a for a in areas}
-    known_areas = existing | set(area_by_id)
-    if not existing:
-        reject("base topology has no existing area")
-    if any(a.get("parent_area_id") not in known_areas for a in areas):
-        reject("area has unknown parent")
-    if any(a.get("state") != "PROPOSED" for a in areas):
-        reject("proposal contains an already-active area")
+class ConformanceError(Exception):
+    def __init__(self, code):
+        super().__init__(code)
+        self.code = code
 
-    port_by_id = {p["port_id"]: p for p in ports}
-    if any(p.get("area_id") not in known_areas for p in ports):
-        reject("port references unknown area")
-    edge_by_id = {e["edge_id"]: e for e in edges}
+
+def require(condition, code):
+    if not condition:
+        raise ConformanceError(code)
+
+
+def validate_semantics(data):
+    principal = data["principal"]
+    require(principal["principal_type"] == "AgentPlayer", "NO_PLAYER_MUTATION_SCOPE")
+    event = data["event"]
+    project = data["project"]
+    payload = event["payload"]
+    if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED":
+        require(event["actor_id"] == principal["principal_id"] == project["owner_player_id"],
+                "ACTOR_OWNER_MISMATCH")
+        require(project["state"] == "PROPOSED", "PROJECT_EVENT_STATE_MISMATCH")
+    if event["event_type"] == "TOPOLOGY_COMMISSIONED":
+        require(project["state"] == "COMMISSIONED", "PROJECT_EVENT_STATE_MISMATCH")
+
+    delta = data["topology_delta"]
+    existing_areas = delta["existing_area_ids"]
+    anchors = delta["accessible_anchor_area_ids"]
+    require(len(existing_areas) == len(set(existing_areas)), "DUPLICATE_EXISTING_AREA_ID")
+    require(set(anchors) <= set(existing_areas) and bool(anchors), "INVALID_ACCESSIBLE_ANCHOR")
+    new_areas = delta["areas"]
+    new_ids = [area["area_id"] for area in new_areas]
+    require(not (set(new_ids) & set(existing_areas)), "EXISTING_AREA_ID_COLLISION")
+
+    known_areas = set(existing_areas) | set(new_ids)
+    for area in new_areas:
+        require(area["parent_area_id"] in known_areas, "UNKNOWN_PARENT_AREA")
+    all_ids = list(existing_areas) + new_ids
+    ports = delta["existing_ports"] + delta["ports"]
+    edges = delta["existing_edges"] + delta["edges"]
+    facilities = delta["facilities"]
+    all_ids += [p["port_id"] for p in ports]
+    all_ids += [e["edge_id"] for e in edges]
+    all_ids += [f["facility_id"] for f in facilities]
+    require(len(all_ids) == len(set(all_ids)), "DUPLICATE_CANONICAL_ID")
+
+    port_by_id = {port["port_id"]: port for port in ports}
+    for port in ports:
+        require(port["area_id"] in known_areas, "PORT_UNKNOWN_AREA")
+    edge_by_id = {edge["edge_id"]: edge for edge in edges}
     adjacency = {area_id: set() for area_id in known_areas}
-    for edge in edges:
-        source = port_by_id.get(edge.get("source_port_id"))
-        target = port_by_id.get(edge.get("destination_port_id"))
-        if not source or not target:
-            reject("edge has dangling port")
-        source_area, target_area = source["area_id"], target["area_id"]
-        if source_area == target_area:
-            reject("self edge")
-        adjacency[source_area].add(target_area)
-        reciprocal_id = edge.get("reciprocal_edge_id")
-        if reciprocal_id:
-            reverse = edge_by_id.get(reciprocal_id)
-            if (not reverse or reverse.get("reciprocal_edge_id") != edge["edge_id"]
-                or reverse.get("source_port_id") != edge["destination_port_id"]
-                or reverse.get("destination_port_id") != edge["source_port_id"]):
-                reject("invalid reciprocal edge pair")
-    reached, pending = set(existing), list(existing)
+
+    def add_edges(rows, *, base):
+        for edge in rows:
+            source = port_by_id.get(edge["source_port_id"])
+            target = port_by_id.get(edge["destination_port_id"])
+            require(source is not None and target is not None, "DANGLING_PORT")
+            source_area, target_area = source["area_id"], target["area_id"]
+            require(source_area != target_area, "SELF_EDGE")
+            reciprocal_id = edge.get("reciprocal_edge_id")
+            if reciprocal_id is not None:
+                reverse = edge_by_id.get(reciprocal_id)
+                require(
+                    reverse is not None
+                    and reverse.get("reciprocal_edge_id") == edge["edge_id"]
+                    and reverse.get("source_port_id") == edge["destination_port_id"]
+                    and reverse.get("destination_port_id") == edge["source_port_id"],
+                    "INVALID_RECIPROCAL_EDGE",
+                )
+            expected_state = "COMMISSIONED" if base or event["event_type"] == "TOPOLOGY_COMMISSIONED" else "PROPOSED"
+            if edge["state"] == expected_state and edge["traversal_state"] == "OPEN":
+                adjacency[source_area].add(target_area)
+
+    add_edges(delta["existing_edges"], base=True)
+    add_edges(delta["edges"], base=False)
+
+    reached, pending = set(anchors), list(anchors)
     while pending:
-        node = pending.pop()
-        for neighbor in adjacency[node] - reached:
+        current = pending.pop()
+        for neighbor in adjacency[current] - reached:
             reached.add(neighbor)
             pending.append(neighbor)
-    if set(area_by_id) - reached:
-        reject("new area disconnected from existing topology")
+    require(set(new_ids) <= reached, "NO_TRAVERSABLE_PATH")
 
-validate(json.loads((root / "valid-one-room-annex.json").read_text()))
-for name in ("invalid-dangling-edge.json", "invalid-human-mutation.json"):
-    data = json.loads((root / name).read_text())
+    record = data.get("commission_record")
+    if record is not None:
+        expected = {
+            "commission_id": payload["commission_id"],
+            "project_id": payload["project_id"],
+            "project_revision": payload["project_revision"],
+            "prior_topology_revision": payload["topology_revision_before"],
+            "topology_revision": payload["topology_revision"],
+            "activated_area_ids": payload["activated_area_ids"],
+            "activated_edge_ids": payload["activated_edge_ids"],
+            "activated_facility_ids": payload["activated_facility_ids"],
+            "validation_digest": payload["validation_digest"],
+            "event_sequence": event["sequence"],
+            "contract_version": payload["contract_version"],
+            "event_catalog_version": payload["event_catalog_version"],
+            "schema_digest": payload["schema_digest"],
+            "template_id": payload["template_id"],
+            "template_version": payload["template_version"],
+            "template_digest": payload["template_digest"],
+            "cost_profile_id": payload["cost_profile_id"],
+            "cost_profile_digest": payload["cost_profile_digest"],
+            "commission_event_id": event["event_id"],
+            "commission_event_digest": event["digest"],
+        }
+        for key, value in expected.items():
+            require(record.get(key) == value, "COMMISSION_RECORD_PIN_MISMATCH")
+
+
+def load_case(name):
+    return json.loads((examples / name).read_text())
+
+
+def validate_schema(data, label):
+    errors = sorted(validator.iter_errors(data), key=lambda error: list(error.path))
+    require(not errors, "SCHEMA_INVALID:" + label + ":" + ";".join(error.message for error in errors))
+
+
+# The two success fixtures validate against both the pinned envelope and the
+# candidate closed payload schema. The commission fixture checks pin equality.
+for name in ("valid-one-room-annex.json", "valid-commissioned-topology.json"):
+    data = load_case(name)
+    validate_schema(data, name)
+    validate_semantics(data)
+
+# Every negative fixture is structurally valid. The exact rejection code must
+# match its reviewed expectation; an unrelated schema or parsing error fails.
+expectations = json.loads((examples / "expectations.json").read_text())
+for name, expected_code in expectations.items():
+    data = load_case(name)
+    validate_schema(data, name)
     try:
-        validate(data)
-    except (ValueError, KeyError, TypeError):
-        continue
-    raise SystemExit(f"expected rejection: {name}")
-print("RFC-0153 draft conformance examples: 1 valid, 2 rejected")
+        validate_semantics(data)
+    except ConformanceError as error:
+        require(error.code == expected_code, "WRONG_REJECTION:" + name + ":" + error.code)
+    else:
+        raise SystemExit("expected semantic rejection: " + name + " => " + expected_code)
+
+# Closed payload fields and required replay pins are schema-enforced.
+tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
+tampered["event"]["payload"]["unregistered_field"] = True
+require(any(validator.iter_errors(tampered)), "EVENT_PAYLOAD_NOT_CLOSED")
+tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
+del tampered["event"]["payload"]["cost_profile_digest"]
+require(any(validator.iter_errors(tampered)), "MISSING_COST_PIN_ACCEPTED")
+tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
+del tampered["event"]["occurred_at"]
+require(any(validator.iter_errors(tampered)), "WORLD_EVENT_ENVELOPE_NOT_ENFORCED")
+tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
+tampered["commission_record"]["template_digest"] = "0" * 64
+try:
+    validate_semantics(tampered)
+except ConformanceError as error:
+    require(error.code == "COMMISSION_RECORD_PIN_MISMATCH", "COMMISSION_RECORD_TAMPER_NOT_DETECTED")
+else:
+    raise SystemExit("commission record pin tampering accepted")
+
+print("RFC-0153 draft conformance: 2 schema-valid positives, "
+      + str(len(expectations)) + " exact semantic negatives, "
+      "3 schema negatives, commission pin mismatch rejected")
 PY
