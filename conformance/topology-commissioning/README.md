@@ -40,7 +40,7 @@ Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost 
 | T25 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
 | T26 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
 
-Run the dependency-free semantic example check with `python3 conformance/topology-commissioning/validate.py`. It checks proposal pins, IDs, endpoint references, reciprocal edges, parent references, proposed state, and reachability. It is not a reducer, persistence, permission engine, or full JSON Schema validator; runtime acceptance still requires the integration cases below. The repository CI invokes this check through `validation/run.sh`.
+Run the dependency-free semantic example check with `bash conformance/topology-commissioning/validate.sh`. It checks proposal pins, IDs, endpoint references, reciprocal edges, parent references, proposed state, and reachability. It is not a reducer, persistence, permission engine, or full JSON Schema validator; runtime acceptance still requires the integration cases below. Repository CI invokes it as a dedicated check.
 
 ## Fixture shape
 
