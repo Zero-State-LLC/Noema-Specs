@@ -1,6 +1,6 @@
 {
   "contract_version": "resident-built-topology/1",
-  "event_catalog_version": "event-catalog/0.3",
+  "event_catalog_version": "event-catalog/0.4",
   "project": {
     "project_id": "project.test.1",
     "world_id": "world.test",
@@ -65,7 +65,7 @@
     "actor_id": null,
     "payload": {
       "contract_version": "resident-built-topology/1",
-      "event_catalog_version": "event-catalog/0.3",
+      "event_catalog_version": "event-catalog/0.4",
       "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
       "project_id": "project.test.1",
       "project_revision": 2,
@@ -190,7 +190,7 @@
     "validation_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
     "event_sequence": 105,
     "contract_version": "resident-built-topology/1",
-    "event_catalog_version": "event-catalog/0.3",
+    "event_catalog_version": "event-catalog/0.4",
     "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
     "template_id": "template.test.annex",
     "template_version": "1.0.0",
