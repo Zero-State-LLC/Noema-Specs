@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specs.noema.dev/resident-built-topology.schema.json",
   "title": "NOEMA resident-built topology and commissioning candidate contract",
-  "description": "Draft schema proposed by RFC-0153. Not accepted authority or runtime permission.",
+  "description": "Draft candidate; not accepted. Uses the pinned world-event/1.0 envelope. The event-catalog/0.3 proposal is blocked pending explicit owner reconciliation with RFC-0077/78.",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -35,12 +35,16 @@
     },
     "topology_delta": {
       "$ref": "#/$defs/topology_delta"
+    },
+    "principal": {
+      "$ref": "#/$defs/principal"
     }
   },
   "required": [
     "contract_version",
     "event_catalog_version",
-    "event"
+    "event",
+    "principal"
   ],
   "$defs": {
     "id": {
@@ -261,6 +265,13 @@
         },
         "cost_profile_id": {
           "$ref": "#/$defs/id"
+        },
+        "traversal_state": {
+          "enum": [
+            "OPEN",
+            "CLOSED",
+            "BLOCKED"
+          ]
         }
       },
       "required": [
@@ -269,7 +280,8 @@
         "destination_port_id",
         "state",
         "access_policy_id",
-        "cost_profile_id"
+        "cost_profile_id",
+        "traversal_state"
       ]
     },
     "facility": {
@@ -362,6 +374,37 @@
         "event_sequence": {
           "type": "integer",
           "minimum": 0
+        },
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "commission_event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "commission_event_digest": {
+          "$ref": "#/$defs/digest"
         }
       },
       "required": [
@@ -374,94 +417,151 @@
         "activated_edge_ids",
         "activated_facility_ids",
         "validation_digest",
-        "event_sequence"
-      ]
-    },
-    "event": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "event_type": {
-          "enum": [
-            "TOPOLOGY_PROJECT_PROPOSED",
-            "TOPOLOGY_PROJECT_STATE_CHANGED",
-            "TOPOLOGY_RESERVATION_SETTLED",
-            "TOPOLOGY_VALIDATION_RECORDED",
-            "TOPOLOGY_COMMISSIONED"
-          ]
-        },
-        "schema_version": {
-          "const": "world-event/1.0"
-        },
-        "world_id": {
-          "$ref": "#/$defs/id"
-        },
-        "event_id": {
-          "$ref": "#/$defs/id"
-        },
-        "cycle": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "sequence": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "actor_id": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "project_id": {
-          "$ref": "#/$defs/id"
-        },
-        "project_revision": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "topology_revision_before": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "topology_revision_after": {
-          "type": "integer",
-          "minimum": 0
-        },
-        "contract_version": {
-          "const": "resident-built-topology/1"
-        },
-        "event_catalog_version": {
-          "const": "event-catalog/0.3"
-        },
-        "schema_digest": {
-          "$ref": "#/$defs/digest"
-        },
-        "template_digest": {
-          "$ref": "#/$defs/digest"
-        },
-        "cost_profile_digest": {
-          "$ref": "#/$defs/digest"
-        },
-        "payload": {
-          "type": "object"
-        }
-      },
-      "required": [
-        "event_type",
-        "schema_version",
-        "world_id",
-        "event_id",
-        "cycle",
-        "sequence",
-        "project_id",
-        "project_revision",
-        "topology_revision_before",
-        "topology_revision_after",
+        "event_sequence",
         "contract_version",
         "event_catalog_version",
         "schema_digest",
-        "payload"
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest",
+        "commission_event_id",
+        "commission_event_digest"
+      ]
+    },
+    "event": {
+      "allOf": [
+        {
+          "$ref": "https://specs.noema.dev/world-event.schema.json"
+        },
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "event_type": {
+                  "const": "TOPOLOGY_PROJECT_PROPOSED"
+                },
+                "payload": {
+                  "$ref": "#/$defs/project_proposed_payload"
+                }
+              },
+              "required": [
+                "event_type",
+                "payload"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "event_type": {
+                  "const": "TOPOLOGY_PROJECT_STATE_CHANGED"
+                },
+                "payload": {
+                  "$ref": "#/$defs/project_state_changed_payload"
+                }
+              },
+              "required": [
+                "event_type",
+                "payload"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "event_type": {
+                  "const": "TOPOLOGY_RESERVATION_SETTLED"
+                },
+                "payload": {
+                  "$ref": "#/$defs/reservation_settled_payload"
+                }
+              },
+              "required": [
+                "event_type",
+                "payload"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "event_type": {
+                  "const": "TOPOLOGY_VALIDATION_RECORDED"
+                },
+                "payload": {
+                  "$ref": "#/$defs/validation_recorded_payload"
+                }
+              },
+              "required": [
+                "event_type",
+                "payload"
+              ]
+            },
+            {
+              "type": "object",
+              "properties": {
+                "event_type": {
+                  "const": "TOPOLOGY_COMMISSIONED"
+                },
+                "payload": {
+                  "$ref": "#/$defs/commissioned_payload"
+                }
+              },
+              "required": [
+                "event_type",
+                "payload"
+              ]
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "actor_id": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "actor_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "transition_kind": {
+                    "const": "deterministic_system"
+                  }
+                },
+                "required": [
+                  "transition_kind"
+                ]
+              }
+            },
+            "required": [
+              "provenance"
+            ]
+          },
+          "else": {
+            "properties": {
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "actor_kind": {
+                    "const": "AgentPlayer"
+                  }
+                },
+                "required": [
+                  "actor_kind"
+                ]
+              }
+            },
+            "required": [
+              "provenance"
+            ]
+          }
+        }
       ]
     },
     "topology_delta": {
@@ -505,6 +605,18 @@
           "items": {
             "$ref": "#/$defs/facility"
           }
+        },
+        "existing_ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "existing_edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
         }
       },
       "required": [
@@ -513,7 +625,469 @@
         "areas",
         "ports",
         "edges",
-        "facilities"
+        "facilities",
+        "existing_ports",
+        "existing_edges"
+      ]
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "principal_type": {
+          "enum": [
+            "AgentPlayer",
+            "HumanPrincipal"
+          ]
+        },
+        "principal_id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "principal_type",
+        "principal_id"
+      ]
+    },
+    "project_proposed_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "proposal_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "parent_area_id": {
+          "$ref": "#/$defs/id"
+        },
+        "expected_topology_revision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "design_digest": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "project_id",
+        "project_revision",
+        "topology_revision_before",
+        "topology_revision_after",
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest",
+        "proposal_digest",
+        "parent_area_id",
+        "expected_topology_revision",
+        "design_digest"
+      ]
+    },
+    "project_state_changed_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "from_state": {
+          "enum": [
+            "PROPOSED",
+            "AUTHORIZED",
+            "FUNDED",
+            "IN_PROGRESS",
+            "VALIDATING",
+            "COMMISSIONED",
+            "REJECTED",
+            "CANCELLED",
+            "BLOCKED",
+            "FAILED"
+          ]
+        },
+        "to_state": {
+          "enum": [
+            "PROPOSED",
+            "AUTHORIZED",
+            "FUNDED",
+            "IN_PROGRESS",
+            "VALIDATING",
+            "COMMISSIONED",
+            "REJECTED",
+            "CANCELLED",
+            "BLOCKED",
+            "FAILED"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transition_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "project_id",
+        "project_revision",
+        "topology_revision_before",
+        "topology_revision_after",
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest",
+        "from_state",
+        "to_state",
+        "reason_code",
+        "transition_revision"
+      ]
+    },
+    "reservation_settled_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "reservation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "resource_id": {
+          "$ref": "#/$defs/id"
+        },
+        "amount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "settlement_state": {
+          "enum": [
+            "CONSUMED",
+            "RELEASED",
+            "SALVAGED"
+          ]
+        },
+        "ledger_revision": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "project_id",
+        "project_revision",
+        "topology_revision_before",
+        "topology_revision_after",
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest",
+        "reservation_id",
+        "resource_id",
+        "amount",
+        "source_ref",
+        "settlement_state",
+        "ledger_revision"
+      ]
+    },
+    "validation_recorded_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "validation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "issue_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "project_id",
+        "project_revision",
+        "topology_revision_before",
+        "topology_revision_after",
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest",
+        "validation_digest",
+        "valid",
+        "issue_codes"
+      ]
+    },
+    "commissioned_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "template_id": {
+          "$ref": "#/$defs/id"
+        },
+        "template_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "commission_id": {
+          "$ref": "#/$defs/id"
+        },
+        "validation_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "topology_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "activated_area_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "activated_edge_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "activated_facility_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "project_id",
+        "project_revision",
+        "topology_revision_before",
+        "topology_revision_after",
+        "template_id",
+        "template_version",
+        "template_digest",
+        "cost_profile_id",
+        "cost_profile_digest",
+        "commission_id",
+        "validation_digest",
+        "topology_revision",
+        "activated_area_ids",
+        "activated_edge_ids",
+        "activated_facility_ids"
       ]
     }
   }
