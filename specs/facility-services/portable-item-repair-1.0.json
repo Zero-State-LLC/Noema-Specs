@@ -1,6 +1,6 @@
 {
   "schema_version": "noema.facility-service/1",
-  "service_contract_id": "service.portable-item-repair/1",
+  "service_contract_id": "service.portable-item-repair:1",
   "status": "DRAFT_UNACCEPTED",
   "name": "Portable-item repair at an operational workshop",
   "facility_template_id": "facility-template.public-workshop/1",
