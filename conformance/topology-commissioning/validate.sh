@@ -49,6 +49,14 @@ def validate_semantics(data):
         require(project["state"] == "COMMISSIONED", "PROJECT_EVENT_STATE_MISMATCH")
 
     delta = data["topology_delta"]
+    if event["event_type"] == "TOPOLOGY_COMMISSIONED":
+        for area in delta["areas"]:
+            require(area["state"] == "COMMISSIONED", "COMMISSION_ENTITY_STATE_MISMATCH")
+        for edge in delta["edges"]:
+            require(edge["state"] == "COMMISSIONED" and edge["traversal_state"] == "OPEN",
+                    "COMMISSION_ENTITY_STATE_MISMATCH")
+        for facility in delta["facilities"]:
+            require(facility["state"] == "COMMISSIONED", "COMMISSION_ENTITY_STATE_MISMATCH")
     existing_areas = delta["existing_area_ids"]
     anchors = delta["accessible_anchor_area_ids"]
     require(len(existing_areas) == len(set(existing_areas)), "DUPLICATE_EXISTING_AREA_ID")
@@ -108,6 +116,15 @@ def validate_semantics(data):
     require(set(new_ids) <= reached, "NO_TRAVERSABLE_PATH")
 
     record = data.get("commission_record")
+    if event["event_type"] == "TOPOLOGY_COMMISSIONED":
+        expected_entity_sets = {
+            "activated_area_ids": {area["area_id"] for area in delta["areas"]},
+            "activated_edge_ids": {edge["edge_id"] for edge in delta["edges"]},
+            "activated_facility_ids": {facility["facility_id"] for facility in delta["facilities"]},
+        }
+        for key, actual_ids in expected_entity_sets.items():
+            require(set(payload[key]) == actual_ids, "COMMISSION_ENTITY_SET_MISMATCH")
+            require(set(record[key]) == actual_ids, "COMMISSION_ENTITY_SET_MISMATCH")
     if record is not None:
         expected = {
             "commission_id": payload["commission_id"],
