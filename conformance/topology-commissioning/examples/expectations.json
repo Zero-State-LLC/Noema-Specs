@@ -11,5 +11,13 @@
   "invalid-proposed-topology-base-revision.json": "TOPOLOGY_REVISION_BINDING_MISMATCH",
   "invalid-commission-topology-base-revision.json": "TOPOLOGY_REVISION_BINDING_MISMATCH",
   "invalid-commission-topology-revision-step.json": "TOPOLOGY_REVISION_NOT_INCREMENTED",
-  "invalid-commission-port-state.json": "COMMISSION_ENTITY_STATE_MISMATCH"
+  "invalid-commission-port-state.json": "COMMISSION_ENTITY_STATE_MISMATCH",
+  "invalid-event-world-binding.json": "PROJECT_WORLD_MISMATCH",
+  "invalid-area-world-binding.json": "AREA_WORLD_MISMATCH",
+  "invalid-template-id-binding.json": "PROJECT_TEMPLATE_PIN_MISMATCH",
+  "invalid-template-version-binding.json": "PROJECT_TEMPLATE_PIN_MISMATCH",
+  "invalid-template-digest-binding.json": "PROJECT_TEMPLATE_PIN_MISMATCH",
+  "invalid-cost-profile-id-binding.json": "PROJECT_COST_PIN_MISMATCH",
+  "invalid-cost-profile-digest-binding.json": "PROJECT_COST_PIN_MISMATCH",
+  "invalid-proposal-digest-binding.json": "PROPOSAL_DIGEST_MISMATCH"
 }
