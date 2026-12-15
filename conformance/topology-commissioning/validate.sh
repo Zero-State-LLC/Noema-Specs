@@ -54,7 +54,7 @@ def require(condition, code):
         raise ConformanceError(code)
 
 case_table = (root / "conformance/topology-commissioning/README.md").read_text()
-case_ids = re.findall(r"^\\|\\s*(T[0-9]{2})\\s*\\|", case_table, re.MULTILINE)
+case_ids = re.findall(r"^\|\s*(T[0-9]{2})\s*\|", case_table, re.MULTILINE)
 require(len(case_ids) == len(set(case_ids)), "DUPLICATE_CONFORMANCE_CASE_ID")
 require(case_ids == [f"T{i:02d}" for i in range(1, 28)],
         "NONCONTIGUOUS_CONFORMANCE_CASE_IDS")
