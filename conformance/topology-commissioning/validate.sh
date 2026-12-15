@@ -95,8 +95,9 @@ require(expected_effect["budget_after"] == {
 } and expected_effect["generic_cargo_lots_after"]
         == request["generic_cargo_lots_before"] - cost["generic_cargo_lots_consumed"],
         "SERVICE_EFFECT_RESOURCE_MISMATCH")
+require(request["principal_id"] == request["item_owner"], "SERVICE_ACTOR_MUST_OWN_TARGET")
 bindings = {
-    "$principal_id": request["item_owner"],
+    "$principal_id": request["principal_id"],
     "$target_item_id": request["target_item_id"],
     "$condition_after": expected_effect["condition_after"],
 }
