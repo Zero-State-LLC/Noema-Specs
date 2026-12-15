@@ -3,5 +3,6 @@
   "invalid-human-mutation.json": "NO_PLAYER_MUTATION_SCOPE",
   "invalid-existing-area-collision.json": "EXISTING_AREA_ID_COLLISION",
   "invalid-closed-edge.json": "NO_TRAVERSABLE_PATH",
-  "invalid-inprogress-base-route.json": "NO_TRAVERSABLE_PATH"
+  "invalid-inprogress-base-route.json": "NO_TRAVERSABLE_PATH",
+  "invalid-closed-base-route.json": "NO_TRAVERSABLE_PATH"
 }
