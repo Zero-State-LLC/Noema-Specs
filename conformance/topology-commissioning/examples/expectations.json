@@ -19,5 +19,9 @@
   "invalid-template-digest-binding.json": "PROJECT_TEMPLATE_PIN_MISMATCH",
   "invalid-cost-profile-id-binding.json": "PROJECT_COST_PIN_MISMATCH",
   "invalid-cost-profile-digest-binding.json": "PROJECT_COST_PIN_MISMATCH",
-  "invalid-proposal-digest-binding.json": "PROPOSAL_DIGEST_MISMATCH"
+  "invalid-proposal-digest-binding.json": "PROPOSAL_DIGEST_MISMATCH",
+  "invalid-root-area-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
+  "invalid-root-port-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
+  "invalid-root-edge-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH",
+  "invalid-root-facility-duplicate.json": "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH"
 }
