@@ -23,7 +23,7 @@ This proposal starts the specification stage after the resident-built-topology i
 
 ### Specification workflow
 
-- **Existing skills:** `SKILL.ORIENT`, `SKILL.SPEC_CHANGE`, and `SKILL.RFC` govern source review and the contract process; `SKILL.EXPERIENCE` governs WATCH projection; `SKILL.GAME_SYSTEM` governs persistence, economy, and replay review; `SKILL.VALIDATE` governs repository validation before acceptance.
+- **Existing skills:** `SKILL.ORIENT`, `SKILL.SPEC_CHANGE`, and `SKILL.RFC` govern source review and the contract process; `SKILL.EXPERIENCE` governs WATCH projection; `SKILL.GAME_SYSTEM` governs persistence and economy; `SKILL.DETERMINISM` covers replayable transitions; `SKILL.VERSION` and `SKILL.MIGRATION` cover version domains and safe migration; `SKILL.RESEARCH_CONTRACT` covers evidence and measured utility; `SKILL.VALIDATE` governs repository validation before acceptance.
 - **Owner specialist:** M1 canonical topology/construction contracts, with independent runtime, Orin, Godot, security, and reliability review before RFC acceptance.
 - **Existing actions:** continue the Specs repository's `bash validation/run.sh`, `.agents/machine.py check`, `.agents/docs.py check`, and existing `.github/workflows/ci.yml`; no new workflow is proposed here.
 - **Sequence:** intent #602 → this proposal → RFC and versioned machine contracts → isolated runtime/client implementation. Intent and this proposal do not authorize implementation. Normative merge/acceptance follows the repository's owner-review rules.
