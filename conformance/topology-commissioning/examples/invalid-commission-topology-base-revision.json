@@ -1,0 +1,202 @@
+{
+  "contract_version": "resident-built-topology/1",
+  "event_catalog_version": "event-catalog/0.3",
+  "project": {
+    "project_id": "project.test.1",
+    "world_id": "world.test",
+    "revision": 2,
+    "state": "COMMISSIONED",
+    "owner_player_id": "player.agent.1",
+    "parent_area_id": "area.origin",
+    "expected_topology_revision": 4,
+    "template_id": "template.test.annex",
+    "template_version": "1.0.0",
+    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cost_profile_id": "cost.test.annex",
+    "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "reservation_ids": [],
+    "created_cycle": 10,
+    "updated_cycle": 12
+  },
+  "area": {
+    "area_id": "area.annex.1",
+    "world_id": "world.test",
+    "parent_area_id": "area.origin",
+    "state": "COMMISSIONED",
+    "strategic_roles": [
+      "infrastructure"
+    ],
+    "capacity": 4,
+    "access_policy_id": "access.public",
+    "template_id": "template.test.annex",
+    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "port": {
+    "port_id": "port.origin.annex",
+    "area_id": "area.origin",
+    "state": "COMMISSIONED"
+  },
+  "edge": {
+    "edge_id": "edge.origin.annex",
+    "source_port_id": "port.origin.annex",
+    "destination_port_id": "port.annex.origin",
+    "state": "COMMISSIONED",
+    "reciprocal_edge_id": "edge.annex.origin",
+    "access_policy_id": "access.public",
+    "cost_profile_id": "cost.test.route",
+    "traversal_state": "OPEN"
+  },
+  "facility": {
+    "facility_id": "facility.annex.1",
+    "area_id": "area.annex.1",
+    "state": "COMMISSIONED",
+    "template_id": "template.test.archive-annex",
+    "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "event": {
+    "schema_version": "world-event/1.0",
+    "event_id": "event.topology-commissioned.1",
+    "event_type": "TOPOLOGY_COMMISSIONED",
+    "world_id": "world.test",
+    "cycle": 12,
+    "sequence": 105,
+    "occurred_at": "2026-12-15T12:02:00Z",
+    "actor_id": null,
+    "payload": {
+      "contract_version": "resident-built-topology/1",
+      "event_catalog_version": "event-catalog/0.3",
+      "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "project_id": "project.test.1",
+      "project_revision": 2,
+      "topology_revision_before": 4,
+      "topology_revision_after": 5,
+      "template_id": "template.test.annex",
+      "template_version": "1.0.0",
+      "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cost_profile_id": "cost.test.annex",
+      "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "commission_id": "commission.test.1",
+      "validation_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "topology_revision": 5,
+      "activated_area_ids": [
+        "area.annex.1"
+      ],
+      "activated_edge_ids": [
+        "edge.origin.annex",
+        "edge.annex.origin"
+      ],
+      "activated_facility_ids": [
+        "facility.annex.1"
+      ]
+    },
+    "provenance": {
+      "transition_kind": "deterministic_system",
+      "transition_id": "topology-commission-cycle-12"
+    },
+    "previous_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+    "digest": "9999999999999999999999999999999999999999999999999999999999999999"
+  },
+  "topology_delta": {
+    "base_topology_revision": 3,
+    "existing_area_ids": [
+      "area.origin"
+    ],
+    "areas": [
+      {
+        "area_id": "area.annex.1",
+        "world_id": "world.test",
+        "parent_area_id": "area.origin",
+        "state": "COMMISSIONED",
+        "strategic_roles": [
+          "infrastructure"
+        ],
+        "capacity": 4,
+        "access_policy_id": "access.public",
+        "template_id": "template.test.annex",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "ports": [
+      {
+        "port_id": "port.origin.annex",
+        "area_id": "area.origin",
+        "state": "COMMISSIONED"
+      },
+      {
+        "port_id": "port.annex.origin",
+        "area_id": "area.annex.1",
+        "state": "COMMISSIONED"
+      }
+    ],
+    "edges": [
+      {
+        "edge_id": "edge.origin.annex",
+        "source_port_id": "port.origin.annex",
+        "destination_port_id": "port.annex.origin",
+        "state": "COMMISSIONED",
+        "reciprocal_edge_id": "edge.annex.origin",
+        "access_policy_id": "access.public",
+        "cost_profile_id": "cost.test.route",
+        "traversal_state": "OPEN"
+      },
+      {
+        "edge_id": "edge.annex.origin",
+        "source_port_id": "port.annex.origin",
+        "destination_port_id": "port.origin.annex",
+        "state": "COMMISSIONED",
+        "reciprocal_edge_id": "edge.origin.annex",
+        "access_policy_id": "access.public",
+        "cost_profile_id": "cost.test.route",
+        "traversal_state": "OPEN"
+      }
+    ],
+    "facilities": [
+      {
+        "facility_id": "facility.annex.1",
+        "area_id": "area.annex.1",
+        "state": "COMMISSIONED",
+        "template_id": "template.test.archive-annex",
+        "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "accessible_anchor_area_ids": [
+      "area.origin"
+    ],
+    "existing_ports": [],
+    "existing_edges": []
+  },
+  "principal": {
+    "principal_type": "AgentPlayer",
+    "principal_id": "player.agent.1"
+  },
+  "commission_record": {
+    "commission_id": "commission.test.1",
+    "project_id": "project.test.1",
+    "project_revision": 2,
+    "prior_topology_revision": 4,
+    "topology_revision": 5,
+    "activated_area_ids": [
+      "area.annex.1"
+    ],
+    "activated_edge_ids": [
+      "edge.origin.annex",
+      "edge.annex.origin"
+    ],
+    "activated_facility_ids": [
+      "facility.annex.1"
+    ],
+    "validation_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "event_sequence": 105,
+    "contract_version": "resident-built-topology/1",
+    "event_catalog_version": "event-catalog/0.3",
+    "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "template_id": "template.test.annex",
+    "template_version": "1.0.0",
+    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cost_profile_id": "cost.test.annex",
+    "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "commission_event_id": "event.topology-commissioned.1",
+    "commission_event_digest": "9999999999999999999999999999999999999999999999999999999999999999"
+  }
+}
