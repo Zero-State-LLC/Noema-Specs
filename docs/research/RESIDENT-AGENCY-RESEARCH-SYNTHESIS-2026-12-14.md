@@ -86,7 +86,7 @@ Repeat stochastic trials and report intervals or full per-seed outcomes. Determi
 
 - Nau et al. (2003), *SHOP2: An HTN Planning System*, JAIR 20:379–404, DOI 10.1613/jair.1141.
 - Orkin (2004), *Symbolic Representation of Game World State: Toward Real-Time Planning in Games*, AAAI Fall Symposium workshop paper.
-- Wang et al. (2025), *MemBench: Towards More Comprehensive Evaluation on the Memory of LLM-based Agents*, ACL Findings 2025.
+- Tan et al. (2025), *MemBench: Towards More Comprehensive Evaluation on the Memory of LLM-based Agents*, ACL Findings 2025.
 - Zhao et al. (2026), *AMA-Bench: Evaluating Long-Horizon Memory for Agentic Applications*, Proceedings of Machine Learning Research 306, ICML 2026.
 - Lee et al. (2026), *LongMINT: Evaluating Memory under Multi-Target Interference in Long-Horizon Agent Systems* (also published as *MINTEval*), NeurIPS 2026; arXiv:2605.18565.
 - Smith (1980), *The Contract Net Protocol: High-Level Communication and Control in a Distributed Problem Solver*, IEEE Transactions on Computers C-29(12), DOI 10.1109/TC.1980.1675516.
