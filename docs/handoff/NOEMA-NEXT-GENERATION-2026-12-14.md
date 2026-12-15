@@ -154,3 +154,8 @@ Update this handoff when branch heads, reviews, tests, blockers or ownership cha
 ### Handoff CI confirmation — 2026-12-15 04:27 UTC
 
 The handoff checkpoint commit `daf2badd0430710f1a70a09f98a2dedd080ad510` passed exact-head Specs CI run [49462877071](https://github.com/Zero-State-LLC/Noema-Specs/actions/runs/49462877071). PR #597 remains a draft and its base still requires reconciliation with current Specs main before review or merge. This CI validates the handoff document only; it is not milestone or product qualification evidence.
+
+
+### One Mind decision reconciliation — 2026-12-15
+
+The Noema project context imports active decision DEC-010, “Models (Jev or any other) never create ground truth,” dated 2026-09-26. The linked One Mind decision record fetch shows a blank page with only decision metadata, so no broader rationale is inferred. This is consistent with the architecture here: resident/model proposals, observations, beliefs and explanations are not canonical outcomes; consequential state is grounded by the authoritative runtime's validated actions and settled records. Source: [DEC-010](https://app.notion.com/p/3f43e8ba2f5c8183a047d4b5e2943de2).
