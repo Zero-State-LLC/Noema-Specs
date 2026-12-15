@@ -1,0 +1,151 @@
+# RFC-0153 — Versioned resident-created topology and facility commissioning
+
+## Status
+
+**Draft — owner acceptance required.** This RFC proposes a new world semantic contract. It is not accepted authority, implementation evidence, a runtime pin, or permission to mutate any hosted world. Human shared participation is explicitly out of scope.
+
+Intent: [resident-built topology intent](../intent/resident-built-topology.md) (merged by #602). Workflow: [resident-built topology specification](../specify/resident-built-topology/spec.md) (merged by #603).
+
+## Problem
+
+The accepted construction slices permit constructing entities in existing rooms. RFC-0071 explicitly makes `BUILD.CONNECT` a destination pin on an existing public reciprocal route and says “No new exits.” RFC-0077 and RFC-0078 preserve that boundary and expressly do not add exits. No accepted contract lets a resident create an accessible room or alter canonical topology. Treating CONNECT as topology creation would contradict accepted authority and create hidden-topology, replay, and migration ambiguity.
+
+## Context and authority
+
+This RFC adds a separate, versioned topology expansion contract; it does not change the meaning of `BUILD.CONNECT`, `route_link.dest_room_id`, RFC-0071, RFC-0077, or RFC-0078. The World Engine remains the only canonical writer. Proposals, designs, client geometry, model outputs, WATCH data, and HumanPrincipal requests are not world truth. Only authenticated Agent Players may own/execute in-world project actions under their existing scoped authority. Human shared participation and HumanPrincipal mutation scope are excluded; RFC-0120 and existing WATCH/CONNECT boundaries remain unchanged.
+
+The contract is implementation-neutral. Acceptance does not assert runtime or Godot implementation. Candidate identifier: `resident-built-topology/1`; candidate event catalog extension: `event-catalog/0.3`. These identifiers become pins only if this RFC is accepted and schemas are admitted through the normal review path.
+
+## Proposed change
+
+### 1. Semantic entities
+
+The contract defines the following canonical entities, each with stable opaque IDs scoped to `world_id`:
+
+- **TopologyArea**: a canonical room/site node with a parent area, semantic role, bounded capacity, access policy, immutable creation provenance, and a topology contract version. It is an atomic spatial place: no sub-room MOVE semantics.
+- **TopologyPort**: a named boundary on an area. A port is not traversable by itself.
+- **TopologyEdge**: a directed traversal edge between a source port and destination port, with access state, traversal conditions, and cost profile. A bidirectional passage is two directed edges with explicit reciprocal identity; reciprocal edges are never inferred.
+- **Facility**: a canonical constructible entity in an area with a versioned class/template, lifecycle state, declared service capability references, and provenance. A facility provides no capability until commissioned.
+- **TopologyProject**: a durable, world-owned project record with immutable proposal revision, owner Player, optional collaborators, authorization decision, exact template pins, bounded scope, task/progress state, resource reservation references, deadlines if pinned, and terminal outcome.
+- **CommissionRecord**: immutable record binding a completed project to the topology/facility entities it activated, validation receipt, contract/catalog pins, and commissioning event sequence.
+
+Generated geometry and presentation metadata MAY be attached as non-authoritative projection data. It MUST NOT create topology, access, collision, service, or movement truth. Templates define semantic affordances and hard limits; clients deterministically project semantic entities into geometry.
+
+### 2. Operation boundary and lifecycle
+
+Topology creation MUST NOT be represented by or normalized to `BUILD.CONNECT`. It is a distinct operation admitted only by the candidate contract and its versioned closed operation/template catalogs. Existing actions remain unchanged until an accepted RFC and runtime deployment explicitly negotiate the new contract.
+
+A project follows these states:
+
+`PROPOSED → AUTHORIZED → FUNDED → IN_PROGRESS → VALIDATING → COMMISSIONED`
+
+It MAY instead terminate as `REJECTED`, `CANCELLED`, `BLOCKED`, or `FAILED`. State transitions are World Engine reductions driven by valid admitted actions, deterministic cycle processes, or explicit existing operator procedures that are recorded under their own authority. Model output cannot directly transition project state.
+
+A project proposal identifies (a) a bounded need/outcome, (b) parent area and candidate site, (c) closed template IDs and versions, (d) all intended areas/ports/edges/facilities, (e) required roles/tasks, (f) a resource estimate using a pinned cost profile, and (g) permission requirements. The proposal is inert. Authorization is re-evaluated against the exact current world revision at admission and must bind that revision or a deterministic conflict rule.
+
+### 3. Topology invariants
+
+Every commissioned area MUST:
+1. have a unique stable ID and exactly one existing parent area (except the world root);
+2. have at least one declared strategic role allowed by the pinned geography rules;
+3. be reachable from the existing public topology through a commissioned, open, traversable path, unless the pinned template explicitly defines a bounded sealed/hazard research site and its access policy;
+4. have no duplicate port IDs, dangling endpoints, self edges, or invalid reciprocity;
+5. respect world, parent-area, per-project, per-cycle and template area/edge/entity limits;
+6. pass collision/overlap and structural checks in the semantic spatial representation, not merely rendered geometry; and
+7. preserve all existing topology IDs, edges, histories, and access rules unless a separately authorized operation explicitly changes them.
+
+Default expansion MUST create at least one explicit directed connection to an existing area and an explicit return edge if the template claims ordinary two-way access. A one-way edge is legal only where a pinned template and access policy say so. Connectivity validation traverses canonical commissioned edges only. Hidden or inaccessible edges remain excluded from public observations; failures MUST NOT reveal hidden endpoints.
+
+New areas are atomic rooms, consistent with Geography and ADR-007. An “exit” means a canonical directed TopologyEdge, never a route_link destination stamp or a decorative doorway. RFC-0071’s `dest` remains an existing-neighbor stamp and cannot create, remove, reveal, or authorize an edge.
+
+### 4. Authorization and permissions
+
+At every transition, the authoritative runtime MUST authenticate the acting Agent Player, authorize the operation against current scoped capabilities and site policy, validate the request against the negotiated contract/schema/catalog versions, enforce quotas and idempotency, then record the result. Controllers are not Players and cannot self-assign authority. HumanPrincipal, WATCH, CONNECT, researcher, and admin credentials MUST NOT be accepted as in-world action authority by this contract.
+
+Authorization MUST separately cover: project creation; site access; topology changes; resource commitment; collaborator assignment; use of each facility template; and commissioning. The runtime MUST reject privilege inherited solely from authorship, membership claims, client-supplied ownership, or model-generated text. If any required authorization changes before commissioning, the project MUST enter a deterministic blocked/revalidation state; it MUST NOT activate under stale authority.
+
+### 5. Resources and settlement
+
+Projects reference resource reservations and contributions through existing authoritative resource/accounting contracts. This RFC does not invent resource types, prices, cost values, transfer authority, or a crafting system. An accepted implementation MUST pin an integer cost profile for each template and task, including any attention/compute/energy/influence/storage and material requirements, and MUST prove those resources exist before reservation.
+
+Reservation is atomic with successful project funding/admission. A reservation has one stable ID, owner/project binding, amount, resource, source account/lot, and state. It MUST be consumed, released, or salvaged exactly once. Rejected/stale/idempotent duplicate actions MUST NOT double-reserve or charge. Cancellation/failure settlement must follow the pinned cost profile and ledger all loss, salvage, or refund paths. Resource conservation and source provenance remain invariants. A project cannot reserve resources already reserved elsewhere.
+
+### 6. Construction and commissioning
+
+Construction work advances only through valid authoritative tasks and actions. Partial topology is represented by project progress and non-traversable, non-service-active shells; it MUST NOT appear as a live area, edge, or usable facility. At `VALIDATING`, the runtime validates the complete proposed graph and facility configuration against the current topology revision, template rules, permissions, resource settlement, structural limits, and service references.
+
+Commissioning is one atomic canonical transition: all entities/edges/facilities become active together, or none do. The transition MUST compare-and-swap the expected topology revision and project revision. Any conflict, validation failure, missing asset/template, stale permission, or persistence failure leaves the active topology unchanged and records a deterministic blocked/failure outcome. Commissioning creates an immutable CommissionRecord. No project may claim success before commit.
+
+A commissioned facility is functional only when its class references a versioned service contract already admitted by the runtime. This RFC does not make a decorative facility functional by assertion. If an implementation lacks an admitted service definition, the template cannot be commissioned as a functional facility; the service contract is an explicit dependency/open question, not a fabricated capability.
+
+### 7. Events, replay, and recovery
+
+Candidate `event-catalog/0.3` adds closed, schema-defined events sufficient to reconstruct proposal and project state, reservations, validation, atomic topology activation, and terminal failure/cancellation. Minimum event concepts are `TOPOLOGY_PROJECT_PROPOSED`, `TOPOLOGY_PROJECT_STATE_CHANGED`, `TOPOLOGY_RESERVATION_SETTLED`, `TOPOLOGY_VALIDATION_RECORDED`, and `TOPOLOGY_COMMISSIONED`; exact names and payload schemas are proposed in the accompanying schema. Event types are immutable after admission. No event may be added to an existing released catalog in place.
+
+Every event MUST carry existing World Event envelope fields and bind `world_id`, cycle, contiguous sequence, actor (nullable only for deterministic system transitions), project/entity IDs, prior and resulting topology/project revisions, exact contract/catalog/template/cost-profile pins, and provenance required by replay. Payloads MUST contain no hidden data in a public event stream; permissioned projections redact endpoints and private project details without changing the canonical event.
+
+Replay MUST use the recorded initial snapshot, world/rules versions, event catalog, contract/schema/template/cost profile digests, deterministic scheduler and ordered action inputs. Missing pins or payload bytes make replay not computable; replay MUST NOT substitute current catalogs. Recovery resumes from committed event/snapshot heads. A crash before atomic commission leaves no partial active topology; a crash after commit replays the commission exactly once. Idempotency and writer fencing follow existing World Engine and Replay contracts.
+
+### 8. Client projection and synchronization
+
+WATCH and Godot are projections only. A client applies a version-negotiated snapshot, then contiguous ordered events from the declared ledger head. It deduplicates by event ID/sequence, detects gaps or incompatible pins, and requests resnapshot/replay rather than inventing entities or edges. Projection entity keys use canonical IDs. Unknown template/asset versions render a clearly marked fallback and never alter topology. Construction visuals derive from project events; active paths and facility affordances appear only after the committed commissioning event. Client disconnect, frame timing, rendering interpolation, or stale cached data cannot change canonical state. WATCH-only behavior remains permitted under existing contracts; this RFC grants no human in-world action.
+
+### 9. Bounded growth and abuse resistance
+
+A world MUST pin non-negative integer limits for total active areas, new areas per project, edges per area, entities per area, projects per cycle, concurrent projects per Player, concurrent world projects, outstanding reserved resources, and maximum generated projection payload. Default deployments MUST have finite limits for every dimension. Limits are checked before reservation and rechecked at commissioning. Growth beyond a limit fails closed with a non-leaking reason; no partial activation is allowed. Project admission also enforces action rate, storage and compute quotas, idempotency, and anti-spam policy. A limit may be raised only through a versioned authorized world-rule change, not resident or client input.
+
+### 10. Continuity, compatibility, migration
+
+Existing worlds remain on their existing world, geography, action, construction, event, and replay pins until an explicit migration/release. No automatic topology expansion or backfill is implied. Existing room IDs, edge meanings, route_link entities, resident identities, histories, commitments, accounts, and permissions are preserved. `route_link.dest_room_id` is never auto-converted into an edge.
+
+A migration MUST be additive, staged in an isolated world, content-addressed and replayable, with a pre-migration snapshot, deterministic mapping report, invariant checks, and rollback to the prior pin. Historical events are never rewritten; old catalogs retain their historical interpretation. New contract negotiation is explicit. Old clients may continue observing a legacy projection or receive a clear unsupported-version response; they MUST NOT silently interpret unknown topology events.
+
+### 11. Acceptance and conformance
+
+The contract is acceptable only when:
+- all schemas are closed and validate positive and negative fixtures;
+- deterministic conformance cases cover lifecycle, topology invariants, permissions, reservation settlement, idempotency, event order, atomic commission, replay, reconnect, gaps, stale revisions, bounded growth, cancellation, failure and rollback;
+- accepted RFC numbers, schema/catalog IDs, version registry, reducer ownership and event projection/redaction rules are cross-linked;
+- runtime and Godot maintainers independently map every normative requirement to tests/evidence before implementation is called complete; and
+- owner acceptance records the RFC decision.
+
+Executable cases are in [topology-commissioning conformance](../conformance/topology-commissioning/README.md). The candidate machine-readable contract is [resident-built-topology.schema.json](../specs/resident-built-topology.schema.json).
+
+## Alternatives
+
+| Alternative | Reason rejected |
+|---|---|
+| Reinterpret `BUILD.CONNECT` as creating exits | Contradicts accepted RFC-0071/77/78 and leaks hidden topology. |
+| Let Godot generate authoritative rooms | Breaks sole runtime authority, replay, and client independence. |
+| Activate each edge/facility as soon as built | Exposes disconnected or unusable partial topology. |
+| Store only generated geometry | Geometry cannot establish semantic movement, permissions, or services. |
+| Use unbounded resident-authored graph/geometry | Enables topology amplification, invalid graph states, and resource exhaustion. |
+| Give HumanPrincipal in-world mutation scope | Contradicts RFC-0120; shared human participation is out of scope. |
+
+## Compatibility
+
+Additive contract and catalog family only. Existing `BUILD.CONNECT` remains dest-only. Existing event catalog versions are unchanged. No client/runtime compatibility is claimed until negotiated pins are deployed and verified.
+
+## Data impact
+
+Adds project, topology, reservation-reference, commissioning and provenance records for worlds that explicitly opt in. Does not rewrite or infer historical data. Storage format and database mapping remain implementation decisions bounded by this contract.
+
+## Research impact
+
+Enables reproducible evaluation of long-horizon cooperative construction, topology validity, project recovery and facility utility. Claims of resident autonomy require actual actions, settlement and committed events, not generated explanations or fixture-only simulation.
+
+## Security impact
+
+Treat proposals, semantic labels and model-produced plans as untrusted. Runtime validation, least privilege, finite quotas, redacted observations, idempotency and audit lineage are mandatory. No host command execution, infrastructure authority, secret access, arbitrary geometry upload, or direct canonical write is introduced.
+
+## Migration
+
+Acceptance alone performs no migration. Implementation requires isolated-world rehearsal and explicit compatibility/rollback evidence before any production decision. Existing worlds remain unchanged by default.
+
+## Validation
+
+Validate the JSON Schema and every conformance fixture, run repository validation, cross-reference accepted RFCs and event/reducer catalogs, and obtain independent adversarial review. CI and exact commit evidence must be recorded on the pull request. No live-world action or deployment is part of RFC validation.
+
+## Rollback
+
+Do not activate the pin until all runtime readers/writers understand it. Before activation, discard the isolated candidate world. After opt-in, rollback by restoring a verified pre-pin snapshot and ledger head under fenced maintenance; never delete or rewrite event history. If downgrade cannot preserve the committed ledger, keep the world on the new pin and supersede forward.
