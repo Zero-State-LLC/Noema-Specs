@@ -56,7 +56,7 @@ def require(condition, code):
 case_table = (root / "conformance/topology-commissioning/README.md").read_text()
 case_ids = re.findall(r"^\|\s*(T[0-9]{2})\s*\|", case_table, re.MULTILINE)
 require(len(case_ids) == len(set(case_ids)), "DUPLICATE_CONFORMANCE_CASE_ID")
-require(case_ids == [f"T{i:02d}" for i in range(1, 28)],
+require(case_ids == [f"T{i:02d}" for i in range(1, 29)],
         "NONCONTIGUOUS_CONFORMANCE_CASE_IDS")
 
 
@@ -151,7 +151,7 @@ def resolve_live_catalog(version):
 
 
 require(len(event_types_02["allOf"][1]["oneOf"]) == 32, "BASELINE_0_2_TYPE_COUNT_CHANGED")
-require(len(event_types_04["allOf"][1]["oneOf"]) == 37, "CANDIDATE_0_4_TYPE_COUNT")
+require(len(event_types_04["allOf"][1]["oneOf"]) == 38, "CANDIDATE_0_4_TYPE_COUNT")
 for variant in event_types_02["allOf"][1]["oneOf"]:
     require(variant in event_types_04["allOf"][1]["oneOf"], "V0_2_EVENT_BINDING_CHANGED:" + variant.get("title", "unknown"))
 for name, definition in event_types_02["$defs"].items():
@@ -206,6 +206,7 @@ catalog_event_count = 0
 topology_event_types = {
     "TOPOLOGY_PROJECT_PROPOSED",
     "TOPOLOGY_PROJECT_STATE_CHANGED",
+    "TOPOLOGY_PROJECT_REVISED",
     "TOPOLOGY_RESERVATION_SETTLED",
     "TOPOLOGY_VALIDATION_RECORDED",
     "TOPOLOGY_COMMISSIONED",
@@ -218,6 +219,7 @@ expected_types = [
     "TOPOLOGY_RESERVATION_SETTLED",
     "TOPOLOGY_VALIDATION_RECORDED",
     "TOPOLOGY_COMMISSIONED",
+    "TOPOLOGY_PROJECT_REVISED",
 ]
 require(observed_types == expected_types, "CATALOG_FIXTURE_EVENT_SET_MISMATCH")
 require(
@@ -240,7 +242,7 @@ for catalog_event in candidate_events_fixture["validation_samples"]:
     else:
         catalog_validator_02.validate(catalog_event)
         legacy_event_count += 1
-require(len(topology_event_types) == 5 and catalog_event_count == 6 and legacy_event_count >= 1,
+require(len(topology_event_types) == 6 and catalog_event_count == 7 and legacy_event_count >= 1,
         "CATALOG_FIXTURE_COVERAGE")
 
 PROJECT_STATE_TRANSITIONS = {
@@ -614,6 +616,6 @@ print("RFC-0153 draft conformance: 2 topology schema-valid positives, "
       "functional service pin required/nonfunctional claim rejected, "
       "6+ schema negatives, commission pin mismatch rejected; "
       + str(catalog_event_count) + " candidate 0.4 events ("
-      + str(legacy_event_count) + " preserved 0.2, 5 topology), "
+      + str(legacy_event_count) + " preserved 0.2, 6 topology), "
       "0.3 reserved and draft 0.4 live negotiation refused")
 PY

@@ -44,6 +44,7 @@ The harness validates the direct additive relationship: every v0.2 event binding
 | T25 | Cancel/fail project after partial work | Terminal state and pinned resource settlement occur exactly once; no live partial edge |
 | T26 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
 | T27 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
+| T28 | A task/collaborator/contribution revision emits `TOPOLOGY_PROJECT_REVISED` with a complete next-revision snapshot; replay reconstructs state | Project/task records and settled evidence are retained in the authoritative event ledger |
 
 Run the semantic conformance check with `bash conformance/topology-commissioning/validate.sh`. It validates the draft schema and every fixture against the currently pinned `world-event/1.0` envelope, requires closed event payloads and replay pins, checks commission-record equality, and asserts exact semantic rejection codes for structurally valid negative fixtures. It does not implement reducer, persistence, idempotency, permission, settlement, or client behavior; those require isolated runtime integration evidence. Repository CI invokes the check as a dedicated step after installing `validation/requirements-validation.txt`.
 

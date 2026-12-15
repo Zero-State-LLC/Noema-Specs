@@ -139,6 +139,52 @@
             "IN_PROGRESS",
             "VALIDATING"
           ]
+        },
+        "proposal": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "design": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "design_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "authorization_decision": {
+          "$ref": "#/$defs/authorization_decision"
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          },
+          "uniqueItems": true
+        },
+        "collaborators": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/collaborator"
+          },
+          "uniqueItems": true
+        },
+        "contributions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/contribution"
+          },
+          "uniqueItems": true
+        },
+        "outcome": {
+          "$ref": "#/$defs/outcome"
+        },
+        "proposal_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "design_revision": {
+          "type": "integer",
+          "minimum": 1
         }
       },
       "required": [
@@ -157,7 +203,17 @@
         "proposal_digest",
         "reservation_ids",
         "created_cycle",
-        "updated_cycle"
+        "updated_cycle",
+        "proposal",
+        "design",
+        "design_digest",
+        "authorization_decision",
+        "tasks",
+        "collaborators",
+        "contributions",
+        "outcome",
+        "proposal_revision",
+        "design_revision"
       ],
       "allOf": [
         {
@@ -234,6 +290,9 @@
         },
         "template_digest": {
           "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/digest"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
         }
       },
       "required": [
@@ -245,7 +304,8 @@
         "capacity",
         "access_policy_id",
         "template_id",
-        "template_digest"
+        "template_digest",
+        "placement"
       ]
     },
     "port": {
@@ -669,6 +729,138 @@
           },
           "minItems": 1,
           "uniqueItems": true
+        },
+        "spatial_frame": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "frame_id",
+            "schema",
+            "unit_meters",
+            "axis",
+            "origin",
+            "bounds",
+            "collision_rule"
+          ],
+          "properties": {
+            "frame_id": {
+              "$ref": "#/$defs/id"
+            },
+            "schema": {
+              "const": "spatial-grid/1"
+            },
+            "unit_meters": {
+              "const": 4
+            },
+            "axis": {
+              "const": "X-east/Z-south/Y-floor"
+            },
+            "origin": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "anchor_area_id",
+                "x",
+                "z",
+                "floor"
+              ],
+              "properties": {
+                "anchor_area_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "x": {
+                  "type": "integer"
+                },
+                "z": {
+                  "type": "integer"
+                },
+                "floor": {
+                  "type": "integer"
+                }
+              }
+            },
+            "bounds": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min_x",
+                "max_x",
+                "min_z",
+                "max_z",
+                "min_floor",
+                "max_floor"
+              ],
+              "properties": {
+                "min_x": {
+                  "type": "integer"
+                },
+                "max_x": {
+                  "type": "integer"
+                },
+                "min_z": {
+                  "type": "integer"
+                },
+                "max_z": {
+                  "type": "integer"
+                },
+                "min_floor": {
+                  "type": "integer"
+                },
+                "max_floor": {
+                  "type": "integer"
+                }
+              }
+            },
+            "collision_rule": {
+              "const": "half-open-cell-rectangles-no-overlap"
+            },
+            "existing_area_placements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "area_id",
+                  "x",
+                  "z",
+                  "floor",
+                  "width",
+                  "depth",
+                  "rotation_quarters"
+                ],
+                "properties": {
+                  "area_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "x": {
+                    "type": "integer"
+                  },
+                  "z": {
+                    "type": "integer"
+                  },
+                  "floor": {
+                    "type": "integer"
+                  },
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                  },
+                  "depth": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 64
+                  },
+                  "rotation_quarters": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                }
+              },
+              "uniqueItems": true
+            }
+          }
         }
       },
       "required": [
@@ -680,7 +872,8 @@
         "facilities",
         "existing_ports",
         "existing_edges",
-        "accessible_anchor_area_ids"
+        "accessible_anchor_area_ids",
+        "spatial_frame"
       ]
     },
     "principal": {
@@ -701,6 +894,380 @@
         "principal_type",
         "principal_id"
       ]
+    },
+    "canonical_document": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Immutable canonical JSON object; event bytes are UTF-8 RFC 8785 JCS and digest is lowercase SHA-256 over those exact bytes."
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "task_id",
+        "state",
+        "description",
+        "dependency_ids",
+        "preconditions",
+        "resource_estimate",
+        "required_competencies"
+      ],
+      "properties": {
+        "task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "UNASSIGNED",
+            "ASSIGNED",
+            "ACCEPTED",
+            "IN_PROGRESS",
+            "COMPLETED",
+            "BLOCKED",
+            "CANCELLED"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dependency_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resource_estimate": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required_competencies": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "assigned_collaborator_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "collaborator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collaborator_id",
+        "role",
+        "state",
+        "contribution_event_ids"
+      ],
+      "properties": {
+        "collaborator_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "state": {
+          "enum": [
+            "INVITED",
+            "JOINED",
+            "DECLINED",
+            "LEFT"
+          ]
+        },
+        "contribution_event_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contribution_id",
+        "collaborator_id",
+        "task_id",
+        "settled_event_ids",
+        "recorded_cycle"
+      ],
+      "properties": {
+        "contribution_id": {
+          "$ref": "#/$defs/id"
+        },
+        "collaborator_id": {
+          "$ref": "#/$defs/id"
+        },
+        "task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "settled_event_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "recorded_cycle": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "authorization_decision": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "authority_id",
+        "event_id",
+        "cycle"
+      ],
+      "properties": {
+        "decision": {
+          "enum": [
+            "AUTHORIZED",
+            "REJECTED"
+          ]
+        },
+        "authority_id": {
+          "$ref": "#/$defs/id"
+        },
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cycle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "outcome": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "reason_code",
+        "evidence_event_ids",
+        "cycle"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "COMMISSIONED",
+            "REJECTED",
+            "CANCELLED",
+            "FAILED"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_event_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "cycle": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_id",
+        "x",
+        "z",
+        "rotation_quarters",
+        "footprint_width",
+        "footprint_depth",
+        "floor"
+      ],
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "z": {
+          "type": "integer"
+        },
+        "rotation_quarters": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "footprint_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "footprint_depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "floor": {
+          "type": "integer"
+        }
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "operation_id",
+        "world_id",
+        "project_id",
+        "expected_project_revision",
+        "actor_id",
+        "capability",
+        "kind",
+        "idempotency_key",
+        "payload"
+      ],
+      "properties": {
+        "version": {
+          "const": "topology-operation/1"
+        },
+        "operation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "world_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "expected_project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actor_id": {
+          "$ref": "#/$defs/id"
+        },
+        "capability": {
+          "enum": [
+            "topology.project.propose",
+            "topology.project.authorize",
+            "topology.project.assign",
+            "topology.project.contribute",
+            "topology.project.cancel",
+            "topology.project.validate",
+            "topology.project.commission"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "PROPOSE",
+            "AUTHORIZE",
+            "ASSIGN_TASK",
+            "ACCEPT_TASK",
+            "UPDATE_TASK",
+            "RECORD_CONTRIBUTION",
+            "CANCEL",
+            "VALIDATE",
+            "COMMISSION"
+          ]
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "payload": {
+          "type": "object"
+        }
+      }
+    },
+    "area_room_mapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_id",
+        "topology_revision",
+        "area_id",
+        "room_id",
+        "legacy_exit_id",
+        "from_room_id",
+        "to_room_id"
+      ],
+      "properties": {
+        "world_id": {
+          "$ref": "#/$defs/id"
+        },
+        "topology_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "area_id": {
+          "$ref": "#/$defs/id"
+        },
+        "room_id": {
+          "$ref": "#/$defs/id"
+        },
+        "legacy_exit_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_room_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_room_id": {
+          "$ref": "#/$defs/id"
+        },
+        "mapped_by": {
+          "const": "authoritative-world-projection"
+        }
+      }
     }
   },
   "allOf": [

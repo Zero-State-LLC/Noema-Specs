@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specs.noema.dev/event-types.0.4.json",
   "title": "NOEMA Closed World Event Catalog v0.4 Candidate",
-  "description": "Draft candidate additive catalog: all 32 event-catalog/0.2 types and exact payload bindings unchanged, plus five topology event types proposed by RFC-0153. event-catalog/0.3 is reserved and unregistered. Not accepted, registered, released, or a runtime pin.",
+  "description": "Draft candidate additive catalog: all 32 event-catalog/0.2 types and exact payload bindings unchanged, plus six topology event types proposed by RFC-0153. event-catalog/0.3 is reserved and unregistered. Not accepted, registered, released, or a runtime pin.",
   "allOf": [
     {
       "$ref": "world-event.schema.json"
@@ -535,6 +535,9 @@
         },
         {
           "$ref": "#/$defs/event_variant_TOPOLOGY_COMMISSIONED"
+        },
+        {
+          "$ref": "#/$defs/event_variant_TOPOLOGY_PROJECT_REVISED"
         }
       ]
     }
@@ -2427,6 +2430,21 @@
         },
         "design_digest": {
           "$ref": "https://specs.noema.dev/event-types.0.4.json#/$defs/digest"
+        },
+        "project_after": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
+        },
+        "proposal": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/canonical_document"
+        },
+        "design": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/canonical_document"
+        },
+        "content_encoding": {
+          "const": "application/json; canonicalization=RFC8785"
+        },
+        "content_retention": {
+          "const": "permanent-world-history"
         }
       },
       "required": [
@@ -2445,7 +2463,12 @@
         "proposal_digest",
         "parent_area_id",
         "expected_topology_revision",
-        "design_digest"
+        "design_digest",
+        "project_after",
+        "proposal",
+        "design",
+        "content_encoding",
+        "content_retention"
       ]
     },
     "event_variant_TOPOLOGY_PROJECT_PROPOSED": {
@@ -2550,6 +2573,9 @@
         "project_revision_before": {
           "type": "integer",
           "minimum": 1
+        },
+        "project_after": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
         }
       },
       "required": [
@@ -2569,7 +2595,8 @@
         "from_state",
         "to_state",
         "reason_code",
-        "transition_revision"
+        "transition_revision",
+        "project_after"
       ],
       "allOf": [
         {
@@ -2721,6 +2748,9 @@
         "ledger_revision": {
           "type": "integer",
           "minimum": 1
+        },
+        "project_after": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
         }
       },
       "required": [
@@ -2741,7 +2771,8 @@
         "amount",
         "source_ref",
         "settlement_state",
-        "ledger_revision"
+        "ledger_revision",
+        "project_after"
       ]
     },
     "event_variant_TOPOLOGY_RESERVATION_SETTLED": {
@@ -2934,6 +2965,9 @@
         "project_revision_before": {
           "type": "integer",
           "minimum": 1
+        },
+        "project_after": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
         }
       },
       "required": [
@@ -2956,7 +2990,8 @@
         "topology_revision",
         "activated_area_ids",
         "activated_edge_ids",
-        "activated_facility_ids"
+        "activated_facility_ids",
+        "project_after"
       ]
     },
     "event_variant_TOPOLOGY_COMMISSIONED": {
@@ -2987,7 +3022,7 @@
     },
     "topology_event": {
       "title": "RFC-0153 topology event subset",
-      "description": "The five closed candidate topology bindings shared by the topology contract and candidate 0.4 catalog.",
+      "description": "The six closed candidate topology bindings shared by the topology contract and candidate 0.4 catalog.",
       "oneOf": [
         {
           "$ref": "#/$defs/event_variant_TOPOLOGY_PROJECT_PROPOSED"
@@ -3003,6 +3038,9 @@
         },
         {
           "$ref": "#/$defs/event_variant_TOPOLOGY_COMMISSIONED"
+        },
+        {
+          "$ref": "#/$defs/event_variant_TOPOLOGY_PROJECT_REVISED"
         }
       ]
     },
@@ -3459,6 +3497,65 @@
           ]
         }
       ]
+    },
+    "TOPOLOGY_PROJECT_REVISED_payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "project_id",
+        "project_revision_before",
+        "project_revision",
+        "reason_code",
+        "project_after"
+      ],
+      "properties": {
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.4"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision_before": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "reason_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_after": {
+          "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/project"
+        }
+      }
+    },
+    "event_variant_TOPOLOGY_PROJECT_REVISED": {
+      "title": "TOPOLOGY_PROJECT_REVISED",
+      "type": "object",
+      "required": [
+        "event_type",
+        "payload"
+      ],
+      "properties": {
+        "event_type": {
+          "const": "TOPOLOGY_PROJECT_REVISED"
+        },
+        "payload": {
+          "$ref": "#/$defs/TOPOLOGY_PROJECT_REVISED_payload"
+        }
+      }
     }
   },
   "x-noema-catalog-version": "event-catalog/0.4",

@@ -49,7 +49,84 @@
         "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
         "parent_area_id": "area.origin",
         "expected_topology_revision": 4,
-        "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 1,
+          "state": "PROPOSED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": []
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 2,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        },
+        "proposal": {
+          "need": "Construct a useful annex.",
+          "expected_outcome": "Provide persistent usable annex space.",
+          "evidence_refs": []
+        },
+        "design": {
+          "schema": "topology-design/1",
+          "areas": [
+            {
+              "area_id": "area.annex.1",
+              "placement": {
+                "frame_id": "frame.world.test",
+                "x": 2,
+                "z": 0,
+                "rotation_quarters": 0,
+                "footprint_width": 2,
+                "footprint_depth": 2,
+                "floor": 0
+              }
+            }
+          ],
+          "ports": [],
+          "edges": [],
+          "facilities": []
+        },
+        "content_encoding": "application/json; canonicalization=RFC8785",
+        "content_retention": "permanent-world-history"
       },
       "provenance": {
         "actor_kind": "AgentPlayer",
@@ -84,7 +161,57 @@
         "reason_code": "AUTHORIZATION_GRANTED",
         "transition_revision": 2,
         "event_catalog_version": "event-catalog/0.4",
-        "project_revision_before": 1
+        "project_revision_before": 1,
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 2,
+          "state": "AUTHORIZED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": []
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 2,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        }
       },
       "provenance": {
         "actor_kind": "AgentPlayer",
@@ -120,7 +247,57 @@
         "source_ref": "source.store",
         "settlement_state": "CONSUMED",
         "ledger_revision": 3,
-        "event_catalog_version": "event-catalog/0.4"
+        "event_catalog_version": "event-catalog/0.4",
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 1,
+          "state": "PROPOSED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": []
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 2,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        }
       },
       "provenance": {
         "actor_kind": "AgentPlayer",
@@ -198,7 +375,57 @@
           "facility.annex.1"
         ],
         "from_project_state": "VALIDATING",
-        "project_revision_before": 1
+        "project_revision_before": 1,
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 2,
+          "state": "COMMISSIONED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": []
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 2,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        }
       },
       "provenance": {
         "transition_kind": "deterministic_system",
@@ -206,6 +433,81 @@
       },
       "previous_digest": "1111111111111111111111111111111111111111111111111111111111111111",
       "digest": "9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.project.revised",
+      "event_type": "TOPOLOGY_PROJECT_REVISED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 6,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "event_catalog_version": "event-catalog/0.4",
+        "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "project_id": "project.test.1",
+        "project_revision_before": 1,
+        "project_revision": 2,
+        "reason_code": "TASK_ASSIGNED",
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 2,
+          "state": "PROPOSED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": []
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 2,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        }
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "1111111111111111111111111111111111111111111111111111111111111111"
     }
   ]
 }

@@ -17,7 +17,39 @@
     "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
     "reservation_ids": [],
     "created_cycle": 10,
-    "updated_cycle": 10
+    "updated_cycle": 10,
+    "proposal": {
+      "need": "Construct a useful annex.",
+      "expected_outcome": "Provide persistent usable annex space.",
+      "evidence_refs": []
+    },
+    "design": {
+      "schema": "topology-design/1",
+      "areas": [
+        {
+          "area_id": "area.annex.1",
+          "placement": {
+            "frame_id": "frame.world.test",
+            "x": 2,
+            "z": 0,
+            "rotation_quarters": 0,
+            "footprint_width": 2,
+            "footprint_depth": 2
+          }
+        }
+      ],
+      "ports": [],
+      "edges": [],
+      "facilities": []
+    },
+    "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "authorization_decision": null,
+    "tasks": [],
+    "collaborators": [],
+    "contributions": [],
+    "outcome": null,
+    "proposal_revision": 1,
+    "design_revision": 1
   },
   "area": {
     "area_id": "area.annex.1",
@@ -30,7 +62,16 @@
     "capacity": 5,
     "access_policy_id": "access.public",
     "template_id": "template.test.annex",
-    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "placement": {
+      "frame_id": "frame.world.test",
+      "x": 2,
+      "z": 0,
+      "rotation_quarters": 0,
+      "footprint_width": 2,
+      "footprint_depth": 2,
+      "floor": 0
+    }
   },
   "port": {
     "port_id": "port.origin.annex",
@@ -80,7 +121,83 @@
       "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
       "parent_area_id": "area.origin",
       "expected_topology_revision": 4,
-      "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "proposal": {
+        "need": "Construct a useful annex.",
+        "expected_outcome": "Provide persistent usable annex space.",
+        "evidence_refs": []
+      },
+      "design": {
+        "schema": "topology-design/1",
+        "areas": [
+          {
+            "area_id": "area.annex.1",
+            "placement": {
+              "frame_id": "frame.world.test",
+              "x": 2,
+              "z": 0,
+              "rotation_quarters": 0,
+              "footprint_width": 2,
+              "footprint_depth": 2
+            }
+          }
+        ],
+        "ports": [],
+        "edges": [],
+        "facilities": []
+      },
+      "content_encoding": "application/json; canonicalization=RFC8785",
+      "content_retention": "permanent-world-history",
+      "project_after": {
+        "project_id": "project.test.1",
+        "world_id": "world.test",
+        "revision": 1,
+        "state": "PROPOSED",
+        "owner_player_id": "player.agent.1",
+        "parent_area_id": "area.origin",
+        "expected_topology_revision": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "reservation_ids": [],
+        "created_cycle": 10,
+        "updated_cycle": 10,
+        "proposal": {
+          "need": "Construct a useful annex.",
+          "expected_outcome": "Provide persistent usable annex space.",
+          "evidence_refs": []
+        },
+        "design": {
+          "schema": "topology-design/1",
+          "areas": [
+            {
+              "area_id": "area.annex.1",
+              "placement": {
+                "frame_id": "frame.world.test",
+                "x": 2,
+                "z": 0,
+                "rotation_quarters": 0,
+                "footprint_width": 2,
+                "footprint_depth": 2
+              }
+            }
+          ],
+          "ports": [],
+          "edges": [],
+          "facilities": []
+        },
+        "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "authorization_decision": null,
+        "tasks": [],
+        "collaborators": [],
+        "contributions": [],
+        "outcome": null,
+        "proposal_revision": 1,
+        "design_revision": 1
+      }
     },
     "provenance": {
       "actor_kind": "AgentPlayer",
@@ -106,7 +223,16 @@
         "capacity": 4,
         "access_policy_id": "access.public",
         "template_id": "template.test.annex",
-        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "placement": {
+          "frame_id": "frame.world.test",
+          "x": 2,
+          "z": 0,
+          "rotation_quarters": 0,
+          "footprint_width": 2,
+          "footprint_depth": 2,
+          "floor": 0
+        }
       }
     ],
     "ports": [
@@ -157,7 +283,39 @@
       "area.origin"
     ],
     "existing_ports": [],
-    "existing_edges": []
+    "existing_edges": [],
+    "spatial_frame": {
+      "frame_id": "frame.world.test",
+      "schema": "spatial-grid/1",
+      "unit_meters": 4,
+      "axis": "X-east/Z-south/Y-floor",
+      "origin": {
+        "anchor_area_id": "area.origin",
+        "x": 0,
+        "z": 0,
+        "floor": 0
+      },
+      "bounds": {
+        "min_x": -256,
+        "max_x": 256,
+        "min_z": -256,
+        "max_z": 256,
+        "min_floor": 0,
+        "max_floor": 16
+      },
+      "collision_rule": "half-open-cell-rectangles-no-overlap",
+      "existing_area_placements": [
+        {
+          "area_id": "area.origin",
+          "x": 0,
+          "z": 0,
+          "floor": 0,
+          "width": 1,
+          "depth": 1,
+          "rotation_quarters": 0
+        }
+      ]
+    }
   },
   "principal": {
     "principal_type": "AgentPlayer",
