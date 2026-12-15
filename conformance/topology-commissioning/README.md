@@ -56,6 +56,11 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-closed-base-route.json` | T14 a commissioned but closed base edge cannot supply a traversable path |
 | `invalid-commission-record-entity-id.json` | CommissionRecord activated IDs must equal commissioned topology delta IDs |
 | `invalid-commissioned-entity-state.json` | Commission event cannot name entities that are not commissioned |
+| `invalid-commission-port-state.json` | Every activated port must be commissioned |
+| `invalid-project-event-binding.json` | Event project ID/revision must equal the project record |
+| `invalid-proposed-topology-base-revision.json` | Proposal topology base must equal the event-before and project-expected revision |
+| `invalid-commission-topology-base-revision.json` | Commission topology base must equal its event-before revision |
+| `invalid-commission-topology-revision-step.json` | Commission advances topology revision exactly once |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
 The remaining T02–T04, T07–T10, T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures. Their implementation evidence remains a release gate.
