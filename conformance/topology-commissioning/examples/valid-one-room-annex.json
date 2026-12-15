@@ -44,7 +44,8 @@
     "state": "PROPOSED",
     "reciprocal_edge_id": "edge.annex.origin",
     "access_policy_id": "access.public",
-    "cost_profile_id": "cost.test.route"
+    "cost_profile_id": "cost.test.route",
+    "traversal_state": "OPEN"
   },
   "facility": {
     "facility_id": "facility.annex.1",
@@ -54,23 +55,38 @@
     "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
   },
   "event": {
-    "event_type": "TOPOLOGY_PROJECT_PROPOSED",
     "schema_version": "world-event/1.0",
-    "world_id": "world.test",
     "event_id": "event.project-proposed.1",
+    "event_type": "TOPOLOGY_PROJECT_PROPOSED",
+    "world_id": "world.test",
     "cycle": 10,
     "sequence": 91,
+    "occurred_at": "2026-12-15T12:00:00Z",
     "actor_id": "player.agent.1",
-    "project_id": "project.test.1",
-    "project_revision": 1,
-    "topology_revision_before": 4,
-    "topology_revision_after": 4,
-    "contract_version": "resident-built-topology/1",
-    "event_catalog_version": "event-catalog/0.3",
-    "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
     "payload": {
-      "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-    }
+      "contract_version": "resident-built-topology/1",
+      "event_catalog_version": "event-catalog/0.3",
+      "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "project_id": "project.test.1",
+      "project_revision": 1,
+      "topology_revision_before": 4,
+      "topology_revision_after": 4,
+      "template_id": "template.test.annex",
+      "template_version": "1.0.0",
+      "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "cost_profile_id": "cost.test.annex",
+      "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "parent_area_id": "area.origin",
+      "expected_topology_revision": 4,
+      "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "provenance": {
+      "actor_kind": "AgentPlayer",
+      "action_idempotency_key": "action.project.1"
+    },
+    "previous_digest": null,
+    "digest": "1111111111111111111111111111111111111111111111111111111111111111"
   },
   "topology_delta": {
     "base_topology_revision": 4,
@@ -112,7 +128,8 @@
         "state": "PROPOSED",
         "reciprocal_edge_id": "edge.annex.origin",
         "access_policy_id": "access.public",
-        "cost_profile_id": "cost.test.route"
+        "cost_profile_id": "cost.test.route",
+        "traversal_state": "OPEN"
       },
       {
         "edge_id": "edge.annex.origin",
@@ -121,7 +138,8 @@
         "state": "PROPOSED",
         "reciprocal_edge_id": "edge.origin.annex",
         "access_policy_id": "access.public",
-        "cost_profile_id": "cost.test.route"
+        "cost_profile_id": "cost.test.route",
+        "traversal_state": "OPEN"
       }
     ],
     "facilities": [
@@ -132,6 +150,15 @@
         "template_id": "template.test.archive-annex",
         "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
       }
-    ]
+    ],
+    "accessible_anchor_area_ids": [
+      "area.origin"
+    ],
+    "existing_ports": [],
+    "existing_edges": []
+  },
+  "principal": {
+    "principal_type": "AgentPlayer",
+    "principal_id": "player.agent.1"
   }
 }
