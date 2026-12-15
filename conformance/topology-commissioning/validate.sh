@@ -14,14 +14,23 @@ from referencing import Registry, Resource
 
 root = Path(sys.argv[1])
 examples = root / "conformance/topology-commissioning/examples"
+catalog_examples = root / "examples/catalog"
 schema = json.loads((root / "specs/resident-built-topology.schema.json").read_text())
 world_event_schema = json.loads((root / "specs/world-event.schema.json").read_text())
-Draft202012Validator.check_schema(schema)
-Draft202012Validator.check_schema(world_event_schema)
-registry = Registry().with_resource(
-    world_event_schema["$id"], Resource.from_contents(world_event_schema)
-)
+event_types_02 = json.loads((root / "specs/event-types.0.2.json").read_text())
+event_types_04 = json.loads((root / "specs/event-types.0.4.json").read_text())
+catalog_02 = json.loads((root / "specs/event-catalog-0.2.schema.json").read_text())
+catalog_04 = json.loads((root / "specs/event-catalog-0.4.schema.json").read_text())
+catalog_registry = json.loads((root / "specs/event-catalog-registry.json").read_text())
+for document in (schema, world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04):
+    Draft202012Validator.check_schema(document)
+registry = Registry()
+for document in (world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04, schema):
+    registry = registry.with_resource(document["$id"], Resource.from_contents(document))
 validator = Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
+catalog_validator_02 = Draft202012Validator(catalog_02, registry=registry, format_checker=FormatChecker())
+catalog_validator_04 = Draft202012Validator(catalog_04, registry=registry, format_checker=FormatChecker())
+
 
 
 class ConformanceError(Exception):
@@ -34,6 +43,95 @@ def require(condition, code):
     if not condition:
         raise ConformanceError(code)
 
+
+# Catalog proposal admission and compatibility checks. Candidate schemas are
+# validated directly for review, but the live negotiation registry remains closed.
+def registered_catalog(version):
+    for row in catalog_registry["registered"]:
+        if row["catalog_version"] == version and row["status"] == "REGISTERED":
+            return row
+    return None
+
+
+class CatalogAdmissionError(Exception):
+    pass
+
+
+def resolve_live_catalog(version):
+    if registered_catalog(version):
+        return version
+    if any(row["catalog_version"] == version for row in catalog_registry["reserved"]):
+        raise CatalogAdmissionError("RESERVED_UNREGISTERED")
+    if any(row["catalog_version"] == version for row in catalog_registry["proposals"]):
+        raise CatalogAdmissionError("DRAFT_UNACCEPTED")
+    raise CatalogAdmissionError("UNKNOWN_CATALOG")
+
+
+require(len(event_types_02["allOf"][1]["oneOf"]) == 32, "BASELINE_0_2_TYPE_COUNT_CHANGED")
+require(len(event_types_04["allOf"][1]["oneOf"]) == 37, "CANDIDATE_0_4_TYPE_COUNT")
+for variant in event_types_02["allOf"][1]["oneOf"]:
+    require(variant in event_types_04["allOf"][1]["oneOf"], "V0_2_EVENT_BINDING_CHANGED:" + variant.get("title", "unknown"))
+for name, definition in event_types_02["$defs"].items():
+    require(event_types_04["$defs"].get(name) == definition, "V0_2_PAYLOAD_DEFINITION_CHANGED:" + name)
+require(
+    schema["$defs"]["event"]["allOf"][1].get("$ref")
+    == "https://specs.noema.dev/event-types.0.4.json#/$defs/topology_event",
+    "TOPOLOGY_CONTRACT_BINDINGS_NOT_SHARED",
+)
+registry_candidate = next(
+    row for row in catalog_registry["proposals"]
+    if row["catalog_version"] == "event-catalog/0.4"
+)
+require(
+    registry_candidate["status"] == "DRAFT_UNACCEPTED"
+    and registry_candidate["live_negotiation_allowed"] is False,
+    "DRAFT_CATALOG_ADMITTED_FOR_LIVE_NEGOTIATION",
+)
+unsupported_case = json.loads(
+    (catalog_examples / "unsupported-event-catalog-0.3.json").read_text()
+)
+try:
+    resolve_live_catalog(unsupported_case["requested_catalog"])
+except CatalogAdmissionError as error:
+    require(error.args[0] == unsupported_case["expected_admission"].removeprefix("REJECT_"),
+            "RESERVED_0_3_REJECTION_REASON_MISMATCH")
+else:
+    raise SystemExit("reserved event-catalog/0.3 was admitted")
+try:
+    resolve_live_catalog("event-catalog/0.4")
+except CatalogAdmissionError as error:
+    require(error.args[0] == "DRAFT_UNACCEPTED", "DRAFT_0_4_REJECTION_REASON_MISMATCH")
+else:
+    raise SystemExit("draft event-catalog/0.4 was admitted for live negotiation")
+
+candidate_events_fixture = json.loads(
+    (catalog_examples / "valid-event-catalog-0.4-topology-events.json").read_text()
+)
+require(
+    candidate_events_fixture["candidate_catalog"] == "event-catalog/0.4"
+    and candidate_events_fixture["status"] == "DRAFT_UNACCEPTED",
+    "CATALOG_FIXTURE_NOT_MARKED_DRAFT",
+)
+catalog_event_count = 0
+topology_event_types = {
+    "TOPOLOGY_PROJECT_PROPOSED",
+    "TOPOLOGY_PROJECT_STATE_CHANGED",
+    "TOPOLOGY_RESERVATION_SETTLED",
+    "TOPOLOGY_VALIDATION_RECORDED",
+    "TOPOLOGY_COMMISSIONED",
+}
+legacy_event_count = 0
+for catalog_event in candidate_events_fixture["events"]:
+    catalog_validator_04.validate(catalog_event)
+    catalog_event_count += 1
+    if catalog_event["event_type"] in topology_event_types:
+        require(bool(list(catalog_validator_02.iter_errors(catalog_event))),
+                "0_2_ACCEPTED_TOPOLOGY_EVENT:" + catalog_event["event_type"])
+    else:
+        catalog_validator_02.validate(catalog_event)
+        legacy_event_count += 1
+require(len(topology_event_types) == 5 and catalog_event_count == 6 and legacy_event_count >= 1,
+        "CATALOG_FIXTURE_COVERAGE")
 
 def validate_semantics(data):
     principal = data["principal"]
@@ -260,5 +358,8 @@ else:
 
 print("RFC-0153 draft conformance: 2 schema-valid positives, "
       + str(len(expectations)) + " exact semantic negatives, "
-      "6 schema negatives, commission pin mismatch rejected")
+      "6 schema negatives, commission pin mismatch rejected; "
+      + str(catalog_event_count) + " candidate 0.4 events ("
+      + str(legacy_event_count) + " preserved 0.2, 5 topology), "
+      "0.3 reserved and draft 0.4 live negotiation refused")
 PY
