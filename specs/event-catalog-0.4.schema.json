@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/event-catalog-0.4.schema.json",
+  "title": "NOEMA Event Catalog v0.4 Candidate Composed Schema",
+  "description": "Draft, unaccepted ledger admission schema candidate. Composes the world-event/1.0 envelope with direct additive closed bindings from event-types.0.2 plus RFC-0153 topology events. event-catalog/0.3 is reserved and unregistered.",
+  "allOf": [
+    {
+      "$ref": "world-event.schema.json"
+    },
+    {
+      "$ref": "event-types.0.4.json"
+    }
+  ],
+  "x-noema-catalog-version": "event-catalog/0.4",
+  "x-noema-status": "DRAFT_UNACCEPTED",
+  "x-noema-closed": true,
+  "x-noema-envelope-schema": "world-event.schema.json",
+  "x-noema-event-bindings": "event-types.0.4.json",
+  "x-noema-superset-of": "event-catalog/0.2",
+  "x-noema-reserved-gap": "event-catalog/0.3"
+}
