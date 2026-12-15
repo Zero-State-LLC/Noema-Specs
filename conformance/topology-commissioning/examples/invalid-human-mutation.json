@@ -1,0 +1,6 @@
+{
+  "principal_type": "HumanPrincipal",
+  "operation": "TOPOLOGY_PROPOSE",
+  "expected": "REJECT_NO_PLAYER_MUTATION_SCOPE",
+  "mutates_world": false
+}
