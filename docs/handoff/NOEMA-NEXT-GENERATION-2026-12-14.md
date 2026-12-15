@@ -39,6 +39,7 @@ No production migration, deployment, destructive data operation or continuous 72
 
 ## Open blockers and risks
 
+- Independent Specs review (2026-12-15): #594/#595 remain divergent from current main and GitHub reports them non-mergeable. #594 requires separating/defering shared-human actor parts under the WATCH-only scope; resolve public-attribution/withdrawal semantics before any future reactivation, and define funded project/resource settlement and operational service contracts before construction claims. #595 is only a private Controller-memory continuity slice; identity/version continuity, retention/privacy and verifier/key lifecycle remain open. Neither draft is normative or implementation-ready.
 - Dedicated Noema-Godot upstream repository cannot currently be created through the available GitHub connector. Use an authorized repository-creation path when available; until then keep the client isolated and report this gap.
 - Local browser verification is blocked by the environment; arrange a real browser-capable runner and capture actual interactive evidence.
 - The M1/M3 Specs drafts predate merged M0 and need base reconciliation.
@@ -49,7 +50,7 @@ No production migration, deployment, destructive data operation or continuous 72
 
 The One Mind hub records a private live-world identity and retired-world constraints. Do not copy its identifiers into public project documentation. Before any live operation, verify the target through an authorized private operational channel; no live operation is authorized here. Its active Noema/client migration decision says to port unique Noema/client changes onto current main rather than merge stale Noema/client branches. During preparation, an earlier public draft briefly contained those private identifiers. The current PR branch was reset to a sanitized commit based on Specs main; no credentials or tokens were involved. Treat the earlier disclosure as public and do not reproduce the identifiers.
 
-## Current PR and workstream status — 2026-12-15 03:35 UTC
+## Current PR and workstream status — historical checkpoint 2026-12-15 03:35 UTC; see scope update above and live board
 
 ### Specs
 
