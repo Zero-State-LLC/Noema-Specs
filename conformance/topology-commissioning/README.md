@@ -6,7 +6,7 @@ Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost 
 
 ## Catalog version conformance
 
-The harness validates the direct additive relationship: every v0.2 event binding and payload definition is structurally unchanged in candidate 0.4; a representative `TRADE_CANCELLED` event validates under both schemas; and each of the five topology event types validates under candidate 0.4 but is rejected by the registered 0.2 schema. Registry negotiation rejects reserved/unregistered 0.3 and refuses draft 0.4 for live admission. The catalog event samples are in [`examples/catalog/valid-event-catalog-0.4-topology-events.json`](../../examples/catalog/valid-event-catalog-0.4-topology-events.json) and the 0.3 rejection expectation is in [`examples/catalog/unsupported-event-catalog-0.3.json`](../../examples/catalog/unsupported-event-catalog-0.3.json).
+The harness validates the direct additive relationship against the frozen `specs/event-types.0.2.json` bytes from Noema-Specs default-main/PR base `970ead0721f9254f1b193a7261ddc1b2895c6d39` (Git blob `e1cf6a4b49fa1266864f3a21d513ff110094fdbf`), stored at [`baseline/event-types.0.2.base-main.json`](baseline/event-types.0.2.base-main.json). All 32 event variants, shared envelope binding, payload definitions, and reducer metadata must structurally match that frozen source in candidate 0.4. A representative `TRADE_CANCELLED` event validates under both schemas; each of the six topology event types validates under candidate 0.4 but is rejected by the registered 0.2 schema. Registry negotiation rejects reserved/unregistered 0.3 and refuses draft 0.4 for live admission. The catalog event samples are in [`examples/catalog/valid-event-catalog-0.4-topology-events.json`](../../examples/catalog/valid-event-catalog-0.4-topology-events.json) and the 0.3 rejection expectation is in [`examples/catalog/unsupported-event-catalog-0.3.json`](../../examples/catalog/unsupported-event-catalog-0.3.json).
 
 ## Positive cases
 
@@ -40,12 +40,24 @@ The harness validates the direct additive relationship: every v0.2 event binding
 | T21 | Crash after commit before client delivery | Replay/readback shows commission exactly once; client resnapshot converges |
 | T22 | Event sequence gap or digest mismatch | Client stops applying and requests authoritative resnapshot; canonical state is unaffected |
 | T23 | Reserved/unregistered catalog or unsupported client pin | Negotiation fails closed; no event is skipped/reinterpreted and no incompatible snapshot is applied |
-| T23 | Client supplies arbitrary geometry, service capability, owner Player ID or hidden data | Untrusted fields ignored/rejected; server-owned canonical values prevail |
-| T24 | Cancel/fail project after partial work | Terminal state and pinned resource settlement occur exactly once; no live partial edge |
-| T25 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
-| T26 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
+| T24 | Client supplies arbitrary geometry, service capability, owner Player ID or hidden data | Untrusted fields ignored/rejected; server-owned canonical values prevail |
+| T25 | Cancel/fail project after partial work | Terminal state and pinned resource settlement occur exactly once; no live partial edge |
+| T26 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
+| T27 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
+| T28 | A task/collaborator/contribution revision emits `TOPOLOGY_PROJECT_REVISED` with a complete next-revision snapshot; replay reconstructs state | Project/task records and settled evidence are retained in the authoritative event ledger |
+
+| T29 | Candidate footprint overlaps a pinned pre-existing area placement | Reject with `SPATIAL_COLLISION`; no project or world mutation |
+| T30 | Candidate footprint exceeds the pinned integer-grid bounds | Reject with `SPATIAL_OUT_OF_BOUNDS` before resource reservation |
+| T31 | A port/edge does not occupy the exact transformed boundary adjacency | Reject with `SPATIAL_EDGE_NOT_ADJACENT`; no edge or exit is active |
+| T32 | Existing placement bytes are changed without changing the retained authoritative snapshot bytes/digest | Reject with `SPATIAL_SNAPSHOT_BYTES_MISMATCH`; source topology remains unchanged |
+| T33 | Template profile exceeds its declared width, area, edge, port, capacity, role, or facility-class bounds, or its canonical digest is stale | Reject the profile before proposal admission; no geometry or capability is inferred |
+| T34 | Cost profile duplicates a task/resource reservation line, exceeds its 32-line or integer amount bounds, has a stale digest, or settles above reserved amount | Reject the profile/settlement; reservation ledger remains conserved and unconsumed resources are released once |
 
 Run the semantic conformance check with `bash conformance/topology-commissioning/validate.sh`. It validates the draft schema and every fixture against the currently pinned `world-event/1.0` envelope, requires closed event payloads and replay pins, checks commission-record equality, and asserts exact semantic rejection codes for structurally valid negative fixtures. It does not implement reducer, persistence, idempotency, permission, settlement, or client behavior; those require isolated runtime integration evidence. Repository CI invokes the check as a dedicated step after installing `validation/requirements-validation.txt`.
+
+The JCS checks reconstruct canonical bytes and SHA-256 values using the topology digest profile and the RFC-0003 Replay constraints: UTF-16 property ordering, UTF-8 output, I-JSON duplicate/non-finite/unsafe-value rejection, and integer-only replay quantities. Vectors cover supplementary-plane key ordering, integer serialization, and string escaping. Positive and negative vectors independently recompute schema, event-envelope, proposal, design, source-snapshot, and spatial-frame digests; copied digest strings are not accepted as evidence. The retained proposal/design JCS text and source-snapshot placement bytes are checked against parsed values. These checks qualify the contract fixtures only, not any deployed runtime implementation.
+
+Gate A remains unpassed and has not been owner-accepted. These fixtures validate closed, bounded draft template/cost profile definitions and their JCS references; catalog profiles remain `DRAFT_UNACCEPTED` and are not admitted for runtime use. The fixture-level cost oracle covers reservation, partial consumption, idempotent retry, terminal cancellation/failure, release, and conservation. This oracle is not an implemented settlement reducer or operational evidence. Gate B separately requires owner-accepted catalogs and registry admission; isolated authoritative runtime evidence and settlement lifecycle verification remain further qualification gates.
 
 ## Static fixture coverage
 
@@ -76,7 +88,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-root-area-duplicate.json`, `invalid-root-port-duplicate.json`, `invalid-root-edge-duplicate.json`, `invalid-root-facility-duplicate.json` | Optional root summaries must exactly match one topology-delta entity |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
-The remaining T02–T04, T07–T10 (including an admitted measurable service), T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures alone. Their implementation evidence remains a release gate.
+The remaining T02–T04, T07–T10 (including an admitted measurable service), T12–T13, T16–T27 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures alone. Their implementation evidence remains a release gate.
 
 ## Fixture shape
 

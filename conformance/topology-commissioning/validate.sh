@@ -7,34 +7,79 @@ if [[ ! -x "$PYTHON" ]]; then PYTHON="$(command -v python3)"; fi
 import copy
 import hashlib
 import json
+import math
+import re
 import sys
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
+
+def strict_json_loads(text):
+    def pairs(items):
+        result = {}
+        for key, value in items:
+            if key in result:
+                raise ValueError("duplicate JSON member: " + key)
+            result[key] = value
+        return result
+    def invalid_constant(value):
+        raise ValueError("non-I-JSON numeric constant: " + value)
+    value = json.loads(text, object_pairs_hook=pairs, parse_constant=invalid_constant)
+    def check(value):
+        if isinstance(value, str):
+            value.encode("utf-8", errors="strict")
+        elif isinstance(value, int) and not isinstance(value, bool):
+            if abs(value) > 9007199254740991:
+                raise ValueError("integer outside interoperable I-JSON range")
+        elif isinstance(value, float):
+            if not math.isfinite(value):
+                raise ValueError("non-finite I-JSON number")
+        elif isinstance(value, dict):
+            for key, child in value.items():
+                check(key)
+                check(child)
+        elif isinstance(value, list):
+            for child in value:
+                check(child)
+    check(value)
+    return value
+
+
 root = Path(sys.argv[1])
 examples = root / "conformance/topology-commissioning/examples"
 catalog_examples = root / "examples/catalog"
-schema = json.loads((root / "specs/resident-built-topology.schema.json").read_text())
-world_event_schema = json.loads((root / "specs/world-event.schema.json").read_text())
-event_types_02 = json.loads((root / "specs/event-types.0.2.json").read_text())
-event_types_04 = json.loads((root / "specs/event-types.0.4.json").read_text())
-catalog_02 = json.loads((root / "specs/event-catalog-0.2.schema.json").read_text())
-catalog_04 = json.loads((root / "specs/event-catalog-0.4.schema.json").read_text())
-catalog_registry = json.loads((root / "specs/event-catalog-registry.json").read_text())
-service_registry = json.loads((root / "specs/facility-service-registry.json").read_text())
+schema = strict_json_loads((root / "specs/resident-built-topology.schema.json").read_text())
+world_event_schema = strict_json_loads((root / "specs/world-event.schema.json").read_text())
+base_main_02_path = root / "conformance/topology-commissioning/baseline/event-types.0.2.base-main.json"
+base_main_02_bytes = base_main_02_path.read_bytes()
+base_main_02_blob_sha = hashlib.sha1(
+    b"blob " + str(len(base_main_02_bytes)).encode("ascii") + b"\0" + base_main_02_bytes
+).hexdigest()
+if base_main_02_blob_sha != "e1cf6a4b49fa1266864f3a21d513ff110094fdbf":
+    raise SystemExit("CLEAN_BASE_MAIN_0_2_BLOB_MISMATCH")
+event_types_02 = strict_json_loads(base_main_02_bytes.decode("utf-8"))
+event_types_04 = strict_json_loads((root / "specs/event-types.0.4.json").read_text())
+template_catalog_schema = strict_json_loads((root / "specs/topology-template-catalog-1.schema.json").read_text())
+cost_catalog_schema = strict_json_loads((root / "specs/topology-cost-catalog-1.schema.json").read_text())
+template_catalog = strict_json_loads((root / "specs/topology-template-catalog-1.json").read_text())
+cost_catalog = strict_json_loads((root / "specs/topology-cost-catalog-1.json").read_text())
+catalog_02 = strict_json_loads((root / "specs/event-catalog-0.2.schema.json").read_text())
+catalog_04 = strict_json_loads((root / "specs/event-catalog-0.4.schema.json").read_text())
+catalog_registry = strict_json_loads((root / "specs/event-catalog-registry.json").read_text())
+service_registry = strict_json_loads((root / "specs/facility-service-registry.json").read_text())
 service_contract_path = root / "specs/facility-services/portable-item-repair-1.0.json"
-service_contract = json.loads(service_contract_path.read_text())
+service_contract = strict_json_loads(service_contract_path.read_text())
 service_digest = hashlib.sha256(service_contract_path.read_bytes()).hexdigest()
 admitted_services = {
     row["service_contract_id"]: row["service_contract_digest"]
     for row in service_registry["admitted"]
 }
-for document in (schema, world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04):
+for document in (schema, world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04, template_catalog_schema, cost_catalog_schema):
     Draft202012Validator.check_schema(document)
 registry = Registry()
-for document in (world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04, schema):
+for document in (world_event_schema, event_types_02, event_types_04, catalog_02, catalog_04, template_catalog_schema, cost_catalog_schema, schema):
     registry = registry.with_resource(document["$id"], Resource.from_contents(document))
 validator = Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
 catalog_validator_02 = Draft202012Validator(catalog_02, registry=registry, format_checker=FormatChecker())
@@ -53,6 +98,241 @@ def require(condition, code):
         raise ConformanceError(code)
 
 
+def jcs_bytes(value):
+    # RFC 8785 JCS for Noema's replay subset (fixed-point integer quantities).
+    # JCS orders names by UTF-16 code units, which differs from Unicode scalar
+    # ordering for some supplementary-plane keys.
+    def encode(v):
+        if v is None:
+            return "null"
+        if v is True:
+            return "true"
+        if v is False:
+            return "false"
+        if isinstance(v, str):
+            return json.dumps(v, ensure_ascii=False, separators=(",", ":"))
+        if isinstance(v, int):
+            require(abs(v) <= 9007199254740991, "JCS_UNSAFE_INTEGER")
+            return str(v)
+        if isinstance(v, float):
+            raise ConformanceError("JCS_NON_INTEGER_REPLAY_NUMBER")
+        if isinstance(v, list):
+            return "[" + ",".join(encode(child) for child in v) + "]"
+        if isinstance(v, dict):
+            require(all(isinstance(key, str) for key in v), "JCS_NON_STRING_OBJECT_KEY")
+            ordered = sorted(v, key=lambda key: key.encode("utf-16-be", errors="strict"))
+            return "{" + ",".join(
+                json.dumps(key, ensure_ascii=False) + ":" + encode(v[key])
+                for key in ordered
+            ) + "}"
+        raise ConformanceError("JCS_UNSUPPORTED_I_JSON_VALUE")
+    try:
+        return encode(value).encode("utf-8", errors="strict")
+    except UnicodeError as error:
+        raise ConformanceError("JCS_INVALID_UNICODE") from error
+
+
+def jcs_sha256(value):
+    return "sha256:" + hashlib.sha256(jcs_bytes(value)).hexdigest()
+
+
+def refresh_project_content_binding(data):
+    project = data["project"]
+    payload = data["event"]["payload"]
+    for subject in (project, payload, payload.get("project_after", {})):
+        for kind in ("proposal", "design"):
+            if kind in subject:
+                subject[kind + "_digest"] = jcs_sha256(subject[kind])
+    if "proposal" in payload and "design" in payload:
+        for kind in ("proposal", "design"):
+            canonical = jcs_bytes(payload[kind])
+            payload[kind + "_canonical_json"] = canonical.decode("utf-8")
+            payload[kind + "_canonical_bytes"] = len(canonical)
+    data["event"]["digest"] = jcs_sha256(
+        {key: value for key, value in data["event"].items() if key != "digest"}
+    )
+
+
+SCHEMA_BUNDLE_DIGEST = jcs_sha256({
+    "canonicalization_version": "noema-cjson-jcs-digest/v1",
+    "hash_algorithm": "sha256",
+    "contract_schema": schema,
+    "event_types_schema": event_types_04,
+    "template_catalog_schema": template_catalog_schema,
+    "cost_catalog_schema": cost_catalog_schema,
+    "template_catalog": template_catalog,
+    "cost_catalog": cost_catalog,
+})
+
+template_validator = Draft202012Validator(template_catalog_schema)
+cost_validator = Draft202012Validator(cost_catalog_schema)
+template_validator.validate(template_catalog)
+cost_validator.validate(cost_catalog)
+template_by_id = {p["template_id"]: p for p in template_catalog["profiles"]}
+cost_by_id = {p["cost_profile_id"]: p for p in cost_catalog["profiles"]}
+require(len(template_by_id) == len(template_catalog["profiles"]), "DUPLICATE_TEMPLATE_PROFILE_ID")
+require(len(cost_by_id) == len(cost_catalog["profiles"]), "DUPLICATE_COST_PROFILE_ID")
+
+def verify_template_profile(profile):
+    subject = {key: value for key, value in profile.items() if key != "digest"}
+    require(profile["digest"] == jcs_sha256(subject), "TEMPLATE_PROFILE_DIGEST_MISMATCH")
+    return profile
+
+def verify_cost_profile(profile):
+    subject = {key: value for key, value in profile.items() if key != "digest"}
+    require(profile["digest"] == jcs_sha256(subject), "COST_PROFILE_DIGEST_MISMATCH")
+    lines = profile["lines"]
+    require(len(lines) <= profile["max_lines"], "COST_PROFILE_MAX_LINES_EXCEEDED")
+    keys = [(line["task_id"], line["resource_id"]) for line in lines]
+    require(len(keys) == len(set(keys)), "DUPLICATE_COST_TASK_RESOURCE_LINE")
+    totals = {}
+    resource_totals = {}
+    for line in lines:
+        key = (line["task_id"], line["resource_id"])
+        totals[key] = totals.get(key, 0) + line["amount"]
+        require(totals[key] <= 1_000_000, "COST_TASK_AGGREGATE_EXCEEDS_RESERVED_CAP")
+        resource_totals[line["resource_id"]] = resource_totals.get(line["resource_id"], 0) + line["amount"]
+        require(resource_totals[line["resource_id"]] <= 1_000_000,
+                "COST_PROFILE_RESOURCE_RESERVATION_CAP_EXCEEDED")
+    return profile
+
+for profile in template_by_id.values(): verify_template_profile(profile)
+for profile in cost_by_id.values(): verify_cost_profile(profile)
+
+require(template_catalog["status"] == "DRAFT_UNACCEPTED"
+        and cost_catalog["status"] == "DRAFT_UNACCEPTED",
+        "DRAFT_CATALOG_ADMITTED")
+
+# Negative catalog vectors: structural bounds, canonical content identity,
+# duplicate task/resource lines, and settlement beyond the funded reservation.
+bad_template = copy.deepcopy(template_catalog["profiles"][0])
+bad_template["footprint"]["max_width"] = 65
+require(bool(list(template_validator.iter_errors({"catalog_version": "topology-template-catalog/1",
+    "status": "DRAFT_UNACCEPTED", "profiles": [bad_template]}))),
+    "TEMPLATE_FOOTPRINT_BOUND_NOT_ENFORCED")
+bad_template_digest = copy.deepcopy(template_catalog["profiles"][0])
+bad_template_digest["limits"]["areas"] += 1
+try:
+    verify_template_profile(bad_template_digest)
+except ConformanceError as error:
+    require(error.code == "TEMPLATE_PROFILE_DIGEST_MISMATCH", "TEMPLATE_DIGEST_VECTOR_MISMATCH")
+else:
+    raise SystemExit("tampered template profile digest accepted")
+bad_cost_duplicate = copy.deepcopy(cost_catalog["profiles"][0])
+bad_cost_duplicate["lines"].append(copy.deepcopy(bad_cost_duplicate["lines"][0]))
+bad_cost_duplicate["digest"] = jcs_sha256({k:v for k,v in bad_cost_duplicate.items() if k != "digest"})
+try:
+    verify_cost_profile(bad_cost_duplicate)
+except ConformanceError as error:
+    require(error.code == "DUPLICATE_COST_TASK_RESOURCE_LINE", "DUPLICATE_COST_LINE_VECTOR_MISMATCH")
+else:
+    raise SystemExit("duplicate cost task/resource line accepted")
+bad_cost_digest = copy.deepcopy(cost_catalog["profiles"][0])
+bad_cost_digest["lines"][0]["amount"] += 1
+try:
+    verify_cost_profile(bad_cost_digest)
+except ConformanceError as error:
+    require(error.code == "COST_PROFILE_DIGEST_MISMATCH", "COST_DIGEST_VECTOR_MISMATCH")
+else:
+    raise SystemExit("tampered cost profile digest accepted")
+
+bad_cost_line_limit = copy.deepcopy(cost_catalog["profiles"][0])
+bad_cost_line_limit["lines"].append({
+    "resource_id": "resource.wood", "amount": 1, "task_id": "task.roof"
+})
+bad_cost_line_limit["max_lines"] = 1
+bad_cost_line_limit["digest"] = jcs_sha256({k:v for k,v in bad_cost_line_limit.items() if k != "digest"})
+cost_validator.validate({"catalog_version": "topology-cost-catalog/1",
+                         "status": "DRAFT_UNACCEPTED", "profiles": [bad_cost_line_limit]})
+try:
+    verify_cost_profile(bad_cost_line_limit)
+except ConformanceError as error:
+    require(error.code == "COST_PROFILE_MAX_LINES_EXCEEDED", "COST_MAX_LINES_VECTOR_MISMATCH")
+else:
+    raise SystemExit("cost profile max_lines lower than line count accepted")
+
+# Deterministic contract oracle for reservation lifecycle conservation. This is
+# fixture-level semantics, not evidence of an implemented runtime reducer.
+def settle_reservation(initial, consume, retries=0, terminal=False):
+    state = {resource: {"reserved": amount, "remaining": amount, "consumed": 0, "released": 0}
+             for resource, amount in initial.items()}
+    applied = set()
+    for action_id, resource, amount in consume:
+        if action_id in applied:
+            continue
+        require(resource in state, "UNKNOWN_RESERVED_RESOURCE")
+        item = state[resource]
+        require(amount >= 0 and item["consumed"] + amount <= item["reserved"],
+                "TASK_CONSUMPTION_EXCEEDS_RESERVED_AMOUNT")
+        require(amount <= item["remaining"], "RESERVATION_REMAINING_UNDERFLOW")
+        item["consumed"] += amount
+        item["remaining"] -= amount
+        applied.add(action_id)
+    for _ in range(retries):
+        for action_id, resource, amount in consume:
+            if action_id in applied:
+                continue
+            state[resource]["consumed"] += amount
+            applied.add(action_id)
+    if terminal:
+        for item in state.values():
+            item["released"] = item["reserved"] - item["consumed"]
+            item["remaining"] = 0
+    for item in state.values():
+        require(item["reserved"] == item["consumed"] + item["released"] + item["remaining"],
+                "RESERVATION_CONSERVATION_FAILED")
+    return state
+
+partial = settle_reservation({"resource.steel": 5}, [("settle-1", "resource.steel", 2)])
+require(partial["resource.steel"] == {"reserved": 5, "remaining": 3, "consumed": 2, "released": 0},
+        "PARTIAL_SETTLEMENT_VECTOR_FAILED")
+retry = settle_reservation({"resource.steel": 5}, [("settle-1", "resource.steel", 2)], retries=2)
+require(retry == partial, "IDEMPOTENT_SETTLEMENT_RETRY_VECTOR_FAILED")
+cancelled = settle_reservation({"resource.steel": 5}, [("settle-1", "resource.steel", 2)], terminal=True)
+require(cancelled["resource.steel"] == {"reserved": 5, "remaining": 0, "consumed": 2, "released": 3},
+        "TERMINAL_RELEASE_VECTOR_FAILED")
+failed = settle_reservation({"resource.steel": 5}, [], terminal=True)
+require(failed["resource.steel"] == {"reserved": 5, "remaining": 0, "consumed": 0, "released": 5},
+        "FAILURE_RELEASE_VECTOR_FAILED")
+def validate_consumption(reserved, consumed):
+    require(0 <= consumed <= reserved, "TASK_CONSUMPTION_EXCEEDS_RESERVED_AMOUNT")
+validate_consumption(2, 2)
+try:
+    validate_consumption(2, 3)
+except ConformanceError as error:
+    require(error.code == "TASK_CONSUMPTION_EXCEEDS_RESERVED_AMOUNT", "OVER_RESERVED_CONSUMPTION_VECTOR_MISMATCH")
+else:
+    raise SystemExit("task consumption above reservation accepted")
+
+require(jcs_bytes({"\ue000": 1, "\U00010000": 2})
+        == '{"\U00010000":2,"\ue000":1}'.encode("utf-8"),
+        "JCS_UTF16_KEY_ORDER_VECTOR_FAILED")
+require(jcs_bytes({"n": [-9007199254740991, 0, 9007199254740991]})
+        == b'{"n":[-9007199254740991,0,9007199254740991]}',
+        "JCS_INTEGER_SERIALIZATION_VECTOR_FAILED")
+require(jcs_bytes({"s": "quote\\\" slash/ line\\n"})
+        == b'{"s":"quote\\\\\\\" slash/ line\\\\n"}',
+        "JCS_STRING_ESCAPE_VECTOR_FAILED")
+try:
+    strict_json_loads('{"key":1,"key":2}')
+except ValueError:
+    pass
+else:
+    raise SystemExit("duplicate JSON member accepted by I-JSON parser")
+try:
+    strict_json_loads('{"key":NaN}')
+except ValueError:
+    pass
+else:
+    raise SystemExit("non-finite JSON number accepted by I-JSON parser")
+
+case_table = (root / "conformance/topology-commissioning/README.md").read_text()
+case_ids = re.findall(r"^\|\s*(T[0-9]{2})\s*\|", case_table, re.MULTILINE)
+require(len(case_ids) == len(set(case_ids)), "DUPLICATE_CONFORMANCE_CASE_ID")
+require(case_ids == [f"T{i:02d}" for i in range(1, 35)],
+        "NONCONTIGUOUS_CONFORMANCE_CASE_IDS")
+
+
 require(set(service_registry) == {"schema_version", "status", "admitted", "proposals"}
         and service_registry["schema_version"] == "noema.facility-service-registry/1"
         and service_registry["status"] == "DRAFT_UNACCEPTED"
@@ -63,6 +343,8 @@ require(service_contract["status"] == "DRAFT_UNACCEPTED"
         and service_contract["effect"]["condition_delta"] == 35,
         "FACILITY_SERVICE_PROPOSAL_INVALID")
 proposal_rows = {row["service_contract_id"]: row for row in service_registry["proposals"]}
+catalog_proposal = next(row for row in catalog_registry["proposals"] if row["catalog_version"] == "event-catalog/0.4")
+require(catalog_proposal["type_count"] == 38, "CANDIDATE_0_4_REGISTRY_TYPE_COUNT")
 proposal_row = proposal_rows.get(service_contract["service_contract_id"])
 require(proposal_row is not None, "FACILITY_SERVICE_PROPOSAL_MISSING")
 require(proposal_row.get("service_contract_id") == service_contract["service_contract_id"], "FACILITY_SERVICE_PROPOSAL_ID_MISMATCH")
@@ -71,7 +353,7 @@ if proposal_row.get("service_contract_digest") != service_digest:
     raise ConformanceError("FACILITY_SERVICE_PROPOSAL_DIGEST_MISMATCH")
 require(proposal_row.get("status") == "DRAFT_UNACCEPTED", "FACILITY_SERVICE_PROPOSAL_STATUS_MISMATCH")
 require(proposal_row.get("spec_path") == "specs/facility-services/portable-item-repair-1.0.json", "FACILITY_SERVICE_PROPOSAL_PATH_MISMATCH")
-service_effect = json.loads((examples / "valid-portable-item-repair-effect.json").read_text())
+service_effect = strict_json_loads((examples / "valid-portable-item-repair-effect.json").read_text())
 expected_effect, request = service_effect["expected"], service_effect["request"]
 require(service_effect["service_contract_id"] == service_contract["service_contract_id"]
         and service_effect["service_contract_digest"] == service_digest,
@@ -144,7 +426,13 @@ def resolve_live_catalog(version):
 
 
 require(len(event_types_02["allOf"][1]["oneOf"]) == 32, "BASELINE_0_2_TYPE_COUNT_CHANGED")
-require(len(event_types_04["allOf"][1]["oneOf"]) == 37, "CANDIDATE_0_4_TYPE_COUNT")
+require(len(event_types_04["allOf"][1]["oneOf"]) == 38, "CANDIDATE_0_4_TYPE_COUNT")
+require(len(event_types_04["x-noema-event-types"]) == 38,
+        "CANDIDATE_0_4_REDUCER_METADATA_COUNT")
+require(event_types_04["allOf"][0] == event_types_02["allOf"][0],
+        "V0_2_ENVELOPE_BINDING_CHANGED")
+require(event_types_04["allOf"][1]["oneOf"][:32] == event_types_02["allOf"][1]["oneOf"],
+        "V0_2_EVENT_BINDING_ORDER_OR_BYTES_CHANGED")
 for variant in event_types_02["allOf"][1]["oneOf"]:
     require(variant in event_types_04["allOf"][1]["oneOf"], "V0_2_EVENT_BINDING_CHANGED:" + variant.get("title", "unknown"))
 for name, definition in event_types_02["$defs"].items():
@@ -152,6 +440,13 @@ for name, definition in event_types_02["$defs"].items():
 require(
     event_types_04["x-noema-event-types"][:32] == event_types_02["x-noema-event-types"],
     "V0_2_EVENT_METADATA_CHANGED",
+)
+require(
+    {row["eventType"] for row in event_types_04["x-noema-event-types"][32:]}
+    == {"TOPOLOGY_PROJECT_PROPOSED", "TOPOLOGY_PROJECT_STATE_CHANGED",
+        "TOPOLOGY_PROJECT_REVISED", "TOPOLOGY_RESERVATION_SETTLED",
+        "TOPOLOGY_VALIDATION_RECORDED", "TOPOLOGY_COMMISSIONED"},
+    "CANDIDATE_0_4_TOPOLOGY_REDUCER_METADATA_SET",
 )
 for name in ("id", "digest"):
     require(event_types_04["$defs"][name] == schema["$defs"][name],
@@ -170,7 +465,7 @@ require(
     and registry_candidate["live_negotiation_allowed"] is False,
     "DRAFT_CATALOG_ADMITTED_FOR_LIVE_NEGOTIATION",
 )
-unsupported_case = json.loads(
+unsupported_case = strict_json_loads(
     (catalog_examples / "unsupported-event-catalog-0.3.json").read_text()
 )
 try:
@@ -187,7 +482,7 @@ except CatalogAdmissionError as error:
 else:
     raise SystemExit("draft event-catalog/0.4 was admitted for live negotiation")
 
-candidate_events_fixture = json.loads(
+candidate_events_fixture = strict_json_loads(
     (catalog_examples / "valid-event-catalog-0.4-topology-events.json").read_text()
 )
 require(
@@ -199,6 +494,7 @@ catalog_event_count = 0
 topology_event_types = {
     "TOPOLOGY_PROJECT_PROPOSED",
     "TOPOLOGY_PROJECT_STATE_CHANGED",
+    "TOPOLOGY_PROJECT_REVISED",
     "TOPOLOGY_RESERVATION_SETTLED",
     "TOPOLOGY_VALIDATION_RECORDED",
     "TOPOLOGY_COMMISSIONED",
@@ -211,6 +507,7 @@ expected_types = [
     "TOPOLOGY_RESERVATION_SETTLED",
     "TOPOLOGY_VALIDATION_RECORDED",
     "TOPOLOGY_COMMISSIONED",
+    "TOPOLOGY_PROJECT_REVISED",
 ]
 require(observed_types == expected_types, "CATALOG_FIXTURE_EVENT_SET_MISMATCH")
 require(
@@ -226,14 +523,19 @@ require(
 legacy_event_count = 0
 for catalog_event in candidate_events_fixture["validation_samples"]:
     catalog_validator_04.validate(catalog_event)
+    require(catalog_event["digest"] == jcs_sha256(
+                {key: value for key, value in catalog_event.items() if key != "digest"}),
+            "CANDIDATE_EVENT_DIGEST_MISMATCH")
     catalog_event_count += 1
     if catalog_event["event_type"] in topology_event_types:
+        require(catalog_event["payload"]["schema_digest"] == SCHEMA_BUNDLE_DIGEST,
+                "CANDIDATE_SCHEMA_DIGEST_MISMATCH")
         require(bool(list(catalog_validator_02.iter_errors(catalog_event))),
                 "0_2_ACCEPTED_TOPOLOGY_EVENT:" + catalog_event["event_type"])
     else:
         catalog_validator_02.validate(catalog_event)
         legacy_event_count += 1
-require(len(topology_event_types) == 5 and catalog_event_count == 6 and legacy_event_count >= 1,
+require(len(topology_event_types) == 6 and catalog_event_count == 7 and legacy_event_count >= 1,
         "CATALOG_FIXTURE_COVERAGE")
 
 PROJECT_STATE_TRANSITIONS = {
@@ -340,6 +642,23 @@ def validate_semantics(data):
     event = data["event"]
     project = data["project"]
     payload = event["payload"]
+    require(event["digest"] == jcs_sha256(
+                {key: value for key, value in event.items() if key != "digest"}),
+            "EVENT_DIGEST_MISMATCH")
+    if event["event_type"].startswith("TOPOLOGY_"):
+        require(payload["schema_digest"] == SCHEMA_BUNDLE_DIGEST,
+                "SCHEMA_DIGEST_MISMATCH")
+    if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED":
+        for kind in ("proposal", "design"):
+            value = payload[kind]
+            canonical = jcs_bytes(value).decode("utf-8")
+            require(payload[kind + "_canonical_json"] == canonical,
+                    kind.upper() + "_CANONICAL_BYTES_MISMATCH")
+            require(payload[kind + "_canonical_bytes"] == len(canonical.encode("utf-8")),
+                    kind.upper() + "_CANONICAL_LENGTH_MISMATCH")
+            require(payload[kind + "_digest"] == jcs_sha256(value)
+                    and project[kind + "_digest"] == payload[kind + "_digest"],
+                    kind.upper() + "_DIGEST_MISMATCH")
     require(
         payload["project_id"] == project["project_id"]
         and payload["project_revision"] == project["revision"],
@@ -357,6 +676,45 @@ def validate_semantics(data):
         and payload["cost_profile_digest"] == project["cost_profile_digest"],
         "PROJECT_COST_PIN_MISMATCH",
     )
+    template_profile = template_by_id.get(project["template_id"])
+    cost_profile = cost_by_id.get(project["cost_profile_id"])
+    require(template_profile is not None
+            and template_profile["version"] == project["template_version"]
+            and template_profile["digest"] == project["template_digest"],
+            "TEMPLATE_CATALOG_REFERENCE_MISMATCH")
+    require(cost_profile is not None
+            and cost_profile["version"] == "1.0.0"
+            and cost_profile["digest"] == project["cost_profile_digest"],
+            "COST_CATALOG_REFERENCE_MISMATCH")
+    design = project["design"]
+    limits = template_profile["limits"]
+    require(len(design["areas"]) <= limits["areas"]
+            and len(design["edges"]) <= limits["edges"]
+            and len(design["ports"]) <= limits["ports"],
+            "TEMPLATE_CATALOG_TOPOLOGY_LIMIT_EXCEEDED")
+    for item in design["areas"]:
+        place = item["placement"]
+        width, depth = place["footprint_width"], place["footprint_depth"]
+        if place["rotation_quarters"] % 2:
+            width, depth = depth, width
+        require(width <= template_profile["footprint"]["max_width"]
+                and depth <= template_profile["footprint"]["max_depth"],
+                "TEMPLATE_CATALOG_FOOTPRINT_EXCEEDED")
+    for entity in data.get("topology_delta", {}).get("areas", []) + data.get("topology_delta", {}).get("facilities", []):
+        ref = template_by_id.get(entity.get("template_id"))
+        require(ref is not None and entity.get("template_version") == ref["version"]
+                and entity.get("template_digest") == ref["digest"],
+                "TEMPLATE_ENTITY_CATALOG_REFERENCE_MISMATCH")
+        if "capacity" in entity:
+            require(entity["capacity"] <= ref["limits"]["capacity"],
+                    "TEMPLATE_CATALOG_CAPACITY_EXCEEDED")
+        if "strategic_roles" in entity:
+            require(set(entity["strategic_roles"]) <= set(ref["allowed_roles"]),
+                    "TEMPLATE_CATALOG_ROLE_NOT_ALLOWED")
+    for edge in data.get("topology_delta", {}).get("edges", []):
+        ref = cost_by_id.get(edge.get("cost_profile_id"))
+        require(ref is not None and edge.get("cost_profile_digest") == ref["digest"],
+                "EDGE_COST_CATALOG_REFERENCE_MISMATCH")
     if event["event_type"] == "TOPOLOGY_PROJECT_STATE_CHANGED":
         validate_project_transition(payload, project)
     if event["event_type"] == "TOPOLOGY_COMMISSIONED":
@@ -420,6 +778,63 @@ def validate_semantics(data):
     new_ids = [area["area_id"] for area in new_areas]
     require(not (set(new_ids) & set(existing_areas)), "EXISTING_AREA_ID_COLLISION")
 
+    # Bind spatial projection to the immutable authoritative source snapshot.
+    frame = delta["spatial_frame"]
+    source = frame["source_snapshot"]
+    if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED":
+        require(payload["source_snapshot_id"] == source["snapshot_id"]
+                and payload["source_snapshot_digest"] == source["snapshot_digest"],
+                "SPATIAL_SNAPSHOT_DIGEST_MISMATCH")
+        require(payload["spatial_frame_id"] == frame["frame_id"]
+                and payload["spatial_frame_digest"] == frame["frame_digest"],
+                "SPATIAL_FRAME_DIGEST_MISMATCH")
+    snapshot_subject = {key: source[key] for key in (
+        "snapshot_id", "world_id", "topology_revision", "area_placements"
+    )}
+    require(source["world_id"] == project["world_id"]
+            and source["topology_revision"] == delta["base_topology_revision"],
+            "SPATIAL_SNAPSHOT_REVISION_MISMATCH")
+    require(source["snapshot_canonical_json"] == jcs_bytes(snapshot_subject).decode("utf-8"),
+            "SPATIAL_SNAPSHOT_BYTES_MISMATCH")
+    require(source["snapshot_digest"] == jcs_sha256(snapshot_subject),
+            "SPATIAL_SNAPSHOT_DIGEST_MISMATCH")
+    require(frame["frame_digest"] == jcs_sha256(
+                {key: value for key, value in frame.items() if key != "frame_digest"}),
+            "SPATIAL_FRAME_DIGEST_MISMATCH")
+    source_rows = source["area_placements"]
+    require({row["area_id"] for row in source_rows} == set(existing_areas),
+            "SPATIAL_FRAME_AREA_SET_MISMATCH")
+    origin = frame["origin"]
+    origin_row = next((row for row in source_rows
+                       if row["area_id"] == origin["anchor_area_id"]), None)
+    require(origin_row is not None
+            and (origin["x"], origin["z"], origin["floor"])
+                == (origin_row["x"], origin_row["z"], origin_row["floor"]),
+            "SPATIAL_ANCHOR_MISMATCH")
+    placements = {}
+    for row in source_rows:
+        placements[row["area_id"]] = (
+            row["x"], row["z"], row["width"], row["depth"], row["floor"]
+        )
+    for area in new_areas:
+        place = area["placement"]
+        require(place["frame_id"] == frame["frame_id"], "SPATIAL_FRAME_ID_MISMATCH")
+        width, depth = place["footprint_width"], place["footprint_depth"]
+        if place["rotation_quarters"] % 2:
+            width, depth = depth, width
+        placements[area["area_id"]] = (place["x"], place["z"], width, depth, place["floor"])
+    bounds = frame["bounds"]
+    occupied = []
+    for area_id, (x, z, width, depth, floor) in placements.items():
+        require(bounds["min_x"] <= x and x + width - 1 <= bounds["max_x"]
+                and bounds["min_z"] <= z and z + depth - 1 <= bounds["max_z"]
+                and bounds["min_floor"] <= floor <= bounds["max_floor"],
+                "SPATIAL_OUT_OF_BOUNDS")
+        for other_id, (ox, oz, ow, od, other_floor) in occupied:
+            overlap = floor == other_floor and x < ox + ow and ox < x + width and z < oz + od and oz < z + depth
+            require(not overlap, "SPATIAL_COLLISION")
+        occupied.append((area_id, (x, z, width, depth, floor)))
+
     known_areas = set(existing_areas) | set(new_ids)
     for area in new_areas:
         require(area["parent_area_id"] in known_areas, "UNKNOWN_PARENT_AREA")
@@ -474,6 +889,46 @@ def validate_semantics(data):
     add_edges(delta["existing_edges"], base=True)
     add_edges(delta["edges"], base=False)
 
+    # Port sides are world-frame sides after the design's quarter-turn transform.
+    def port_boundary(port):
+        x, z, width, depth, floor = placements[port["area_id"]]
+        side, offset = port["boundary"]["side"], port["boundary"]["offset"]
+        side_length = width if side in ("NORTH", "SOUTH") else depth
+        require(0 <= offset < side_length, "SPATIAL_PORT_OFFSET_OUT_OF_RANGE")
+        return {
+            "NORTH": (x + offset, z, floor),
+            "EAST": (x + width, z + offset, floor),
+            "SOUTH": (x + offset, z + depth, floor),
+            "WEST": (x, z + offset, floor),
+        }[side]
+    for edge in edges:
+        source = port_by_id[edge["source_port_id"]]
+        target = port_by_id[edge["destination_port_id"]]
+        require(port_boundary(source) == port_boundary(target), "SPATIAL_EDGE_NOT_ADJACENT")
+
+    area_map_rows = delta["area_room_mappings"]
+    area_room = {row["area_id"]: row["room_id"] for row in area_map_rows}
+    require(len(area_room) == len(area_map_rows)
+            and set(area_room) == known_areas
+            and len(set(area_room.values())) == len(area_room),
+            "AREA_ROOM_MAPPING_NOT_BIJECTIVE")
+    require(all(row["world_id"] == project["world_id"] for row in area_map_rows),
+            "AREA_ROOM_MAPPING_WORLD_MISMATCH")
+    edge_rows = delta["edge_exit_mappings"]
+    edge_map = {row["edge_id"]: row for row in edge_rows}
+    expected_edge_ids = {edge["edge_id"] for edge in edges}
+    require(len(edge_map) == len(edge_rows) and set(edge_map) == expected_edge_ids,
+            "EDGE_EXIT_MAPPING_SET_MISMATCH")
+    for edge in edges:
+        mapping = edge_map[edge["edge_id"]]
+        source_area = port_by_id[edge["source_port_id"]]["area_id"]
+        target_area = port_by_id[edge["destination_port_id"]]["area_id"]
+        require(mapping["world_id"] == project["world_id"]
+                and mapping["exit_id"] == edge["edge_id"]
+                and mapping["from_room_id"] == area_room[source_area]
+                and mapping["to_room_id"] == area_room[target_area],
+                "EDGE_EXIT_MAPPING_BINDING_MISMATCH")
+
     reached, pending = set(anchors), list(anchors)
     while pending:
         current = pending.pop()
@@ -520,7 +975,7 @@ def validate_semantics(data):
 
 
 def load_case(name):
-    return json.loads((examples / name).read_text())
+    return strict_json_loads((examples / name).read_text())
 
 
 def validate_schema(data, label):
@@ -540,6 +995,7 @@ semantic_transition_pairs = {
 require(schema_transition_pairs == semantic_transition_pairs,
         "TRANSITION_MATRIX_SCHEMA_SEMANTICS_DIVERGE")
 transition_case_count = verify_project_transition_matrix()
+revised_event = next(event for event in candidate_events_fixture["validation_samples"] if event["event_type"] == "TOPOLOGY_PROJECT_REVISED")
 
 # The two success fixtures validate against both the pinned envelope and the
 # candidate closed payload schema. The commission fixture checks pin equality.
@@ -548,9 +1004,53 @@ for name in ("valid-one-room-annex.json", "valid-commissioned-topology.json"):
     validate_schema(data, name)
     validate_semantics(data)
 
+# Quarter-turn transform changes rectangular footprint bounds before port
+# adjacency is evaluated. The chosen world-frame port offsets remain exact.
+rotated = copy.deepcopy(load_case("valid-one-room-annex.json"))
+rotated_placement = {
+    "frame_id": rotated["topology_delta"]["spatial_frame"]["frame_id"],
+    "x": 1, "z": 0, "rotation_quarters": 1,
+    "footprint_width": 2, "footprint_depth": 1, "floor": 0,
+}
+rotated["area"]["placement"] = copy.deepcopy(rotated_placement)
+rotated["topology_delta"]["areas"][0]["placement"] = copy.deepcopy(rotated_placement)
+for design in (
+    rotated["project"]["design"],
+    rotated["event"]["payload"]["design"],
+    rotated["event"]["payload"]["project_after"]["design"],
+):
+    design["areas"][0]["placement"] = copy.deepcopy(rotated_placement)
+refresh_project_content_binding(rotated)
+validate_schema(rotated, "rotated-quarter-turn")
+validate_semantics(rotated)
+
+# Revision events must be exact successors and retain their pinned project basis.
+def validate_project_revision_event(event):
+    payload = event["payload"]
+    snapshot = payload["project_after"]
+    require(payload["project_revision"] == payload["project_revision_before"] + 1,
+            "PROJECT_REVISED_REVISION_NOT_SUCCESSOR")
+    require(snapshot["revision"] == payload["project_revision"]
+            and snapshot["project_id"] == payload["project_id"]
+            and snapshot["template_digest"] == payload["template_digest"]
+            and snapshot["cost_profile_digest"] == payload["cost_profile_digest"]
+            and payload["topology_revision_before"] == payload["topology_revision_after"],
+            "PROJECT_REVISED_SNAPSHOT_PIN_MISMATCH")
+validate_project_revision_event(revised_event)
+stale_revised_event = copy.deepcopy(revised_event)
+stale_revised_event["payload"]["project_revision"] += 1
+stale_revised_event["payload"]["project_after"]["revision"] += 1
+try:
+    validate_project_revision_event(stale_revised_event)
+except ConformanceError as error:
+    require(error.code == "PROJECT_REVISED_REVISION_NOT_SUCCESSOR",
+            "PROJECT_REVISED_STALE_REVISION_VECTOR_MISMATCH")
+else:
+    raise SystemExit("stale project revision event accepted")
+
 # Every negative fixture is structurally valid. The exact rejection code must
 # match its reviewed expectation; an unrelated schema or parsing error fails.
-expectations = json.loads((examples / "expectations.json").read_text())
+expectations = strict_json_loads((examples / "expectations.json").read_text())
 for name, expected_code in expectations.items():
     data = load_case(name)
     validate_schema(data, name)
@@ -560,6 +1060,42 @@ for name, expected_code in expectations.items():
         require(error.code == expected_code, "WRONG_REJECTION:" + name + ":" + error.code)
     else:
         raise SystemExit("expected semantic rejection: " + name + " => " + expected_code)
+
+
+def expect_semantic_code(data, expected):
+    try:
+        validate_semantics(data)
+    except ConformanceError as error:
+        require(error.code == expected,
+                "DIGEST_TAMPER_VECTOR_MISMATCH:" + expected + ":" + error.code)
+    else:
+        raise SystemExit("digest mutation accepted: " + expected)
+
+
+def refresh_envelope_digest(event):
+    event["digest"] = jcs_sha256(
+        {key: value for key, value in event.items() if key != "digest"}
+    )
+
+
+digest_tamper = copy.deepcopy(load_case("valid-one-room-annex.json"))
+digest_tamper["event"]["sequence"] += 1
+expect_semantic_code(digest_tamper, "EVENT_DIGEST_MISMATCH")
+for kind in ("proposal", "design"):
+    digest_tamper = copy.deepcopy(load_case("valid-one-room-annex.json"))
+    digest_tamper["event"]["payload"][kind + "_digest"] = "sha256:" + "0" * 64
+    refresh_envelope_digest(digest_tamper["event"])
+    expect_semantic_code(digest_tamper, kind.upper() + "_DIGEST_MISMATCH")
+digest_tamper = copy.deepcopy(load_case("valid-one-room-annex.json"))
+digest_tamper["event"]["payload"]["schema_digest"] = "sha256:" + "0" * 64
+refresh_envelope_digest(digest_tamper["event"])
+expect_semantic_code(digest_tamper, "SCHEMA_DIGEST_MISMATCH")
+digest_tamper = copy.deepcopy(load_case("valid-one-room-annex.json"))
+digest_tamper["topology_delta"]["spatial_frame"]["source_snapshot"]["snapshot_digest"] = "sha256:" + "0" * 64
+expect_semantic_code(digest_tamper, "SPATIAL_SNAPSHOT_DIGEST_MISMATCH")
+digest_tamper = copy.deepcopy(load_case("valid-one-room-annex.json"))
+digest_tamper["topology_delta"]["spatial_frame"]["frame_digest"] = "sha256:" + "0" * 64
+expect_semantic_code(digest_tamper, "SPATIAL_FRAME_DIGEST_MISMATCH")
 
 # Closed payload fields and required replay pins are schema-enforced.
 tampered = copy.deepcopy(load_case("valid-one-room-annex.json"))
@@ -592,7 +1128,7 @@ tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
 del tampered["commission_record"]
 require(any(validator.iter_errors(tampered)), "COMMISSION_RECORD_NOT_REQUIRED")
 tampered = copy.deepcopy(load_case("valid-commissioned-topology.json"))
-tampered["commission_record"]["template_digest"] = "0" * 64
+tampered["commission_record"]["template_digest"] = "sha256:" + "0" * 64
 try:
     validate_semantics(tampered)
 except ConformanceError as error:
@@ -600,13 +1136,177 @@ except ConformanceError as error:
 else:
     raise SystemExit("commission record pin tampering accepted")
 
+# Cross-artifact catalog and revision-event invariants. These are contract checks,
+# not runtime admission evidence.
+candidate_catalog_row = next(
+    row for row in catalog_registry["proposals"]
+    if row["catalog_version"] == "event-catalog/0.4"
+)
+require(candidate_catalog_row["type_count"] == 38
+        and len(event_types_04["allOf"][1]["oneOf"]) == 38
+        and len(topology_event_types) == 6,
+        "EVENT_CATALOG_COUNT_DRIFT")
+required_topology_names = {
+    "TOPOLOGY_PROJECT_PROPOSED", "TOPOLOGY_PROJECT_STATE_CHANGED",
+    "TOPOLOGY_PROJECT_REVISED", "TOPOLOGY_RESERVATION_SETTLED",
+    "TOPOLOGY_VALIDATION_RECORDED", "TOPOLOGY_COMMISSIONED",
+}
+require(topology_event_types == required_topology_names
+        and "six topology event types" in (root / "rfcs/RFC-0153-resident-built-topology-and-commissioning.md").read_text()
+        and "**38** candidate" in (root / "docs/EVENT-CATALOG.md").read_text()
+        and "six topology types" in (root / "specify/resident-built-topology/spec.md").read_text()
+        and "six topology event types" in case_table,
+        "EVENT_CATALOG_CROSS_ARTIFACT_DRIFT")
+require("38 types" in (root / "docs/VERSIONING.md").read_text(), "VERSIONING_CATALOG_COUNT_DRIFT")
+revised_event = next(
+    event for event in candidate_events_fixture["validation_samples"]
+    if event["event_type"] == "TOPOLOGY_PROJECT_REVISED"
+)
+revised_payload = revised_event["payload"]
+require(revised_payload["project_revision"] == revised_payload["project_revision_before"] + 1
+        and revised_payload["project_after"]["revision"] == revised_payload["project_revision"]
+        and revised_payload["project_after"]["template_digest"] == revised_payload["template_digest"]
+        and revised_payload["project_after"]["cost_profile_digest"] == revised_payload["cost_profile_digest"],
+        "PROJECT_REVISED_SNAPSHOT_PIN_MISMATCH")
+tampered_revision = copy.deepcopy(revised_event)
+del tampered_revision["payload"]["cost_profile_digest"]
+require(bool(list(catalog_validator_04.iter_errors(tampered_revision))),
+        "PROJECT_REVISED_MISSING_COST_PIN_ACCEPTED")
+
+# Exercise closed operation payloads and capability binding, plus the static
+# permission/idempotency/revision decision table. This oracle does not prove a
+# deployed authorizer; runtime gate evidence remains separate.
+operation_validator = Draft202012Validator(
+    {"$schema": "https://json-schema.org/draft/2020-12/schema",
+     "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/operation"},
+    registry=registry,
+)
+valid_operation = {
+    "version": "topology-operation/1",
+    "operation_id": "op.project.propose.1",
+    "idempotency_key": "idem.project.propose.1",
+    "world_id": "world.test",
+    "project_id": "project.test.1",
+    "expected_project_revision": 0,
+    "expected_topology_revision": 4,
+    "actor_id": "player.agent.1",
+    "kind": "PROJECT_PROPOSE",
+    "capability": "topology.project.propose",
+    "payload": {
+        "proposal": candidate_events_fixture["validation_samples"][1]["payload"]["proposal"],
+        "design": candidate_events_fixture["validation_samples"][1]["payload"]["design"],
+        "parent_area_id": "area.origin",
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:" + "a" * 64,
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:" + "b" * 64,
+    },
+}
+operation_validator.validate(valid_operation)
+operation_request_validator = Draft202012Validator(
+    {"$schema": "https://json-schema.org/draft/2020-12/schema",
+     "$ref": "https://specs.noema.dev/resident-built-topology.schema.json#/$defs/operation_request"},
+    registry=registry,
+)
+client_request = copy.deepcopy(valid_operation)
+client_request.pop("actor_id")
+operation_request_validator.validate(client_request)
+spoofed_request = copy.deepcopy(client_request)
+spoofed_request["actor_id"] = "player.victim"
+require(bool(list(operation_request_validator.iter_errors(spoofed_request))),
+        "CLIENT_ACTOR_ID_SPOOF_ACCEPTED")
+def normalize_actor_from_session(request, authenticated_player_id):
+    normalized = copy.deepcopy(request)
+    normalized["actor_id"] = authenticated_player_id
+    return normalized
+server_normalized = normalize_actor_from_session(client_request, "player.agent.1")
+operation_validator.validate(server_normalized)
+require(server_normalized["actor_id"] == "player.agent.1",
+        "SERVER_DERIVED_ACTOR_MISMATCH")
+spoofed_event = copy.deepcopy(load_case("valid-one-room-annex.json"))
+spoofed_event["event"]["actor_id"] = "player.victim"
+spoofed_event["event"]["digest"] = jcs_sha256(
+    {key: value for key, value in spoofed_event["event"].items() if key != "digest"}
+)
+try:
+    validate_semantics(spoofed_event)
+except ConformanceError as error:
+    require(error.code == "ACTOR_OWNER_MISMATCH", "EVENT_ACTOR_SPOOF_VECTOR_MISMATCH")
+else:
+    raise SystemExit("event actor spoof accepted")
+wrong_capability = copy.deepcopy(valid_operation)
+wrong_capability["capability"] = "topology.project.commission"
+require(bool(list(operation_validator.iter_errors(wrong_capability))),
+        "OPERATION_KIND_CAPABILITY_MISMATCH_ACCEPTED")
+open_payload = copy.deepcopy(valid_operation)
+open_payload["payload"]["unregistered_field"] = True
+require(bool(list(operation_validator.iter_errors(open_payload))),
+        "OPERATION_PAYLOAD_NOT_CLOSED")
+def evaluate_operation(op, *, granted, current_revision, current_topology_revision, previous_by_key):
+    require(op["capability"] in granted.get(op["actor_id"], set()), "OPERATION_SCOPE_DENIED")
+    require(op["expected_project_revision"] == current_revision, "STALE_PROJECT_REVISION")
+    require(op["expected_topology_revision"] == current_topology_revision, "STALE_TOPOLOGY_REVISION")
+    idem = (op["world_id"], op["actor_id"], op["idempotency_key"])
+    prior = previous_by_key.get(idem)
+    if prior is not None:
+        return prior
+    result = {"accepted": True, "operation_id": op["operation_id"]}
+    previous_by_key[idem] = result
+    return result
+denied = copy.deepcopy(valid_operation)
+try:
+    evaluate_operation(denied, granted={}, current_revision=0, current_topology_revision=4, previous_by_key={})
+except ConformanceError as error:
+    require(error.code == "OPERATION_SCOPE_DENIED", "UNAUTHORIZED_SCOPE_VECTOR_MISMATCH")
+else:
+    raise SystemExit("unauthorized operation vector accepted")
+stale = copy.deepcopy(valid_operation)
+stale["expected_project_revision"] = 1
+try:
+    evaluate_operation(stale, granted={"player.agent.1": {"topology.project.propose"}},
+                       current_revision=0, current_topology_revision=4, previous_by_key={})
+except ConformanceError as error:
+    require(error.code == "STALE_PROJECT_REVISION", "STALE_REVISION_VECTOR_MISMATCH")
+else:
+    raise SystemExit("stale revision operation vector accepted")
+seen_operations = {}
+first_result = evaluate_operation(valid_operation,
+    granted={"player.agent.1": {"topology.project.propose"}},
+    current_revision=0, current_topology_revision=4, previous_by_key=seen_operations)
+retry = copy.deepcopy(valid_operation)
+retry["operation_id"] = "op.project.propose.retry"
+retry_result = evaluate_operation(retry,
+    granted={"player.agent.1": {"topology.project.propose"}},
+    current_revision=0, current_topology_revision=4, previous_by_key=seen_operations)
+require(first_result == retry_result and len(seen_operations) == 1,
+        "DUPLICATE_IDEMPOTENCY_VECTOR_NOT_STABLE")
+stale_topology = copy.deepcopy(valid_operation)
+stale_topology["expected_topology_revision"] = 3
+try:
+    evaluate_operation(stale_topology,
+        granted={"player.agent.1": {"topology.project.propose"}},
+        current_revision=0, current_topology_revision=4, previous_by_key={})
+except ConformanceError as error:
+    require(error.code == "STALE_TOPOLOGY_REVISION", "STALE_TOPOLOGY_VECTOR_MISMATCH")
+else:
+    raise SystemExit("stale topology revision operation vector accepted")
+def canonical_fixture_bytes(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True,
+                      separators=(",", ":")).encode("utf-8")
+proposed_event = candidate_events_fixture["validation_samples"][1]["payload"]
+require(proposed_event["proposal_canonical_bytes"] == len(canonical_fixture_bytes(proposed_event["proposal"]))
+        and proposed_event["design_canonical_bytes"] == len(canonical_fixture_bytes(proposed_event["design"])),
+        "PROPOSAL_DESIGN_CANONICAL_BYTE_COUNT_MISMATCH")
+
 print("RFC-0153 draft conformance: 2 topology schema-valid positives, "
       + str(len(expectations)) + " exact semantic negatives, "
       + str(transition_case_count) + " lifecycle transition cases, "
-      "portable-item repair 60→95 resource/event fixture checked (proposal only), "
-      "functional service pin required/nonfunctional claim rejected, "
-      "6+ schema negatives, commission pin mismatch rejected; "
+      + "portable-item repair 60→95 resource/event fixture checked (proposal only), "
+      + "functional service pin required/nonfunctional claim rejected, "
+      + "catalog schemas/profiles and digest vectors checked, "
+      + "6+ schema negatives, commission pin mismatch rejected; "
       + str(catalog_event_count) + " candidate 0.4 events ("
-      + str(legacy_event_count) + " preserved 0.2, 5 topology), "
+      + str(legacy_event_count) + " preserved 0.2, 6 topology), "
       "0.3 reserved and draft 0.4 live negotiation refused")
 PY

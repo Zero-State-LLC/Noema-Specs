@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/topology-template-catalog-1.schema.json",
+  "title": "Topology template catalog 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "catalog_version",
+    "status",
+    "profiles"
+  ],
+  "properties": {
+    "catalog_version": {
+      "const": "topology-template-catalog/1"
+    },
+    "status": {
+      "enum": [
+        "DRAFT_UNACCEPTED",
+        "ACCEPTED"
+      ]
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/profile"
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "template_id",
+        "version",
+        "digest",
+        "footprint",
+        "limits",
+        "allowed_roles",
+        "facility_classes",
+        "port_degree_limit"
+      ],
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,128}$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 1
+        },
+        "digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "footprint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min_width",
+            "max_width",
+            "min_depth",
+            "max_depth"
+          ],
+          "properties": {
+            "min_width": {
+              "const": 1
+            },
+            "max_width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            "min_depth": {
+              "const": 1
+            },
+            "max_depth": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            }
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "areas",
+            "edges",
+            "ports",
+            "capacity"
+          ],
+          "properties": {
+            "areas": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 16
+            },
+            "edges": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 32
+            },
+            "ports": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 64
+            },
+            "capacity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 256
+            }
+          }
+        },
+        "allowed_roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "housing",
+              "commerce",
+              "infrastructure",
+              "research",
+              "civic",
+              "industrial",
+              "public_space",
+              "transport"
+            ]
+          }
+        },
+        "facility_classes": {
+          "type": "array",
+          "maxItems": 16,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "nonfunctional_shell"
+            ]
+          }
+        },
+        "port_degree_limit": {
+          "const": 1
+        }
+      }
+    }
+  }
+}

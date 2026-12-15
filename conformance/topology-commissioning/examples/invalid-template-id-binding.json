@@ -11,13 +11,84 @@
     "expected_topology_revision": 4,
     "template_id": "template.other",
     "template_version": "1.0.0",
-    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "cost_profile_id": "cost.test.annex",
-    "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+    "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
     "reservation_ids": [],
     "created_cycle": 10,
-    "updated_cycle": 10
+    "updated_cycle": 10,
+    "proposal": {
+      "need": "Construct a useful annex.",
+      "expected_outcome": "Provide persistent usable annex space.",
+      "evidence_refs": [],
+      "priority": 50,
+      "deadline_policy": {
+        "kind": "NONE"
+      }
+    },
+    "design": {
+      "schema": "topology-design/1",
+      "areas": [
+        {
+          "area_id": "area.annex.1",
+          "placement": {
+            "frame_id": "frame.world.test",
+            "x": 1,
+            "z": 0,
+            "rotation_quarters": 0,
+            "footprint_width": 2,
+            "footprint_depth": 2,
+            "floor": 0
+          }
+        }
+      ],
+      "ports": [
+        {
+          "port_id": "port.origin.annex",
+          "area_id": "area.origin",
+          "side": "EAST",
+          "offset": 0
+        },
+        {
+          "port_id": "port.annex.origin",
+          "area_id": "area.annex.1",
+          "side": "WEST",
+          "offset": 0
+        }
+      ],
+      "edges": [
+        {
+          "edge_id": "edge.origin.annex",
+          "source_port_id": "port.origin.annex",
+          "destination_port_id": "port.annex.origin",
+          "reciprocal_edge_id": "edge.annex.origin"
+        },
+        {
+          "edge_id": "edge.annex.origin",
+          "source_port_id": "port.annex.origin",
+          "destination_port_id": "port.origin.annex",
+          "reciprocal_edge_id": "edge.origin.annex"
+        }
+      ],
+      "facilities": [
+        {
+          "facility_id": "facility.annex.1",
+          "area_id": "area.annex.1",
+          "template_id": "template.test.archive-annex",
+          "template_version": "1.0.0",
+          "template_digest": "sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0"
+        }
+      ]
+    },
+    "design_digest": "sha256:f37f2af54d142c4357cb24323733da6608f4dfc41983dce04e7bb238736a19dc",
+    "authorization_decision": null,
+    "tasks": [],
+    "collaborators": [],
+    "contributions": [],
+    "outcome": null,
+    "proposal_revision": 1,
+    "design_revision": 1
   },
   "area": {
     "area_id": "area.annex.1",
@@ -30,12 +101,26 @@
     "capacity": 4,
     "access_policy_id": "access.public",
     "template_id": "template.test.annex",
-    "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+    "placement": {
+      "frame_id": "frame.world.test",
+      "x": 1,
+      "z": 0,
+      "rotation_quarters": 0,
+      "footprint_width": 2,
+      "footprint_depth": 2,
+      "floor": 0
+    },
+    "template_version": "1.0.0"
   },
   "port": {
     "port_id": "port.origin.annex",
     "area_id": "area.origin",
-    "state": "PROPOSED"
+    "state": "PROPOSED",
+    "boundary": {
+      "side": "EAST",
+      "offset": 0
+    }
   },
   "edge": {
     "edge_id": "edge.origin.annex",
@@ -45,15 +130,17 @@
     "reciprocal_edge_id": "edge.annex.origin",
     "access_policy_id": "access.public",
     "cost_profile_id": "cost.test.route",
-    "traversal_state": "OPEN"
+    "traversal_state": "OPEN",
+    "cost_profile_digest": "sha256:8e66bd5c0561ce5231d2daa6a5bd329b4b008364f18fe114647a85f0efe905ff"
   },
   "facility": {
     "facility_id": "facility.annex.1",
     "area_id": "area.annex.1",
     "state": "PROPOSED",
     "template_id": "template.test.archive-annex",
-    "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-    "capability_mode": "NONFUNCTIONAL"
+    "template_digest": "sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0",
+    "capability_mode": "NONFUNCTIONAL",
+    "template_version": "1.0.0"
   },
   "event": {
     "schema_version": "world-event/1.0",
@@ -67,27 +154,191 @@
     "payload": {
       "contract_version": "resident-built-topology/1",
       "event_catalog_version": "event-catalog/0.4",
-      "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
       "project_id": "project.test.1",
       "project_revision": 1,
       "topology_revision_before": 4,
       "topology_revision_after": 4,
       "template_id": "template.test.annex",
       "template_version": "1.0.0",
-      "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
       "cost_profile_id": "cost.test.annex",
-      "cost_profile_digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-      "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+      "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
       "parent_area_id": "area.origin",
       "expected_topology_revision": 4,
-      "design_digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      "design_digest": "sha256:f37f2af54d142c4357cb24323733da6608f4dfc41983dce04e7bb238736a19dc",
+      "proposal": {
+        "need": "Construct a useful annex.",
+        "expected_outcome": "Provide persistent usable annex space.",
+        "evidence_refs": [],
+        "priority": 50,
+        "deadline_policy": {
+          "kind": "NONE"
+        }
+      },
+      "design": {
+        "schema": "topology-design/1",
+        "areas": [
+          {
+            "area_id": "area.annex.1",
+            "placement": {
+              "frame_id": "frame.world.test",
+              "x": 1,
+              "z": 0,
+              "rotation_quarters": 0,
+              "footprint_width": 2,
+              "footprint_depth": 2,
+              "floor": 0
+            }
+          }
+        ],
+        "ports": [
+          {
+            "port_id": "port.origin.annex",
+            "area_id": "area.origin",
+            "side": "EAST",
+            "offset": 0
+          },
+          {
+            "port_id": "port.annex.origin",
+            "area_id": "area.annex.1",
+            "side": "WEST",
+            "offset": 0
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "edge.origin.annex",
+            "source_port_id": "port.origin.annex",
+            "destination_port_id": "port.annex.origin",
+            "reciprocal_edge_id": "edge.annex.origin"
+          },
+          {
+            "edge_id": "edge.annex.origin",
+            "source_port_id": "port.annex.origin",
+            "destination_port_id": "port.origin.annex",
+            "reciprocal_edge_id": "edge.origin.annex"
+          }
+        ],
+        "facilities": [
+          {
+            "facility_id": "facility.annex.1",
+            "area_id": "area.annex.1",
+            "template_id": "template.test.archive-annex",
+            "template_version": "1.0.0",
+            "template_digest": "sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0"
+          }
+        ]
+      },
+      "content_encoding": "application/json; canonicalization=RFC8785",
+      "content_retention": "permanent-world-history",
+      "project_after": {
+        "project_id": "project.test.1",
+        "world_id": "world.test",
+        "revision": 1,
+        "state": "PROPOSED",
+        "owner_player_id": "player.agent.1",
+        "parent_area_id": "area.origin",
+        "expected_topology_revision": 4,
+        "template_id": "template.other",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+        "reservation_ids": [],
+        "created_cycle": 10,
+        "updated_cycle": 10,
+        "proposal": {
+          "need": "Construct a useful annex.",
+          "expected_outcome": "Provide persistent usable annex space.",
+          "evidence_refs": [],
+          "priority": 50,
+          "deadline_policy": {
+            "kind": "NONE"
+          }
+        },
+        "design": {
+          "schema": "topology-design/1",
+          "areas": [
+            {
+              "area_id": "area.annex.1",
+              "placement": {
+                "frame_id": "frame.world.test",
+                "x": 1,
+                "z": 0,
+                "rotation_quarters": 0,
+                "footprint_width": 2,
+                "footprint_depth": 2,
+                "floor": 0
+              }
+            }
+          ],
+          "ports": [
+            {
+              "port_id": "port.origin.annex",
+              "area_id": "area.origin",
+              "side": "EAST",
+              "offset": 0
+            },
+            {
+              "port_id": "port.annex.origin",
+              "area_id": "area.annex.1",
+              "side": "WEST",
+              "offset": 0
+            }
+          ],
+          "edges": [
+            {
+              "edge_id": "edge.origin.annex",
+              "source_port_id": "port.origin.annex",
+              "destination_port_id": "port.annex.origin",
+              "reciprocal_edge_id": "edge.annex.origin"
+            },
+            {
+              "edge_id": "edge.annex.origin",
+              "source_port_id": "port.annex.origin",
+              "destination_port_id": "port.origin.annex",
+              "reciprocal_edge_id": "edge.origin.annex"
+            }
+          ],
+          "facilities": [
+            {
+              "facility_id": "facility.annex.1",
+              "area_id": "area.annex.1",
+              "template_id": "template.test.archive-annex",
+              "template_version": "1.0.0",
+              "template_digest": "sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0"
+            }
+          ]
+        },
+        "design_digest": "sha256:f37f2af54d142c4357cb24323733da6608f4dfc41983dce04e7bb238736a19dc",
+        "authorization_decision": null,
+        "tasks": [],
+        "collaborators": [],
+        "contributions": [],
+        "outcome": null,
+        "proposal_revision": 1,
+        "design_revision": 1
+      },
+      "proposal_canonical_bytes": 163,
+      "design_canonical_bytes": 920,
+      "canonicalization_version": "noema-cjson-jcs-digest/v1",
+      "hash_algorithm": "sha256",
+      "proposal_canonical_json": "{\"deadline_policy\":{\"kind\":\"NONE\"},\"evidence_refs\":[],\"expected_outcome\":\"Provide persistent usable annex space.\",\"need\":\"Construct a useful annex.\",\"priority\":50}",
+      "design_canonical_json": "{\"areas\":[{\"area_id\":\"area.annex.1\",\"placement\":{\"floor\":0,\"footprint_depth\":2,\"footprint_width\":2,\"frame_id\":\"frame.world.test\",\"rotation_quarters\":0,\"x\":1,\"z\":0}}],\"edges\":[{\"destination_port_id\":\"port.annex.origin\",\"edge_id\":\"edge.origin.annex\",\"reciprocal_edge_id\":\"edge.annex.origin\",\"source_port_id\":\"port.origin.annex\"},{\"destination_port_id\":\"port.origin.annex\",\"edge_id\":\"edge.annex.origin\",\"reciprocal_edge_id\":\"edge.origin.annex\",\"source_port_id\":\"port.annex.origin\"}],\"facilities\":[{\"area_id\":\"area.annex.1\",\"facility_id\":\"facility.annex.1\",\"template_digest\":\"sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0\",\"template_id\":\"template.test.archive-annex\",\"template_version\":\"1.0.0\"}],\"ports\":[{\"area_id\":\"area.origin\",\"offset\":0,\"port_id\":\"port.origin.annex\",\"side\":\"EAST\"},{\"area_id\":\"area.annex.1\",\"offset\":0,\"port_id\":\"port.annex.origin\",\"side\":\"WEST\"}],\"schema\":\"topology-design/1\"}",
+      "source_snapshot_id": "snapshot.world.test.4",
+      "source_snapshot_digest": "sha256:81504776fb97803bb9f1c053a20077fc24ab1a35133d660d3d758b10634a4d42",
+      "spatial_frame_id": "frame.world.test",
+      "spatial_frame_digest": "sha256:458fd1714ab06e5184d318338245efa517f2a582faf96c64415fc15748920dc0"
     },
     "provenance": {
       "actor_kind": "AgentPlayer",
       "action_idempotency_key": "action.project.1"
     },
     "previous_digest": null,
-    "digest": "1111111111111111111111111111111111111111111111111111111111111111"
+    "digest": "sha256:5783c689f1bf1c71460027171ced4ddae479740999158bb0e4939716bc224707"
   },
   "topology_delta": {
     "base_topology_revision": 4,
@@ -106,19 +357,37 @@
         "capacity": 4,
         "access_policy_id": "access.public",
         "template_id": "template.test.annex",
-        "template_digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "placement": {
+          "frame_id": "frame.world.test",
+          "x": 1,
+          "z": 0,
+          "rotation_quarters": 0,
+          "footprint_width": 2,
+          "footprint_depth": 2,
+          "floor": 0
+        },
+        "template_version": "1.0.0"
       }
     ],
     "ports": [
       {
         "port_id": "port.origin.annex",
         "area_id": "area.origin",
-        "state": "PROPOSED"
+        "state": "PROPOSED",
+        "boundary": {
+          "side": "EAST",
+          "offset": 0
+        }
       },
       {
         "port_id": "port.annex.origin",
         "area_id": "area.annex.1",
-        "state": "PROPOSED"
+        "state": "PROPOSED",
+        "boundary": {
+          "side": "WEST",
+          "offset": 0
+        }
       }
     ],
     "edges": [
@@ -130,7 +399,8 @@
         "reciprocal_edge_id": "edge.annex.origin",
         "access_policy_id": "access.public",
         "cost_profile_id": "cost.test.route",
-        "traversal_state": "OPEN"
+        "traversal_state": "OPEN",
+        "cost_profile_digest": "sha256:8e66bd5c0561ce5231d2daa6a5bd329b4b008364f18fe114647a85f0efe905ff"
       },
       {
         "edge_id": "edge.annex.origin",
@@ -140,7 +410,8 @@
         "reciprocal_edge_id": "edge.origin.annex",
         "access_policy_id": "access.public",
         "cost_profile_id": "cost.test.route",
-        "traversal_state": "OPEN"
+        "traversal_state": "OPEN",
+        "cost_profile_digest": "sha256:8e66bd5c0561ce5231d2daa6a5bd329b4b008364f18fe114647a85f0efe905ff"
       }
     ],
     "facilities": [
@@ -149,15 +420,92 @@
         "area_id": "area.annex.1",
         "state": "PROPOSED",
         "template_id": "template.test.archive-annex",
-        "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
-        "capability_mode": "NONFUNCTIONAL"
+        "template_digest": "sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0",
+        "capability_mode": "NONFUNCTIONAL",
+        "template_version": "1.0.0"
       }
     ],
     "accessible_anchor_area_ids": [
       "area.origin"
     ],
     "existing_ports": [],
-    "existing_edges": []
+    "existing_edges": [],
+    "spatial_frame": {
+      "frame_id": "frame.world.test",
+      "schema": "spatial-grid/1",
+      "unit_meters": 4,
+      "axis": "X-east/Z-south/Y-floor",
+      "origin": {
+        "anchor_area_id": "area.origin",
+        "x": 0,
+        "z": 0,
+        "floor": 0
+      },
+      "bounds": {
+        "min_x": -256,
+        "max_x": 256,
+        "min_z": -256,
+        "max_z": 256,
+        "min_floor": 0,
+        "max_floor": 16
+      },
+      "collision_rule": "half-open-cell-rectangles-no-overlap",
+      "source_snapshot": {
+        "snapshot_id": "snapshot.world.test.4",
+        "world_id": "world.test",
+        "topology_revision": 4,
+        "area_placements": [
+          {
+            "area_id": "area.origin",
+            "x": 0,
+            "z": 0,
+            "floor": 0,
+            "width": 1,
+            "depth": 1,
+            "rotation_quarters": 0
+          }
+        ],
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256",
+        "snapshot_canonical_json": "{\"area_placements\":[{\"area_id\":\"area.origin\",\"depth\":1,\"floor\":0,\"rotation_quarters\":0,\"width\":1,\"x\":0,\"z\":0}],\"snapshot_id\":\"snapshot.world.test.4\",\"topology_revision\":4,\"world_id\":\"world.test\"}",
+        "snapshot_digest": "sha256:81504776fb97803bb9f1c053a20077fc24ab1a35133d660d3d758b10634a4d42"
+      },
+      "canonicalization_version": "noema-cjson-jcs-digest/v1",
+      "hash_algorithm": "sha256",
+      "frame_digest": "sha256:458fd1714ab06e5184d318338245efa517f2a582faf96c64415fc15748920dc0"
+    },
+    "area_room_mappings": [
+      {
+        "world_id": "world.test",
+        "topology_revision": 4,
+        "area_id": "area.origin",
+        "room_id": "room.origin"
+      },
+      {
+        "world_id": "world.test",
+        "topology_revision": 4,
+        "area_id": "area.annex.1",
+        "room_id": "room.annex.1"
+      }
+    ],
+    "edge_exit_mappings": [
+      {
+        "world_id": "world.test",
+        "topology_revision": 4,
+        "edge_id": "edge.origin.annex",
+        "exit_id": "edge.origin.annex",
+        "from_room_id": "room.origin",
+        "to_room_id": "room.annex.1"
+      },
+      {
+        "world_id": "world.test",
+        "topology_revision": 4,
+        "edge_id": "edge.annex.origin",
+        "exit_id": "edge.annex.origin",
+        "from_room_id": "room.annex.1",
+        "to_room_id": "room.origin"
+      }
+    ]
   },
   "principal": {
     "principal_type": "AgentPlayer",

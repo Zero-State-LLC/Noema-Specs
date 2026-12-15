@@ -14,11 +14,11 @@ This specification gives concrete workflows for the intent record (#602) and wor
 
 1. Observe a need using permissioned world observation; record it as a belief, not fact.
 2. Survey candidate parent area and site. Only observed or reliably reported information may inform the proposal; access is checked separately from knowledge.
-3. Propose a bounded project with a closed, version-pinned semantic template, graph delta, facilities, roles, resource estimate, tasks, collaborators, and expected service outcome. Proposal does not mutate world state.
+3. Propose a bounded project with references to the closed `topology-template-catalog/1` and `topology-cost-catalog/1` profiles, graph delta, facilities, roles, resource estimate, tasks, collaborators, and expected service outcome. The catalog records define executable bounds for review; their `DRAFT_UNACCEPTED` status prevents runtime use.
 4. Authoritative admission authenticates the Agent Player, validates permissions and current revisions, enforces finite quotas and idempotency, and creates a durable project.
 5. Funding reserves the pinned resource requirements atomically. Unavailable or already-reserved resources block/reject without partial reservation.
 6. Players accept/decline assigned tasks. Valid work advances authoritative project progress and may consume the referenced materials. Partial topology remains a non-traversable, non-functional shell.
-7. Validation checks graph integrity, connectivity, access, capacity, collisions, template limits, permissions, reservations, and facility service references against current authoritative revisions.
+7. Validation checks graph integrity, connectivity, access, capacity, collisions, world-rule and template-profile limits, permissions, reservations, and facility service references against current authoritative revisions. Profiles remain unusable by runtime until Gate B.
 8. Commission compares expected revisions and atomically activates the full graph/facilities with a CommissionRecord and ordered event(s), or activates none.
 9. Runtime commits the resulting state and ledger. Godot/WATCH update from those committed events. HumanPrincipal can observe according to existing WATCH policy but gets no world mutation action from this contract.
 10. Project failure, cancellation, blocked permission, resource loss, or collaborator unavailability enters a durable state; remaining collaborators may replan using existing authorized actions. Reservation settlement occurs exactly once under the pinned cost profile.
@@ -34,11 +34,11 @@ This specification gives concrete workflows for the intent record (#602) and wor
 
 ## Normative contract summary
 
-The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and five topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 draft-only and 0.3 reserved/unregistered. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md).
+The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and six topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 draft-only and 0.3 reserved/unregistered. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md). Spatial and replay digests use RFC 8785 JCS UTF-8 bytes and the Replay-required `sha256:` + 64 lowercase hex form; immutable source snapshot bytes and proposal/design canonical bytes are retained for replay.
 
 ### Topology model
 
-Areas are atomic nodes. Ports and directed edges are explicit. Bidirectionality is two explicit reciprocal directed edges. No edge is inferred from proximity, geometry, route_link, or a client. Commissioned ordinary expansion must be reachable from existing public topology; sealed special locations require a specifically pinned template and access policy. No dangling endpoint, self-edge, duplicate ID, implicit reciprocity, or hidden endpoint disclosure is valid.
+Areas are atomic nodes with deterministic spatial footprints; ports and directed edges are explicit. Bidirectionality is two explicit reciprocal directed edges. No edge is inferred from proximity, geometry, route_link, or a client. Commissioned ordinary expansion must be reachable from existing public topology; sealed special locations require a specifically pinned template and access policy. No dangling endpoint, self-edge, duplicate ID, implicit reciprocity, or hidden endpoint disclosure is valid.
 
 ### Project lifecycle
 
@@ -50,7 +50,7 @@ Player action authority is required for each distinct scope: project, site, topo
 
 ### Costs and facilities
 
-Topology project construction costs and resource types are pinned by a future accepted template/cost catalog; this RFC does not invent new construction costs. Facility operating services are separately pinned; the candidate repair service reuses existing item-catalog values. Reservations are bound to project/source/resource and settled once. A facility declares `FUNCTIONAL` or `NONFUNCTIONAL`; functional facilities require an admitted service contract ID and digest, while nonfunctional structures carry no service claim. Candidate `service.portable-item-repair:1` is specified against existing Noema `REPAIR` behavior and has a deterministic example effect; it remains unaccepted/unadmitted, and topology runtime integration is not implemented. Admission plus an authoritative end-to-end effect remain release blockers.
+The candidate cost catalog defines bounded integer reservation lines, task settlement caps, and release of unconsumed amounts; `max_lines` must be at least the number of declared lines and no greater than 32. Its profiles are content-addressed and closed. Draft conformance exercises reserve, partial consumption, duplicate settlement retry, terminal cancellation/failure, release, and conservation in a deterministic fixture oracle. That oracle is not reducer or runtime evidence. The catalog remains `DRAFT_UNACCEPTED`, so no runtime reservation or settlement is authorized. Facility operating services are separately pinned; the candidate repair service reuses existing item-catalog values. A facility declares `FUNCTIONAL` or `NONFUNCTIONAL`; functional facilities require an admitted service contract ID and digest, while nonfunctional structures carry no service claim. Candidate `service.portable-item-repair:1` is specified against existing Noema `REPAIR` behavior and has a deterministic example effect; it remains unaccepted/unadmitted, and topology runtime integration is not implemented. Admission plus an authoritative end-to-end effect remain release blockers.
 
 ### Events and replay
 
@@ -60,15 +60,15 @@ The proposed event family is candidate catalog 0.4 (`event-catalog/0.3` is reser
 
 Every world opts into finite limits for areas, edges, entities, projects, resources, and projection payloads. Limits are enforced before reservation and at commission. Existing worlds remain on current pins until an explicit staged migration; IDs, memories, events, commitments and permissions remain intact.
 
-## Open questions
+## Acceptance scope and remaining contract dependencies
 
-1. How will topology facilities map into existing room-scoped runtime service actions, starting with the candidate workshop repair service, and which area/facility templates should be enabled after that adapter is tested?
-2. What finite default quota values fit measured world/runtime constraints? A runtime benchmark must set values before acceptance of an executable catalog.
-3. Which existing event payload/reducer patterns support atomic multi-entity activation, or is one new commission event required? Maintain one event batch and one canonical transaction.
-4. What exact action envelope and authorization capability names can be added without contradicting frozen v0.1 action/help guarantees?
-5. Which deterministic structural/collision representation is available to the runtime and projection layer?
-6. What cost profile and settlement semantics apply to each initial template?
-7. What migration negotiation behavior can existing deployed clients support?
+Gate A is not passed or owner-accepted. The RFC and machine-readable `topology-template-catalog/1` and `topology-cost-catalog/1` drafts define closed, bounded profile semantics and JCS digest rules for review. Their profile records are not accepted runtime policy. Gate B still requires owner acceptance and registry admission before any profile or runtime operation is usable. No draft reference is usable by the current runtime.
+
+## Decisions and implementation follow-ups
+
+The action envelope and capability matrix are closed in `topology-operation/1`; proposal creation uses server-bound `project_id` and expected project revision 0, while later writes bind the current revision. `spatial-grid/1` is the integer 4 m grid with explicit placements bound to an immutable authoritative source snapshot, fixed world-frame boundary ports, half-open footprint collision, and exact mapped edge/exit relationships. The closed template/cost catalogs set finite geometry, capacity, line-count, integer amount, task consumption, and release bounds. Replay digests follow RFC 8785 JCS and the `sha256:` + 64 lowercase hex form. Each topology event has one shared closed payload schema; candidate 0.4 contains 38 types (the 32 unchanged v0.2 bindings plus six topology events). The durable project revision event is `TOPOLOGY_PROJECT_REVISED` and carries the complete snapshot plus common topology/template/cost pins.
+
+Implementation qualification still needs owner acceptance and registry admission of these draft catalogs, measured world quotas, authoritative reserve/settle/release reducer conformance across retries and failures, atomic persistence evidence, service adapter evidence, and deployed-client migration negotiation tests. Schema and fixture-oracle conformance do not satisfy runtime admission, and these gaps remain unpassed Gate A/B/C requirements.
 
 ## Workflows used
 
