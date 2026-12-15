@@ -22,7 +22,7 @@
   "area": {
     "area_id": "area.annex.1",
     "world_id": "world.test",
-    "parent_area_id": "area.origin",
+    "parent_area_id": "area.bridge",
     "state": "PROPOSED",
     "strategic_roles": [
       "infrastructure"
@@ -34,7 +34,7 @@
   },
   "port": {
     "port_id": "port.origin.annex",
-    "area_id": "area.origin",
+    "area_id": "area.bridge",
     "state": "PROPOSED"
   },
   "edge": {
