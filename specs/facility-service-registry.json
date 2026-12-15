@@ -2,5 +2,12 @@
   "schema_version": "noema.facility-service-registry/1",
   "status": "DRAFT_UNACCEPTED",
   "admitted": [],
-  "proposals": []
+  "proposals": [
+    {
+      "service_contract_id": "service.portable-item-repair/1",
+      "service_contract_digest": "8882cb7b3a4910fa8bee7edb7ad8676db1194b46b6816b57e1205ba2aa04eae0",
+      "status": "DRAFT_UNACCEPTED",
+      "spec_path": "specs/facility-services/portable-item-repair-1.0.json"
+    }
+  ]
 }

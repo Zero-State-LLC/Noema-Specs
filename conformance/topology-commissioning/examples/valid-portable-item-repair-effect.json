@@ -1,0 +1,54 @@
+{
+  "service_contract_id": "service.portable-item-repair/1",
+  "service_contract_digest": "8882cb7b3a4910fa8bee7edb7ad8676db1194b46b6816b57e1205ba2aa04eae0",
+  "status": "EXAMPLE_ONLY_NOT_RUNTIME_EVIDENCE",
+  "request": {
+    "principal_type": "AgentPlayer",
+    "area_public": true,
+    "area_hidden": false,
+    "facility_state": "COMMISSIONED",
+    "facility_operational": true,
+    "item_owner": "player.resident.1",
+    "item_carried": true,
+    "item_archetype": "arc_welder",
+    "condition_before": 60,
+    "max_condition": 100,
+    "budget_before": {
+      "energy": 12,
+      "compute": 6,
+      "storage": 3
+    },
+    "generic_cargo_lots_before": 1
+  },
+  "expected": {
+    "accepted": true,
+    "condition_after": 95,
+    "budget_after": {
+      "energy": 10,
+      "compute": 5,
+      "storage": 4
+    },
+    "generic_cargo_lots_after": 0,
+    "events": [
+      {
+        "sequence": 1,
+        "event_type": "BUDGET_CONSUMED",
+        "reason": "REPAIR_ITEM",
+        "cost_paid": {
+          "energy": 2,
+          "compute": 1,
+          "storage": 1
+        }
+      },
+      {
+        "sequence": 2,
+        "event_type": "ENTITY_UPDATE",
+        "entity_id": "item.resident.1.arc-welder",
+        "set": {
+          "condition": 95
+        }
+      }
+    ]
+  },
+  "note": "Deterministic contract fixture only. It does not prove the topology runtime can project a commissioned facility into the existing room-scoped REPAIR affordance."
+}

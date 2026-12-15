@@ -5,6 +5,7 @@ PYTHON="${NOEMA_VALIDATION_VENV:-$ROOT/.venv}/bin/python"
 if [[ ! -x "$PYTHON" ]]; then PYTHON="$(command -v python3)"; fi
 "$PYTHON" - "$ROOT" <<'PY'
 import copy
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -23,6 +24,9 @@ catalog_02 = json.loads((root / "specs/event-catalog-0.2.schema.json").read_text
 catalog_04 = json.loads((root / "specs/event-catalog-0.4.schema.json").read_text())
 catalog_registry = json.loads((root / "specs/event-catalog-registry.json").read_text())
 service_registry = json.loads((root / "specs/facility-service-registry.json").read_text())
+service_contract_path = root / "specs/facility-services/portable-item-repair-1.0.json"
+service_contract = json.loads(service_contract_path.read_text())
+service_digest = hashlib.sha256(service_contract_path.read_bytes()).hexdigest()
 admitted_services = {
     row["service_contract_id"]: row["service_contract_digest"]
     for row in service_registry["admitted"]
@@ -54,6 +58,41 @@ require(set(service_registry) == {"schema_version", "status", "admitted", "propo
         and service_registry["status"] == "DRAFT_UNACCEPTED"
         and service_registry["admitted"] == [],
         "FACILITY_SERVICE_CATALOG_UNEXPECTEDLY_ADMITTED")
+require(service_contract["status"] == "DRAFT_UNACCEPTED"
+        and service_contract["service_contract_id"] == "service.portable-item-repair/1"
+        and service_contract["effect"]["condition_delta"] == 35,
+        "FACILITY_SERVICE_PROPOSAL_INVALID")
+proposal_rows = {row["service_contract_id"]: row for row in service_registry["proposals"]}
+require(proposal_rows.get(service_contract["service_contract_id"]) == {
+    "service_contract_id": service_contract["service_contract_id"],
+    "service_contract_digest": service_digest,
+    "status": "DRAFT_UNACCEPTED",
+    "spec_path": "specs/facility-services/portable-item-repair-1.0.json",
+}, "FACILITY_SERVICE_PROPOSAL_DIGEST_MISMATCH")
+service_effect = json.loads((examples / "valid-portable-item-repair-effect.json").read_text())
+expected_effect, request = service_effect["expected"], service_effect["request"]
+require(service_effect["service_contract_id"] == service_contract["service_contract_id"]
+        and service_effect["service_contract_digest"] == service_digest,
+        "SERVICE_EFFECT_CONTRACT_PIN_MISMATCH")
+require(request["condition_before"] < request["max_condition"]
+        and expected_effect["condition_after"] == min(
+            request["max_condition"],
+            request["condition_before"] + service_contract["effect"]["condition_delta"],
+        ),
+        "SERVICE_EFFECT_CONDITION_MISMATCH")
+require(expected_effect["budget_after"] == {
+    "energy": request["budget_before"]["energy"] - service_contract["cost"]["energy"],
+    "compute": request["budget_before"]["compute"] - service_contract["cost"]["compute"],
+    "storage": request["budget_before"]["storage"] + 1,
+} and expected_effect["generic_cargo_lots_after"]
+        == request["generic_cargo_lots_before"] - service_contract["cost"]["generic_cargo_lots_consumed"],
+        "SERVICE_EFFECT_RESOURCE_MISMATCH")
+require(expected_effect["events"] == [
+    {"sequence": 1, "event_type": "BUDGET_CONSUMED", "reason": "REPAIR_ITEM",
+     "cost_paid": {"energy": 2, "compute": 1, "storage": 1}},
+    {"sequence": 2, "event_type": "ENTITY_UPDATE",
+     "entity_id": "item.resident.1.arc-welder", "set": {"condition": 95}},
+], "SERVICE_EFFECT_EVENT_MISMATCH")
 
 # Catalog proposal admission and compatibility checks. Candidate schemas are
 # validated directly for review, but the live negotiation registry remains closed.
@@ -535,9 +574,10 @@ except ConformanceError as error:
 else:
     raise SystemExit("commission record pin tampering accepted")
 
-print("RFC-0153 draft conformance: 2 schema-valid positives, "
+print("RFC-0153 draft conformance: 2 topology schema-valid positives, "
       + str(len(expectations)) + " exact semantic negatives, "
       + str(transition_case_count) + " lifecycle transition cases, "
+      "portable-item repair 60→95 resource/event fixture checked (proposal only), "
       "functional service pin required/nonfunctional claim rejected, "
       "6+ schema negatives, commission pin mismatch rejected; "
       + str(catalog_event_count) + " candidate 0.4 events ("

@@ -50,7 +50,7 @@ Player action authority is required for each distinct scope: project, site, topo
 
 ### Costs and facilities
 
-Cost amounts and resource types are pinned by a future accepted template/cost catalog; this RFC deliberately does not invent current costs or capability. Reservations are bound to project/source/resource and settled once. A facility declares `FUNCTIONAL` or `NONFUNCTIONAL`; functional facilities require an admitted service contract ID and digest, while nonfunctional structures carry no service claim. This draft admits no service catalog; a measurable service contract and authoritative effect remain release blockers.
+Topology project construction costs and resource types are pinned by a future accepted template/cost catalog; this RFC does not invent new construction costs. Facility operating services are separately pinned; the candidate repair service reuses existing item-catalog values. Reservations are bound to project/source/resource and settled once. A facility declares `FUNCTIONAL` or `NONFUNCTIONAL`; functional facilities require an admitted service contract ID and digest, while nonfunctional structures carry no service claim. Candidate `service.portable-item-repair/1` is specified against existing Noema `REPAIR` behavior and has a deterministic example effect; it remains unaccepted/unadmitted, and topology runtime integration is not implemented. Admission plus an authoritative end-to-end effect remain release blockers.
 
 ### Events and replay
 
@@ -62,7 +62,7 @@ Every world opts into finite limits for areas, edges, entities, projects, resour
 
 ## Open questions
 
-1. Which initial area and facility templates deliver useful capabilities supported by existing runtime services? Each needs a separately evidenced service contract.
+1. How will topology facilities map into existing room-scoped runtime service actions, starting with the candidate workshop repair service, and which area/facility templates should be enabled after that adapter is tested?
 2. What finite default quota values fit measured world/runtime constraints? A runtime benchmark must set values before acceptance of an executable catalog.
 3. Which existing event payload/reducer patterns support atomic multi-entity activation, or is one new commission event required? Maintain one event batch and one canonical transaction.
 4. What exact action envelope and authorization capability names can be added without contradicting frozen v0.1 action/help guarantees?

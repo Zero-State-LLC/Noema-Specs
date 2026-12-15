@@ -52,7 +52,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | Fixture/check | Acceptance cases covered |
 |---|---|
 | `valid-one-room-annex.json` | T01 proposal envelope, T05 graph shape, schema/envelope composition |
-| `valid-commissioned-topology.json` | T06 atomic commission record/event binding and version pins; facility is explicitly nonfunctional because no service catalog is admitted |
+| `valid-commissioned-topology.json` | T06 atomic commission record/event binding and version pins; facility is explicitly nonfunctional because the draft registry has no admitted service |
 | `invalid-human-mutation.json` | T11 exact `NO_PLAYER_MUTATION_SCOPE` |
 | `invalid-dangling-edge.json` | T14 exact `DANGLING_PORT` |
 | `invalid-existing-area-collision.json` | T14 existing ID collision |
@@ -61,6 +61,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-closed-base-route.json` | T14 a commissioned but closed base edge cannot supply a traversable path |
 | `invalid-commission-record-entity-id.json` | CommissionRecord activated IDs must equal commissioned topology delta IDs |
 | `invalid-commissioned-entity-state.json` | Commission event cannot name entities that are not commissioned |
+| `valid-portable-item-repair-effect.json` | Candidate repair service has a deterministic 60→95 effect and exact resource/event result; fixture only, not runtime evidence |
 | `invalid-functional-service-not-admitted.json` | A pinned but unadmitted service cannot make a facility functional |
 | `invalid-commission-port-state.json` | Every activated port must be commissioned |
 | `invalid-project-event-binding.json` | Event project ID/revision must equal the project record |
@@ -81,7 +82,7 @@ The remaining T02–T04, T07–T10 (including an admitted measurable service), T
 
 Positive examples are `examples/valid-one-room-annex.json` and `examples/valid-commissioned-topology.json`. Schema-valid negative examples and their exact semantic codes are listed in `examples/expectations.json`; schema failure or an unrelated rejection does not satisfy a negative case.
 
-The example topology uses a single new atomic area, two ports, two explicit directed edges, and one explicitly `NONFUNCTIONAL` structure. The draft registry `specs/facility-service-registry.json` deliberately has no admitted facility service. `FUNCTIONAL` facilities require service ID and digest pins; that alone is insufficient without an admitted contract and a measurable authoritative service effect. The validator also exercises the transition matrix, blocked-stage resume rule, terminal immutability, and illegal stage jumps.
+The example topology uses a single new atomic area, two ports, two explicit directed edges, and one explicitly `NONFUNCTIONAL` structure. The draft service registry has one unaccepted repair candidate and no admitted services. `FUNCTIONAL` facilities require a pinned contract that is actually admitted. The validator checks the candidate's deterministic effect fixture alongside the transition matrix and lifecycle guards; this is static conformance evidence, not runtime service evidence.
 
 ## Required implementation evidence
 
