@@ -29,11 +29,15 @@
     },
     "commission_record": {
       "$ref": "#/$defs/commission_record"
+    },
+    "event": {
+      "$ref": "#/$defs/event"
     }
   },
   "required": [
     "contract_version",
-    "event_catalog_version"
+    "event_catalog_version",
+    "event"
   ],
   "$defs": {
     "id": {
@@ -368,6 +372,93 @@
         "activated_facility_ids",
         "validation_digest",
         "event_sequence"
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_type": {
+          "enum": [
+            "TOPOLOGY_PROJECT_PROPOSED",
+            "TOPOLOGY_PROJECT_STATE_CHANGED",
+            "TOPOLOGY_RESERVATION_SETTLED",
+            "TOPOLOGY_VALIDATION_RECORDED",
+            "TOPOLOGY_COMMISSIONED"
+          ]
+        },
+        "schema_version": {
+          "const": "world-event/1.0"
+        },
+        "world_id": {
+          "$ref": "#/$defs/id"
+        },
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cycle": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "actor_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "project_id": {
+          "$ref": "#/$defs/id"
+        },
+        "project_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "topology_revision_before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "topology_revision_after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "contract_version": {
+          "const": "resident-built-topology/1"
+        },
+        "event_catalog_version": {
+          "const": "event-catalog/0.3"
+        },
+        "schema_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "template_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "cost_profile_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_type",
+        "schema_version",
+        "world_id",
+        "event_id",
+        "cycle",
+        "sequence",
+        "project_id",
+        "project_revision",
+        "topology_revision_before",
+        "topology_revision_after",
+        "contract_version",
+        "event_catalog_version",
+        "schema_digest",
+        "payload"
       ]
     }
   }
