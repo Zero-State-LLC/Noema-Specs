@@ -43,7 +43,7 @@
     "runtime_budget_delta": {
       "energy": -2,
       "compute": -1,
-      "storage": 1
+      "storage_formula": "min(effective_storage_capacity, max(0, floor(storage_before)) + generic_cargo_lots_consumed)"
     }
   },
   "effect": {
@@ -54,17 +54,25 @@
   "event_sequence": [
     {
       "event_type": "BUDGET_CONSUMED",
-      "reason": "REPAIR_ITEM",
-      "cost_paid": {
-        "energy": 2,
-        "compute": 1,
-        "storage": 1
+      "payload": {
+        "player_id": "$principal_id",
+        "cost_paid": {
+          "energy": 2,
+          "compute": 1,
+          "storage": 1
+        },
+        "reason": "REPAIR_ITEM"
       }
     },
     {
       "event_type": "ENTITY_UPDATE",
-      "field": "item.condition",
-      "value": "computed_effect"
+      "payload": {
+        "entity_id": "$target_item_id",
+        "set": {
+          "condition": "$condition_after"
+        },
+        "unset": []
+      }
     }
   ],
   "idempotency": "The same committed command idempotency key returns the original result and does not repeat resource consumption or the item update.",
