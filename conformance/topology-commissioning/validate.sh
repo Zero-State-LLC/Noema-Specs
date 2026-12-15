@@ -66,9 +66,19 @@ def validate_semantics(data):
         all(area["world_id"] == project["world_id"] for area in delta["areas"]),
         "AREA_WORLD_MISMATCH",
     )
-    if "area" in data:
-        require(data["area"]["world_id"] == project["world_id"],
-                "AREA_WORLD_MISMATCH")
+    for root_key, delta_key, id_key in (
+        ("area", "areas", "area_id"),
+        ("port", "ports", "port_id"),
+        ("edge", "edges", "edge_id"),
+        ("facility", "facilities", "facility_id"),
+    ):
+        if root_key in data:
+            matches = [
+                entity for entity in delta[delta_key]
+                if entity.get(id_key) == data[root_key].get(id_key)
+            ]
+            require(len(matches) == 1 and matches[0] == data[root_key],
+                    "TOPOLOGY_BUNDLE_DUPLICATE_MISMATCH")
     require(
         delta["base_topology_revision"] == payload["topology_revision_before"]
         and project["expected_topology_revision"] == delta["base_topology_revision"],
