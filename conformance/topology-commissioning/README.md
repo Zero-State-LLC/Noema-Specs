@@ -53,6 +53,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-existing-area-collision.json` | T14 existing ID collision |
 | `invalid-closed-edge.json` | T14 no open traversable proposed path |
 | `invalid-inprogress-base-route.json` | T14 an in-progress base edge cannot supply a traversable path |
+| `invalid-closed-base-route.json` | T14 a commissioned but closed base edge cannot supply a traversable path |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
 The remaining T02–T04, T07–T10, T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures. Their implementation evidence remains a release gate.
