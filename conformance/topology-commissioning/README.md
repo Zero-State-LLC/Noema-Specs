@@ -40,10 +40,10 @@ The harness validates the direct additive relationship: every v0.2 event binding
 | T21 | Crash after commit before client delivery | Replay/readback shows commission exactly once; client resnapshot converges |
 | T22 | Event sequence gap or digest mismatch | Client stops applying and requests authoritative resnapshot; canonical state is unaffected |
 | T23 | Reserved/unregistered catalog or unsupported client pin | Negotiation fails closed; no event is skipped/reinterpreted and no incompatible snapshot is applied |
-| T23 | Client supplies arbitrary geometry, service capability, owner Player ID or hidden data | Untrusted fields ignored/rejected; server-owned canonical values prevail |
-| T24 | Cancel/fail project after partial work | Terminal state and pinned resource settlement occur exactly once; no live partial edge |
-| T25 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
-| T26 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
+| T24 | Client supplies arbitrary geometry, service capability, owner Player ID or hidden data | Untrusted fields ignored/rejected; server-owned canonical values prevail |
+| T25 | Cancel/fail project after partial work | Terminal state and pinned resource settlement occur exactly once; no live partial edge |
+| T26 | Legacy world without candidate pin | No topology change or auto-migration; old event interpretations preserved |
+| T27 | A commissioned facility has no admitted service contract | Cannot be declared functional; reject template or mark nonfunctional by explicitly pinned rule |
 
 Run the semantic conformance check with `bash conformance/topology-commissioning/validate.sh`. It validates the draft schema and every fixture against the currently pinned `world-event/1.0` envelope, requires closed event payloads and replay pins, checks commission-record equality, and asserts exact semantic rejection codes for structurally valid negative fixtures. It does not implement reducer, persistence, idempotency, permission, settlement, or client behavior; those require isolated runtime integration evidence. Repository CI invokes the check as a dedicated step after installing `validation/requirements-validation.txt`.
 
@@ -76,7 +76,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 | `invalid-root-area-duplicate.json`, `invalid-root-port-duplicate.json`, `invalid-root-edge-duplicate.json`, `invalid-root-facility-duplicate.json` | Optional root summaries must exactly match one topology-delta entity |
 | Mutated closed-payload, missing-cost-pin, missing-envelope-time checks | T15/T22 structural fail-closed validation |
 
-The remaining T02–T04, T07–T10 (including an admitted measurable service), T12–T13, T16–T26 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures alone. Their implementation evidence remains a release gate.
+The remaining T02–T04, T07–T10 (including an admitted measurable service), T12–T13, T16–T27 outcomes require runtime, persistence, client, or migration implementations and cannot be demonstrated by specification fixtures alone. Their implementation evidence remains a release gate.
 
 ## Fixture shape
 
