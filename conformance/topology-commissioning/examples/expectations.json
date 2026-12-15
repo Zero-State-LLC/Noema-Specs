@@ -6,5 +6,10 @@
   "invalid-inprogress-base-route.json": "NO_TRAVERSABLE_PATH",
   "invalid-closed-base-route.json": "NO_TRAVERSABLE_PATH",
   "invalid-commission-record-entity-id.json": "COMMISSION_ENTITY_SET_MISMATCH",
-  "invalid-commissioned-entity-state.json": "COMMISSION_ENTITY_STATE_MISMATCH"
+  "invalid-commissioned-entity-state.json": "COMMISSION_ENTITY_STATE_MISMATCH",
+  "invalid-project-event-binding.json": "PROJECT_EVENT_BINDING_MISMATCH",
+  "invalid-proposed-topology-base-revision.json": "TOPOLOGY_REVISION_BINDING_MISMATCH",
+  "invalid-commission-topology-base-revision.json": "TOPOLOGY_REVISION_BINDING_MISMATCH",
+  "invalid-commission-topology-revision-step.json": "TOPOLOGY_REVISION_NOT_INCREMENTED",
+  "invalid-commission-port-state.json": "COMMISSION_ENTITY_STATE_MISMATCH"
 }
