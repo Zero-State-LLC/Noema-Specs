@@ -52,5 +52,24 @@
     "state": "PROPOSED",
     "template_id": "template.test.archive-annex",
     "template_digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  },
+  "event": {
+    "event_type": "TOPOLOGY_PROJECT_PROPOSED",
+    "schema_version": "world-event/1.0",
+    "world_id": "world.test",
+    "event_id": "event.project-proposed.1",
+    "cycle": 10,
+    "sequence": 91,
+    "actor_id": "player.agent.1",
+    "project_id": "project.test.1",
+    "project_revision": 1,
+    "topology_revision_before": 4,
+    "topology_revision_after": 4,
+    "contract_version": "resident-built-topology/1",
+    "event_catalog_version": "event-catalog/0.3",
+    "schema_digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+    "payload": {
+      "proposal_digest": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
   }
 }
