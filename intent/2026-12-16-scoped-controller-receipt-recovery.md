@@ -12,7 +12,7 @@ This intent records the desired outcome and evidence for the later contract work
 
 ## Problem
 
-Durable SDK commands and Orin journals survive a Controller restart. Today a replacement Controller must submit the command again to obtain its outcome through the public command path, or retain an unresolved action. An exact replay can settle an action if the Writer has no receipt. A fresh read-only observation establishes the current genesis at the time of the read. It does not establish which genesis produced a historical receipt. The existing Writer receipt lookup matches World, Player, idempotency key and intent digest. Its result does not prove genesis or Controller custody to a separately authorized recovery client.
+Durable SDK commands and Orin journals survive a Controller restart. Today a restarted process retaining the original Controller identity must submit the command again to obtain its outcome through the public command path, or retain an unresolved action. An exact replay can settle an action if the Writer has no receipt. A fresh read-only observation establishes the current genesis at the time of the read. It does not establish which genesis produced a historical receipt. The existing Writer receipt lookup matches World, Player, idempotency key and intent digest. Its result does not prove genesis or Controller custody to a separately authorized recovery client.
 
 ## Proposed outcome
 
