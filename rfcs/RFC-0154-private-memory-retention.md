@@ -2,7 +2,7 @@
 
 ## Status
 
-**Accepted — Gate A semantic contract only (2026-12-16).** Accepted by Astra in the delegated principal-architect role after independent contract review found no semantic blocker and exact-head docs build passed. This accepts the loss boundary and policy semantics below; it does not approve runtime authority, deployment settings, migration, or retention parameter values. Gate B implementation, measured device profiles, and isolated fault/recovery qualification remain open; Gate C longitudinal operational qualification remains open. The 500-record retrieval page limit is not a storage-retention policy.
+**Draft — Gate A content review complete; intent-first repository gate unresolved (2026-12-16).** Independent contract review found no semantic blocker and exact-head docs build passed. The repository requires a user-authorized intent-first record before advancing a non-trivial RFC and prohibits inventing retrospective intent for an existing RFC. Therefore no Gate A decision is accepted yet. Gate B implementation, measured device profiles, and isolated fault/recovery qualification remain open; Gate C longitudinal operational qualification remains open. The 500-record retrieval page limit is not a storage-retention policy.
 
 ## Intent and authority
 
@@ -66,9 +66,9 @@ Do not claim retained factual knowledge from summary text alone. Report lost det
 
 Treat all resident-produced content and summary text as untrusted. Validate identity scope, source sequence, type, size, and digest before writes or reads. Compaction metadata and archive locators cannot grant permissions. No production migration is allowed under this RFC draft. Any later migration requires a versioned schema, temporary-copy rehearsal, rollback proof, and independent security/data-loss review.
 
-## Accepted Gate A decision
+## Proposed Gate A decision — pending intent-first review
 
-Gate A accepts this loss boundary: raw detail and per-record transition histories may be discarded for unprotected private episodes after deterministic compaction. A bounded extractive summary preserves useful narrative context and cohort integrity metadata, but is private recollection rather than evidence of individual claims. Identity, active goals/commitments, unsettled receipts, and quota-limited operator-pinned memories are protected. Residents and models cannot self-pin. Consequential proposals require capacity reservations before submission.
+The proposed Gate A loss boundary is: raw detail and per-record transition histories may be discarded for unprotected private episodes after deterministic compaction. A bounded extractive summary preserves useful narrative context and cohort integrity metadata, but is private recollection rather than evidence of individual claims. Identity, active goals/commitments, unsettled receipts, and quota-limited operator-pinned memories are protected. Residents and models cannot self-pin. Consequential proposals require capacity reservations before submission.
 
 Gate A does not establish that current Orin implements this policy, that any device profile has adequate measured quotas, or that authenticated canonical-history reconstruction is available.
 
