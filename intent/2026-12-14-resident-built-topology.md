@@ -1,8 +1,8 @@
 # Intent: Resident-built topology and commissioned facilities
 
-**Status:** `draft`
+**Status:** `accepted`
 
-**Next stage:** `specify/spec.md`
+**Next stage:** [resident-built-topology specification](../specify/resident-built-topology/spec.md), accepted at Gate A on 2026-12-16. This records acceptance of the intent's problem, outcome, and WATCH-only scope only; it grants no implementation or runtime authority.
 
 **Author:** Noema generation initiative
 
