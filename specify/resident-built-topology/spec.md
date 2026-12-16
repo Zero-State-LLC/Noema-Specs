@@ -1,9 +1,9 @@
 # Resident-built connected topology and commissioned facilities
 
 **Kind:** cross-repository semantic specification  
-**Status:** Draft; proposed by [RFC-0153](../../rfcs/RFC-0153-resident-built-topology-and-commissioning.md)  
-**Candidate contract:** `resident-built-topology/1` (not accepted or released)  
-**Draft catalog decision:** `event-catalog/0.3` is reserved/unregistered; topology events propose candidate `event-catalog/0.4`, not accepted or released  
+**Status:** Accepted semantic contract; Gate A passed 2026-12-16 by the delegated principal architect  
+**Contract:** `resident-built-topology/1` (accepted specification; not a released runtime capability)  
+**Catalog boundary:** `event-catalog/0.3` remains reserved/unregistered; candidate `event-catalog/0.4` is defined by the accepted contract but remains unregistered and unavailable for runtime pinning pending Gate B  
 **Authority:** World Engine only. Godot/WATCH are projections. No human shared participation.
 
 This specification gives concrete workflows for the intent record (#602) and workflow (#603). It does not assert implementation. Existing topology is not migrated or modified. Accepted RFC-0071, RFC-0077 and RFC-0078 remain controlling: `BUILD.CONNECT` stamps a destination on an existing public reciprocal route_link; it never creates an exit.
@@ -62,13 +62,13 @@ Every world opts into finite limits for areas, edges, entities, projects, resour
 
 ## Acceptance scope and remaining contract dependencies
 
-Gate A is not passed or owner-accepted. The RFC and machine-readable `topology-template-catalog/1` and `topology-cost-catalog/1` drafts define closed, bounded profile semantics and JCS digest rules for review. Their profile records are not accepted runtime policy. Gate B still requires owner acceptance and registry admission before any profile or runtime operation is usable. No draft reference is usable by the current runtime.
+Gate A was accepted on 2026-12-16 as a semantic contract only. Gate B remains unpassed: catalogs are not registered/admitted and no runtime operation is enabled. The RFC and machine-readable `topology-template-catalog/1` and `topology-cost-catalog/1` drafts define closed, bounded profile semantics and JCS digest rules for review. Their profile records are not accepted runtime policy. Gate B still requires owner acceptance and registry admission before any profile or runtime operation is usable. No draft reference is usable by the current runtime.
 
 ## Decisions and implementation follow-ups
 
 The action envelope and capability matrix are closed in `topology-operation/1`; proposal creation uses server-bound `project_id` and expected project revision 0, while later writes bind the current revision. `spatial-grid/1` is the integer 4 m grid with explicit placements bound to an immutable authoritative source snapshot, fixed world-frame boundary ports, half-open footprint collision, and exact mapped edge/exit relationships. The closed template/cost catalogs set finite geometry, capacity, line-count, integer amount, task consumption, and release bounds. Replay digests follow RFC 8785 JCS and the `sha256:` + 64 lowercase hex form. Each topology event has one shared closed payload schema; candidate 0.4 contains 38 types (the 32 unchanged v0.2 bindings plus six topology events). The durable project revision event is `TOPOLOGY_PROJECT_REVISED` and carries the complete snapshot plus common topology/template/cost pins.
 
-Implementation qualification still needs owner acceptance and registry admission of these draft catalogs, measured world quotas, authoritative reserve/settle/release reducer conformance across retries and failures, atomic persistence evidence, service adapter evidence, and deployed-client migration negotiation tests. Schema and fixture-oracle conformance do not satisfy runtime admission, and these gaps remain unpassed Gate A/B/C requirements.
+Implementation qualification still needs separate Gate B catalog acceptance and registry admission, measured world quotas, authoritative reserve/settle/release reducer conformance across retries and failures, atomic persistence evidence, service adapter evidence, and deployed-client migration negotiation tests. Schema and fixture-oracle conformance do not satisfy runtime admission, and these gaps remain unpassed Gate A/B/C requirements.
 
 ## Workflows used
 

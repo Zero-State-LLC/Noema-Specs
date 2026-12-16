@@ -1,6 +1,6 @@
-# Topology commissioning conformance (RFC-0153 draft)
+# Topology commissioning conformance (accepted RFC-0153 contract)
 
-Status: draft contract/catalog fixtures only; these cases do not establish implementation behavior. The 0.4 catalog fixtures are validated as a proposal and do not mean it is registered or available for runtime pinning. Expected runtime outcomes apply only after RFC acceptance, schema admission, and deployment.
+Status: Gate A contract fixtures only; these cases do not establish implementation behavior. RFC-0153 is accepted as a semantic specification. The 0.4 catalog fixtures remain a proposal and are not registered or available for runtime pinning. Expected runtime outcomes require separate Gate B admission and implementation/deployment evidence.
 
 Harness inputs MUST pin world/rules/contract/event catalog/schema/template/cost profile, starting snapshot digest, deterministic seed and ordered actions. Assertions compare canonical state, event order and resource ledger, not agent prose.
 
@@ -57,7 +57,7 @@ Run the semantic conformance check with `bash conformance/topology-commissioning
 
 The JCS checks reconstruct canonical bytes and SHA-256 values using the topology digest profile and the RFC-0003 Replay constraints: UTF-16 property ordering, UTF-8 output, I-JSON duplicate/non-finite/unsafe-value rejection, and integer-only replay quantities. Vectors cover supplementary-plane key ordering, integer serialization, and string escaping. Positive and negative vectors independently recompute schema, event-envelope, proposal, design, source-snapshot, and spatial-frame digests; copied digest strings are not accepted as evidence. The retained proposal/design JCS text and source-snapshot placement bytes are checked against parsed values. These checks qualify the contract fixtures only, not any deployed runtime implementation.
 
-Gate A remains unpassed and has not been owner-accepted. These fixtures validate closed, bounded draft template/cost profile definitions and their JCS references; catalog profiles remain `DRAFT_UNACCEPTED` and are not admitted for runtime use. The fixture-level cost oracle covers reservation, partial consumption, idempotent retry, terminal cancellation/failure, release, and conservation. This oracle is not an implemented settlement reducer or operational evidence. Gate B separately requires owner-accepted catalogs and registry admission; isolated authoritative runtime evidence and settlement lifecycle verification remain further qualification gates.
+Gate A was accepted 2026-12-16 as a semantic specification only. These fixtures validate closed, bounded draft template/cost profile definitions and their JCS references; catalog profiles remain `DRAFT_UNACCEPTED` and are not admitted for runtime use. The fixture-level cost oracle covers reservation, partial consumption, idempotent retry, terminal cancellation/failure, release, and conservation. This oracle is not an implemented settlement reducer or operational evidence. Gate B separately requires catalog acceptance and registry admission; isolated authoritative runtime evidence and settlement lifecycle verification remain further qualification gates.
 
 ## Static fixture coverage
 
