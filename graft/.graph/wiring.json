@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 540,
-    "edgeCount": 1576,
+    "nodeCount": 542,
+    "edgeCount": 1582,
     "languages": [
       "python"
     ],
@@ -936,12 +936,12 @@
       "name": "memory_capacity_status.py",
       "kind": "file",
       "path": "validation/memory_capacity_status.py",
-      "span": "L1-L19",
+      "span": "L1-L29",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "2e50ae14b02287da2efe3880e9c454312dd843826399ec123156bdb7f882a7b7",
-      "chars": 509,
+      "body_hash": "367616003d422d70f9a23301b6efdbc3300eb583ce2ca6c7f2feef145180a4a8",
+      "chars": 956,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -951,11 +951,11 @@
       "name": "validate_capacity_status",
       "kind": "function",
       "path": "validation/memory_capacity_status.py",
-      "span": "L13-L18",
+      "span": "L13-L28",
       "signature": "def validate_capacity_status(status: dict[str, Any]) -> list[str]",
       "exported": true,
       "origin": "ast",
-      "body_hash": "255fb0b028df26c51ccde6f611be548c0193bbf366d148cbef704319b2d6a6d2",
+      "body_hash": "23cc50861771e4861dbc69ea83f34b273286f70336f7e6e2490f1337dc744f14",
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1247,12 +1247,12 @@
       "name": "test_memory_capacity_status.py",
       "kind": "file",
       "path": "validation/test_memory_capacity_status.py",
-      "span": "L1-L31",
+      "span": "L1-L39",
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "93e4a0edc9a222535a2364e03f1d5343cf27de9b91025ea70b8e1c17008cd6ec",
-      "chars": 1025,
+      "body_hash": "eb6d6ec51eeb444b1c321f8a0bca93638c2c09d9586c9d843b22c66f152ce866",
+      "chars": 1517,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -1276,14 +1276,29 @@
       "name": "MemoryCapacityStatusTests",
       "kind": "class",
       "path": "validation/test_memory_capacity_status.py",
-      "span": "L15-L26",
+      "span": "L15-L34",
       "signature": "class MemoryCapacityStatusTests(unittest.TestCase)",
       "exported": true,
       "origin": "ast",
-      "body_hash": "b96267ddf043e13d2b513756c92d9e114987e86891fb3a9d98c2c5151b3ab441",
+      "body_hash": "0b0726263b04ba369f89cd4090ebdb5979cc42597deeff313ecece8aa956b7ba",
       "summary_state": "pending",
       "summary": null,
       "crux": null
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "name": "test_inconsistent_component_sum_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L23-L25",
+      "signature": "def test_inconsistent_component_sum_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3ea9838a0cdd6cf18973e03721fd6b8fd67e41126c3cde326ec89c3f3beff9c3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
     },
     {
       "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_private_payload_is_rejected",
@@ -1316,11 +1331,26 @@
       "owner": "MemoryCapacityStatusTests"
     },
     {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "name": "test_total_above_physical_cap_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L27-L29",
+      "signature": "def test_total_above_physical_cap_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "dab91a36bdc60e2758abfafc61e8a05278d2bb546210be35b61910444f309f01",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
       "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_state_is_rejected",
       "name": "test_unknown_state_is_rejected",
       "kind": "method",
       "path": "validation/test_memory_capacity_status.py",
-      "span": "L23-L26",
+      "span": "L31-L34",
       "signature": "def test_unknown_state_is_rejected(self)",
       "exported": true,
       "origin": "ast",
@@ -8955,6 +8985,12 @@
     },
     {
       "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
       "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_private_payload_is_rejected",
       "relation": "contains",
       "confidence": "extracted"
@@ -8967,8 +9003,26 @@
     },
     {
       "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
       "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_state_is_rejected",
       "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {
@@ -8991,6 +9045,18 @@
     },
     {
       "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_synthetic_capacity_status_is_valid",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
       "target": "validation/test_memory_capacity_status.py#load_fixture",
       "relation": "calls",
       "confidence": "extracted"
