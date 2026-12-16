@@ -4,7 +4,7 @@
   "state": "CAPACITY_BLOCKED",
   "reason_code": "RESERVE_UNAVAILABLE",
   "usage": {
-    "total_bytes": 650000,
+    "total_bytes": 550000,
     "max_total_bytes": 1000000,
     "database_bytes": 400000,
     "wal_bytes": 100000,
