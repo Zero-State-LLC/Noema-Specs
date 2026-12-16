@@ -2,18 +2,26 @@
 
 ## Status and scope
 
-| Catalog pin | Composed ledger schema | Payload binding source | Types | Product |
-|-------------|------------------------|------------------------|-------|---------|
-| `event-catalog/0.1` | [`event-catalog-0.1.schema.json`](../specs/event-catalog-0.1.schema.json) | [`event-types.json`](../specs/event-types.json) | **24** closed | Chamber v0.1 acceptance |
-| `event-catalog/0.2` | [`event-catalog-0.2.schema.json`](../specs/event-catalog-0.2.schema.json) | [`event-types.0.2.json`](../specs/event-types.0.2.json) | **32** = 24 + 7 + `TRADE_CANCELLED` | Strategic conflict (RFC-0002 **Accepted**) plus RFC-0127 |
+| Catalog pin | Status | Composed ledger schema | Payload binding source | Types | Product |
+|-------------|--------|------------------------|------------------------|-------|---------|
+| `event-catalog/0.1` | Registered | [`event-catalog-0.1.schema.json`](../specs/event-catalog-0.1.schema.json) | [`event-types.json`](../specs/event-types.json) | **24** closed | Chamber v0.1 acceptance |
+| `event-catalog/0.2` | Registered | [`event-catalog-0.2.schema.json`](../specs/event-catalog-0.2.schema.json) | [`event-types.0.2.json`](../specs/event-types.0.2.json) | **32** = 24 + 7 + `TRADE_CANCELLED` | Strategic conflict (RFC-0002 **Accepted**) plus RFC-0127 |
+| `event-catalog/0.3` | Reserved, unregistered | No schema or bindings | — | — | No pin, producer, or compatibility promise |
+| `event-catalog/0.4` | Accepted-contract candidate; Gate B pending | [`event-catalog-0.4.schema.json`](../specs/event-catalog-0.4.schema.json) | [`event-types.0.4.json`](../specs/event-types.0.4.json) | **38** candidate = all 32 of 0.2 + 6 topology types | RFC-0153; not available for live negotiation until Gate B admission |
 
-A conforming world ledger MUST use only event types from its pinned catalog. Worlds on `0.1` MUST reject the seven 0.2 types. An existing type MUST NOT change meaning across catalog versions.
+A conforming world ledger MUST use only event types from its exactly negotiated, registered catalog. Worlds on `0.1` MUST reject the seven 0.2 types; worlds on `0.2` MUST reject the six topology event types proposed for 0.4. Reserved or unregistered versions MUST fail closed before append. An existing type MUST NOT change meaning across catalog versions. The machine-readable status record is [event-catalog-registry.json](../specs/event-catalog-registry.json); its 0.4 entry is a proposal and does not admit the candidate for production use.
 
 Ownership index (who may write which field): [REDUCER-REGISTRY.md](REDUCER-REGISTRY.md). This catalog remains the payload/reject authority.
 
-Schemas compose with [`world-event.schema.json`](../specs/world-event.schema.json) and do not change the `world-event/1.0` envelope. Ledger admission MUST use the catalog-specific composed schema for the world's pinned catalog, which binds each `event_type` to its exact payload schema.
+Schemas compose with [`world-event.schema.json`](../specs/world-event.schema.json) and do not change the `world-event/1.0` envelope. Ledger admission MUST use the catalog-specific composed schema resolved from the world's registered negotiated catalog, which binds each `event_type` to its exact payload schema. The 0.4 candidate composes the unchanged 0.2 event bindings with six closed topology event bindings; draft conformance may validate it explicitly, but registry negotiation MUST reject it until accepted and registered.
 
 ---
+
+## Catalog 0.4 candidate (not registered; RFC-0153 accepted contract, Gate B pending)
+
+`specs/event-types.0.4.json` preserves all 32 v0.2 variants and their payload definitions unchanged, then adds the six RFC-0153 topology variants. `specs/event-catalog-0.4.schema.json` composes those bindings with the existing `world-event/1.0` envelope. The topology contract references the same six-variant subset from `event-types.0.4.json`; it does not maintain a second copy of event payload schemas. These artifacts define the accepted semantic contract and support static schema/conformance review only. They MUST NOT be used for live catalog negotiation or ledger append until Gate B is passed and the registry is explicitly updated. The reserved 0.3 identifier has no schema and MUST be rejected.
+
+An accepted future 0.4 pin would be selected before any 0.4-only event is appended. A 0.2 world does not silently upgrade; replay always uses the catalog that governed the historical ledger. A consumer without the exact negotiated catalog MUST refuse incompatible event application rather than skip or reinterpret events.
 
 ## Catalog 0.1 (24 types)
 

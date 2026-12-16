@@ -1,0 +1,38 @@
+{
+  "registry_version": "event-catalog-registry/1",
+  "registered": [
+    {
+      "catalog_version": "event-catalog/0.1",
+      "status": "REGISTERED",
+      "type_count": 24,
+      "composed_schema": "specs/event-catalog-0.1.schema.json",
+      "binding_source": "specs/event-types.json"
+    },
+    {
+      "catalog_version": "event-catalog/0.2",
+      "status": "REGISTERED",
+      "type_count": 32,
+      "composed_schema": "specs/event-catalog-0.2.schema.json",
+      "binding_source": "specs/event-types.0.2.json"
+    }
+  ],
+  "reserved": [
+    {
+      "catalog_version": "event-catalog/0.3",
+      "status": "RESERVED_UNREGISTERED",
+      "reason": "RFC-0153's draft decision reserves 0.3 globally to honor accepted RFC-0077/78 exclusions in GC2-S18/S19 and prevent ambiguous assignment. No 0.3 schema, producer pin, or compatibility promise exists."
+    }
+  ],
+  "proposals": [
+    {
+      "catalog_version": "event-catalog/0.4",
+      "status": "DRAFT_UNACCEPTED",
+      "type_count": 38,
+      "composed_schema": "specs/event-catalog-0.4.schema.json",
+      "binding_source": "specs/event-types.0.4.json",
+      "direct_additive_extension_of": "event-catalog/0.2",
+      "acceptance_authority": "RFC-0153",
+      "live_negotiation_allowed": false
+    }
+  ]
+}

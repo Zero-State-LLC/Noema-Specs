@@ -1,0 +1,571 @@
+{
+  "candidate_catalog": "event-catalog/0.4",
+  "status": "DRAFT_UNACCEPTED",
+  "validation_samples": [
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.tc.001",
+      "event_type": "TRADE_CANCELLED",
+      "world_id": "world-sc-01",
+      "cycle": 12,
+      "sequence": 14,
+      "occurred_at": "2026-08-12T18:00:14Z",
+      "actor_id": "agent.nacre",
+      "payload": {
+        "trade_id": "trade.7",
+        "by": "agent.nacre",
+        "reason": "CANCELLED"
+      },
+      "provenance": {
+        "protocol": "agent-protocol/v1",
+        "source": "rfc-0127-trade-cancelled",
+        "catalog_version": "event-catalog/0.2"
+      },
+      "previous_digest": "sha256:96c7ea4a94e7012adf11a060fa22585a086bd0e548b2b6c8bc7cc7bc37e5e667",
+      "digest": "sha256:47b652305a53e1a2b4fb1b246a77d6e538432277fdf42eec13c294307145ab35"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.proposed",
+      "event_type": "TOPOLOGY_PROJECT_PROPOSED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 1,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "event_catalog_version": "event-catalog/0.4",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+        "parent_area_id": "area.origin",
+        "expected_topology_revision": 4,
+        "design_digest": "sha256:f85b4b0e4bec81ebf33174ad41e5a38061ffad408907a2e9ca5d2730ded51c9e",
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 1,
+          "state": "PROPOSED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+          "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 1,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2,
+                  "floor": 0
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "sha256:d731719016e9325d130ca1dc9a9f04334baa80787ea1d436e468b5ee170a442d",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        },
+        "proposal": {
+          "need": "Construct a useful annex.",
+          "expected_outcome": "Provide persistent usable annex space.",
+          "evidence_refs": [],
+          "priority": 50,
+          "deadline_policy": {
+            "kind": "NONE"
+          }
+        },
+        "design": {
+          "schema": "topology-design/1",
+          "areas": [
+            {
+              "area_id": "area.annex.1",
+              "placement": {
+                "frame_id": "frame.world.test",
+                "x": 2,
+                "z": 0,
+                "rotation_quarters": 0,
+                "footprint_width": 2,
+                "footprint_depth": 2,
+                "floor": 0
+              }
+            }
+          ],
+          "ports": [],
+          "edges": [],
+          "facilities": []
+        },
+        "content_encoding": "application/json; canonicalization=RFC8785",
+        "content_retention": "permanent-world-history",
+        "proposal_canonical_bytes": 163,
+        "design_canonical_bytes": 233,
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256",
+        "proposal_canonical_json": "{\"deadline_policy\":{\"kind\":\"NONE\"},\"evidence_refs\":[],\"expected_outcome\":\"Provide persistent usable annex space.\",\"need\":\"Construct a useful annex.\",\"priority\":50}",
+        "design_canonical_json": "{\"areas\":[{\"area_id\":\"area.annex.1\",\"placement\":{\"floor\":0,\"footprint_depth\":2,\"footprint_width\":2,\"frame_id\":\"frame.world.test\",\"rotation_quarters\":0,\"x\":2,\"z\":0}}],\"edges\":[],\"facilities\":[],\"ports\":[],\"schema\":\"topology-design/1\"}",
+        "source_snapshot_id": "snapshot.world.test.4",
+        "source_snapshot_digest": "sha256:81504776fb97803bb9f1c053a20077fc24ab1a35133d660d3d758b10634a4d42",
+        "spatial_frame_id": "frame.world.test",
+        "spatial_frame_digest": "sha256:458fd1714ab06e5184d318338245efa517f2a582faf96c64415fc15748920dc0"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "sha256:d087cbee0fd3d2ff5371c7bf15adeb30fbfcd61ff0bfbfd6eee3b3cfb08da905"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.state.changed",
+      "event_type": "TOPOLOGY_PROJECT_STATE_CHANGED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 2,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
+        "project_id": "project.test.1",
+        "project_revision": 2,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "from_state": "PROPOSED",
+        "to_state": "AUTHORIZED",
+        "reason_code": "AUTHORIZATION_GRANTED",
+        "transition_revision": 2,
+        "event_catalog_version": "event-catalog/0.4",
+        "project_revision_before": 1,
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 2,
+          "state": "AUTHORIZED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+          "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 1,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2,
+                  "floor": 0
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "sha256:d731719016e9325d130ca1dc9a9f04334baa80787ea1d436e468b5ee170a442d",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        },
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256",
+        "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+        "design_digest": "sha256:d731719016e9325d130ca1dc9a9f04334baa80787ea1d436e468b5ee170a442d"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "sha256:e9408a6fdac82da1a742feacc1781d564713d5df9b6879d74cd409890449bea1"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.reservation.settled",
+      "event_type": "TOPOLOGY_RESERVATION_SETTLED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 3,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "reservation_id": "reservation.example",
+        "resource_id": "resource.steel",
+        "amount": 2,
+        "source_ref": "source.store",
+        "settlement_state": "CONSUMED",
+        "ledger_revision": 3,
+        "event_catalog_version": "event-catalog/0.4",
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 1,
+          "state": "PROPOSED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+          "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 1,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2,
+                  "floor": 0
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "sha256:d731719016e9325d130ca1dc9a9f04334baa80787ea1d436e468b5ee170a442d",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        },
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "sha256:8649e57de0e252603aec00fd0f40035fab03a07e97625be8381a7df54a28b8ce"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.validation.recorded",
+      "event_type": "TOPOLOGY_VALIDATION_RECORDED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 4,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
+        "project_id": "project.test.1",
+        "project_revision": 1,
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "validation_digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "valid": true,
+        "issue_codes": [],
+        "event_catalog_version": "event-catalog/0.4",
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "sha256:411945829c88c53a2bba92d493090c4b6afd2d20df1239ad43d4f81c04c6bbea"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "event.topology-commissioned.1",
+      "event_type": "TOPOLOGY_COMMISSIONED",
+      "world_id": "world.test",
+      "cycle": 12,
+      "sequence": 105,
+      "occurred_at": "2026-12-15T12:02:00Z",
+      "actor_id": null,
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "event_catalog_version": "event-catalog/0.4",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
+        "project_id": "project.test.1",
+        "project_revision": 2,
+        "topology_revision_before": 4,
+        "topology_revision_after": 5,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "commission_id": "commission.test.1",
+        "validation_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "topology_revision": 5,
+        "activated_area_ids": [
+          "area.annex.1"
+        ],
+        "activated_edge_ids": [
+          "edge.origin.annex",
+          "edge.annex.origin"
+        ],
+        "activated_facility_ids": [
+          "facility.annex.1"
+        ],
+        "from_project_state": "VALIDATING",
+        "project_revision_before": 1,
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 2,
+          "state": "COMMISSIONED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+          "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 1,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2,
+                  "floor": 0
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "sha256:d731719016e9325d130ca1dc9a9f04334baa80787ea1d436e468b5ee170a442d",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        },
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256"
+      },
+      "provenance": {
+        "transition_kind": "deterministic_system",
+        "transition_id": "topology-commission-cycle-12"
+      },
+      "previous_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "digest": "sha256:737c5b76f83d454c1cdf38ef2f237e946bfee6c16d7352c0b4937df9f6744bf8"
+    },
+    {
+      "schema_version": "world-event/1.0",
+      "event_id": "evt.topology.project.revised",
+      "event_type": "TOPOLOGY_PROJECT_REVISED",
+      "world_id": "world.test",
+      "cycle": 10,
+      "sequence": 6,
+      "occurred_at": "2026-12-15T12:00:00Z",
+      "actor_id": "player.agent.1",
+      "payload": {
+        "contract_version": "resident-built-topology/1",
+        "event_catalog_version": "event-catalog/0.4",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
+        "project_id": "project.test.1",
+        "project_revision_before": 1,
+        "project_revision": 2,
+        "reason_code": "TASK_ASSIGNED",
+        "project_after": {
+          "project_id": "project.test.1",
+          "world_id": "world.test",
+          "revision": 2,
+          "state": "PROPOSED",
+          "owner_player_id": "player.agent.1",
+          "parent_area_id": "area.origin",
+          "expected_topology_revision": 4,
+          "template_id": "template.test.annex",
+          "template_version": "1.0.0",
+          "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+          "cost_profile_id": "cost.test.annex",
+          "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+          "proposal_digest": "sha256:7ae33caf74e60c0657c0fd6a4ff5018783e721e0f5a0c59665222d266f341f44",
+          "reservation_ids": [],
+          "created_cycle": 10,
+          "updated_cycle": 10,
+          "proposal": {
+            "need": "Construct a useful annex.",
+            "expected_outcome": "Provide persistent usable annex space.",
+            "evidence_refs": [],
+            "priority": 50,
+            "deadline_policy": {
+              "kind": "NONE"
+            }
+          },
+          "design": {
+            "schema": "topology-design/1",
+            "areas": [
+              {
+                "area_id": "area.annex.1",
+                "placement": {
+                  "frame_id": "frame.world.test",
+                  "x": 1,
+                  "z": 0,
+                  "rotation_quarters": 0,
+                  "footprint_width": 2,
+                  "footprint_depth": 2,
+                  "floor": 0
+                }
+              }
+            ],
+            "ports": [],
+            "edges": [],
+            "facilities": []
+          },
+          "design_digest": "sha256:d731719016e9325d130ca1dc9a9f04334baa80787ea1d436e468b5ee170a442d",
+          "authorization_decision": null,
+          "tasks": [],
+          "collaborators": [],
+          "contributions": [],
+          "outcome": null,
+          "proposal_revision": 1,
+          "design_revision": 1
+        },
+        "topology_revision_before": 4,
+        "topology_revision_after": 4,
+        "template_id": "template.test.annex",
+        "template_version": "1.0.0",
+        "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
+        "cost_profile_id": "cost.test.annex",
+        "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
+        "canonicalization_version": "noema-cjson-jcs-digest/v1",
+        "hash_algorithm": "sha256"
+      },
+      "provenance": {
+        "actor_kind": "AgentPlayer",
+        "action_idempotency_key": "action.project.1"
+      },
+      "previous_digest": null,
+      "digest": "sha256:a0480cca0bdbc44b122b44d23655d4ef51857353fb64d810ab55195b797a4f99"
+    }
+  ]
+}

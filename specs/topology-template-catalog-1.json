@@ -1,0 +1,68 @@
+{
+  "catalog_version": "topology-template-catalog/1",
+  "status": "DRAFT_UNACCEPTED",
+  "profiles": [
+    {
+      "template_id": "template.test.annex",
+      "version": "1.0.0",
+      "footprint": {
+        "min_width": 1,
+        "max_width": 64,
+        "min_depth": 1,
+        "max_depth": 64
+      },
+      "limits": {
+        "areas": 16,
+        "edges": 32,
+        "ports": 64,
+        "capacity": 256
+      },
+      "allowed_roles": [
+        "infrastructure",
+        "research",
+        "civic",
+        "industrial",
+        "public_space",
+        "transport",
+        "housing",
+        "commerce"
+      ],
+      "facility_classes": [
+        "nonfunctional_shell"
+      ],
+      "port_degree_limit": 1,
+      "digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610"
+    },
+    {
+      "template_id": "template.test.archive-annex",
+      "version": "1.0.0",
+      "footprint": {
+        "min_width": 1,
+        "max_width": 64,
+        "min_depth": 1,
+        "max_depth": 64
+      },
+      "limits": {
+        "areas": 16,
+        "edges": 32,
+        "ports": 64,
+        "capacity": 256
+      },
+      "allowed_roles": [
+        "infrastructure",
+        "research",
+        "civic",
+        "industrial",
+        "public_space",
+        "transport",
+        "housing",
+        "commerce"
+      ],
+      "facility_classes": [
+        "nonfunctional_shell"
+      ],
+      "port_degree_limit": 1,
+      "digest": "sha256:aa39dd4a1c5accf9f5be68a755d7136535bc75264cd7431d836cb68e8fcaa2a0"
+    }
+  ]
+}
