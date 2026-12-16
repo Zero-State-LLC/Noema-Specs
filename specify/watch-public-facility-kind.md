@@ -12,7 +12,7 @@ Public WATCH represents a commissioned Workshop as an infrastructure label, gene
 
 ## Proposed solution
 
-Add one bounded, optional presentation field to the already-public entity row. The World Engine continues to own facility semantics. WATCH derives the display category from a verified world snapshot. The Godot client uses it to select an existing asset family.
+Add one bounded, optional presentation field to the already-public entity row. The World Engine continues to own facility semantics. WATCH derives the public facility class from a verified world snapshot. The Godot client uses it to select an existing asset family.
 
 ## User stories
 
@@ -20,23 +20,23 @@ Add one bounded, optional presentation field to the already-public entity row. T
 2. As a spectator connecting after cold recovery, I want the same public facility class as a spectator already connected at that world head.
 3. As a replay viewer, I want archived records to reproduce what was public at the time and older recordings to remain readable.
 4. As a resident, I want private service admission, resource provenance, and ownership to stay within their existing visibility boundaries.
-5. As a client maintainer, I want unfamiliar or absent display categories to degrade to generic infrastructure without losing the surrounding public scene.
-6. As an evaluator, I want to distinguish visible facility class and lifecycle from authoritative repair and resource outcomes.
+5. As a client maintainer, I want unfamiliar or absent public facility classes to degrade to generic infrastructure without losing the surrounding public scene.
+6. As an evaluator, I want to distinguish the public facility class and lifecycle from authoritative repair and resource outcomes.
 
 ## Implementation decisions
 
-- The proposed field is `rooms[].entities[].facility_kind`. The first allowed value is `"workshop"`. The producer derives it by literal equality to the persisted typed infrastructure class, after room and entity public visibility filters and confirmation of `entity_type: "INFRASTRUCTURE"`. The producer omits the field on absent, unrecognized, or conflicting authority. It must never use a label, glyph, raw identifier, event text, or an inference helper that falls back to any of those sources.
-- Lifecycle still comes from the existing published `in_progress`, `scar`, `unclaimed`, and `condition_band` fields. Facility class carries neither readiness nor service authorization. It publishes no raw identifier, template pin, service contract, grant, credentials, raw condition, or private command outcome. The existing closed event and feed contracts continue to apply.
-- Both live transports use the same public projection. Use the additive same-envelope option only after verifying that supported 1.0 readers accept a new optional entity field. If a supported closed reader rejects it, resolve version negotiation in the RFC before activation. Existing archive bytes and their digests stay stable. A snapshot with the same authoritative sequence and changed supported presentation fields may refresh the local scene without fabricating a new event or changing simulation time.
-- The Godot mesh selection reads the recognized closed value and the existing lifecycle fields. Missing, unfamiliar, or malformed optional presentation values select a generic infrastructure fallback. Labels continue to display as labels. Replay uses the projected class in each recorded snapshot. Neither the renderer nor a replay upgrade should enrich older frames from current state.
-- The [candidate validation fragment](../specs/watch-public-facility-kind.draft.schema.json) constrains this single addition. The existing public field allowlist remains authoritative for all other properties. Adoption requires an RFC updating the owned lightweight WATCH field contract, the affected presentation allowlist, and the version compatibility statement. Current deployments and canonical registries are outside this draft.
+- The proposed field is `rooms[].entities[].facility_kind`. The producer MUST apply the existing public room and entity filters first. It MUST emit `"workshop"` only when the visible authoritative entity has both `entity_type: "INFRASTRUCTURE"` and a persisted typed infrastructure class of `workshop`. It MUST omit the field when the typed values are absent, unrecognized, or conflicting. It MUST NOT infer the public facility class from a label, glyph, raw identifier, event text, or a helper that falls back to any of those sources.
+- Clients MUST derive visible lifecycle from the existing published `in_progress`, `scar`, `unclaimed`, and `condition_band` fields. The public facility class MUST NOT convey readiness or service authorization. The producer MUST NOT expose a raw identifier, template pin, service contract, grant, credentials, raw condition, or private command outcome through this field. The existing closed event and feed contracts remain binding.
+- Both live transports MUST use the same public projection. The producer MAY use the additive same-envelope option only after verifying that supported 1.0 readers accept a new optional entity field. If a supported closed reader rejects it, the RFC MUST resolve version negotiation before activation. Archive bytes and their digests MUST remain stable. An already-received snapshot with the same authoritative sequence and changed supported presentation fields MAY refresh the local scene. The refresh MUST preserve simulation time and MUST NOT create an event or bypass existing same-head checks on authoritative fields.
+- Godot MUST use the recognized public facility class and the existing lifecycle fields to select the mesh. Godot MUST select generic infrastructure when the optional value is missing, unfamiliar, malformed, or conflicts with the supplied entity type. Labels remain display text. Replay MUST use the public facility class from the recorded snapshot. The renderer and replay upgrades MUST NOT enrich older frames from current state.
+- The [candidate validation fragment](../specs/watch-public-facility-kind.draft.schema.json) constrains this single addition. The existing public field allowlist remains authoritative for all other properties. Adoption requires acceptance of RFC-0156 and updates to the lightweight WATCH field contract, the affected presentation allowlist, and the version compatibility statement. Current deployments and canonical registries are outside this draft.
 
 ## Testing decisions
 
 - In the existing signed hosted build and replay scenario, a renamed, authoritatively typed Workshop selects the Workshop geometry after commissioning. An unrelated infrastructure entity named “Workshop” remains generic. A hidden Workshop never enters the public room or entity set.
-- Assert that public HTTP and connected and reconnected WebSocket views agree for the same committed head. Readers may cache presentation, but classification adds no Writer activity, new sequence, or synthetic event. Exercise conditions and lifecycle markers independently of class.
-- Replay exact archived frames with and without the new field, one unknown-value control, and a same-head change. A headless test asserts the selected scene geometry directly, including rewind. A display-backed browser run qualifies the export separately. The supported portal and an older Godot client must remain usable against a compatible additive response.
-- The existing hosted signed Workshop receipts remain the evidence for actual repair, resource use, and continuity. A scene test proves visual placement and class only.
+- Assert that public HTTP and connected and reconnected WebSocket views agree for the same committed head. Readers MAY cache presentation. Deriving the public facility class MUST NOT add Writer activity, advance the sequence, or synthesize an event. Exercise conditions and lifecycle markers independently of the public facility class.
+- Replay exact archived frames with and without the new field, one unknown-value control, and a same-head change. A headless test asserts the selected scene geometry directly, including rewind. A display-backed browser run qualifies the export separately. The supported portal and an older Godot client MUST remain usable against a compatible additive response.
+- The existing hosted signed Workshop receipts remain the evidence for actual repair, resource use, and continuity. A scene test qualifies visual placement and the public facility class.
 
 ## Out of scope
 
