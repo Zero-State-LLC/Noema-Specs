@@ -34,7 +34,7 @@ This specification gives concrete workflows for the intent record (#602) and wor
 
 ## Normative contract summary
 
-The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and six topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 draft-only and 0.3 reserved/unregistered. RFC-0153 leaves accepted RFC-0077/78 unchanged and proposes topology events in `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md). Spatial and replay digests use RFC 8785 JCS UTF-8 bytes and the Replay-required `sha256:` + 64 lowercase hex form; immutable source snapshot bytes and proposal/design canonical bytes are retained for replay.
+The normative requirements are in RFC-0153. The [candidate composed catalog schema](../../specs/event-catalog-0.4.schema.json) and [event bindings](../../specs/event-types.0.4.json) compose the `world-event/1.0` envelope with the 32 unchanged v0.2 types and six topology types. [resident-built-topology.schema.json](../../specs/resident-built-topology.schema.json) references the same topology-event subset to prevent divergent payload definitions. The registry marks 0.4 unregistered and unavailable for runtime pinning; 0.3 remains reserved/unregistered. Accepted RFC-0077/78 remain unchanged, and accepted RFC-0153 defines topology event types in candidate `event-catalog/0.4`; it makes no compatibility claim for `0.3`. Schema-valid positive and exact-code negative cases are in [conformance](../../conformance/topology-commissioning/README.md). Spatial and replay digests use RFC 8785 JCS UTF-8 bytes and the Replay-required `sha256:` + 64 lowercase hex form; immutable source snapshot bytes and proposal/design canonical bytes are retained for replay.
 
 ### Topology model
 
@@ -54,7 +54,7 @@ The candidate cost catalog defines bounded integer reservation lines, task settl
 
 ### Events and replay
 
-The proposed event family is candidate catalog 0.4 (`event-catalog/0.3` is reserved/unregistered). The candidate has closed bindings in `event-types.0.4.json` and a composed ledger schema; neither can admit runtime events until RFC-0153 acceptance and registry admission. Each event binds actor/system provenance, ordered sequence, project/entity identity, revisions, and content digests/pins. Historical ledgers are never rewritten. Missing historical input means replay not computable, not fallback to a current catalog.
+The proposed event family is candidate catalog 0.4 (`event-catalog/0.3` is reserved/unregistered). The candidate has closed bindings in `event-types.0.4.json` and a composed ledger schema; neither can admit runtime events until separate Gate B registry admission. Each event binds actor/system provenance, ordered sequence, project/entity identity, revisions, and content digests/pins. Historical ledgers are never rewritten. Missing historical input means replay not computable, not fallback to a current catalog.
 
 ### Growth and compatibility
 
@@ -68,7 +68,7 @@ Gate A was accepted on 2026-12-16 as a semantic contract only. Gate B remains un
 
 The action envelope and capability matrix are closed in `topology-operation/1`; proposal creation uses server-bound `project_id` and expected project revision 0, while later writes bind the current revision. `spatial-grid/1` is the integer 4 m grid with explicit placements bound to an immutable authoritative source snapshot, fixed world-frame boundary ports, half-open footprint collision, and exact mapped edge/exit relationships. The closed template/cost catalogs set finite geometry, capacity, line-count, integer amount, task consumption, and release bounds. Replay digests follow RFC 8785 JCS and the `sha256:` + 64 lowercase hex form. Each topology event has one shared closed payload schema; candidate 0.4 contains 38 types (the 32 unchanged v0.2 bindings plus six topology events). The durable project revision event is `TOPOLOGY_PROJECT_REVISED` and carries the complete snapshot plus common topology/template/cost pins.
 
-Implementation qualification still needs separate Gate B catalog acceptance and registry admission, measured world quotas, authoritative reserve/settle/release reducer conformance across retries and failures, atomic persistence evidence, service adapter evidence, and deployed-client migration negotiation tests. Schema and fixture-oracle conformance do not satisfy runtime admission, and these gaps remain unpassed Gate A/B/C requirements.
+Implementation qualification still needs separate Gate B catalog acceptance and registry admission, measured world quotas, authoritative reserve/settle/release reducer conformance across retries and failures, atomic persistence evidence, service adapter evidence, and deployed-client migration negotiation tests. Schema and fixture-oracle conformance do not satisfy runtime admission, and these implementation gaps remain unpassed Gate B/C requirements.
 
 ## Workflows used
 
