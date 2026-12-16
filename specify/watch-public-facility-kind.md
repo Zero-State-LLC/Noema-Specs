@@ -1,6 +1,6 @@
 # Public WATCH facility class
 
-**State:** Draft for review.
+**Status:** Draft for review.
 
 **Intent:** [Recognizable public WATCH facilities](../intent/2026-12-16-watch-public-facility-kind.md).
 
