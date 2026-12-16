@@ -2,6 +2,8 @@
 
 **Status:** Draft for review.
 
+**RFC:** [RFC-0156 draft](../rfcs/RFC-0156-public-watch-facility-class.md).
+
 **Intent:** [Recognizable public WATCH facilities](../intent/2026-12-16-watch-public-facility-kind.md).
 
 ## Problem

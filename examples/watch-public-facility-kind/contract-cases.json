@@ -29,6 +29,10 @@
     {
       "entity_type": "INFRASTRUCTURE",
       "facility_kind": null
+    },
+    {
+      "entity_type": "INFRASTRUCTURE",
+      "facility_kind": "Workshop"
     }
   ]
 }
