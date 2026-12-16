@@ -20,7 +20,7 @@ Specs context defines local memory as controller-local and outside canonical wor
 
 ## Proposed outcome
 
-A later specification should establish a finite, recoverable storage policy for controller-local resident memory. The user authorizes deterministic compaction that may discard raw detail for unprotected private episodes while retaining bounded summaries and integrity metadata. The specification should protect continuity-critical identity, active goals and commitments, unsettled action receipts, and operator-pinned records under a hard quota. Residents and models must not self-pin.
+A later specification should establish a finite, recoverable storage policy for controller-local resident memory. The user authorizes deterministic compaction that may discard raw detail for unprotected private episodes while retaining bounded summaries and integrity metadata. Recommended protection set for the later specification: continuity-critical identity, active goals and commitments, unsettled action receipts, and operator-pinned records under a hard quota. This is my recommendation, not a separate user decision. Residents and models must not self-pin.
 
 The later work should define how evidence is classified, summaries remain distinct from observed facts, quotas and reservations fail closed, interrupted compaction recovers, and memory remains correctly scoped. It should establish how runtime cognition reads validated typed memory before claiming that memory improves behavior. It should use measured hardware profiles for device-specific quota values.
 
@@ -66,7 +66,7 @@ This proposed outcome does not claim that raw private detail is recoverable from
 | Runtime construction binds one scoped EvidenceStore; typed retrieval has no runtime consumer in that source revision. | `OBSERVED` | Independent source map at `60f7846785fac8d47104e2bc289c5b2142a72af4`; `src/noema_orin/orin_adapter.py` and `src/noema_orin/memory_evidence.py`. |
 | A consequential proposal may be returned when OutcomeJournal.note() returns None at capacity. | `OBSERVED` | Independent source map at `60f7846785fac8d47104e2bc289c5b2142a72af4`; `orin_adapter.py:1633-1651` and `outcome_memory.py:704`. |
 | Current Specs terminology defines local memory as controller-local, not world authority; current memory taxonomy is WORKING / EPISODIC / STRATEGIC. | `OBSERVED` | Noema-Specs main `8b41b77951f1bc42206811fa743153ebf6dcba62`, `GLOSSARY.md` and `docs/AGENT-HARNESS.md`. |
-| Preserving bounded summaries and integrity metadata is preferable to silently dropping all private continuity context when raw detail is compacted. | `INFERRED` | Engineering objective from the user's explicit authorization; the exact summary contract remains open. |
+| A narrow protection set covering identity, active commitments, unsettled receipts, and quota-limited operator pins balances continuity and boundedness. | `INFERRED` | Architect recommendation; the user has not explicitly selected the protection set. |
 | Raw private memories may be recoverable from canonical world history. | `NOT_COMPUTABLE` | No per-record authoritative-source verification has been completed. |
 
 ## Author / date
