@@ -33,8 +33,8 @@ class MemoryRetentionProfileTests(unittest.TestCase):
 
     def test_missing_compaction_reserve_field_is_rejected(self):
         profile = load_fixture("fixture-profile.json")
-        del profile["limits"]["reserve_compaction_bytes"]
-        self.assertTrue(any("reserve_compaction_bytes" in e for e in validate_profile(profile)))
+        del profile["limits"]["reserve_compaction_temp_bytes"]
+        self.assertTrue(any("reserve_compaction_temp_bytes" in e for e in validate_profile(profile)))
 
 
 if __name__ == "__main__":
