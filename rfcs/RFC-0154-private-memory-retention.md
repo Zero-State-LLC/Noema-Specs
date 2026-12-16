@@ -70,7 +70,7 @@ The summary algorithm MUST be deterministic and versioned for reproducible repla
 
 Operator pinning is NOT_COMPUTABLE as an existing interface: no canonical principal/interface for editing Controller-local private memory has been identified. Until a separately reviewed Controller-local authorization and audit contract exists, deployments MUST set both operator-pin limits to zero. This RFC does not grant a HumanPrincipal, resident, or model pin authority.
 
-The profile is a Controller-local configuration contract; it is not a world protocol field, Player action, public event, or new authority. A machine-readable schema and positive/negative conformance cases MUST be added before this RFC can become Accepted.
+The profile is a Controller-local configuration contract; it is not a world protocol field, Player action, public event, or new authority. The proposed machine-readable contract is [`controller-memory-retention-profile/1`](../specs/controller-memory-retention-profile.schema.json); its positive fixture is explicitly test-only. The disjoint reserve arithmetic and zero-pin consistency rules are checked by [`memory_retention_profile.py`](../validation/memory_retention_profile.py) and its unit tests. These proposed artifacts do not qualify a deployment profile.
 
 ### 5. Compaction, restart, and recovery
 
