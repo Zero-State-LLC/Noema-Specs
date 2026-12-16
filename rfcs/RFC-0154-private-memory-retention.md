@@ -2,7 +2,7 @@
 
 ## Status
 
-**Draft — Gate A proposal.** No runtime authority, deployment setting, data migration, or retention parameter is approved by this draft. It proposes a policy boundary for review because current typed private evidence is append-only and unbounded. The 500-record retrieval page limit is not a storage-retention policy.
+**Accepted — Gate A semantic contract only (2026-12-16).** Accepted by Astra in the delegated principal-architect role after independent contract review found no semantic blocker and exact-head docs build passed. This accepts the loss boundary and policy semantics below; it does not approve runtime authority, deployment settings, migration, or retention parameter values. Gate B implementation, measured device profiles, and isolated fault/recovery qualification remain open; Gate C longitudinal operational qualification remains open. The 500-record retrieval page limit is not a storage-retention policy.
 
 ## Intent and authority
 
