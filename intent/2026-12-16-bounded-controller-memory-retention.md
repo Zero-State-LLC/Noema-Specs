@@ -20,7 +20,7 @@ Specs context defines local memory as controller-local and outside canonical wor
 
 ## Proposed outcome
 
-A later specification should establish a finite, recoverable storage policy for controller-local resident memory. The user authorizes deterministic compaction that may discard raw detail for unprotected private episodes while retaining bounded summaries and integrity metadata. Recommended protection set for the later specification: continuity-critical identity, active goals and commitments, unsettled action receipts, and operator-pinned records under a hard quota. This is my recommendation, not a separate user decision. Residents and models must not self-pin.
+A later specification should establish a finite, recoverable storage policy for controller-local resident memory. The user authorizes deterministic compaction that may discard raw detail for unprotected private episodes while retaining bounded summaries and integrity metadata. Recommended protection set for the later specification: stable identity and continuity anchors; active goals, commitments, and durable project pointers needed to resume; unsettled action/outcome receipts; and a small quota-limited operator-pinned set. The user asked me to recommend a solution; this set is my recommendation for RFC review, not adopted policy. Residents and models must not self-pin. Residents and models must not self-pin.
 
 The later work should define how evidence is classified, summaries remain distinct from observed facts, quotas and reservations fail closed, interrupted compaction recovers, and memory remains correctly scoped. It should establish how runtime cognition reads validated typed memory before claiming that memory improves behavior. It should use measured hardware profiles for device-specific quota values.
 
@@ -38,7 +38,7 @@ This proposed outcome does not claim that raw private detail is recoverable from
 
 - This intent does not authorize an RFC, runtime change, production migration, deployment, or device-specific quota.
 - Keep controller-local private memory distinct from world truth, canonical evidence, and public telemetry.
-- Preserve resident identity and meaningful continuity within finite storage through the protected classes and bounded summaries defined by the user's authorization.
+- Preserve resident identity and meaningful continuity within finite storage through protected classes and bounded summaries defined by the successor specification. The protection set above is an architect recommendation requested by the user, not an already approved policy.
 - Do not assume canonical history can reconstruct a private memory item unless a valid source and retrieval path are demonstrated.
 - Treat model-generated text as untrusted; it cannot grant itself pin authority, permissions, storage quota, or runtime capabilities.
 - Human shared participation is out of scope for this work.
