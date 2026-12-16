@@ -19,28 +19,28 @@ Retaining every original payload forever and imposing a finite local storage lim
 ## Proposed memory tiers
 
 1. **Working set.** A bounded, query-optimized projection used for resident decisions. It has deployment-configured byte and row limits. Retrieval and model-context limits remain separate budgets.
-2. **Protected records.** Stable identity and role profile, active goals and commitments, unsettled receipts, and explicitly protected high-significance memories. These cannot be evicted while active. A commitment becomes eligible for compaction only after a validated terminal outcome or explicit cancellation.
+2. **Protected records.** Stable identity and role profile, active goals/commitments, and unsettled receipts. Only deterministic code rules may assign this class; residents and model output cannot pin arbitrary records. A reviewed operator pin is permitted only within a configured, measured per-resident pin quota. Active commitments become eligible for compaction only after a validated terminal outcome or explicit cancellation. Reserve the configured maximum bytes/count for open goals and unresolved receipts before a resident may create or submit them.
 3. **Reconstructible world evidence.** A private cache of canonical observations and settled consequences. A record is reconstructible only when its source scope, stable source identifier, digest, and authoritative history retrieval contract have been verified. Eviction must leave a typed reference/tombstone and must never imply that private memory itself is canonical truth.
-4. **Compactable private episodes.** Dated inferences, claims, intentions, and social episodes may be consolidated under policy after their active relevance ends. A compacted summary is explicitly typed `memory_summary`, carries policy version, sequence/time range, source record IDs and digests, epistemic type counts, confidence/provenance links, and is never returned as an `observed_event`.
-5. **Expired ephemeral context.** Temporary working details may be removed after their declared expiry. Expiry is represented by an append-only lifecycle transition before payload removal or compaction.
+4. **Compactable private episodes.** Dated inferences, claims, intentions, and social episodes may be consolidated after their active relevance ends. A compacted summary is typed `memory_summary`, never returned as an `observed_event`, and records policy version, sequence/time range, epistemic type counts, transition counts/final state, and a fixed-size rolling digest over the ordered source identifiers and payload digests. It does not retain an unbounded list of per-source IDs. The source payloads and per-record provenance are intentionally lost after compaction unless the class is protected or independently reconstructible; the digest proves cohort integrity only, not an individual claim.
+5. **Expired ephemeral context.** Temporary working details may be removed after expiry. Before removal, lifecycle transitions are folded into a compactable lifecycle summary containing final validity state, sequence range, per-transition-kind counts, and a rolling digest. Raw transition rows are deleted in the same atomic compaction transaction; they are not retained indefinitely.
 
 These tiers describe retention behavior, not new world entities or authority levels.
 
 ## Retention and compaction rules
 
-- Retention class, importance, expiry, and protection state are versioned metadata. Model-generated metadata is untrusted; only deterministic policy or a validated, bounded operator configuration can protect or expire a record.
+- Retention class, expiry, and protection state are versioned metadata. Importance scores from models are untrusted and cannot authorize deletion or pinning. Deterministic rules classify eligible record kinds; policy-specific quotas bound protected records. Operator pins are authenticated, auditable, and count against a fixed pin quota.
 - Exact duplicate elimination is allowed only when source identity and payload digest match. Equal text from different sources remains distinct.
 - Compaction is deterministic for a fixed policy version, scope, source set, and sequence boundary. It is idempotent and restartable.
-- A compaction unit commits atomically: write summary/reference and provenance links, verify row counts and digests, then remove eligible working-set payloads. Recovery either completes the unit or restores the pre-unit view.
-- Contradiction, supersession, invalidation, and reaffirmation history remains available at the chosen retention granularity. Equal-sequence ambiguous transitions fail closed.
+- A compaction unit commits atomically: write the fixed-size summary and lifecycle accumulator, verify counts and digests, then remove eligible payload and transition rows. Recovery either completes the unit or restores the pre-unit view. Rollup merges replace their child summaries atomically, so the number of summary rows remains bounded by retention class.
+- Contradiction, supersession, invalidation, and reaffirmation remain available at the configured granularity while raw records are retained. After compaction, preserve aggregate counts, sequence range, final validity state, and cohort digest; individual transition details may be lost for compactable records. Equal-sequence ambiguous transitions fail closed.
 - Summaries cannot satisfy action preconditions or prove settlement. Consequential actions still require fresh canonical observations and authoritative receipts.
 - Per-resident quotas include payload, indexes, transition rows, and compaction metadata; report actual bytes as well as row counts.
-- When quotas approach exhaustion, compact eligible records in deterministic order by explicit protection, validated importance class, recency, and policy-defined tie-break. If protected data still exceeds the hard quota, refuse new private-memory writes with an observable capacity state and preserve the existing data. The world action path must not silently treat that refusal as an observed memory fact.
+- When quotas approach exhaustion, compact eligible records in deterministic order by retention class, expiry, recency, and stable source-ID tie-break. If a new goal or action cannot reserve the required protected bytes/slots, the controller does not enqueue that goal or submit that consequential proposal; it keeps reads and observation available and reports a durable `memory_capacity` degraded state. It does not evict protected records or mislabel a write refusal as evidence. Recovery requires a successful compaction/integrity pass and reserved capacity before clearing the degraded state.
 - No compaction or retention operation may cross PersistenceScope boundaries or mutate canonical world history.
 
 ## Parameters and device profiles
 
-This draft deliberately sets no universal byte limits, age windows, or summary ratios. They must be measured on each supported Orin/software profile and recorded as versioned configuration. Benchmarks must include row and byte growth, retrieval hit/accuracy, restart cost, compaction latency, CPU/RAM/storage pressure, and the effect on settled resident tasks. A profile without measured, enforceable limits is not qualified for bounded-retention claims.
+This draft sets no universal byte values or expiry windows. Each supported Orin/software profile must provide finite, versioned hard limits for total bytes/rows, working-set limits, protected-goal slots/bytes, unresolved-receipt reserve, operator pin quota, per-class age windows, and maximum summary rows. Limits cover payloads, indexes, transitions, manifests, and metadata. Benchmarks must measure realistic peak sizes/growth, compaction and restart cost, retrieval accuracy, task outcomes, and CPU/RAM/storage pressure. A profile without measured limits and a verified reserve for protected records is not qualified for bounded-retention claims.
 
 ## Required evaluation
 
@@ -65,10 +65,9 @@ Treat all resident-produced content and summary text as untrusted. Validate iden
 
 ## Open decisions for Gate A
 
-1. Which semantic classes may lose raw payload after compaction, and which classes are protected?
-2. Is authoritative historical reconstruction available to Orin under a stable, authenticated, scoped contract? If not, which canonical observations must remain privately archived?
-3. What operator-controlled settings define byte/row quotas and per-class horizons for each measured device profile?
-4. Which capacity-failure behavior best preserves resident identity and useful operation when protected records alone exceed quota?
-5. What representation is acceptable for compacted social memory while preserving source attribution and correction rights?
+1. Confirm the explicitly lossy compaction boundary for unprotected private episodes and lifecycle detail, and protected identity, open goals/commitments, and unresolved receipts.
+2. Confirm that source-level provenance for compacted episodes is intentionally replaced by bounded cohort digests; if exact reconstruction is required, specify the authoritative history source and its authentication/scope contract.
+3. Define per-device quota values only after benchmark evidence; the contract requires finite limits and refuses qualification without them.
+4. Validate that action proposal admission reserves receipt capacity and that capacity degradation leaves reads/observation available while blocking unjournalled consequential proposals.
 
 Gate A remains open until these decisions have reviewed answers. Gate B requires implementation and isolated fault-injection evidence. Gate C requires measured long-duration memory growth and resident-task comparisons.
