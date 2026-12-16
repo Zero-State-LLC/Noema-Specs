@@ -114,6 +114,8 @@ Evaluation must record source/runtime/profile versions, hardware/software profil
 
 A deployment profile is not research-qualified until repeated measurements on its stated hardware/software profile show bounded peak physical footprint, acceptable admission/recovery behavior, and stable operation under interruption. No numerical device quota or memory-efficacy improvement is claimed here.
 
+Non-normative research informs the evaluation boundary: Memora's ACL 2026 study measures reuse of obsolete or invalidated conversational memories, while TimlMemBench's EMNLP 2026 study separately evaluates raw-native memory governance, provenance, scope, activation, and restraint. These dialogue benchmarks motivate lifecycle and provenance cases; neither demonstrates persistent world-agent memory or validates this policy. [Memora](https://aclanthology.org/2026.findings-acl.1337/) · [TimlMemBench](https://aclanthology.org/2026.findings-emnlp.507/).
+
 ## Security impact
 
 Model output is untrusted. It MUST NOT choose scope, raise a quota, create a pin, suppress compaction evidence, bypass an action reservation, or instruct the host to execute arbitrary operations. Store access MUST remain least-privileged and scoped to one resident/world/genesis identity.
