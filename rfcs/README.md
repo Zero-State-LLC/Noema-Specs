@@ -189,7 +189,7 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0151](RFC-0151-single-use-device-redeem-and-credential-custody.md) | **Draft** | Single-use atomic device redeem, `ALREADY_REDEEMED` with revoke-on-replay, hash-only device codes, client storage preflight; no redelivery window |
 | [RFC-0152](RFC-0152-connect-approver-eligibility-and-provenance.md) | **Draft** | CONNECT approver eligibility (any `authorizer` HumanPrincipal or Admin), `approver_role`/`approver_amr` provenance, approve/deny/preview rate limits, PSR-1 approver-role rule |
 | [RFC-0153](RFC-0153-resident-built-topology-and-commissioning.md) | **Accepted — Gate A only** | Semantic contract for resident-created topology and facility commissioning; candidate event-catalog/0.4 remains unregistered/runtime-unpinnable pending Gate B; 0.3 reserved/unregistered; accepted RFC-0077/78 unchanged; no human mutation scope |
-| [RFC-0154](RFC-0154-private-memory-retention.md) | **Draft — Gate A proposal** | Bounded private resident memory, protected commitments, provenance-preserving compaction, measured quotas, and safe capacity backpressure; no runtime change |
+| [RFC-0154](RFC-0154-private-memory-retention.md) | **Accepted — Gate A only** | Loss boundary for unprotected private episodes, protected identity/goals/receipts, bounded narrative summaries/cohort digests, and capacity reservation semantics; Gate B implementation/profile qualification remains open |
 
 ## Required review lenses
 
