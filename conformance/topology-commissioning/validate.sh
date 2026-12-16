@@ -755,6 +755,7 @@ def validate_semantics(data):
                 "ACTOR_OWNER_MISMATCH")
         require(project["state"] == "PROPOSED", "PROJECT_EVENT_STATE_MISMATCH")
     if event["event_type"] == "TOPOLOGY_COMMISSIONED":
+        require(payload["project_after"] == project, "PROJECT_EVENT_SNAPSHOT_MISMATCH")
         require(project["state"] == "COMMISSIONED", "PROJECT_EVENT_STATE_MISMATCH")
         require(
             payload["topology_revision_after"] == payload["topology_revision_before"] + 1
@@ -1004,6 +1005,36 @@ for name in ("valid-one-room-annex.json", "valid-commissioned-topology.json"):
     validate_schema(data, name)
     validate_semantics(data)
 
+# Commission events must replay the same project snapshot validated by this
+# fixture, even when the altered event envelope and CommissionRecord are rebound.
+mismatched_commission = copy.deepcopy(load_case("valid-commissioned-topology.json"))
+mismatched_commission["event"]["payload"]["project_after"]["state"] = "PROPOSED"
+mismatched_commission["event"]["digest"] = jcs_sha256(
+    {key: value for key, value in mismatched_commission["event"].items() if key != "digest"}
+)
+mismatched_commission["commission_record"]["commission_event_digest"] = mismatched_commission["event"]["digest"]
+validate_schema(mismatched_commission, "commission-project-snapshot-mismatch")
+try:
+    validate_semantics(mismatched_commission)
+except ConformanceError as error:
+    require(error.code == "PROJECT_EVENT_SNAPSHOT_MISMATCH",
+            "COMMISSION_PROJECT_SNAPSHOT_MISMATCH_VECTOR")
+else:
+    raise SystemExit("mismatched commission project snapshot accepted")
+
+# Catalog and topology-contract schemas share actor/provenance guards.
+invalid_catalog_provenance = copy.deepcopy(next(
+    event for event in candidate_events_fixture["validation_samples"]
+    if event["event_type"] == "TOPOLOGY_PROJECT_PROPOSED"
+))
+invalid_catalog_provenance["actor_id"] = None
+invalid_catalog_provenance["provenance"] = {}
+invalid_catalog_provenance["digest"] = jcs_sha256(
+    {key: value for key, value in invalid_catalog_provenance.items() if key != "digest"}
+)
+require(bool(list(catalog_validator_04.iter_errors(invalid_catalog_provenance))),
+        "CATALOG_TOPOLOGY_PROVENANCE_GUARD_MISSING")
+
 # Quarter-turn transform changes rectangular footprint bounds before port
 # adjacency is evaluated. The chosen world-frame port offsets remain exact.
 rotated = copy.deepcopy(load_case("valid-one-room-annex.json"))
@@ -1245,12 +1276,12 @@ require(bool(list(operation_validator.iter_errors(open_payload))),
         "OPERATION_PAYLOAD_NOT_CLOSED")
 def evaluate_operation(op, *, granted, current_revision, current_topology_revision, previous_by_key):
     require(op["capability"] in granted.get(op["actor_id"], set()), "OPERATION_SCOPE_DENIED")
-    require(op["expected_project_revision"] == current_revision, "STALE_PROJECT_REVISION")
-    require(op["expected_topology_revision"] == current_topology_revision, "STALE_TOPOLOGY_REVISION")
     idem = (op["world_id"], op["actor_id"], op["idempotency_key"])
     prior = previous_by_key.get(idem)
     if prior is not None:
         return prior
+    require(op["expected_project_revision"] == current_revision, "STALE_PROJECT_REVISION")
+    require(op["expected_topology_revision"] == current_topology_revision, "STALE_TOPOLOGY_REVISION")
     result = {"accepted": True, "operation_id": op["operation_id"]}
     previous_by_key[idem] = result
     return result
@@ -1278,9 +1309,27 @@ retry = copy.deepcopy(valid_operation)
 retry["operation_id"] = "op.project.propose.retry"
 retry_result = evaluate_operation(retry,
     granted={"player.agent.1": {"topology.project.propose"}},
-    current_revision=0, current_topology_revision=4, previous_by_key=seen_operations)
+    current_revision=1, current_topology_revision=4, previous_by_key=seen_operations)
 require(first_result == retry_result and len(seen_operations) == 1,
         "DUPLICATE_IDEMPOTENCY_VECTOR_NOT_STABLE")
+
+commission_operation = copy.deepcopy(valid_operation)
+commission_operation["operation_id"] = "op.project.commission.1"
+commission_operation["idempotency_key"] = "idem.project.commission.1"
+commission_operation["kind"] = "PROJECT_COMMISSION"
+commission_operation["capability"] = "topology.project.commission"
+commission_first = evaluate_operation(
+    commission_operation,
+    granted={"player.agent.1": {"topology.project.commission"}},
+    current_revision=0, current_topology_revision=4, previous_by_key=seen_operations)
+commission_retry = copy.deepcopy(commission_operation)
+commission_retry["operation_id"] = "op.project.commission.retry"
+commission_result = evaluate_operation(
+    commission_retry,
+    granted={"player.agent.1": {"topology.project.commission"}},
+    current_revision=1, current_topology_revision=5, previous_by_key=seen_operations)
+require(commission_first == commission_result and len(seen_operations) == 2,
+        "COMMISSION_IDEMPOTENCY_RETRY_VECTOR_NOT_STABLE")
 stale_topology = copy.deepcopy(valid_operation)
 stale_topology["expected_topology_revision"] = 3
 try:

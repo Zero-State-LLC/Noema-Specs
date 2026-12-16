@@ -2541,7 +2541,12 @@
           ],
           "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
-      }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/topology_actor_provenance"
+        }
+      ]
     },
     "TOPOLOGY_PROJECT_STATE_CHANGED_payload": {
       "type": "object",
@@ -2759,7 +2764,12 @@
           ],
           "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
-      }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/topology_actor_provenance"
+        }
+      ]
     },
     "TOPOLOGY_RESERVATION_SETTLED_payload": {
       "type": "object",
@@ -2885,7 +2895,12 @@
           ],
           "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
-      }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/topology_actor_provenance"
+        }
+      ]
     },
     "TOPOLOGY_VALIDATION_RECORDED_payload": {
       "type": "object",
@@ -2994,7 +3009,12 @@
           ],
           "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
-      }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/topology_actor_provenance"
+        }
+      ]
     },
     "TOPOLOGY_COMMISSIONED_payload": {
       "type": "object",
@@ -3136,7 +3156,12 @@
           ],
           "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
-      }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/topology_actor_provenance"
+        }
+      ]
     },
     "id": {
       "type": "string",
@@ -3731,7 +3756,92 @@
           ],
           "description": "Server-derived Player ID for player actions; null only for deterministic system events."
         }
-      }
+      },
+      "allOf": [
+        {
+          "$ref": "#/$defs/topology_actor_provenance"
+        }
+      ]
+    },
+    "topology_actor_provenance": {
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "TOPOLOGY_PROJECT_PROPOSED"
+              }
+            },
+            "required": [
+              "event_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "actor_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "actor_id": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "actor_id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "transition_kind": {
+                    "const": "deterministic_system"
+                  }
+                },
+                "required": [
+                  "transition_kind"
+                ]
+              }
+            },
+            "required": [
+              "provenance"
+            ]
+          },
+          "else": {
+            "properties": {
+              "actor_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "provenance": {
+                "type": "object",
+                "properties": {
+                  "actor_kind": {
+                    "const": "AgentPlayer"
+                  }
+                },
+                "required": [
+                  "actor_kind"
+                ]
+              }
+            },
+            "required": [
+              "provenance"
+            ]
+          }
+        }
+      ]
     }
   },
   "x-noema-catalog-version": "event-catalog/0.4",
