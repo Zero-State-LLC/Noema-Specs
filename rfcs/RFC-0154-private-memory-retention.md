@@ -66,11 +66,14 @@ Do not claim retained factual knowledge from summary text alone. Report lost det
 
 Treat all resident-produced content and summary text as untrusted. Validate identity scope, source sequence, type, size, and digest before writes or reads. Compaction metadata and archive locators cannot grant permissions. No production migration is allowed under this RFC draft. Any later migration requires a versioned schema, temporary-copy rehearsal, rollback proof, and independent security/data-loss review.
 
-## Open decisions for Gate A
+## Accepted Gate A decision
 
-1. Confirm the explicitly lossy compaction boundary for unprotected private episodes and lifecycle detail, and protected identity, open goals/commitments, and unresolved receipts.
-2. Confirm that source-level provenance for compacted episodes is intentionally replaced by bounded cohort digests; if exact reconstruction is required, specify the authoritative history source and its authentication/scope contract.
-3. Define per-device quota values only after benchmark evidence; the contract requires finite limits and refuses qualification without them.
-4. Validate that action proposal admission reserves receipt capacity and that capacity degradation leaves reads/observation available while blocking unjournalled consequential proposals.
+Gate A accepts this loss boundary: raw detail and per-record transition histories may be discarded for unprotected private episodes after deterministic compaction. A bounded extractive summary preserves useful narrative context and cohort integrity metadata, but is private recollection rather than evidence of individual claims. Identity, active goals/commitments, unsettled receipts, and quota-limited operator-pinned memories are protected. Residents and models cannot self-pin. Consequential proposals require capacity reservations before submission.
 
-Architectural decision stated by this draft: raw detail may be lost for unprotected private episodes after deterministic compaction, while compact bounded summaries preserve useful narrative context and provenance at cohort granularity. Gate A remains open until this loss boundary, protected-class assignment, and receipt-reservation contract are independently reviewed. Gate B requires implementation and isolated fault-injection evidence. Gate C requires measured long-duration memory growth and resident-task comparisons.
+Gate A does not establish that current Orin implements this policy, that any device profile has adequate measured quotas, or that authenticated canonical-history reconstruction is available.
+
+## Gate B and Gate C
+
+Gate B requires implementation of reservations, deterministic extractive compaction, bounded summary rollups, protected-record refusal, restart recovery, and isolated fault-injection tests. It also requires measured per-device quotas and verification of any authoritative-history source before data is classified as reconstructible.
+
+Gate C requires measured long-duration storage growth, useful resident-task outcomes, and recovery on supported hardware profiles.
