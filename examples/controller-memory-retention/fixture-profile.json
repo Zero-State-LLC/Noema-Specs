@@ -7,15 +7,16 @@
   "measurement_ref": "fixture://controller-memory-retention/profile-001",
   "limits": {
     "max_total_bytes": 1000000,
-    "max_database_bytes": 400000,
+    "max_database_bytes": 500000,
     "max_wal_bytes": 100000,
     "max_temp_bytes": 50000,
     "max_record_count": 5000,
     "max_summary_bytes": 100000,
     "reserve_protected_bytes": 50000,
     "reserve_receipt_bytes": 100000,
-    "reserve_compaction_bytes": 300000,
     "max_operator_pin_count": 0,
-    "max_operator_pin_bytes": 0
+    "max_operator_pin_bytes": 0,
+    "reserve_compaction_database_bytes": 150000,
+    "reserve_compaction_temp_bytes": 50000
   }
 }
