@@ -55,9 +55,10 @@
         "max_summary_bytes",
         "reserve_protected_bytes",
         "reserve_receipt_bytes",
-        "reserve_compaction_bytes",
         "max_operator_pin_count",
-        "max_operator_pin_bytes"
+        "max_operator_pin_bytes",
+        "reserve_compaction_database_bytes",
+        "reserve_compaction_temp_bytes"
       ],
       "properties": {
         "max_total_bytes": {
@@ -92,10 +93,6 @@
           "type": "integer",
           "minimum": 1
         },
-        "reserve_compaction_bytes": {
-          "type": "integer",
-          "minimum": 1
-        },
         "max_operator_pin_count": {
           "type": "integer",
           "minimum": 0
@@ -103,6 +100,14 @@
         "max_operator_pin_bytes": {
           "type": "integer",
           "minimum": 0
+        },
+        "reserve_compaction_database_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reserve_compaction_temp_bytes": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     }
