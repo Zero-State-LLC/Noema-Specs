@@ -36,7 +36,7 @@
       "payload": {
         "contract_version": "resident-built-topology/1",
         "event_catalog_version": "event-catalog/0.4",
-        "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
         "project_id": "project.test.1",
         "project_revision": 1,
         "topology_revision_before": 4,
@@ -152,7 +152,7 @@
         "action_idempotency_key": "action.project.1"
       },
       "previous_digest": null,
-      "digest": "sha256:ba59a28ae9a088af1bf6c62660c9a0ff982f1d766098f93e8271b95044f8ff31"
+      "digest": "sha256:d087cbee0fd3d2ff5371c7bf15adeb30fbfcd61ff0bfbfd6eee3b3cfb08da905"
     },
     {
       "schema_version": "world-event/1.0",
@@ -165,7 +165,7 @@
       "actor_id": "player.agent.1",
       "payload": {
         "contract_version": "resident-built-topology/1",
-        "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
         "project_id": "project.test.1",
         "project_revision": 2,
         "topology_revision_before": 4,
@@ -246,7 +246,7 @@
         "action_idempotency_key": "action.project.1"
       },
       "previous_digest": null,
-      "digest": "sha256:a9af5b436dc9c83bfa4cb19e8b6ad543d1291ca879a392863f7e511e843780b0"
+      "digest": "sha256:e9408a6fdac82da1a742feacc1781d564713d5df9b6879d74cd409890449bea1"
     },
     {
       "schema_version": "world-event/1.0",
@@ -259,7 +259,7 @@
       "actor_id": "player.agent.1",
       "payload": {
         "contract_version": "resident-built-topology/1",
-        "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
         "project_id": "project.test.1",
         "project_revision": 1,
         "topology_revision_before": 4,
@@ -339,7 +339,7 @@
         "action_idempotency_key": "action.project.1"
       },
       "previous_digest": null,
-      "digest": "sha256:7793a23ba223ac0c154f2528c9ad375979d7cb6f09ed7c6ee0ce11e741b7a7d6"
+      "digest": "sha256:8649e57de0e252603aec00fd0f40035fab03a07e97625be8381a7df54a28b8ce"
     },
     {
       "schema_version": "world-event/1.0",
@@ -352,7 +352,7 @@
       "actor_id": "player.agent.1",
       "payload": {
         "contract_version": "resident-built-topology/1",
-        "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
         "project_id": "project.test.1",
         "project_revision": 1,
         "topology_revision_before": 4,
@@ -374,7 +374,7 @@
         "action_idempotency_key": "action.project.1"
       },
       "previous_digest": null,
-      "digest": "sha256:c7cc68172c70ddb06e31845efa3e87a05604c712b777a868593d6a1a47bba2b8"
+      "digest": "sha256:411945829c88c53a2bba92d493090c4b6afd2d20df1239ad43d4f81c04c6bbea"
     },
     {
       "schema_version": "world-event/1.0",
@@ -388,7 +388,7 @@
       "payload": {
         "contract_version": "resident-built-topology/1",
         "event_catalog_version": "event-catalog/0.4",
-        "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
         "project_id": "project.test.1",
         "project_revision": 2,
         "topology_revision_before": 4,
@@ -476,7 +476,7 @@
         "transition_id": "topology-commission-cycle-12"
       },
       "previous_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
-      "digest": "sha256:71e63fbadbcf15791901d4e3a79ee147fb462661b8e0bd09ff107ce5caba2bb6"
+      "digest": "sha256:737c5b76f83d454c1cdf38ef2f237e946bfee6c16d7352c0b4937df9f6744bf8"
     },
     {
       "schema_version": "world-event/1.0",
@@ -490,7 +490,7 @@
       "payload": {
         "contract_version": "resident-built-topology/1",
         "event_catalog_version": "event-catalog/0.4",
-        "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+        "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
         "project_id": "project.test.1",
         "project_revision_before": 1,
         "project_revision": 2,
@@ -565,7 +565,7 @@
         "action_idempotency_key": "action.project.1"
       },
       "previous_digest": null,
-      "digest": "sha256:feaf57d877c6ac8961069a745a19c28227c2367a0bc74deee207b5806abb48eb"
+      "digest": "sha256:a0480cca0bdbc44b122b44d23655d4ef51857353fb64d810ab55195b797a4f99"
     }
   ]
 }

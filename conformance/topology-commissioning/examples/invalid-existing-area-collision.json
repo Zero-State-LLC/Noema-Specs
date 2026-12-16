@@ -154,7 +154,7 @@
     "payload": {
       "contract_version": "resident-built-topology/1",
       "event_catalog_version": "event-catalog/0.4",
-      "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+      "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
       "project_id": "project.test.1",
       "project_revision": 1,
       "topology_revision_before": 4,
@@ -338,7 +338,7 @@
       "action_idempotency_key": "action.project.1"
     },
     "previous_digest": null,
-    "digest": "sha256:2ecc9b8d6224a6b051c65e4a80f0dbfca6157a0547fc121a846e07520df53570"
+    "digest": "sha256:353823e7905bae419b6f947e05ab87ed78fb592ef29fd97426ea7e1ee061aaf7"
   },
   "topology_delta": {
     "base_topology_revision": 4,

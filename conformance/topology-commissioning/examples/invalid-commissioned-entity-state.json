@@ -154,7 +154,7 @@
     "payload": {
       "contract_version": "resident-built-topology/1",
       "event_catalog_version": "event-catalog/0.4",
-      "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+      "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
       "project_id": "project.test.1",
       "project_revision": 2,
       "topology_revision_before": 4,
@@ -276,7 +276,7 @@
       "transition_id": "topology-commission-cycle-12"
     },
     "previous_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
-    "digest": "sha256:b59ceaab7778c87d917e579d1897bdbd1790571d48ca442f1636edfb9d770d89"
+    "digest": "sha256:ae2c43abffab623ce64b61aa07e801bbcf38af818dd86a8bd7785acb3a9a5f97"
   },
   "topology_delta": {
     "base_topology_revision": 4,
@@ -469,14 +469,14 @@
     "event_sequence": 105,
     "contract_version": "resident-built-topology/1",
     "event_catalog_version": "event-catalog/0.4",
-    "schema_digest": "sha256:de31d50ed9c165fbccdecd3f7f7db79f77e5c4c8478b1263a439e87ea3385558",
+    "schema_digest": "sha256:031c8301431724593d8df95b74a304c7018563dabe29942e1fb41ce3014d4e95",
     "template_id": "template.test.annex",
     "template_version": "1.0.0",
     "template_digest": "sha256:4f9c11ad02b9234f5fdc2090eb8955c5d26f23f2c35ab13ff18fd74e8ac03610",
     "cost_profile_id": "cost.test.annex",
     "cost_profile_digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e",
     "commission_event_id": "event.topology-commissioned.1",
-    "commission_event_digest": "sha256:b59ceaab7778c87d917e579d1897bdbd1790571d48ca442f1636edfb9d770d89",
+    "commission_event_digest": "sha256:ae2c43abffab623ce64b61aa07e801bbcf38af818dd86a8bd7785acb3a9a5f97",
     "world_id": "world.test"
   }
 }
