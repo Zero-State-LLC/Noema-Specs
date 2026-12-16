@@ -20,23 +20,29 @@ def validate_profile(profile: dict[str, Any], *, deployment: bool = False) -> li
         return errors
 
     limits = profile["limits"]
-    allocated_and_reserved = sum(
+    physical_caps = sum(
+        limits[key]
+        for key in ("max_database_bytes", "max_wal_bytes", "max_temp_bytes")
+    )
+    if physical_caps > limits["max_total_bytes"]:
+        errors.append("physical component caps exceed max_total_bytes")
+
+    database_reserves = sum(
         limits[key]
         for key in (
-            "max_database_bytes",
-            "max_wal_bytes",
-            "max_temp_bytes",
             "reserve_protected_bytes",
             "reserve_receipt_bytes",
-            "reserve_compaction_bytes",
+            "reserve_compaction_database_bytes",
         )
     )
-    if allocated_and_reserved > limits["max_total_bytes"]:
-        errors.append("component limits and disjoint reserves exceed max_total_bytes")
-    if limits["max_summary_bytes"] > limits["max_database_bytes"]:
-        errors.append("max_summary_bytes exceeds max_database_bytes")
-    if limits["max_operator_pin_bytes"] > limits["max_database_bytes"]:
-        errors.append("max_operator_pin_bytes exceeds max_database_bytes")
+    if database_reserves > limits["max_database_bytes"]:
+        errors.append("database subquota reserves exceed max_database_bytes")
+    if limits["reserve_compaction_temp_bytes"] > limits["max_temp_bytes"]:
+        errors.append("compaction temporary reserve exceeds max_temp_bytes")
+    if limits["max_summary_bytes"] > limits["reserve_compaction_database_bytes"]:
+        errors.append("max_summary_bytes exceeds reserve_compaction_database_bytes")
+    if limits["max_operator_pin_bytes"] > limits["reserve_protected_bytes"]:
+        errors.append("max_operator_pin_bytes exceeds reserve_protected_bytes")
     if limits["max_operator_pin_count"] == 0 and limits["max_operator_pin_bytes"] != 0:
         errors.append("pin bytes must be zero when operator pins are disabled")
     if deployment and profile["qualification_status"] != "measured":
