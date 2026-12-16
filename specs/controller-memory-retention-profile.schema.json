@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://noema.example/specs/controller-memory-retention-profile.schema.json",
+  "$id": "https://specs.noema.dev/controller-memory-retention-profile.schema.json",
   "title": "Noema Controller Memory Retention Profile",
   "description": "Controller-local memory quota profile. Fixture profiles are test-only; measured profiles require deployment-specific evidence.",
   "type": "object",
