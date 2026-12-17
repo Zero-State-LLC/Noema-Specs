@@ -18,6 +18,8 @@ The command envelope has no genesis member. The Worker builds the Writer's settl
 
 The runtime has no single genesis authority either. Activation stores the new genesis in Durable Object metadata and records an activation event, but it does not touch the canonical head. The head takes the new genesis only at the next canonical settlement, because every settlement passes the metadata genesis. A Durable Object with stale metadata can therefore move the head back to an earlier genesis. Observation identity, in turn, reads the genesis from that metadata.
 
+The first switch design allowed a World to reuse a retired genesis. The disposable Writer prototype showed that an unsent command refused after A → B could settle after B → A. The same prototype verified that a per-World reservation within the switch transaction prevents that sequence. Current activation initializes cycle and sequence at zero; applying that initialization to a World with canonical history would collide with its append cursor. Existing headless snapshot adoption preserves the source cycle and sequence and marks the start of the recoverable history.
+
 Several paths also answer a send before the Writer decides anything, or after the Writer failed:
 
 - the stored-receipt replay before a commit
@@ -33,6 +35,8 @@ On main, the Worker ignores unknown envelope members and does not validate `prot
 ## Proposed outcome
 
 The committed World head becomes the single genesis authority. Only a Writer switch operation changes it, and Durable Object metadata and observation identity follow it.
+
+Each World uses a genesis identifier once, with prior use recorded across retirement and recovery. A switch on a populated disposable World preserves the canonical timeline and appends a checkpoint boundary. Migration of an already-active World preserves its verified existing state and cursor. It requires separately authorized adoption when the canonical head or its genesis is missing. Replay records a missing historical prefix when evidence begins at an adopted snapshot.
 
 A Controller can send a prepared command in a versioned form that carries the World and genesis it prepared the command for. Every outcome for that form comes from the Writer:
 
@@ -58,6 +62,7 @@ Orin resident Controllers, the official Controller SDK and its prepared actions,
 - The prepared World and genesis are comparison data only. They never select, create or rebind a World or genesis.
 - A refusal establishes only that this delivery made no canonical change. It does not establish that the prepared action never executed, because an earlier delivery may have committed under the origin genesis.
 - The versioned form in this version covers HTTP commands whose success commits canonical events. It refuses tempo admission and eventless commands.
+- Supersede with seed-state replacement is limited to an operator-admitted disposable World. Recovering an existing activation keeps the adopted snapshot and source provenance.
 - Not decided here:
   - historical disposition of entries left pending after a switch
   - the retention window
@@ -67,6 +72,7 @@ Orin resident Controllers, the official Controller SDK and its prepared actions,
 ## Open questions
 
 - The spec proposes that genesis activation, including the non-production supersede, becomes one Writer switch transaction, with the head as the only genesis authority. This changes how activation takes effect, and needs the owner's decision at review. If it is rejected, the genesis authority rules and the switch contract are withdrawn, and the fence needs another source of genesis authority.
+- Review the recommendation to reserve previously used genesis IDs. Rehearsing the same deterministic seed again can use a distinct disposable World. If a World must reuse the identifier, the wire contract needs a distinct activation identity through observation, admission, receipts and custody.
 - Which carrier should a later version give tempo admission, so the prepared genesis travels with an accepted slot and is checked again at settlement?
 - Should the route name and identifiers proposed in the spec be registered as written, or adjusted in version review?
 
