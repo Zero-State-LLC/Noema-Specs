@@ -16,8 +16,8 @@
 This draft proposes that the committed World head becomes the only genesis authority. That changes how activation takes effect, so it needs the owner's decision before adoption. The rules apply to every Writer path: commands, receiptless and tempo settlements, checkpoints and activation.
 
 - The genesis named by the committed World head is the World's current genesis.
-- Once a head names a genesis, no settlement may change it or clear it. The Writer MUST refuse such a settlement with the existing resync refusal and make no change. A settlement MAY set the genesis only on a head that names none.
-- No path other than the Writer's settlement and switch operations may write the head's genesis. Direct head writers, such as the unused `putWorldHead`, MUST be removed or routed through them.
+- Only the switch sets or changes a head's genesis. A settlement MUST carry exactly the head's genesis, or none when the head names none or does not exist yet. Otherwise the Writer MUST refuse it with the existing resync refusal and make no change. No settlement or switch may clear a named genesis.
+- No path other than the Writer's settlement and switch operations may write the head's genesis. Direct head writers, such as `putWorldHead`, MUST be removed or routed through them. No runtime code calls `putWorldHead` today. Operator head adoption (`noema_adopt_live_world_head`) that names a genesis MUST be a switch from none, with the adopted state as its checkpoint.
 
 **Switch operation**
 - Every genesis change MUST be one Writer switch transaction. That covers a first activation, the non-production supersede, and any later switch. The switch:
@@ -30,18 +30,24 @@ This draft proposes that the committed World head becomes the only genesis autho
      - the activation metadata that WorldMeta and observation identity read: the cycle-0 digest, the profile, and the World and story seed references
   5. sets the head's genesis and advances its revision.
 - On a World with no head, the switch creates the head under the same bootstrap authorization that a first settlement needs today.
+- The switch's settlement identity MUST be scoped to the World and to the head revision it replaces. Two Worlds that share a genesis, or a switch back to an earlier genesis, then never collide. Today's activation settlement ID, `settlement.<genesis>`, is not scoped this way.
 - The Durable Object MUST write its metadata for the new genesis only after the switch commits, and only from what the switch committed. An activation whose switch does not commit MUST leave the Durable Object's world and metadata unchanged.
-- Activation keeps its current authorization. A second production activation stays refused.
+- Activation keeps its current authorization. The production Writer MUST refuse a switch on a head that already names a genesis with the existing `ALREADY_ACTIVATED` refusal and no change. That rule rests on the head, not on Durable Object metadata, so a Durable Object that lost its storage cannot bypass it.
 
 **Durable Object resynchronization**
-- Before it sends any settlement, a Durable Object whose metadata genesis differs from the head's MUST resynchronize. That covers commands, receiptless and tempo settlements, and checkpoints. It adopts the head's revision and state, and the activation metadata that the switch committed for that genesis. Until it has all of them, it MUST refuse settlement-producing requests with the existing resync refusal and change nothing.
+- Before it sends any settlement, a Durable Object whose metadata genesis differs from the head's MUST resynchronize. That covers commands, receiptless and tempo settlements, and checkpoints. The same holds for a Durable Object with empty storage.
+  - It adopts the head's revision and state.
+  - It adopts the activation metadata recorded for that genesis, including its activation status and configuration freeze.
+  - Until it has all of them, it MUST refuse settlement-producing requests with the existing resync refusal and change nothing.
+- When it resynchronizes to another genesis, it MUST discard tempo slots and local outcomes admitted under the earlier genesis. They MUST NOT be settled under the head's genesis.
 - A settlement refused by the genesis authority rule MUST lead to that resynchronization. It MUST NOT by itself move the World into an incident state or stop its tempo.
 - Observation identity under [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) MUST take the genesis from metadata resynchronized this way.
 
-**Legacy changes.** These rules leave every legacy envelope, digest and receipt unchanged. They change four legacy behaviors:
-- A settlement that would change or clear a named head genesis gets the resync refusal.
-- Activation and the non-production supersede go through the Writer switch.
-- A Durable Object resynchronizes its genesis metadata before it settles.
+**Legacy changes.** These rules leave every legacy envelope, digest and receipt unchanged. They change these legacy behaviors:
+- A settlement whose genesis differs from the head's gets the resync refusal. That includes a settlement that would set a genesis on a head that names none.
+- Activation, the non-production supersede, and head adoption that names a genesis go through the Writer switch.
+- The production once-only activation rule moves from Durable Object metadata to the Writer.
+- A Durable Object resynchronizes its genesis metadata before it settles, and drops tempo slots from an earlier genesis.
 - A genesis authority refusal of a tempo settlement leads to a resync, not an incident.
 
 Legacy bodies and frames that carry the new members are also refused, as the wire rules below say.
@@ -93,12 +99,18 @@ Legacy bodies and frames that carry the new members are also refused, as the wir
 - Refusals that make no change and claim no outcome keep their existing codes, and MUST NOT be reported as genesis-not-current. Examples are invalid request, forbidden, rate limited, missing head, stale fence, resync, unavailable Player and busy. An ambiguous result stays ambiguous.
 
 **Rollout**
-- The rollout MUST follow this order. No activation or supersede may run between steps 1 and 4.
-  1. Migrate the Writer switch operation. It is additive and changes no existing behavior.
-  2. Deploy Worker and Durable Object code that does three things: activates only through the switch, resynchronizes before any settlement, and treats a genesis authority refusal as a resync. Then wait until every Durable Object runs that code.
-  3. Read back every World, and show that its Durable Object metadata genesis equals its head genesis. Resynchronize any World where it does not.
-  4. Migrate and verify the genesis authority rule, the decision operation and the versioned commit.
-  5. Only then may a server accept the versioned form.
+- The rollout MUST follow this order. No activation, supersede or head adoption may run between steps 1 and 5.
+  1. Migrate the Writer switch operation and the activation metadata record. Both are additive and change no existing behavior.
+  2. Backfill the activation metadata for every World, before any Durable Object depends on it. Enumerate the Worlds from the canonical heads and from every World ID the deployment routes to.
+     - A head that names a genesis gets that genesis's metadata from its `GENESIS_ACTIVATED` event, or else from Durable Object metadata that names the same genesis.
+     - A World whose head names none or does not exist, and whose Durable Object metadata is active under a genesis, gets a switch from none to that genesis. The switch takes that metadata, and the Durable Object's current world as the checkpoint.
+     - The backfill records the genesis each head names when it finishes.
+     - A World with no source is reported. After step 3 it refuses settlements until the owner authorizes a repair.
+  3. Deploy Worker and Durable Object code that does three things: activates only through the switch, resynchronizes before any settlement, and treats a genesis authority refusal as a resync. The step is complete only when a readback from every World's Durable Object reports that code version.
+  4. Read back every World. Show three things: its head still names the genesis the backfill recorded, its Durable Object metadata genesis equals its head genesis, and the head's genesis has activation metadata. Repeat step 2 for any World that fails, and read it back again.
+  5. Migrate and verify the genesis authority rule, the decision operation and the versioned commit.
+  6. Only then may a server accept the versioned form.
+- Each production deploy, migration and backfill in these steps needs the owner's authorization under the repository's ordinary procedure.
 - Every hop that a previous code version may serve MUST carry a versioned command in a form that version rejects before world apply or write. That includes the Worker calling a Durable Object.
 - A missing or failing Writer operation gives the uncertain result, without a legacy fallback.
 
@@ -161,8 +173,13 @@ On main, the Worker returns `NOT_FOUND` for an unknown HTTP path before any Dura
 | Non-production supersede | One switch from the origin genesis. An origin preparation then gets genesis-not-current, and the Durable Object resynchronizes before its next settlement. |
 | A switch with a stale expected genesis or revision, or an invalid new genesis | Resync refusal or `INVALID_REQUEST`, with no change. The Durable Object's world and metadata stay unchanged. |
 | A settlement or switch that would clear a named head genesis | Refused, with no change. |
+| A settlement that carries a genesis to a head that names none | Resync refusal, with no change. Only the switch sets a genesis. |
+| A production switch on a head that already names a genesis, including after the Durable Object lost its storage | `ALREADY_ACTIVATED`, with no change. |
+| A Durable Object with empty storage on a World whose head names a genesis | It resynchronizes the genesis, state, activation metadata, status and freeze before settling. A second production activation is still refused. |
+| Resynchronizing to another genesis with tempo slots admitted under the earlier one | The slots are dropped, never settled under the head's genesis. |
+| An existing World whose head got its genesis from a settlement | After the backfill, resynchronization completes and settlements continue. A World with no backfill source is reported. |
 | A tempo or receiptless settlement from a Durable Object with stale metadata | Resync refusal with no change. The Durable Object resynchronizes, and the World does not enter an incident state. |
-| Before the authority rule is migrated | A readback shows that every World's Durable Object metadata genesis equals its head genesis. |
+| Before the authority rule is migrated | A readback shows that every head still names the genesis the backfill recorded, that its Durable Object metadata genesis equals it, and that it has activation metadata. |
 | Writer unavailable, or its reply invalid or oversized | Uncertain. The intermediary does not report genesis-not-current. |
 | A Worker or Durable Object without support | `NOT_FOUND` or `INVALID_REQUEST` before world apply. The client does not downgrade to the legacy route. |
 | The versioned members on the legacy route or in a WebSocket frame at a supporting server | `INVALID_REQUEST` before world apply. |
@@ -170,14 +187,15 @@ On main, the Worker returns `NOT_FOUND` for an unknown HTTP path before any Dura
 
 The isolated PostgreSQL prototype in the evidence record tests the Writer part:
 - the decision operation and the versioned commit
-- the rule that no settlement changes or clears a named head genesis
-- the switch's genesis, revision and identifier checks
+- the rule that a settlement carries exactly the head's genesis
+- the switch's genesis, revision, identifier and production once-only checks
 - the races and REPEATABLE READ
 - a SQL model of the step after a failed commit
 
 It does not exercise:
-- the switch's checkpoint, event and metadata
-- Durable Object resynchronization and the tempo incident path
+- the switch's checkpoint, event and metadata, or head creation
+- the backfill
+- Durable Object resynchronization, tempo slot dropping and the tempo incident path
 - the Worker paths, the route and rollout
 - an intermediary, the SDK or Orin
 
