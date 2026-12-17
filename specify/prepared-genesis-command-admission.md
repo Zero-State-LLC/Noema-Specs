@@ -13,14 +13,38 @@
 
 ## Genesis authority
 
-These rules apply to every Writer, including the legacy command, settlement and tempo paths.
+This draft proposes that the committed World head becomes the only genesis authority. That changes how activation takes effect, so it needs the owner's decision before adoption. The rules apply to every Writer path: commands, receiptless and tempo settlements, checkpoints and activation.
 
 - The genesis named by the committed World head is the World's current genesis.
-- A genesis switch MUST be a Writer operation. It sets the head's genesis under the World's settlement lock, in the same transaction as its own settlement.
-- Once a head names a genesis, no other settlement may change it. The Writer MUST refuse such a settlement with the existing resync refusal and make no change. A settlement MAY set the genesis only on a head that names none.
-- Durable Object metadata and the observation identity of [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) MUST take the genesis from the head. A Durable Object whose metadata names another genesis MUST resynchronize from the head before it applies a command.
+- Once a head names a genesis, no settlement may change it or clear it. The Writer MUST refuse such a settlement with the existing resync refusal and make no change. A settlement MAY set the genesis only on a head that names none.
+- No path other than the Writer's settlement and switch operations may write the head's genesis. Direct head writers, such as the unused `putWorldHead`, MUST be removed or routed through them.
 
-These rules leave every legacy envelope, digest and response unchanged. They stop a stale writer from moving the head's genesis back.
+**Switch operation**
+- Every genesis change MUST be one Writer switch transaction. That covers a first activation, the non-production supersede, and any later switch. The switch:
+  1. takes the World's settlement lock and reads the head row locked for update
+  2. refuses with the existing resync refusal, and no change, unless the head names the expected current genesis at the expected revision. For a first activation, the expected genesis is none.
+  3. refuses an invalid new genesis identifier with `INVALID_REQUEST`, by the same rules as a prepared genesis
+  4. commits, as its own settlement:
+     - the new genesis's cycle-0 state, as a checkpoint
+     - the activation event
+     - the activation metadata that WorldMeta and observation identity read: the cycle-0 digest, the profile, and the World and story seed references
+  5. sets the head's genesis and advances its revision.
+- On a World with no head, the switch creates the head under the same bootstrap authorization that a first settlement needs today.
+- The Durable Object MUST write its metadata for the new genesis only after the switch commits, and only from what the switch committed. An activation whose switch does not commit MUST leave the Durable Object's world and metadata unchanged.
+- Activation keeps its current authorization. A second production activation stays refused.
+
+**Durable Object resynchronization**
+- Before it sends any settlement, a Durable Object whose metadata genesis differs from the head's MUST resynchronize. That covers commands, receiptless and tempo settlements, and checkpoints. It adopts the head's revision and state, and the activation metadata that the switch committed for that genesis. Until it has all of them, it MUST refuse settlement-producing requests with the existing resync refusal and change nothing.
+- A settlement refused by the genesis authority rule MUST lead to that resynchronization. It MUST NOT by itself move the World into an incident state or stop its tempo.
+- Observation identity under [RFC-0145](../rfcs/RFC-0145-authenticated-hosted-observation-identity.md) MUST take the genesis from metadata resynchronized this way.
+
+**Legacy changes.** These rules leave every legacy envelope, digest and receipt unchanged. They change four legacy behaviors:
+- A settlement that would change or clear a named head genesis gets the resync refusal.
+- Activation and the non-production supersede go through the Writer switch.
+- A Durable Object resynchronizes its genesis metadata before it settles.
+- A genesis authority refusal of a tempo settlement leads to a resync, not an incident.
+
+Legacy bodies and frames that carry the new members are also refused, as the wire rules below say.
 
 ## Versioned admission contract
 
@@ -34,7 +58,7 @@ These rules leave every legacy envelope, digest and response unchanged. They sto
   - would enter tempo admission
   - arrives where durable command receipts are not enabled
 - A supporting server MUST also return `INVALID_REQUEST` before world apply when the versioned members appear on any other route or frame.
-- This version admits only commands whose success commits canonical events. When applying a versioned command produces no canonical event, the server MUST discard the local effect and return `INVALID_REQUEST`.
+- This version admits only commands whose success commits canonical events. When a versioned command succeeds without producing a canonical event, the server MUST discard the local effect and return `INVALID_REQUEST`. A rejection by the World's rules changes nothing. The server MAY return it only after a decision for this delivery said proceed.
 - The intent digest of a versioned command MUST cover the selector, the prepared World and the prepared genesis, in addition to the existing digest input. Legacy envelopes keep their existing digest input, settlement ID, receipts and retry behavior.
 
 **Decision operation**
@@ -56,7 +80,7 @@ These rules leave every legacy envelope, digest and response unchanged. They sto
 - A serialization failure, deadlock or lock timeout MUST be reported as the existing uncertain result, never as genesis-not-current or a stored outcome.
 
 **Paths that answer before or after the Writer**
-- For a versioned command, every outcome MUST come from the Writer: the decision operation that precedes any commit attempt for this delivery, or the commit. The server MUST NOT use the legacy receipt lookup for a versioned command. It also MUST NOT serve a Durable Object local outcome for it, including:
+- For a versioned command, every outcome MUST come from a Writer answer for its versioned intent. That is this delivery's decision, which precedes any commit attempt; this delivery's commit; or the answer of an in-flight operation it joined. The server MUST NOT use the legacy receipt lookup for a versioned command. It also MUST NOT serve a Durable Object local outcome for it, including:
   - seen-idempotency entries
   - committed action outcomes
   - read caches
@@ -64,13 +88,18 @@ These rules leave every legacy envelope, digest and response unchanged. They sto
   - eventless results
 
   A local entry for the key that the decision does not confirm is a resync condition, never an outcome.
-- Genesis-not-current proves that this delivery made no change only when it comes from that preceding decision or from the committing transaction. After a commit fails without a Writer answer, the server MAY run the decision again. A stored outcome from it MAY be returned. Any other answer, including genesis-not-current, MUST be reported as the uncertain result, because the failed commit may have applied.
-- A delivery MAY join an in-flight operation only when that operation has the identical versioned digest. It then makes no Writer call of its own, and returns that operation's Writer answer. The join key MUST include the prepared World and genesis, not Durable Object metadata. A timed-out join is ambiguous.
+- Genesis-not-current proves that no change was made for the versioned intent only when it comes from a decision that preceded every commit attempt for it, or from a committing transaction. After a commit fails without a Writer answer, the server MAY run the decision again. A stored outcome from it MAY be returned. Any other answer, including genesis-not-current, MUST be reported as the uncertain result, because the failed commit may have applied.
+- A delivery MAY join an in-flight operation only when that operation has the identical versioned digest. It then makes no Writer call of its own, and returns that operation's answer under the rules above. The join key MUST include the prepared World and genesis, not Durable Object metadata. A timed-out join gives the uncertain result.
 - Refusals that make no change and claim no outcome keep their existing codes, and MUST NOT be reported as genesis-not-current. Examples are invalid request, forbidden, rate limited, missing head, stale fence, resync, unavailable Player and busy. An ambiguous result stays ambiguous.
 
 **Rollout**
+- The rollout MUST follow this order. No activation or supersede may run between steps 1 and 4.
+  1. Migrate the Writer switch operation. It is additive and changes no existing behavior.
+  2. Deploy Worker and Durable Object code that does three things: activates only through the switch, resynchronizes before any settlement, and treats a genesis authority refusal as a resync. Then wait until every Durable Object runs that code.
+  3. Read back every World, and show that its Durable Object metadata genesis equals its head genesis. Resynchronize any World where it does not.
+  4. Migrate and verify the genesis authority rule, the decision operation and the versioned commit.
+  5. Only then may a server accept the versioned form.
 - Every hop that a previous code version may serve MUST carry a versioned command in a form that version rejects before world apply or write. That includes the Worker calling a Durable Object.
-- The Writer's decision operation, its versioned commit and the genesis authority rules MUST be migrated and verified before any server accepts the versioned form.
 - A missing or failing Writer operation gives the uncertain result, without a legacy fallback.
 
 **Intermediaries**
@@ -98,11 +127,11 @@ These identifiers are proposed and unregistered. Registering them follows the RF
 | Prepared World and genesis | Top-level `prepared_world_id` and `prepared_genesis_id` |
 | Worker to Durable Object | The command travels in a member other than `envelope`, for example `prepared_envelope`. A Durable Object that predates this version then refuses the request with `INVALID_REQUEST`. |
 | Refusal | Existing error envelope with code `GENESIS_NOT_CURRENT`, `retryable: false`, and no other new member. Its fixed message does not invite a retry with the same key, unlike the default receipt-error message. |
-| Other results | Existing codes: `WORLD_FORBIDDEN`, `MISSING_HEAD`, `SETTLEMENT_RESYNC`, `IDEMPOTENCY_CONFLICT`, `SETTLEMENT_UNCERTAIN`, `INVALID_REQUEST`. A head that names no genesis is a new use of `MISSING_HEAD`. |
+| Other results | Existing codes: `WORLD_FORBIDDEN`, `MISSING_HEAD`, `SETTLEMENT_RESYNC`, `IDEMPOTENCY_CONFLICT`, `SETTLEMENT_UNCERTAIN`, `INVALID_REQUEST`. The Writer's `MISSING_CANONICAL_HEAD` is returned as `MISSING_HEAD`, the code the head reader already uses. A head that names no genesis is a new use of it. |
 | Legacy rejection | A supporting server rejects the three new members at the top level of a legacy HTTP body, and at the top level or in the `body` of a WebSocket frame. The check reads the raw request before any envelope is rebuilt. |
 | Intent digest input | The existing input object with `admission_schema`, `prepared_world_id` and `prepared_genesis_id` added |
 
-On the deployed Worker, an unknown HTTP path returns `NOT_FOUND` before any Durable Object call. A new route therefore fails closed on older Workers. An older Durable Object, by contrast, applies any request that carries `principal` and `envelope` and ignores other members. That is why the Durable Object carrier must change too.
+On main, the Worker returns `NOT_FOUND` for an unknown HTTP path before any Durable Object call. A new route therefore fails closed on older Workers. An older Durable Object, by contrast, applies any POST that reaches its command handler with `principal` and `envelope`, and ignores other members. That is why the Durable Object carrier must change too.
 
 ## Acceptance
 
@@ -126,19 +155,39 @@ On the deployed Worker, an unknown HTTP path returns `NOT_FOUND` before any Dura
 | Prepared identifier missing, null or padded with whitespace | `INVALID_REQUEST` before world apply, and also refused by the Writer. |
 | The same key with a non-current prepared genesis | Genesis-not-current, decided before any receipt read. |
 | The same key with the current genesis but a different intent, an older prepared genesis's receipt, or the legacy digest | Idempotency conflict, with no replay. |
-| A command whose application produces no canonical event | `INVALID_REQUEST`, and the local effect is discarded. |
+| A command that succeeds without producing a canonical event | `INVALID_REQUEST`, and the local effect is discarded. |
+| A command the World's rules reject, after the decision said proceed | The rejection, with no change. |
+| First activation on a head that names no genesis | One switch transaction sets the head genesis and commits the cycle-0 checkpoint, the activation event and the activation metadata. The Durable Object writes its metadata only after that commit. |
+| Non-production supersede | One switch from the origin genesis. An origin preparation then gets genesis-not-current, and the Durable Object resynchronizes before its next settlement. |
+| A switch with a stale expected genesis or revision, or an invalid new genesis | Resync refusal or `INVALID_REQUEST`, with no change. The Durable Object's world and metadata stay unchanged. |
+| A settlement or switch that would clear a named head genesis | Refused, with no change. |
+| A tempo or receiptless settlement from a Durable Object with stale metadata | Resync refusal with no change. The Durable Object resynchronizes, and the World does not enter an incident state. |
+| Before the authority rule is migrated | A readback shows that every World's Durable Object metadata genesis equals its head genesis. |
 | Writer unavailable, or its reply invalid or oversized | Uncertain. The intermediary does not report genesis-not-current. |
 | A Worker or Durable Object without support | `NOT_FOUND` or `INVALID_REQUEST` before world apply. The client does not downgrade to the legacy route. |
 | The versioned members on the legacy route or in a WebSocket frame at a supporting server | `INVALID_REQUEST` before world apply. |
 | A versioned command that would enter tempo admission | `INVALID_REQUEST` before world apply. |
 
-The isolated PostgreSQL prototype in the evidence record tests the Writer part: the decision operation, the versioned commit, the genesis authority rules, a switch operation, the races and REPEATABLE READ. It does not exercise the Worker or Durable Object paths, the route, rollout, an intermediary, the SDK or Orin. Those need runtime qualification.
+The isolated PostgreSQL prototype in the evidence record tests the Writer part:
+- the decision operation and the versioned commit
+- the rule that no settlement changes or clears a named head genesis
+- the switch's genesis, revision and identifier checks
+- the races and REPEATABLE READ
+- a SQL model of the step after a failed commit
+
+It does not exercise:
+- the switch's checkpoint, event and metadata
+- Durable Object resynchronization and the tempo incident path
+- the Worker paths, the route and rollout
+- an intermediary, the SDK or Orin
+
+Those need runtime qualification.
 
 ## Workflows
 
 - Noema-Specs owns the proposal and adoption through `SKILL.SPEC_CHANGE`, `SKILL.RFC` and `SKILL.SCHEMA`. That includes the version review of the proposed identifiers and any RFC-0145 clarification that observation takes its genesis from the head.
 - Noema owns:
-  - the genesis switch operation and the genesis authority rules
+  - the genesis switch operation, activation through it, Durable Object resynchronization and the genesis authority rules
   - the decision operation and the versioned commit
   - the route, the Durable Object carrier and the pre-Writer paths
   - the rollout order and conformance
