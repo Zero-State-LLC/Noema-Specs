@@ -1,6 +1,6 @@
 # Exact-exit qualification for resident-built topology
 
-The hosted Workerd and PostgreSQL qualification demonstrated that the Writer can commission a fixture annex and that a second signed resident can traverse its exact outbound and return exits across Worker evictions. The run qualifies the commissioned-exit portion of the isolated topology path. [Noema draft PR #1208](https://github.com/Zero-State-LLC/Noema/pull/1208) · [Passing job at 278428afed2a279b248de0692b6be518db892486](https://github.com/Zero-State-LLC/Noema/actions/runs/49784295081/job/153375238251)
+The hosted Workerd and PostgreSQL qualification demonstrated that the Writer can commission a fixture annex and that a second signed resident can traverse its exact outbound and return exits across Worker evictions. The run qualifies the commissioned-exit portion of the isolated topology path. [Noema PR #1208](https://github.com/Zero-State-LLC/Noema/pull/1208) · [Passing job at 278428afed2a279b248de0692b6be518db892486](https://github.com/Zero-State-LLC/Noema/actions/runs/49784295081/job/153375238251)
 
 ## Contract and evidence
 
