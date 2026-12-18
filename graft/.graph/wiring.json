@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 529,
-    "edgeCount": 1543,
+    "nodeCount": 552,
+    "edgeCount": 1604,
     "languages": [
       "python"
     ],
@@ -932,6 +932,64 @@
       "crux": null
     },
     {
+      "id": "validation/memory_capacity_status.py",
+      "name": "memory_capacity_status.py",
+      "kind": "file",
+      "path": "validation/memory_capacity_status.py",
+      "span": "L1-L30",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6aca1f5155f364a4018295c35dee6c3923905bd2566a00ebb5e9491d4362f422",
+      "chars": 990,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/memory_capacity_status.py#validate_capacity_status",
+      "name": "validate_capacity_status",
+      "kind": "function",
+      "path": "validation/memory_capacity_status.py",
+      "span": "L13-L29",
+      "signature": "def validate_capacity_status(status: dict[str, Any]) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d7d8246bb1fc3cce525ec47c43d693528d2d14157aa866e90c9305006f9b23b0",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/memory_retention_profile.py",
+      "name": "memory_retention_profile.py",
+      "kind": "file",
+      "path": "validation/memory_retention_profile.py",
+      "span": "L1-L53",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "11284a0454f21cd9a4bc571983597231295f7d89fd296c03440836d7806310a0",
+      "chars": 2208,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/memory_retention_profile.py#validate_profile",
+      "name": "validate_profile",
+      "kind": "function",
+      "path": "validation/memory_retention_profile.py",
+      "span": "L13-L52",
+      "signature": "def validate_profile(profile: dict[str, Any], *, deployment: bool = False) -> list[str]",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d2f788b6d17019284bdf123933f9ac6b1a3ce6f31ec75fad2021831a2c5a5fb6",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
       "id": "validation/test_appearance_v1.py",
       "name": "test_appearance_v1.py",
       "kind": "file",
@@ -1242,6 +1300,287 @@
       "summary": null,
       "crux": null,
       "owner": "LockedContractsSuiteTest"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py",
+      "name": "test_memory_capacity_status.py",
+      "kind": "file",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L1-L62",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9e17e6d0be0c08794f8138f310289d41aaf8fea7c588e789cc90e1cc27e59b94",
+      "chars": 2815,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#load_fixture",
+      "name": "load_fixture",
+      "kind": "function",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L11-L12",
+      "signature": "def load_fixture(name: str) -> dict",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c2141f7a25d4afc4caec24e016411353ba2c506bd5e2ee4934f89aab7d9c9a7d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "name": "MemoryCapacityStatusTests",
+      "kind": "class",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L15-L57",
+      "signature": "class MemoryCapacityStatusTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3597919c4c4ea24d0271f26a8b9dfbcae147d282f5c796c9fd7de6ea3005d450",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "name": "test_inconsistent_component_sum_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L23-L25",
+      "signature": "def test_inconsistent_component_sum_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3ea9838a0cdd6cf18973e03721fd6b8fd67e41126c3cde326ec89c3f3beff9c3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_missing_or_invalid_profile_can_report_unknown_cap",
+      "name": "test_missing_or_invalid_profile_can_report_unknown_cap",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L36-L45",
+      "signature": "def test_missing_or_invalid_profile_can_report_unknown_cap(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "dd088c2c72946afc28c70c1cd98833c0ee788305b5aaf09559a9a4f98984e91d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_private_payload_is_rejected",
+      "name": "test_private_payload_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L19-L21",
+      "signature": "def test_private_payload_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "59f0a32a61e097be759f383a1ac4df885001b104eef5eca19c6902485245d0e1",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_synthetic_capacity_status_is_valid",
+      "name": "test_synthetic_capacity_status_is_valid",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L16-L17",
+      "signature": "def test_synthetic_capacity_status_is_valid(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "0530f3c5a196e317ea532117ceb5a6589c48fd24f860707c636f754bc93f29ae",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "name": "test_total_above_physical_cap_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L27-L29",
+      "signature": "def test_total_above_physical_cap_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "dab91a36bdc60e2758abfafc61e8a05278d2bb546210be35b61910444f309f01",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_cap_is_explicit_and_limited_to_profile_errors",
+      "name": "test_unknown_cap_is_explicit_and_limited_to_profile_errors",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L47-L57",
+      "signature": "def test_unknown_cap_is_explicit_and_limited_to_profile_errors(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f6c5c1b9423c8693960c877a03c8a8faf1d5c5d72c365a7ead8db0a4ac3428f4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_state_is_rejected",
+      "name": "test_unknown_state_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_capacity_status.py",
+      "span": "L31-L34",
+      "signature": "def test_unknown_state_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "77b86cd3e0472962d4c8e6f020f29eb905c3eac68cb3567e372ff825d38233bb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryCapacityStatusTests"
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py",
+      "name": "test_memory_retention_profile.py",
+      "kind": "file",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L1-L52",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "922c6de850121ab7e04ca2ba8b1ba0920169a9414a88f671d8a389a626a523b4",
+      "chars": 2305,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#load_fixture",
+      "name": "load_fixture",
+      "kind": "function",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L11-L12",
+      "signature": "def load_fixture(name: str) -> dict",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c2141f7a25d4afc4caec24e016411353ba2c506bd5e2ee4934f89aab7d9c9a7d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "name": "MemoryRetentionProfileTests",
+      "kind": "class",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L15-L47",
+      "signature": "class MemoryRetentionProfileTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "256ff519984dff8bef3dfbe3ace51deb6cfb463ee4a1eed31a22b807057033d4",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_deployment_requires_both_pin_limits_to_be_zero",
+      "name": "test_deployment_requires_both_pin_limits_to_be_zero",
+      "kind": "method",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L34-L42",
+      "signature": "def test_deployment_requires_both_pin_limits_to_be_zero(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "91505143541dc1164da50a2d9e2f496bb4e7411fd3bfbd5d95b2518d947c6b2c",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryRetentionProfileTests"
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_fixture_profile_cannot_qualify_deployment",
+      "name": "test_fixture_profile_cannot_qualify_deployment",
+      "kind": "method",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L30-L32",
+      "signature": "def test_fixture_profile_cannot_qualify_deployment(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "58082df02e7c56ba4a2c7de720408e55666634281b42f366574320a044143570",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryRetentionProfileTests"
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_missing_compaction_reserve_field_is_rejected",
+      "name": "test_missing_compaction_reserve_field_is_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L44-L47",
+      "signature": "def test_missing_compaction_reserve_field_is_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "06b2e98bfd1ac5dab61d7afac16c277401d95bca59a554983bf0ddefa5fcfe6f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryRetentionProfileTests"
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_overcommitted_components_are_rejected",
+      "name": "test_overcommitted_components_are_rejected",
+      "kind": "method",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L20-L22",
+      "signature": "def test_overcommitted_components_are_rejected(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9adba653586ff37894fc8b50be3a278682f389d0ac5514a7803692cbeea3a0d7",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryRetentionProfileTests"
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_summary_and_pin_subquotas_cannot_exceed_database_budget",
+      "name": "test_summary_and_pin_subquotas_cannot_exceed_database_budget",
+      "kind": "method",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L24-L28",
+      "signature": "def test_summary_and_pin_subquotas_cannot_exceed_database_budget(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "3668ab244d04527c1bc4012da670e123b950dd0dc939415b693aad251919f60d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryRetentionProfileTests"
+    },
+    {
+      "id": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_synthetic_profile_is_schema_and_semantically_valid",
+      "name": "test_synthetic_profile_is_schema_and_semantically_valid",
+      "kind": "method",
+      "path": "validation/test_memory_retention_profile.py",
+      "span": "L16-L18",
+      "signature": "def test_synthetic_profile_is_schema_and_semantically_valid(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "4e2683d54ddd5cf9e2ee28d4bc75d7bbf6d366f3e124f3d246a7fb7e6e840024",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "MemoryRetentionProfileTests"
     },
     {
       "id": "validation/test_observation_identity.py",
@@ -8529,6 +8868,66 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/memory_capacity_status.py",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_capacity_status.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_capacity_status.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_capacity_status.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_capacity_status.py",
+      "target": "typing",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_retention_profile.py",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_retention_profile.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_retention_profile.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_retention_profile.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/memory_retention_profile.py",
+      "target": "typing",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/test_appearance_v1.py",
       "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests",
       "relation": "contains",
@@ -8736,6 +9135,312 @@
       "source": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest",
       "target": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest.test_study_promotion_receipt",
       "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py",
+      "target": "memory_capacity_status",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_missing_or_invalid_profile_can_report_unknown_cap",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_private_payload_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_synthetic_capacity_status_is_valid",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_cap_is_explicit_and_limited_to_profile_errors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests",
+      "target": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_state_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_inconsistent_component_sum_is_rejected",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_missing_or_invalid_profile_can_report_unknown_cap",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_missing_or_invalid_profile_can_report_unknown_cap",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_private_payload_is_rejected",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_private_payload_is_rejected",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_synthetic_capacity_status_is_valid",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_synthetic_capacity_status_is_valid",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_total_above_physical_cap_is_rejected",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_cap_is_explicit_and_limited_to_profile_errors",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_cap_is_explicit_and_limited_to_profile_errors",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_state_is_rejected",
+      "target": "validation/memory_capacity_status.py#validate_capacity_status",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_capacity_status.py#MemoryCapacityStatusTests.test_unknown_state_is_rejected",
+      "target": "validation/test_memory_capacity_status.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py",
+      "target": "memory_retention_profile",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_deployment_requires_both_pin_limits_to_be_zero",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_fixture_profile_cannot_qualify_deployment",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_missing_compaction_reserve_field_is_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_overcommitted_components_are_rejected",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_summary_and_pin_subquotas_cannot_exceed_database_budget",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests",
+      "target": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_synthetic_profile_is_schema_and_semantically_valid",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_deployment_requires_both_pin_limits_to_be_zero",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_deployment_requires_both_pin_limits_to_be_zero",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_fixture_profile_cannot_qualify_deployment",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_fixture_profile_cannot_qualify_deployment",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_missing_compaction_reserve_field_is_rejected",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_missing_compaction_reserve_field_is_rejected",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_overcommitted_components_are_rejected",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_overcommitted_components_are_rejected",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_summary_and_pin_subquotas_cannot_exceed_database_budget",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_summary_and_pin_subquotas_cannot_exceed_database_budget",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_synthetic_profile_is_schema_and_semantically_valid",
+      "target": "validation/memory_retention_profile.py#validate_profile",
+      "relation": "calls",
+      "confidence": "inferred"
+    },
+    {
+      "source": "validation/test_memory_retention_profile.py#MemoryRetentionProfileTests.test_synthetic_profile_is_schema_and_semantically_valid",
+      "target": "validation/test_memory_retention_profile.py#load_fixture",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {

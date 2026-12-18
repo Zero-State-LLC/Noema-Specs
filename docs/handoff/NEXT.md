@@ -1,3 +1,27 @@
+## PSR-1 pin maintenance · 2026-12-12
+
+**OBSERVED** · [Current state](../../specs/current-state.v1.yaml) records the production client, Worker and world. The [operator quickstart](../PSR-1-EXTERNAL-OPERATOR-QUICKSTART.md) contains the generated install block. Run `bash validation/run.sh` to prepare the validation environment, then `.venv/bin/python .agents/psr_pins.py` for the offline check. After reviewing a production update, run `.venv/bin/python .agents/psr_pins.py --compat ../Noema/spec-compat.json --write` with the corresponding runtime checkout. Omit `--write` to compare without editing. The comparison uses the deployed Specs revision and source commit, independent of the moving repository tips.
+
+**OBSERVED** · The Orin release receipts below describe dated evidence. For current Controller operations use [Orin’s handoff](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/docs/handoff/NEXT.md) and [owner decisions](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/DECISIONS.md). The December 8 snapshot cannot establish current hardware qualification. The operator and Steward gates remain in force.
+
+## External cohort evidence · 2026-12-12
+
+**OBSERVED** · [The PSR-2 timing row](../PSR-2-STUDY-READINESS-SCENARIO.md#natural-play-window) now follows ADR-0009. Harvest from the PSR-1 cohort and review the pack afterward. Run `python3 tools/check_psr1_readiness.py --dir evidence/psr1-study` and `python3 .agents/psr_custody.py` from the Specs root. The [receipt inventory](../../evidence/psr1-study/README.md#external-receipt-custody) explains each result.
+
+**NOT_COMPUTABLE** · No external receipts were supplied. Neither a valid file nor a matching reference establishes an eligible natural-play interval or authorizes hosted STUDY.
+
+## Isolated PSR-2 lineage · 2026-12-12
+
+**OBSERVED** · The [rehearsal audit](../../.agents/psr_lineage.py) checks a single event-only trajectory after the Worker has validated the artifacts. Run `python3 -m unittest discover -s .agents -p test_psr_lineage.py -v` to exercise the [24 join cases](../../.agents/test_psr_lineage.py). The existing CI discovery step includes them.
+
+**OBSERVED** · For this comparison, call `audit(source, events, ledger, analysis, candidate, lab, manifest)` with the original eligibility input, the selected settled events, the eligibility ledger, the Observatory analysis run, one anomaly candidate, the Lab result and the bundle manifest. Each eligible Observation points to one distinct event in this selection. The comparison reconciles total and per-Player counts, retained exclusions, matching opt-in and Steward receipt references, trajectory identity and bundle parents. An incompatible input raises `ValueError` before the function returns counts.
+
+**OBSERVED** · In an isolated three-Player rehearsal, 280 eligible Observations linked to 280 events. Marking one input ineligible produced 279 eligible rows and one explicit exclusion. The three detector names persisted while the selected candidate digest changed. The scenario’s [evidence floors](../PSR-2-STUDY-READINESS-SCENARIO.md#evidence-floors) remain unchanged.
+
+**NOT_COMPUTABLE** · This comparison cannot establish external consent, operator independence, causal attribution, or a promotion decision. The Worker still owns eligibility, canonical digest verification and replay. See [ADR-015](../adr/0015-internal-engineering-acceptance-and-scope-realignment.md).
+
+## Historical receipts
+
 ## Noema-Orin pin reconciled — 2026-12-08
 
 - **Pinned Noema-Orin:** `main` `0775c3e` (CI green). Its last code change, `#443`, passed the full review gate on GitHub: `1,423` tests with `noema-client` 0.3.7 source and `1,423` without (`333` skipped). It replaces `5787cfc` in the 2026-12-06 pinned release set below. Source: Noema-Orin `docs/handoff/NEXT.md`, "Cross-repo check (2026-12-08 22:15Z)".
