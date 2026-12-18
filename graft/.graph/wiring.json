@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 522,
-    "edgeCount": 1530,
+    "nodeCount": 525,
+    "edgeCount": 1536,
     "languages": [
       "python"
     ],
@@ -2863,6 +2863,50 @@
       "summary": null,
       "crux": null,
       "owner": "ValidationEntrypointTests"
+    },
+    {
+      "id": "validation/test_watch_public_facility_kind.py",
+      "name": "test_watch_public_facility_kind.py",
+      "kind": "file",
+      "path": "validation/test_watch_public_facility_kind.py",
+      "span": "L1-L29",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f36c6094ff7cd8df10d58e62e64b2d82a8edccc7172a8c7fb198a04981efa360",
+      "chars": 1123,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests",
+      "name": "WatchFacilityKindContractTests",
+      "kind": "class",
+      "path": "validation/test_watch_public_facility_kind.py",
+      "span": "L11-L24",
+      "signature": "class WatchFacilityKindContractTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d72b6826d57ec937d543aeaf576ff620a40cf9f87d19cbf05752e593ce1fd7de",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests.test_fixture_matrix",
+      "name": "test_fixture_matrix",
+      "kind": "method",
+      "path": "validation/test_watch_public_facility_kind.py",
+      "span": "L12-L24",
+      "signature": "def test_fixture_matrix(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "2e6dde9ccf250bcea673ca2a42242ca852e9393c7bacfef9ddd227cdfa1b68fb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WatchFacilityKindContractTests"
     },
     {
       "id": "validation/test_whitepaper_status.py",
@@ -9971,6 +10015,42 @@
       "source": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.test_runs_checks_when_host_interpreter_path_contains_spaces",
       "target": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.write_recording_interpreter",
       "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests",
+      "target": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests.test_fixture_matrix",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {
