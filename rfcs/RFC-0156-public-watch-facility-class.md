@@ -18,7 +18,7 @@ The public WATCH record for a commissioned Workshop exposes its label, a generic
 
 On acceptance, add an optional `facility_kind` to `rooms[].entities[]` on the public `watch-live/1.0` snapshot. The only producer value in this revision is the exact JSON string `"workshop"`. The [machine-readable fragment](../specs/watch-public-facility-kind.draft.schema.json) validates its relationship to the entity type. Its scope is this optional property. Every other field continues to use the existing public allowlist.
 
-A producer MUST apply existing public room and entity filtering first. It MUST emit the field only when the visible authoritative entity row is explicitly typed `INFRASTRUCTURE` and its persisted typed infrastructure classification is explicitly `workshop`. The two checks are independent and must both pass. The producer MUST omit the field when those typed values are missing, unrecognized, or disagree. It MUST NOT use presentation labels, glyphs, identifiers, narrative, service grants, or private state to infer, override, or confirm the class. Visibility and classification provide no admission to a service.
+A producer implementing this field MUST apply existing public room and entity filtering first. It MUST emit `"workshop"` for each visible authoritative entity row explicitly typed `INFRASTRUCTURE` with an explicit persisted typed infrastructure classification of `workshop`. The producer MUST omit the field for all other rows, including when either typed value is missing, unrecognized, or conflicting. Legacy producers and recorded snapshots may lack the field. It MUST NOT use presentation labels, glyphs, identifiers, narrative, service grants, or private state to infer, override, or confirm the class. Visibility and classification provide no admission to a service.
 
 HTTP and WebSocket MUST use the same snapshot projector. A reconnect uses the ordinary public initial snapshot. This RFC adds no push trigger at an unchanged sequence. Existing public construction, scar, ownership and condition-band flags keep their meaning. Facility class alone does not imply construction completion, operational status, or a repair action.
 
@@ -30,7 +30,7 @@ Deriving facility class from labels would confuse renamed workshops and lookalik
 
 ## Compatibility
 
-Retain the 1.0 envelope after supported readers are shown to tolerate this additive field. The existing portal and previous Linux WATCH export tolerated the exact annotated response. If a supported closed reader cannot tolerate it, review separate version negotiation before deployment. Historical snapshot bytes and their digests retain their original identity. Replay takes the field only from each recorded response, so a later projection cannot enrich an older archive.
+Retain the 1.0 envelope after supported readers are shown to tolerate this additive field. The existing portal script in a test DOM and the previous Linux WATCH export tolerated the exact annotated response. If a supported closed reader cannot tolerate it, review separate version negotiation before deployment. Historical snapshot bytes and their digests retain their original identity. Replay takes the field only from each recorded response, so a later projection cannot enrich an older archive.
 
 ## Data and research impact
 
@@ -47,7 +47,7 @@ The Worker can implement the field in its shared WATCH projector and the client 
 ## Validation
 
 - The local Worker experiment passed 121 WATCH tests and TypeScript. The hosted disposable bundle passed actual signed commissioning, entry, cold repair, and agreement between public HTTP, an active socket, and a reconnected socket. The archived sequences `4, 12, 13, 16` contain the already-public Foundry Workshop throughout. The typed annex Workshop first appears at 12.
-- The old Linux export and official portal script accepted the annotated feed. The new Godot reader checked submitted Workshop geometry, unchanged-head field changes, fallback, ordered replay, rewind and restoration on forward seek. Four exports built. Browser canvas execution is unverified.
+- The previous Linux export and the official portal script in a test DOM accepted the annotated feed. The new Godot reader checked submitted Workshop geometry, unchanged-head field changes, fallback, ordered replay, rewind and restoration on forward seek. Four exports built. Browser canvas execution is unverified.
 - The executable fragment tests distinguish valid closed producer values from wrong-type, unknown, null, and differently cased values. Generic and legacy records remain valid without the field.
 
 [Hosted Workerd qualification](https://github.com/Zero-State-LLC/Noema/actions/runs/49845588136/job/153590563849) · [Private Godot draft](https://github.com/Zero-State-LLC/Noema-godot/pull/2)
