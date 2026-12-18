@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 522,
-    "edgeCount": 1530,
+    "nodeCount": 532,
+    "edgeCount": 1549,
     "languages": [
       "python"
     ],
@@ -1079,6 +1079,65 @@
       "summary": null,
       "crux": null,
       "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_current_vote.py",
+      "name": "test_current_vote.py",
+      "kind": "file",
+      "path": "validation/test_current_vote.py",
+      "span": "L1-L34",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "2f70c84f3c5b612468308939eec15855bbc4f19df923e3f9ccf9901fc0ee8a36",
+      "chars": 1498,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_current_vote.py#CurrentVoteTest",
+      "name": "CurrentVoteTest",
+      "kind": "class",
+      "path": "validation/test_current_vote.py",
+      "span": "L14-L33",
+      "signature": "class CurrentVoteTest(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9620efc8e0db542032949c244ae0fb273cd652af338a0f47b6a6f4b2f8d70541",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_current_vote.py#CurrentVoteTest.test_fragment",
+      "name": "test_fragment",
+      "kind": "method",
+      "path": "validation/test_current_vote.py",
+      "span": "L15-L25",
+      "signature": "def test_fragment(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "639f87324287e744c8876b79d6f16545f1e3a38945ccc8d808fe4f877411b6ea",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CurrentVoteTest"
+    },
+    {
+      "id": "validation/test_current_vote.py#CurrentVoteTest.test_fresh_quorum_vectors",
+      "name": "test_fresh_quorum_vectors",
+      "kind": "method",
+      "path": "validation/test_current_vote.py",
+      "span": "L27-L33",
+      "signature": "def test_fresh_quorum_vectors(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "ab8646c1895ff8e88d4e003437a4721a591dd0994c7b0858bff9b01460ab28a3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CurrentVoteTest"
     },
     {
       "id": "validation/test_locked_contracts_suite.py",
@@ -2863,6 +2922,94 @@
       "summary": null,
       "crux": null,
       "owner": "ValidationEntrypointTests"
+    },
+    {
+      "id": "validation/test_wait_outbox.py",
+      "name": "test_wait_outbox.py",
+      "kind": "file",
+      "path": "validation/test_wait_outbox.py",
+      "span": "L1-L42",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a987ecaa1c80146e891e82a592ac02c6064e4399509511e1b8f751e3f37e2041",
+      "chars": 2307,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_wait_outbox.py#RecoveryVectors",
+      "name": "RecoveryVectors",
+      "kind": "class",
+      "path": "validation/test_wait_outbox.py",
+      "span": "L12-L41",
+      "signature": "class RecoveryVectors(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c7fc2c9d9709e8ba01f3cff4d5272b591879927c9ff4735c17959e1011acd7ab",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_wait_outbox.py#RecoveryVectors.test_single_guarded_intent",
+      "name": "test_single_guarded_intent",
+      "kind": "method",
+      "path": "validation/test_wait_outbox.py",
+      "span": "L13-L41",
+      "signature": "def test_single_guarded_intent(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cd34c9b7b743dcfdb1740362c9d39d14a1b7a0380fc7bf5a7154886698800c06",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "RecoveryVectors"
+    },
+    {
+      "id": "validation/test_watch_public_facility_kind.py",
+      "name": "test_watch_public_facility_kind.py",
+      "kind": "file",
+      "path": "validation/test_watch_public_facility_kind.py",
+      "span": "L1-L29",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f36c6094ff7cd8df10d58e62e64b2d82a8edccc7172a8c7fb198a04981efa360",
+      "chars": 1123,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests",
+      "name": "WatchFacilityKindContractTests",
+      "kind": "class",
+      "path": "validation/test_watch_public_facility_kind.py",
+      "span": "L11-L24",
+      "signature": "class WatchFacilityKindContractTests(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "d72b6826d57ec937d543aeaf576ff620a40cf9f87d19cbf05752e593ce1fd7de",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests.test_fixture_matrix",
+      "name": "test_fixture_matrix",
+      "kind": "method",
+      "path": "validation/test_watch_public_facility_kind.py",
+      "span": "L12-L24",
+      "signature": "def test_fixture_matrix(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "2e6dde9ccf250bcea673ca2a42242ca852e9393c7bacfef9ddd227cdfa1b68fb",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "WatchFacilityKindContractTests"
     },
     {
       "id": "validation/test_whitepaper_status.py",
@@ -8546,6 +8693,48 @@
       "confidence": "extracted"
     },
     {
+      "source": "validation/test_current_vote.py",
+      "target": "validation/test_current_vote.py#CurrentVoteTest",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py#CurrentVoteTest",
+      "target": "validation/test_current_vote.py#CurrentVoteTest.test_fragment",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py#CurrentVoteTest",
+      "target": "validation/test_current_vote.py#CurrentVoteTest.test_fresh_quorum_vectors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
       "source": "validation/test_locked_contracts_suite.py",
       "target": "validation/test_locked_contracts_suite.py#LockedContractsSuiteTest",
       "relation": "contains",
@@ -9971,6 +10160,78 @@
       "source": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.test_runs_checks_when_host_interpreter_path_contains_spaces",
       "target": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.write_recording_interpreter",
       "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "validation/test_wait_outbox.py#RecoveryVectors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py#RecoveryVectors",
+      "target": "validation/test_wait_outbox.py#RecoveryVectors.test_single_guarded_intent",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests",
+      "target": "validation/test_watch_public_facility_kind.py#WatchFacilityKindContractTests.test_fixture_matrix",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {

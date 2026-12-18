@@ -1,0 +1,5 @@
+{
+  "requested_catalog": "event-catalog/0.3",
+  "expected_admission": "REJECT_RESERVED_UNREGISTERED"
+}
+

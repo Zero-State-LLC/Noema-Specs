@@ -1,0 +1,89 @@
+{
+  "schema_version": "noema.facility-service/1",
+  "service_contract_id": "service.portable-item-repair:1",
+  "status": "DRAFT_UNACCEPTED",
+  "name": "Portable-item repair at an operational workshop",
+  "facility_template_id": "facility-template.public-workshop/1",
+  "facility_class": "workshop",
+  "operation": "COMMIT.REPAIR",
+  "authority": {
+    "principal_type": "AgentPlayer",
+    "excluded": [
+      "HumanPrincipal",
+      "WATCH",
+      "CONNECT",
+      "Controller"
+    ]
+  },
+  "preconditions": {
+    "area": {
+      "access": "public",
+      "hidden": false
+    },
+    "facility": {
+      "state": "COMMISSIONED",
+      "operational": true,
+      "area_matches_actor": true
+    },
+    "target": {
+      "ownership": "actor",
+      "carried": true,
+      "condition": "less_than_max_condition",
+      "archetype_excludes": [
+        "depleted_cell"
+      ]
+    }
+  },
+  "cost": {
+    "energy": 2,
+    "compute": 1,
+    "generic_cargo_lots_consumed": 1,
+    "source_catalog": "items-catalog/0.1",
+    "source_catalog_entry": "item_repair_workshop",
+    "runtime_budget_delta": {
+      "energy": -2,
+      "compute": -1,
+      "storage_formula": "min(effective_storage_capacity, max(0, floor(storage_before)) + generic_cargo_lots_consumed)"
+    }
+  },
+  "effect": {
+    "target_field": "item.condition",
+    "formula": "min(item.max_condition, before + condition_delta)",
+    "condition_delta": 35
+  },
+  "event_sequence": [
+    {
+      "event_type": "BUDGET_CONSUMED",
+      "payload": {
+        "player_id": "$principal_id",
+        "cost_paid": {
+          "energy": 2,
+          "compute": 1,
+          "storage": 1
+        },
+        "reason": "REPAIR_ITEM"
+      }
+    },
+    {
+      "event_type": "ENTITY_UPDATE",
+      "payload": {
+        "entity_id": "$target_item_id",
+        "set": {
+          "condition": "$condition_after"
+        },
+        "unset": []
+      }
+    }
+  ],
+  "idempotency": "The same committed command idempotency key returns the original result and does not repeat resource consumption or the item update.",
+  "failure_semantics": "Any failed precondition or unaffordable cost rejects without changing item condition, budgets, cargo lots, facility state, or canonical event head.",
+  "template_effect": "The commissioned workshop enables this service only in its own public area; a decorative/nonfunctional structure does not.",
+  "evidence": {
+    "authoritative_repository": "Zero-State-LLC/Noema",
+    "source_commit": "acfac76f5070f826e7ff382357aa92141df45321",
+    "runtime_source": "https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/src/world-actions.ts",
+    "catalog_source": "https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/src/items-catalog.0.1.json",
+    "test_source": "https://github.com/Zero-State-LLC/Noema/blob/acfac76f5070f826e7ff382357aa92141df45321/workers/noema/test/rfc-0139-items-tools-weapons.test.ts",
+    "observed_existing_runtime_behavior": "REPAIR at a ready workshop restores up to 35 condition at a cost of 2 energy, 1 compute and one generic cargo lot, using BUDGET_CONSUMED followed by ENTITY_UPDATE. The cited implementation operates on existing rooms; topology-to-runtime facility projection is not yet implemented."
+  }
+}
