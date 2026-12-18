@@ -1,0 +1,30 @@
+{
+  "profile": "wait-if-current/1",
+  "request": {"command": "WAIT_IF_CURRENT", "arguments": {"expected_cycle": 147}},
+  "repeat_votes": [
+    {"confirmed_cycle": 148, "cycle": 147, "identity_matches": true, "sends": 0, "reason": "WAIT_OUTBOX_BLOCKED"},
+    {"confirmed_cycle": 147, "cycle": 147, "identity_matches": true, "sends": 0, "reason": "WAIT_OUTBOX_CURRENT"},
+    {"confirmed_cycle": 147, "cycle": 146, "identity_matches": true, "sends": 0, "reason": "WAIT_OUTBOX_BLOCKED"},
+    {"confirmed_cycle": 147, "cycle": 147, "identity_matches": false, "sends": 0, "reason": "WAIT_OUTBOX_BLOCKED"}
+  ],
+  "recovery_invocations": [
+    {"cut": "before_send", "reply": "accepted_nonclosing", "sends": 1, "state": "completed", "completed_cycle": 147},
+    {"cut": "after_commit", "reply": "retained_closing", "sends": 1, "state": "completed", "completed_cycle": 147},
+    {"cut": "after_reply_before_replace", "reply": "retained_closing", "sends": 1, "state": "completed", "completed_cycle": 147},
+    {"cut": "after_commit", "reply": "timeout", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "missing_receipt", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "STALE_HEAD", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "SETTLEMENT_RESYNC", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "IDEMPOTENCY_CONFLICT", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "different_player", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "wrong_request", "sends": 1, "state": "pending"},
+    {"cut": "after_commit", "reply": "malformed_success", "sends": 1, "state": "pending"},
+    {"cut": "credential_changed", "sends": 0, "state": "blocked"},
+    {"cut": "endpoint_changed", "sends": 0, "state": "blocked"},
+    {"cut": "world_selection_changed", "sends": 0, "state": "blocked"},
+    {"cut": "scope_mismatch", "sends": 0, "state": "blocked"},
+    {"cut": "competing_lock", "sends": 0, "state": "blocked"},
+    {"cut": "unsafe_permissions", "sends": 0, "state": "blocked"},
+    {"cut": "corrupt_journal", "sends": 0, "state": "blocked"}
+  ]
+}

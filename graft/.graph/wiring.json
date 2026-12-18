@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 552,
-    "edgeCount": 1604,
+    "nodeCount": 555,
+    "edgeCount": 1610,
     "languages": [
       "python"
     ],
@@ -3261,6 +3261,50 @@
       "summary": null,
       "crux": null,
       "owner": "ValidationEntrypointTests"
+    },
+    {
+      "id": "validation/test_wait_outbox.py",
+      "name": "test_wait_outbox.py",
+      "kind": "file",
+      "path": "validation/test_wait_outbox.py",
+      "span": "L1-L42",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "a987ecaa1c80146e891e82a592ac02c6064e4399509511e1b8f751e3f37e2041",
+      "chars": 2307,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_wait_outbox.py#RecoveryVectors",
+      "name": "RecoveryVectors",
+      "kind": "class",
+      "path": "validation/test_wait_outbox.py",
+      "span": "L12-L41",
+      "signature": "class RecoveryVectors(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "c7fc2c9d9709e8ba01f3cff4d5272b591879927c9ff4735c17959e1011acd7ab",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_wait_outbox.py#RecoveryVectors.test_single_guarded_intent",
+      "name": "test_single_guarded_intent",
+      "kind": "method",
+      "path": "validation/test_wait_outbox.py",
+      "span": "L13-L41",
+      "signature": "def test_single_guarded_intent(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "cd34c9b7b743dcfdb1740362c9d39d14a1b7a0380fc7bf5a7154886698800c06",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "RecoveryVectors"
     },
     {
       "id": "validation/test_watch_public_facility_kind.py",
@@ -10821,6 +10865,42 @@
       "source": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.test_runs_checks_when_host_interpreter_path_contains_spaces",
       "target": "validation/test_validation_entrypoint.py#ValidationEntrypointTests.write_recording_interpreter",
       "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "validation/test_wait_outbox.py#RecoveryVectors",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_wait_outbox.py#RecoveryVectors",
+      "target": "validation/test_wait_outbox.py#RecoveryVectors.test_single_guarded_intent",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {
