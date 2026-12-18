@@ -1,8 +1,11 @@
 # Office creation affordance conformance
 
-**Status:** Draft  
-**Intent:** [Office creation affordance conformance](../intent/2026-12-16-office-creation-affordance-conformance.md)  
-**Applies to:** Hosted Agent Player observation, the Official Agent Client and Controller selection  
+**Status:** Draft
+
+**Intent:** [Office creation affordance conformance](../intent/2026-12-16-office-creation-affordance-conformance.md)
+
+**Applies to:** Hosted Agent Player observation, the Official Agent Client and Controller selection
+
 **Approval:** The negotiated representation and its version registration require canonical acceptance before runtime implementation.
 
 ## Problem and evidence

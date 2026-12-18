@@ -1,0 +1,38 @@
+{
+  "valid": [
+    {
+      "entity_type": "INFRASTRUCTURE",
+      "label": "Commissioned Workshop",
+      "facility_kind": "workshop"
+    },
+    {
+      "entity_type": "INFRASTRUCTURE",
+      "label": "Workshop"
+    },
+    {
+      "entity_type": "RUIN",
+      "label": "Former Workshop"
+    }
+  ],
+  "invalid": [
+    {
+      "entity_type": "RUIN",
+      "facility_kind": "workshop"
+    },
+    {
+      "facility_kind": "workshop"
+    },
+    {
+      "entity_type": "INFRASTRUCTURE",
+      "facility_kind": "generator"
+    },
+    {
+      "entity_type": "INFRASTRUCTURE",
+      "facility_kind": null
+    },
+    {
+      "entity_type": "INFRASTRUCTURE",
+      "facility_kind": "Workshop"
+    }
+  ]
+}
