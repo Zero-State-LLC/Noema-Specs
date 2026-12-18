@@ -132,6 +132,14 @@
       "path": "rfcs/RFC-PROPOSAL-CURRENT-VOTE.md",
       "seed_doc": "intent/2026-12-13-current-vote.md",
       "status": "draft"
+    },
+    {
+      "id": "GENERATION",
+      "gc": "GC2",
+      "gap_id": "BUILD_CONTRIBUTE",
+      "path": "rfcs/RFC-PROPOSAL-GENERATION.md",
+      "seed_doc": "intent/2026-12-12-generation.md",
+      "status": "draft"
     }
   ]
 }

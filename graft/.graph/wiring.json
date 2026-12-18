@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 555,
-    "edgeCount": 1610,
+    "nodeCount": 566,
+    "edgeCount": 1632,
     "languages": [
       "python"
     ],
@@ -1196,6 +1196,167 @@
       "summary": null,
       "crux": null,
       "owner": "CurrentVoteTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py",
+      "name": "test_generation_contribution.py",
+      "kind": "file",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L1-L84",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "5bf80466381b70d31450ebdf405867043db749dcf9c2eac1df1da06bc5368171",
+      "chars": 3027,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest",
+      "name": "ContributionTest",
+      "kind": "class",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L38-L72",
+      "signature": "class ContributionTest(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "086ab3b6f076a23fcde7ff8944bc12e12968bfdc8bbf25bf5c2667078403676d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest.setUp",
+      "name": "setUp",
+      "kind": "method",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L39-L40",
+      "signature": "def setUp(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "8428d710b31db3e21063557777c1b2a94d970bd20029e00e7113a62e402b7273",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ContributionTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest.test_duplicate_fields",
+      "name": "test_duplicate_fields",
+      "kind": "method",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L70-L72",
+      "signature": "def test_duplicate_fields(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "f13e6e7a1c0d250442eb0d6652f2b11f2a258b0a5f3ad7a1efdaa3b9774d520f",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ContributionTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest.test_invalid_evidence",
+      "name": "test_invalid_evidence",
+      "kind": "method",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L51-L63",
+      "signature": "def test_invalid_evidence(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "187eeda27520834e0fb0cad805918955f864515c8f331c54ea1cecdcf2080bd9",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ContributionTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest.test_missing_fields",
+      "name": "test_missing_fields",
+      "kind": "method",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L46-L49",
+      "signature": "def test_missing_fields(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "29b3d32b24d2feed28529e095a3839e28f628bee9b949225da86cc2a64eed592",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ContributionTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest.test_non_advancing",
+      "name": "test_non_advancing",
+      "kind": "method",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L65-L68",
+      "signature": "def test_non_advancing(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "e7a8510c280b5b725c394ce3e1868432994932a41e14c713b12aa5ad8585e2b5",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ContributionTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py#ContributionTest.test_partial_and_complete",
+      "name": "test_partial_and_complete",
+      "kind": "method",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L42-L44",
+      "signature": "def test_partial_and_complete(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "0672fbdad2bbd994ac417bf4a1e206130a04e4dd8f972084c690101a9e432343",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "ContributionTest"
+    },
+    {
+      "id": "validation/test_generation_contribution.py#read",
+      "name": "read",
+      "kind": "function",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L19-L24",
+      "signature": "def read(path)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "6cf66cf1c201d4908f431dabc8de05fb09442004cf82b1a811eedbf7bee59c0d",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_generation_contribution.py#unique_keys",
+      "name": "unique_keys",
+      "kind": "function",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L12-L16",
+      "signature": "def unique_keys(pairs)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "7791c208e62f78979b4bb67204bce09e6b87517fc3f795753ab55c328aee9f71",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_generation_contribution.py#validate",
+      "name": "validate",
+      "kind": "function",
+      "path": "validation/test_generation_contribution.py",
+      "span": "L32-L35",
+      "signature": "def validate(record)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "95042f805a7ebbeddb7c49f417bd2fadb46deb1f844d162ad4e86200b64d9486",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
     },
     {
       "id": "validation/test_locked_contracts_suite.py",
@@ -9131,6 +9292,138 @@
       "source": "validation/test_current_vote.py#CurrentVoteTest",
       "target": "validation/test_current_vote.py#CurrentVoteTest.test_fresh_quorum_vectors",
       "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "validation/test_generation_contribution.py#read",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "validation/test_generation_contribution.py#validate",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "validation/test_generation_contribution.py#ContributionTest",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "validation/test_generation_contribution.py#read",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "validation/test_generation_contribution.py#unique_keys",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "validation/test_generation_contribution.py#validate",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "sys",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest",
+      "target": "validation/test_generation_contribution.py#ContributionTest.setUp",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest",
+      "target": "validation/test_generation_contribution.py#ContributionTest.test_duplicate_fields",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest",
+      "target": "validation/test_generation_contribution.py#ContributionTest.test_invalid_evidence",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest",
+      "target": "validation/test_generation_contribution.py#ContributionTest.test_missing_fields",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest",
+      "target": "validation/test_generation_contribution.py#ContributionTest.test_non_advancing",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest",
+      "target": "validation/test_generation_contribution.py#ContributionTest.test_partial_and_complete",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest.setUp",
+      "target": "validation/test_generation_contribution.py#read",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest.test_invalid_evidence",
+      "target": "validation/test_generation_contribution.py#validate",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest.test_missing_fields",
+      "target": "validation/test_generation_contribution.py#validate",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest.test_non_advancing",
+      "target": "validation/test_generation_contribution.py#validate",
+      "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_generation_contribution.py#ContributionTest.test_partial_and_complete",
+      "target": "validation/test_generation_contribution.py#validate",
+      "relation": "calls",
       "confidence": "extracted"
     },
     {
