@@ -38,6 +38,10 @@ HumanPrincipals observing public WATCH; Godot Web and native clients; Noema's pu
 - Do not claim Godot Web readiness from export output alone; exact-head browser execution, resource measurements and representative-device qualification are required.
 - The later specification must state whether the existing D5 Three.js renderer is replaced, retained as an optional profile, or excluded from the selected Godot route. It must reconcile any D5 changes through the applicable review and versioning process.
 
+## Qualification update, 2026-12-18
+
+The [Draft RFC-0156](../rfcs/RFC-0156-public-watch-facility-class.md) example separates an authoritatively typed Workshop from a lookalike label. The base WATCH branch and its facility-class extension passed 13 and 14 headless suites respectively on Windows with Godot 4.7.2. Both passed the public feed adapter tests. The hosted 4.8 retry reported no executed steps. Browser startup, display-backed rendering and export qualification remain open. These checks leave the renderer selection and D5 limits unchanged.
+
 ## Open questions
 
 - Is Godot Web the sole public graphical renderer, or is a separately qualified native profile needed alongside the browser stage?
