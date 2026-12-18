@@ -25,17 +25,27 @@ It cannot be adopted before both.
   - An entry whose prepared World the Controller can no longer be admitted to gets `WORLD_FORBIDDEN`, and stays in custody.
 - A deployment MUST NOT serve this contract unless all of these hold for every World it serves.
   - **Genesis authority.** #618's genesis authority rule holds: a settlement carries exactly the head's genesis.
-  - **Head lifecycle.** No head row is deleted. Every path that creates, adopts, re-creates or repairs a head MUST either go through the reserving switch, or refuse to name any genesis that has a use record other than the World's most recently reserved one. This covers:
+  - **Head lifecycle.** No head row is deleted. Every path that names a genesis on a head MUST, in the same transaction and under the settlement lock, do one of two things: reserve that genesis as the World's newest use, or name exactly the World's newest reserved genesis. Anything else is refused with `GENESIS_ALREADY_USED` and no change. The newest reserved genesis is then always the one the head names, or last named. This covers:
+    - the switch
     - #618's adoption and head repair
-    - incident recovery, which today adopts a missing head with the genesis its caller supplies
+    - incident recovery, which today adopts a missing head with the genesis its caller supplies through `noema_adopt_live_world_head`
     - any operator tool
 
-    The use records therefore MUST record their reservation order. This is a proposed amendment to #618.
+    This needs a monotonic reservation order on the use records, and a change to `noema_adopt_live_world_head`. Both fit under the settlement lock. This is a proposed amendment to #618.
   - **Genesis reservation.** #618's switch reserves its target in the same transaction and refuses a used genesis. A genesis with no use record on the World gives unresolved. So a World whose older history #618 could not show complete stays safe.
   - **Versioned receipts.** Only #618's versioned commit writes a receipt for a versioned intent. It writes one only when the head names the prepared genesis, decided under the World settlement lock and the head row lock.
-    - The Writer MUST enforce this. The versioned commit stores a versioned intent digest in a form that no other receipt writer accepts. Proposed, as an amendment to #618 for version review: `sha256-prepared:` in place of `sha256:`.
-    - The legacy command Writer, the tempo peer loop and every other receipt writer MUST refuse that form with the existing `INVALID_COMMAND_RECEIPT`. Today the receipt column admits only `sha256:`. Relaxing it for the versioned form MUST come with that refusal, in the same migration.
-    - The Writer cannot stop a holder of its credential from settling the same command content as a legacy intent under the same key. That would be another intent, which this contract decides as not executed for the versioned one. #618 forbids every hop to apply the versioned form through a legacy path. This contract relies on that rule.
+    - The Writer MUST enforce this in three ways. These are proposed amendments to #618 for version review.
+      - **The input binds the genesis.** The versioned commit MUST derive the intent digest, and the prepared World and genesis it gates on, from one value: the canonical digest input the Worker hashed. The Writer hashes that input itself and reads the prepared World and genesis from it. So a caller cannot pair a digest with another genesis.
+      - **A form only the versioned commit writes.** It stores the digest as `sha256-prepared:` in place of `sha256:`.
+      - **Every other writer refuses that form.** The legacy command Writer, the tempo peer loop and every other receipt writer MUST refuse it with the existing `INVALID_COMMAND_RECEIPT`.
+    - Today the receipt column admits only `sha256:`, and the existing functions check the same thing:
+      - the receipt lookup checks it;
+      - the command Writer calls the lookup first;
+      - the peer loop checks it on its own.
+
+      So the legacy and tempo paths already refuse the new form. Relaxing the column MUST keep those checks.
+    - The versioned commit MUST use a split-out settlement body that is not granted to any caller. #618's decision and #617's lookup MUST accept the versioned form.
+    - The Writer cannot stop a holder of its credential from settling the same command content as another intent: a legacy intent, or a versioned intent with another prepared genesis. That intent has its own identity. This contract decides it as not executed for the requested one. #618 forbids every hop to apply the versioned form through any other path, and requires the Worker to build the digest input from the validated envelope. This contract relies on both rules.
   - **No deletion.** No receipt and no genesis use record is deleted or changed.
   - **No restore past a switch.** The Writer is not restored to a point before a switch on which a served decision relied. A restore that rolls back such a switch is an incident. The deployment MUST stop serving this contract and fence the affected Worlds against settlement until an owner-authorized repair restores the switch.
 - Any future path that can write a receipt for a versioned intent MUST make the same decision under the same locks before it is deployed alongside this contract. Examples are a tempo carrier, an eventless binding and a repair tool.
@@ -45,7 +55,7 @@ It cannot be adopted before both.
 ## Decision contract
 
 - The surface MUST authenticate and authorize the present Controller using existing agent admission. The Player and Controller come from admission, never from the request body. The prepared World MUST be the admitted World. Otherwise the existing `WORLD_FORBIDDEN` applies.
-- The Worker MUST validate the prepared envelope exactly as the versioned route validates it, without world apply. It MUST compute the intent digest with the same function and input as the versioned commit. Any validation failure returns `INVALID_REQUEST` before any Writer read.
+- The Worker MUST validate the prepared envelope exactly as the versioned route validates it, without world apply. It MUST build the canonical digest input exactly as the versioned route builds it, and the decision MUST derive the digest from that input as the versioned commit does. Any validation failure returns `INVALID_REQUEST` before any Writer read.
 - The Writer MUST decide in one read-only operation over one consistent committed snapshot. It takes no lock, and writes nothing. It decides in this order:
   1. It reads the World's head. When there is no head, the head names no genesis, or the head names the prepared genesis, the result is unresolved. On this path the Writer MUST NOT read receipt, settlement or origin records, as #617 requires for its genesis-not-current path.
   2. When the World has no genesis use record for the prepared genesis, the result is unresolved, again without receipt reads. A genesis never used on the World could still be activated there later.
@@ -64,14 +74,14 @@ It cannot be adopted before both.
 
 Suppose a snapshot shows the head naming another genesis, and a use record for the prepared genesis on this World. Then the switch away from the prepared genesis has committed.
 
-A versioned commit under the prepared genesis takes the same settlement lock and head row lock. So any such commit either committed before the switch, and is visible in the snapshot, or runs after it and is refused. That holds whichever genesis the sending Durable Object passes as the settlement candidate.
+A versioned commit of an intent prepared for that genesis gates on the genesis inside the input it hashes. It takes the same settlement lock and head row lock. So any such commit either committed before the switch, and is visible in the snapshot, or runs after it and is refused. That holds whichever genesis the sending Durable Object passes as the settlement candidate.
 
 Nothing can make the prepared genesis current again:
 - genesis reservation refuses a switch back;
-- the head lifecycle rule refuses a head creation, adoption or repair that names it;
+- the head lifecycle rule refuses a head creation, adoption or repair that names it, because it is used and is no longer the newest reserved genesis;
 - a Writer restore that undoes the switch is handled as an incident.
 
-No other path can write a receipt for a versioned intent, because every other receipt writer refuses the versioned digest form. A legacy digest input has four fixed top-level members and a versioned one has seven, so a legacy intent cannot reproduce a versioned digest, short of a SHA-256 collision. Receipts are never deleted.
+No other path can write a receipt for a versioned intent, because every other receipt writer refuses the versioned digest form. The versioned commit cannot write the digest of an intent prepared for one genesis while gating on another, because it reads both from one hashed input. A legacy digest input has four fixed top-level members and a versioned one has seven, so a legacy intent cannot reproduce a versioned digest, short of a SHA-256 collision. Receipts are never deleted.
 
 The receipts for the retired origin are therefore frozen. A snapshot that lacks the exact intent's receipt lacks it permanently.
 
@@ -118,7 +128,7 @@ The caller also learns whether a genesis it names has been used on its own World
 ## Rollout
 
 The rollout MUST follow this order:
-1. Complete #618's rollout through acceptance of the versioned form, with verified genesis use records for every World. That rollout includes the versioned digest form, its refusal by every other receipt writer, the reservation order, and the head lifecycle rule.
+1. Complete #618's rollout through acceptance of the versioned form, with verified genesis use records for every World. That rollout includes the Writer-derived versioned digest and its stored form, its refusal by every other receipt writer, the reservation order, and the head lifecycle rule.
 2. Bind Controller and origin genesis atomically with every versioned receipt, as #617 proposes. Without this binding, executed intents stay unresolved. Not executed does not need it.
 3. Migrate the read-only Writer decision. Grant it only to the Worker's Writer credential, as the existing receipt read is granted. Show by readback that it writes nothing and reads no receipt on the not-current path.
 4. Enable the route.
@@ -137,7 +147,7 @@ These identifiers are proposed and unregistered. Registering them follows the RF
 | Executed | `ok: true`, `disposition: "EXECUTED"`, `outcome` with the original stored outcome, and `receipt` with `settlement_id`, `revision` and `sequence` |
 | Not executed | `ok: true`, `disposition: "NOT_EXECUTED"`, and no other new member |
 | Unresolved | Existing error envelope with proposed code `DISPOSITION_UNRESOLVED`, `retryable: true`, and no other new member. Retrying means asking for the disposition again. Its fixed message says the entry stays in custody, and never invites resending the command. |
-| Versioned digest form | Proposed amendment to #618: a versioned intent digest is stored as `sha256-prepared:` followed by 64 lowercase hex digits. It is internal to the Worker and Writer, and is never on the client wire. |
+| Versioned digest form | Proposed amendment to #618: the Writer hashes the canonical digest input the Worker sends, and stores the digest as `sha256-prepared:` followed by 64 lowercase hex digits. The input and the digest are internal to the Worker and Writer, and are never on the client wire. |
 | Other results | Existing codes `INVALID_REQUEST` and `WORLD_FORBIDDEN`. Admission failures use the existing transport boundary. |
 
 ## Acceptance
@@ -149,7 +159,9 @@ These identifiers are proposed and unregistered. Registering them follows the RF
 | An executed versioned receipt without a Controller binding | Unresolved. |
 | A command that was never sent, after the switch | Not executed. Writer state and counts are unchanged. |
 | After not executed, these are tried: sending the envelope again; sending it after the Durable Object resynchronized to the successor; committing its versioned digest through the legacy command path; and a switch back to the origin | Genesis-not-current for both sends, `INVALID_COMMAND_RECEIPT` for the legacy commit, and `GENESIS_ALREADY_USED` for the switch. A later decision is still not executed. |
-| A head creation, adoption or repair that would name a retired genesis | Refused with no change. |
+| A head creation, adoption or repair that would name a used genesis other than the newest reserved one | Refused with `GENESIS_ALREADY_USED` and no change. |
+| A head repair that names a genesis the World has not used | It reserves that genesis as the newest. A later repair back to the genesis it replaced is refused, and an entry for that genesis stays not executed. |
+| A versioned commit whose digest input names the origin genesis, sent with the successor as its settlement candidate | Genesis-not-current. The Writer gates on the genesis inside the hashed input, never on a separately supplied one. |
 | After not executed, the same key is used under the successor genesis by another intent, versioned or legacy | Still not executed. |
 | The key's receipt holds a different intent | Not executed for the requested intent. |
 | The origin genesis is still current | Unresolved, with no receipt or settlement read. |
@@ -164,19 +176,18 @@ These identifiers are proposed and unregistered. Registering them follows the RF
 
 A disposable PostgreSQL 17 prototype covers the Writer part. It extends #618's revision 5 prototype with:
 - its per-World genesis reservation candidate
-- the proposed versioned digest form, and its refusal by the legacy command path
+- the proposed amendments: the versioned commit deriving its digest and gate genesis from one hashed input, the `sha256-prepared:` form refused by the legacy command path, the reservation order, and the head lifecycle rule in a stand-in for head repair and adoption
 - a stand-in for #617's receipt binding
 
 The receipt table follows Noema main `bff74635`. The prototype runs the three lock races across separate sessions at READ COMMITTED.
 
 It does not cover:
 - the intermediary row
-- the head lifecycle row
 - the request validation done in the Worker, which includes the missing and legacy prepared identifier rows
 
-The prototype computes the intent digest in SQL, where the runtime computes it in the Worker.
+The prototype computes the canonical digest input in SQL, where the runtime builds it in the Worker.
 
-The prototype also runs 15 mutants, and the matrix rejects each one:
+The prototype also runs 18 mutants, and the matrix rejects each one:
 - deciding while the origin is current
 - skipping the genesis use check
 - accepting another World's use record
@@ -189,16 +200,19 @@ The prototype also runs 15 mutants, and the matrix rejects each one:
 - comparing the legacy digest
 - a decision that is not `STABLE`. This is a conformance check of the catalog property: reading the head first is sound across snapshots too.
 
-Four more mutants each turn an earlier not-executed answer into a different answer, after the decision is asked again:
+Seven more mutants each turn an earlier not-executed answer into a different answer, after the decision is asked again:
 - the legacy path accepting the versioned digest form
+- the versioned commit gating on a genesis other than the one in its hashed input
+- a head repair naming an unused genesis without reserving it
+- a head repair naming any used genesis
 - no genesis reservation
 - no commit gate, through the resynchronized send
 - no genesis fence at all
 
 It does not exercise:
-- the Worker route, admission and digest computation
+- the Worker route, admission and digest input construction
 - #617's binding in the real Writer
-- head repair, incident recovery and Writer restore
+- the real `noema_adopt_live_world_head`, incident recovery and Writer restore
 - the tempo peer loop
 - an intermediary, the SDK or Orin
 

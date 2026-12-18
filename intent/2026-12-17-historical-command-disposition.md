@@ -37,8 +37,10 @@ A Controller can ask the Writer to decide a custody entry that holds a versioned
 The not-executed answer is sound only under #618's rules, with three proposed additions to them:
 
 - a settlement must carry the head's exact genesis;
-- a World never returns to a genesis it has used. The addition: no head creation, adoption, repair or restore may bring a retired genesis back either.
-- the versioned commit is the only path that can write a receipt for a versioned intent, and it does so only while the head names that genesis. The addition: the Writer enforces this with a distinct stored form for versioned digests, which every other receipt writer refuses.
+- a World never returns to a genesis it has used. The addition: every path that names a genesis on a head either reserves it as the newest or names exactly the newest reserved one. No restore may bring a retired genesis back either.
+- the versioned commit is the only path that can write a receipt for a versioned intent, and it does so only while the head names that genesis. The addition makes the Writer enforce this:
+  - it derives the digest and the genesis it gates on from one hashed input;
+  - it stores versioned digests in a distinct form, which every other receipt writer refuses.
 
 Together these mean that once the head names another genesis, the set of receipts for the retired origin is frozen. A read taken after the switch is final, and no disposition record has to be written.
 
@@ -61,9 +63,9 @@ Orin resident Controllers and their historical custody, the official Controller 
   - another Controller's receipt is distinguishable from a missing one.
 - Tempo, WebSocket and MCP carriers are out of scope, as they are for the versioned form.
 - The contract depends on #618's genesis authority, genesis reservation and versioned commit, and proposes three amendments to #618:
-  - a stored form for versioned digests that other receipt writers refuse
+  - versioned digests that the Writer derives, together with the genesis it gates on, from one hashed input, and stores in a form other receipt writers refuse
   - a reservation order for genesis use records
-  - a head lifecycle rule for creation, adoption and repair
+  - a head lifecycle rule: every path that names a genesis on a head either reserves it as the newest or names exactly the newest reserved one
 - The executed answer also depends on #617's Controller and origin binding at settlement. Without that binding, executed intents stay unresolved.
 - In production, #618 refuses a switch on a head that already names a genesis, so historical custody from a switch arises on rehearsal Worlds, or after an owner-authorized repair or adoption.
 - Not decided here:
@@ -76,7 +78,7 @@ Orin resident Controllers and their historical custody, the official Controller 
 - Should the two #617 amendments be accepted? They change a disclosure boundary.
   - The first lets a missing receipt establish non-execution under the stated preconditions.
   - The second lets a Controller learn whether another Controller of the same Player executed an exact intent under an exact key on the retired origin. That probe needs the exact key and intent. While the origin was current, the existing command path replayed the full stored outcome for that same probe to any Controller of the same Player.
-- Should #618 take the three proposed amendments: the versioned digest form, the reservation order and the head lifecycle rule? Or should they live in this contract's rollout?
+- Should #618 take the three proposed amendments: the Writer-derived versioned digest and its stored form, the reservation order, and the head lifecycle rule? Or should they live in this contract's rollout?
 - If the owner rejects genesis reservation in #618, should this contract move to a written disposition record checked by every path that can write a versioned receipt, or wait?
 - Should the decision be a separate route, as proposed, or a mode of the #617 lookup?
 - Should the route name and identifiers proposed in the spec be registered as written, or adjusted in version review?
@@ -98,9 +100,11 @@ All runtime links are pinned to Noema main `bff74635`. Draft links are pinned to
 | #618's versioned intent digest adds the selector, prepared World and prepared genesis to the existing input. The versioned form is refused for tempo admission and for eventless success. A settlement must carry the head's exact genesis, and a World uses each genesis identifier at most once. | `OBSERVED` | [#618 spec](https://github.com/Zero-State-LLC/Noema-Specs/blob/218e4f45f508ed2b63bdfa06b026d8434ad1260c/specify/prepared-genesis-command-admission.md) |
 | A legacy digest input has four fixed top-level members and a versioned one has seven, so no legacy intent can match a versioned digest, short of a SHA-256 collision. | `INFERRED` | The receipt binding and the #618 digest rule above. |
 | Without genesis reservation, a command refused after A → B can settle after B → A. A not-executed answer given before the switch back then becomes false. With reservation, the switch back is refused. | `OBSERVED` | #618's disposable prototype, and the `no-reservation` mutant of this draft's prototype |
-| The Writer accepts an intent digest as an opaque value from its caller. In the prototype, a legacy commit carrying a versioned digest under the successor genesis turned an earlier not-executed answer into unresolved. A legacy path that refuses the versioned digest form prevents that. | `OBSERVED` | The legacy-path probe in this draft's prototype matrix, and its `legacy-accepts-versioned` mutant |
-| When the canonical head is missing, incident recovery adopts the live snapshot as the head, naming the genesis its caller supplies. | `OBSERVED` | [Incident recovery](https://github.com/Zero-State-LLC/Noema/blob/bff746354c2da9ede380d9623747d2e5b3a6cd80/workers/noema/src/incident-recover.ts#L77-L94) |
-| Under #618 with the three proposed amendments, once the head names another genesis, no receipt can be added for an intent prepared under the retired one. A read after the switch therefore decides it permanently, and needs no lock or record. | `INFERRED` | The claims above. A disposable PostgreSQL prototype tests the Writer part, including three races and four mutants that each break one of the rules. |
+| The Writer accepts an intent digest as an opaque value from its caller. In the prototype, two calls each turned an earlier not-executed answer into unresolved: a legacy commit carrying a versioned digest under the successor genesis, and a versioned commit that gated on a genesis other than the one its digest covered. Two rules prevent this: a legacy path that refuses the versioned digest form, and a versioned commit that derives both from one hashed input. | `OBSERVED` | The legacy-path probe and resynchronized send in this draft's prototype matrix, and its `legacy-accepts-versioned` and `digest-not-derived` mutants |
+| The receipt lookup, which the command Writer calls first, and the tempo peer loop each accept only `sha256:` digests. | `OBSERVED` | [Lookup check](https://github.com/Zero-State-LLC/Noema/blob/bff746354c2da9ede380d9623747d2e5b3a6cd80/supabase/migrations/20261130030000_noema_command_settlement.sql#L143-L145) · [Command Writer call](https://github.com/Zero-State-LLC/Noema/blob/bff746354c2da9ede380d9623747d2e5b3a6cd80/supabase/migrations/20261202030000_noema_wave3_hygiene_and_peer_binding.sql#L152) · [Peer check](https://github.com/Zero-State-LLC/Noema/blob/bff746354c2da9ede380d9623747d2e5b3a6cd80/supabase/migrations/20261202030000_noema_wave3_hygiene_and_peer_binding.sql#L253-L254) |
+| In the prototype, a head repair that names an unused genesis without reserving it, or that names any used genesis, let a retired genesis become current again. The answer changed from not executed. | `OBSERVED` | The head lifecycle case in this draft's prototype matrix, and its `repair-without-reservation` and `repair-any-used` mutants |
+| When the canonical head is missing, incident recovery adopts the live snapshot as the head, naming the genesis its caller supplies. | `OBSERVED` | [Incident recovery](https://github.com/Zero-State-LLC/Noema/blob/bff746354c2da9ede380d9623747d2e5b3a6cd80/workers/noema/src/incident-recover.ts#L77-L94) · [Head adoption](https://github.com/Zero-State-LLC/Noema/blob/bff746354c2da9ede380d9623747d2e5b3a6cd80/supabase/migrations/20260816023118_noema_adopt_live_world_head.sql#L5) |
+| Under #618 with the three proposed amendments, once the head names another genesis, no receipt can be added for an intent prepared under the retired one. A read after the switch therefore decides it permanently, and needs no lock or record. | `INFERRED` | The claims above. A disposable PostgreSQL prototype tests the Writer part, including three races and seven mutants that each break one of the rules. |
 
 ## Author / date
 
