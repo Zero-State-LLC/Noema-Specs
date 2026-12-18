@@ -25,6 +25,8 @@ jobs:
       run: bash validation/run.sh
     - name: Verify PSR-1 operator pins against current state
       run: .venv/bin/python .agents/psr_pins.py
+    - name: Check draft topology commissioning conformance fixtures
+      run: bash conformance/topology-commissioning/validate.sh
     - name: Validate any committed PSR-1 / STUDY promotion receipts (ADR-0009)
       run: python3 tools/check_psr1_readiness.py --dir evidence/psr1-study
     - name: Check external cohort custody and STUDY references

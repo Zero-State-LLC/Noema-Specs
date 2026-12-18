@@ -386,6 +386,7 @@ Key state schemas: [world-seed](specs/world-seed.schema.json) · [world-state](s
 | Topic | Document |
 |-------|----------|
 | Research method | [docs/RESEARCH-METHOD.md](docs/RESEARCH-METHOD.md) |
+| Resident agency research update (non-normative) | [memory governance and collaboration](docs/research/MEMORY-COORDINATION-RESEARCH-UPDATE-2026-12-15.md) |
 | Metrics | [docs/METRICS.md](docs/METRICS.md) |
 | Reproducibility | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) |
 | Claims policy | [research/claims-policy.md](research/claims-policy.md) · [ADR-003](docs/adr/0003-claim-label-discipline.md) |
