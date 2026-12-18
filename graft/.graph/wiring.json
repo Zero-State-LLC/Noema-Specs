@@ -1,8 +1,8 @@
 {
   "meta": {
     "version": 1,
-    "nodeCount": 522,
-    "edgeCount": 1530,
+    "nodeCount": 526,
+    "edgeCount": 1537,
     "languages": [
       "python"
     ],
@@ -1079,6 +1079,65 @@
       "summary": null,
       "crux": null,
       "owner": "AppearanceV1SchemaTests"
+    },
+    {
+      "id": "validation/test_current_vote.py",
+      "name": "test_current_vote.py",
+      "kind": "file",
+      "path": "validation/test_current_vote.py",
+      "span": "L1-L34",
+      "signature": null,
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "9e775fa08e12fe05451087d3bd96421ed52a9f02c660e9235d8f6323a3b7572d",
+      "chars": 1531,
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_current_vote.py#CurrentVoteTest",
+      "name": "CurrentVoteTest",
+      "kind": "class",
+      "path": "validation/test_current_vote.py",
+      "span": "L14-L33",
+      "signature": "class CurrentVoteTest(unittest.TestCase)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "087ec3291e1cfe1c7b9fa98f6e1d45b5da5bc2ad4a73e5f83683a0eff39e49b3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null
+    },
+    {
+      "id": "validation/test_current_vote.py#CurrentVoteTest.test_fragment",
+      "name": "test_fragment",
+      "kind": "method",
+      "path": "validation/test_current_vote.py",
+      "span": "L15-L25",
+      "signature": "def test_fragment(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "01ac1cdfd216a0e04197f221f04274b7ccf89f0b84605b6902311047d77c81b3",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CurrentVoteTest"
+    },
+    {
+      "id": "validation/test_current_vote.py#CurrentVoteTest.test_fresh_quorum_vectors",
+      "name": "test_fresh_quorum_vectors",
+      "kind": "method",
+      "path": "validation/test_current_vote.py",
+      "span": "L27-L33",
+      "signature": "def test_fresh_quorum_vectors(self)",
+      "exported": true,
+      "origin": "ast",
+      "body_hash": "902a262c9bc83d604715d9d4dffa970c6001743fe3fb7651d54c96965bca9c27",
+      "summary_state": "pending",
+      "summary": null,
+      "crux": null,
+      "owner": "CurrentVoteTest"
     },
     {
       "id": "validation/test_locked_contracts_suite.py",
@@ -8543,6 +8602,48 @@
       "source": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.test_seed_u32_bounds",
       "target": "validation/test_appearance_v1.py#AppearanceV1SchemaTests.validator",
       "relation": "calls",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "validation/test_current_vote.py#CurrentVoteTest",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "json",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "jsonschema",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "pathlib",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py",
+      "target": "unittest",
+      "relation": "imports",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py#CurrentVoteTest",
+      "target": "validation/test_current_vote.py#CurrentVoteTest.test_fragment",
+      "relation": "contains",
+      "confidence": "extracted"
+    },
+    {
+      "source": "validation/test_current_vote.py#CurrentVoteTest",
+      "target": "validation/test_current_vote.py#CurrentVoteTest.test_fresh_quorum_vectors",
+      "relation": "contains",
       "confidence": "extracted"
     },
     {

@@ -1,0 +1,40 @@
+{
+  "catalog_version": "topology-cost-catalog/1",
+  "status": "DRAFT_UNACCEPTED",
+  "profiles": [
+    {
+      "cost_profile_id": "cost.test.annex",
+      "version": "1.0.0",
+      "reserve_on": "PROJECT_FUND",
+      "consume_on": "TASK_SETTLEMENT",
+      "release_unconsumed_on": "PROJECT_TERMINAL",
+      "idempotency_key": "(world_id,project_id,reservation_id)",
+      "max_lines": 32,
+      "lines": [
+        {
+          "resource_id": "resource.steel",
+          "amount": 2,
+          "task_id": "task.construction"
+        }
+      ],
+      "digest": "sha256:5e41fe68867301506b69efc6c4a6f7f691299cbbf76789516d5fdbea1385d03e"
+    },
+    {
+      "cost_profile_id": "cost.test.route",
+      "version": "1.0.0",
+      "reserve_on": "PROJECT_FUND",
+      "consume_on": "TASK_SETTLEMENT",
+      "release_unconsumed_on": "PROJECT_TERMINAL",
+      "idempotency_key": "(world_id,project_id,reservation_id)",
+      "max_lines": 32,
+      "lines": [
+        {
+          "resource_id": "resource.steel",
+          "amount": 2,
+          "task_id": "task.construction"
+        }
+      ],
+      "digest": "sha256:8e66bd5c0561ce5231d2daa6a5bd329b4b008364f18fe114647a85f0efe905ff"
+    }
+  ]
+}
