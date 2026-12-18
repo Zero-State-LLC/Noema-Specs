@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/controller-memory-retention-profile.schema.json",
+  "title": "Noema Controller Memory Retention Profile",
+  "description": "Controller-local memory quota profile. Fixture profiles are test-only; measured profiles require deployment-specific evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "profile_version",
+    "profile_id",
+    "qualification_status",
+    "hardware_class",
+    "software_stack",
+    "measurement_ref",
+    "limits"
+  ],
+  "properties": {
+    "profile_version": {
+      "const": "controller-memory-retention/1"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"
+    },
+    "qualification_status": {
+      "enum": [
+        "fixture",
+        "measured"
+      ]
+    },
+    "hardware_class": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "software_stack": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "measurement_ref": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_total_bytes",
+        "max_database_bytes",
+        "max_wal_bytes",
+        "max_temp_bytes",
+        "max_record_count",
+        "max_summary_bytes",
+        "reserve_protected_bytes",
+        "reserve_receipt_bytes",
+        "max_operator_pin_count",
+        "max_operator_pin_bytes",
+        "reserve_compaction_database_bytes",
+        "reserve_compaction_temp_bytes"
+      ],
+      "properties": {
+        "max_total_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_database_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_wal_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_temp_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_record_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_summary_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reserve_protected_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reserve_receipt_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_operator_pin_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_operator_pin_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserve_compaction_database_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reserve_compaction_temp_bytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

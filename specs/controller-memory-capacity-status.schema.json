@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.noema.dev/controller-memory-capacity-status.schema.json",
+  "title": "Noema Controller Memory Capacity Status",
+  "description": "Bounded, private Controller-local operational diagnostic; never a world event.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status_version",
+    "profile_id",
+    "state",
+    "reason_code",
+    "usage"
+  ],
+  "properties": {
+    "status_version": {
+      "const": "controller-memory-capacity-status/1"
+    },
+    "profile_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 64
+    },
+    "state": {
+      "enum": [
+        "READY",
+        "DEGRADED",
+        "CAPACITY_BLOCKED",
+        "RECOVERY_REQUIRED"
+      ]
+    },
+    "reason_code": {
+      "enum": [
+        "NONE",
+        "PROFILE_MISSING",
+        "PROFILE_INVALID",
+        "PROFILE_UNQUALIFIED",
+        "RESERVE_UNAVAILABLE",
+        "COMPACTION_FAILED",
+        "RECOVERY_REQUIRED",
+        "STORE_INTEGRITY_FAILURE"
+      ]
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_bytes",
+        "max_total_bytes",
+        "database_bytes",
+        "wal_bytes",
+        "temp_bytes",
+        "reserved_protected_bytes",
+        "reserved_receipt_bytes",
+        "reserved_compaction_bytes"
+      ],
+      "properties": {
+        "total_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_total_bytes": {
+          "description": "Use null only when a missing or invalid profile leaves the cap unknown.",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "database_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wal_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "temp_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved_protected_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved_receipt_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reserved_compaction_bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "reason_code": { "enum": ["PROFILE_MISSING", "PROFILE_INVALID"] }
+    }
+  },
+  "else": {
+    "properties": {
+      "usage": {
+        "properties": {
+          "max_total_bytes": { "type": "integer" }
+        }
+      }
+    }
+  }
+}
