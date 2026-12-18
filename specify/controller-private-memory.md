@@ -1,11 +1,11 @@
 # M3 Controller-private memory continuity proposal
 
-**Kind:** proposed contract change; documentation only in this repository.  
-**Status:** Draft proposal; not accepted, implemented, or released.  
-**Date:** 2026-12-13  
-**Intent:** [Controller-private memory continuity and evidence boundaries](../intent/2026-12-13-controller-private-memory.md)  
-**Candidate RFC:** [RFC-0155](../rfcs/RFC-0155-controller-private-memory-continuity.md)  
-**Version impact:** Candidate private Controller schema `controller-memory/1`; not a live runtime pin. No world or public client protocol version changes proposed.  
+**Kind:** proposed contract change; documentation only in this repository.<br>
+**Status:** Draft proposal; not accepted, implemented, or released.<br>
+**Date:** 2026-12-13<br>
+**Intent:** [Controller-private memory continuity and evidence boundaries](../intent/2026-12-13-controller-private-memory.md)<br>
+**Candidate RFC:** [RFC-0155](../rfcs/RFC-0155-controller-private-memory-continuity.md)<br>
+**Version impact:** Candidate private Controller schema `controller-memory/1`; not a live runtime pin. No world or public client protocol version changes proposed.<br>
 **Authority:** RFC-0114, RFC-0145, RFC-0115 Amendment 1, ADR-002, ADR-003; this proposal does not amend them.
 
 ## Workflows
