@@ -37,13 +37,14 @@ This section is my standing authorization. Do not ask me to approve anything lis
 - Read anything in this repo; run tests, linters, builds and type checks.
 - Create branches and worktrees, commit, and push branches (never force-push `main`).
 - Open, update and close your own pull requests; fix CI on them.
-- Merge your own PR by squash once every required check is green, using GitHub auto-merge.
+- Merge your own PR by squash once every required check is green, using GitHub auto-merge. This covers docs that change no requirement, such as the whitepaper, design notes and hand-offs.
 - Update docs, the board and `docs/handoff/NEXT.md`.
 - Production dry-runs that change nothing.
 
 ### Needs me, once per occurrence
 - Any production deploy, migration or data load. Give me one summary (what changes, staging result, rollback) and ask once; after my yes, apply and record without further questions.
 - Admin bypass or merging with a failing or skipped required check.
+- Merging a PR that changes an RFC or an ADR, or adds, changes or removes a MUST. Open it and get it green, then ask me once to review it.
 - Changing branch protection, rulesets, CI secrets or repository settings.
 - Adding, rotating or deleting secrets; changing DNS, billing or access.
 - Deleting data, history, branches that are not yours, or anything not recoverable from git.

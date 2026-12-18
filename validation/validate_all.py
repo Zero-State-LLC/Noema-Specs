@@ -11426,6 +11426,47 @@ def check_rfc_0146(Draft202012Validator) -> None:
     ok("RFC-0146 / ADR-014 / OD-01..OD-08 realignment contracts and integer budget schema")
 
 
+def check_adr_015() -> None:
+    """Verify ADR-015 Accepted status, five evidence classes, OD-09..OD-11, and internal cohort contract."""
+    adr_path = ROOT / "docs" / "adr" / "0015-internal-engineering-acceptance-and-scope-realignment.md"
+    if not adr_path.is_file():
+        fail("ADR-015 file docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md is missing")
+    adr_text = adr_path.read_text(encoding="utf-8")
+    if "**Status:** Accepted" not in adr_text and "**Accepted**" not in adr_text:
+        fail("ADR-015 must exist and be Accepted")
+    for evidence_class in (
+        "SYNTHETIC_DETERMINISTIC",
+        "INTERNAL_HETEROGENEOUS_COHORT",
+        "PHYSICAL_HARDWARE_QUALIFICATION",
+        "INTERNAL_CIVILIZATION_RESEARCH",
+        "INDEPENDENT_EXTERNAL_VALIDATION",
+    ):
+        if evidence_class not in adr_text:
+            fail(f"ADR-015 missing acceptance evidence class {evidence_class!r}")
+
+    decisions_path = ROOT / "docs" / "integration" / "OWNER-DECISIONS-2026-12-03.md"
+    if not decisions_path.is_file():
+        fail("docs/integration/OWNER-DECISIONS-2026-12-03.md is missing")
+    decisions_text = decisions_path.read_text(encoding="utf-8")
+    for od in ("OD-09", "OD-10", "OD-11"):
+        if od not in decisions_text:
+            fail(f"OWNER-DECISIONS-2026-12-03.md missing {od}")
+
+    scenario_path = ROOT / "docs" / "INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md"
+    if not scenario_path.is_file():
+        fail("docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md is missing")
+    scenario_text = scenario_path.read_text(encoding="utf-8")
+    for marker in ("INTERNAL_HETEROGENEOUS_COHORT", "internal_cohort_acceptance", "isolated_test_world", "system_residents_excluded"):
+        if marker not in scenario_text:
+            fail(f"docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md missing {marker!r}")
+
+    adr009_path = ROOT / "docs" / "adr" / "0009-psr1-and-study-promotion-evidence.md"
+    adr009_text = adr009_path.read_text(encoding="utf-8") if adr009_path.is_file() else ""
+    if "ADR-015" not in adr009_text:
+        fail("docs/adr/0009-psr1-and-study-promotion-evidence.md must reference ADR-015 amendment")
+    ok("ADR-015 / OD-09..OD-11 internal acceptance taxonomy and scope realignment")
+
+
 def _normalize_contract_prose(text: str) -> str:
     """Normalize Markdown emphasis/code delimiters and whitespace for polarity checks."""
     cleaned = text.replace("**", "").replace("`", "")
@@ -12071,6 +12112,7 @@ def main() -> None:
     check_gc10_s1(Draft202012Validator)
     check_gc10_s2(Draft202012Validator)
     check_rfc_0146(Draft202012Validator)
+    check_adr_015()
     check_wave2_wave4_contracts(Draft202012Validator)
     print("\nPASS")
 

@@ -11,7 +11,7 @@
 - Agent bootstrap: `noema-agent-bootstrap/1.0` (RFC-0033)
 - MUD command protocol: `mud-command/v1`
 - Event schema: `event-schema/v1`
-- Event catalog: `event-catalog/0.1` (24 types), `event-catalog/0.2` (32 types; RFC-0002 + RFC-0127; `CRIME_DETECTED` payload amendment RFC-0129)
+- Event catalog registry: [`event-catalog-registry.json`](../specs/event-catalog-registry.json). Registered: `event-catalog/0.1` (24 types) and `event-catalog/0.2` (32 types; RFC-0002 + RFC-0127; `CRIME_DETECTED` payload amendment RFC-0129). `event-catalog/0.3` is reserved/unregistered. `event-catalog/0.4` is an RFC-0153 accepted-contract candidate only (Gate B pending): [`event-catalog-0.4.schema.json`](../specs/event-catalog-0.4.schema.json), 38 types, not admitted for live negotiation or runtime pin.
 - Contest rules: `contest-rules/0.2.0` (live runtime pin), `contest-rules/0.2.1` (Accepted specification via [RFC-0139](../rfcs/RFC-0139-regional-lots-and-portable-items.md); additive equipment millipoint rules, not a live runtime pin until deployed)
 - Items catalog: `items-catalog/0.1` ([`items-catalog.0.1.json`](../specs/items-catalog.0.1.json), Accepted specification via [RFC-0139](../rfcs/RFC-0139-regional-lots-and-portable-items.md); not yet a live runtime pin)
 - Shop catalog: `shop-catalog/0.1` ([`shop-catalog.0.1.json`](../specs/shop-catalog.0.1.json), Accepted specification via [RFC-0140](../rfcs/RFC-0140-storefronts-barter-and-supersession.md); not yet a live runtime pin)
@@ -45,7 +45,7 @@
 - Capability ontology: `capability-ontology/0.1`
 - Phenomena ontology: `phenomena-ontology/0.1`
 - Dataset: `atlas-2026.1`
-- Public WATCH live snapshot (presentation): `watch-live/1.0` ([WATCH-LIGHTWEIGHT-SPECTATOR.md](WATCH-LIGHTWEIGHT-SPECTATOR.md)). Not a product version. Does not bump `spectator-projection/1.0`. Optional Phosphor Cartography (`PIXEL`) and optional `watch-map/1.0` bands (`MAP`) use the same public `/watch` door and the same world heads; they are not separate product versions.
+- Public WATCH live snapshot (presentation): `watch-live/1.0` ([WATCH-LIGHTWEIGHT-SPECTATOR.md](WATCH-LIGHTWEIGHT-SPECTATOR.md)). Not a product version. Does not bump `spectator-projection/1.0`. Optional Phosphor Cartography (`PIXEL`) and optional `watch-map/1.0` bands (`MAP`) use the same public `/watch` door and the same world heads; they are not separate product versions. [Draft RFC-0148](../rfcs/RFC-0148-watch-resident-model-binding.md) proposes optional live snapshot fields under the existing version. Adoption requires redaction and compatibility qualification.
 - Player tempo candidate: `player-tempo/1.0` ([RFC-0128](../rfcs/RFC-0128-player-tempo-and-cycle-admission.md), **Review**). This is not a live runtime pin until the RFC is Accepted, the runtime-manifest contract is updated, and an implementation passes PT01–PT16.
 
 ## RFC-0131 Draft-only disposition
@@ -65,6 +65,9 @@ Implementation repositories MUST declare compatible spec versions. Schema-breaki
 Additive schema fields may be allowed only when `additionalProperties` and version negotiation permit them. Protocol-breaking changes require a new protocol version and migration plan. Making previously required manifest fields optional (minimal registration) is a compatible relaxation for clients; servers MUST continue to accept full advanced manifests.
 
 Changing Frontier scoring constants, mutation semantics, novelty axis definitions, or canonicalization rules MUST create a new relevant version identity (`director_version` / axes / catalog pin). See [releases/v0.2/MIGRATION.md](releases/v0.2/MIGRATION.md).
+
+- **Accepted topology contract (not a runtime pin or released capability):** `resident-built-topology/1`, defined by [RFC-0153](../rfcs/RFC-0153-resident-built-topology-and-commissioning.md).
+- **Accepted topology catalog decision (registration pending):** `event-catalog/0.3` is reserved and unregistered. Accepted RFC-0077/78 remain unchanged; their literal “No `event-catalog/0.3`” clauses continue to govern GC2-S18/S19. Accepted RFC-0153 defines its new topology event types in candidate `event-catalog/0.4`, as a direct additive extension from 0.2 for this distinct capability. The candidate remains unregistered, unreleased, and not a runtime pin; it makes no compatibility claim for 0.3. Existing worlds stay on their negotiated catalog unless separately migrated through an accepted, versioned plan. Exact catalog negotiation is fail-closed: a reserved, unregistered, or unsupported pin is rejected before ledger append; there is no fallback to another catalog.
 
 ## Extension Points
 

@@ -1,12 +1,12 @@
 # PSR-1 Enrollment Route & Third-Party Adapter/Endurance Bar
 
-Status: Operator-locked contract for `#383` and `#363` (2026-11-24). Does not promote any capability or authorize a live campaign.
+Status: Operator-locked contract for `#383` and `#363` (2026-11-24; reconciled `2026-12-03` with [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09` and [`specs/current-state.v1.yaml`](../specs/current-state.v1.yaml)). Governs the **deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION`** track ([ADR-0009](adr/0009-psr1-and-study-promotion-evidence.md)); internal v1.0 cohort acceptance (`INTERNAL_HETEROGENEOUS_COHORT`) is governed separately by [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md). Does not promote any capability or authorize a live campaign.
 
 ## Third-Party (Tier-3) Enrollment Route (`#383`)
 
-- **Standardized route**: Device-code `/connect` approval path (outside operator runs `noema connect`; human approves via watch-link / Connect UI).
-- **Official client baseline**: `noema-client==0.1.24` (live on PyPI; replaces the stale `0.1.21` reference).
-- **Closeout bar**: Record at least one live enrollment receipt from an outside (tier-3) operator on the live pin.
+- **Standardized route**: Device-code `/connect` approval path (outside operator runs `noema connect`; a Zero State Admin approves on `/connect`, `approver_amr=admin_session`, per the [PSR-1 Scenario Contract](PSR-1-COMPATIBILITY-AT-SCALE-SCENARIO.md) route; a watch-link approval is not PSR-1 evidence).
+- **Official client baseline** — See the [PSR-1 quickstart](PSR-1-EXTERNAL-OPERATOR-QUICKSTART.md) for the install command generated from [current state](../specs/current-state.v1.yaml).
+- **Closeout bar**: Record at least one live enrollment receipt from an outside (tier-3) operator on the live pin. Internal Controllers and Orin residents (`m01`–`m06`) never satisfy this bar.
 
 ## Third-Party Adapter & Endurance Bar (`#363`)
 

@@ -154,5 +154,52 @@ class ClientRepoOwnershipTests(unittest.TestCase):
         load_validator().check_no_stale_client_repo(root)
 
 
+class Adr015AlignmentTests(unittest.TestCase):
+    def make_tree(self, overrides: dict[str, str | None] | None = None) -> Path:
+        base: dict[str, str | None] = {
+            "docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md": "# ADR-015\n\n- **Status:** Accepted\n",
+            "docs/integration/OWNER-DECISIONS-2026-12-03.md": "# OD\n\nOD-09 OD-10 OD-11\n",
+            "docs/INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md": (
+                "# Internal Cohort\nINTERNAL_HETEROGENEOUS_COHORT internal_cohort_acceptance "
+                "external_tier3_claimed world.perihelion-reach-3\n"
+            ),
+            "docs/POPULATION-AND-STUDY-READINESS.md": "# PSR\nADR-015 INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md\n",
+        }
+        if overrides:
+            base.update(overrides)
+        root = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: __import__("shutil").rmtree(root, ignore_errors=True))
+        for rel, content in base.items():
+            if content is None:
+                continue
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+        return root
+
+    def test_valid_adr_015_tree_passes(self) -> None:
+        load_validator().check_adr_015_alignment(self.make_tree())
+
+    def test_missing_od_11_fails(self) -> None:
+        root = self.make_tree({"docs/integration/OWNER-DECISIONS-2026-12-03.md": "# OD\nOD-09 OD-10\n"})
+        with self.assertRaises(SystemExit) as raised:
+            load_validator().check_adr_015_alignment(root)
+        self.assertIn("OD-11", str(raised.exception))
+
+    def test_unaccepted_adr_015_fails(self) -> None:
+        root = self.make_tree({
+            "docs/adr/0015-internal-engineering-acceptance-and-scope-realignment.md": "# ADR-015\n\n- **Status:** Proposed\n",
+        })
+        with self.assertRaises(SystemExit) as raised:
+            load_validator().check_adr_015_alignment(root)
+        self.assertIn("ADR-015", str(raised.exception))
+
+    def test_campaign_missing_internal_cohort_link_fails(self) -> None:
+        root = self.make_tree({"docs/POPULATION-AND-STUDY-READINESS.md": "# PSR\nADR-015\n"})
+        with self.assertRaises(SystemExit) as raised:
+            load_validator().check_adr_015_alignment(root)
+        self.assertIn("INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md", str(raised.exception))
+
+
 if __name__ == "__main__":
     unittest.main()

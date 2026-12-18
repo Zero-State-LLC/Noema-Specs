@@ -306,6 +306,8 @@ A glyph is an encoding of an authorized public state, not an excuse to expose a 
 
 ## 8. World character
 
+**Proposed clarification.** [Progressive inspection](../specify/watch-progressive-inspection.md) describes how the Chamber stage can use detailed materials and distinct silhouettes while preserving the map hierarchy and TEXT parity.
+
 The map MUST have recognizable world character without becoming a detailed illustrated tileset or sterile node graph.
 
 Public places may be differentiated through:
@@ -360,7 +362,7 @@ Prohibited:
 - non-semantic background animation; and
 - any motion that continues when the world and map are idle.
 
-Idle world means visually idle interface. Existing Phosphor limits apply: one MAJOR treatment at a time, bounded event bursts, no idle animation loop, and no animation in reduced-motion mode.
+Phosphor keeps one MAJOR treatment at a time, bounded event bursts, no idle animation loop and no animation in reduced-motion mode. Public Chamber WebGL also follows the accepted [D6–D8 stage amendments](../specify/watch-single-3d-stage.md). D8 permits gentle ambient machinery and automaton motion while the document is visible and reduced motion is off. The [Foundry presentation packet](../specify/watch-foundry.md) records candidate extensions for review.
 
 At most one MAJOR visual treatment MAY be active across headline, map, and event stream. Competing emphasis is a defect.
 

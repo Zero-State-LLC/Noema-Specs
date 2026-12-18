@@ -20,7 +20,7 @@ This file is a proposed patch to existing WATCH presentation contracts. It does 
 
 ## Goal
 
-The public spectator door is one `/watch`.
+The public spectator door is one `/watch`. The [Foundry Corridor presentation packet](watch-foundry.md) records candidate Chamber decisions and qualification workflows.
 
 `TEXT`, `PIXEL`, and `MAP` are modes of that door. Mapping is progressive enhancement of the same world heads. It is not a second app.
 

@@ -1,4 +1,86 @@
-# Owner-accepted civilization continuation (2026-11-30 17:27Z)
+## PSR-1 pin maintenance · 2026-12-12
+
+**OBSERVED** · [Current state](../../specs/current-state.v1.yaml) records the production client, Worker and world. The [operator quickstart](../PSR-1-EXTERNAL-OPERATOR-QUICKSTART.md) contains the generated install block. Run `bash validation/run.sh` to prepare the validation environment, then `.venv/bin/python .agents/psr_pins.py` for the offline check. After reviewing a production update, run `.venv/bin/python .agents/psr_pins.py --compat ../Noema/spec-compat.json --write` with the corresponding runtime checkout. Omit `--write` to compare without editing. The comparison uses the deployed Specs revision and source commit, independent of the moving repository tips.
+
+**OBSERVED** · The Orin release receipts below describe dated evidence. For current Controller operations use [Orin’s handoff](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/docs/handoff/NEXT.md) and [owner decisions](https://github.com/Zero-State-LLC/Noema-Orin/blob/main/DECISIONS.md). The December 8 snapshot cannot establish current hardware qualification. The operator and Steward gates remain in force.
+
+## External cohort evidence · 2026-12-12
+
+**OBSERVED** · [The PSR-2 timing row](../PSR-2-STUDY-READINESS-SCENARIO.md#natural-play-window) now follows ADR-0009. Harvest from the PSR-1 cohort and review the pack afterward. Run `python3 tools/check_psr1_readiness.py --dir evidence/psr1-study` and `python3 .agents/psr_custody.py` from the Specs root. The [receipt inventory](../../evidence/psr1-study/README.md#external-receipt-custody) explains each result.
+
+**NOT_COMPUTABLE** · No external receipts were supplied. Neither a valid file nor a matching reference establishes an eligible natural-play interval or authorizes hosted STUDY.
+
+## Isolated PSR-2 lineage · 2026-12-12
+
+**OBSERVED** · The [rehearsal audit](../../.agents/psr_lineage.py) checks a single event-only trajectory after the Worker has validated the artifacts. Run `python3 -m unittest discover -s .agents -p test_psr_lineage.py -v` to exercise the [24 join cases](../../.agents/test_psr_lineage.py). The existing CI discovery step includes them.
+
+**OBSERVED** · For this comparison, call `audit(source, events, ledger, analysis, candidate, lab, manifest)` with the original eligibility input, the selected settled events, the eligibility ledger, the Observatory analysis run, one anomaly candidate, the Lab result and the bundle manifest. Each eligible Observation points to one distinct event in this selection. The comparison reconciles total and per-Player counts, retained exclusions, matching opt-in and Steward receipt references, trajectory identity and bundle parents. An incompatible input raises `ValueError` before the function returns counts.
+
+**OBSERVED** · In an isolated three-Player rehearsal, 280 eligible Observations linked to 280 events. Marking one input ineligible produced 279 eligible rows and one explicit exclusion. The three detector names persisted while the selected candidate digest changed. The scenario’s [evidence floors](../PSR-2-STUDY-READINESS-SCENARIO.md#evidence-floors) remain unchanged.
+
+**NOT_COMPUTABLE** · This comparison cannot establish external consent, operator independence, causal attribution, or a promotion decision. The Worker still owns eligibility, canonical digest verification and replay. See [ADR-015](../adr/0015-internal-engineering-acceptance-and-scope-realignment.md).
+
+## Historical receipts
+
+## Noema-Orin pin reconciled — 2026-12-08
+
+- **Pinned Noema-Orin:** `main` `0775c3e` (CI green). Its last code change, `#443`, passed the full review gate on GitHub: `1,423` tests with `noema-client` 0.3.7 source and `1,423` without (`333` skipped). It replaces `5787cfc` in the 2026-12-06 pinned release set below. Source: Noema-Orin `docs/handoff/NEXT.md`, "Cross-repo check (2026-12-08 22:15Z)".
+- **Live on the Orin (`OBSERVED` 2026-12-08):** all eight units are active with `noema-client` 0.3.6, read at about 22:55Z. They run `noema_orin` `1114be6`, per the Noema-Orin `D-133` deploy receipt; `main`'s later fixes are not deployed yet. Noema-Orin supports 0.3.7 in source and pins CI to `v0.3.7` (`7c9cae9e`, Noema-Orin `#437`); the live install is held until its cycle-wait measurement windows end.
+- **ADR-015 evidence status:** `PHYSICAL_HARDWARE_QUALIFICATION` stays PARTIAL. The `#194` Stage 1 report on real rows merged (Noema-Orin `#442`); its Stage 2 packet recommends no veto yet and takes no decision. Noema-Orin's vocabulary links now follow this repo's `main` (`e42851f6`).
+- **Contract boundary:** zero RFC, ADR, schema or MUST changes.
+
+## Packaged V1 RC deployed (af32ebd8) and pinned across repos — 2026-12-06
+
+- **Pinned release set:** `Noema` `8fadb0f2` (`#1154` merged, deployed via run `47751979462` as Worker `af32ebd8-7b13-4a88-8b5a-807c33fb0673`, pin `#1155` merged); `Noema-Specs` `9ab9887` (`#523`); `noema-client==0.3.6` (`f211ef04`, PyPI verified); `Noema-Orin` `5787cfc` (synthetic `1,139` ✓; physical Orin PARTIAL during `#355` 24h soak).
+- **ADR-015 evidence status:** `SYNTHETIC_DETERMINISTIC` PASS; `INTERNAL_HETEROGENEOUS_COHORT` PASS (`test.isolated-m2-cohort-001`); `INTERNAL_CIVILIZATION_RESEARCH` PASS (cold-verified + tamper-fail); `PHYSICAL_HARDWARE_QUALIFICATION` PARTIAL (`#355`/`#336`/`#337`/`#194`/`#310`); `INDEPENDENT_EXTERNAL_VALIDATION` BLOCKED (`#421–#423`).
+- **Contract boundary:** Zero RFC, ADR, schema, or MUST changes.
+
+## noema.guru Home portrait and the normative-change gate — 2026-12-05
+
+- **VISUAL-DESIGN §10.1.1, Home portrait.** Below the door, `/` shows residents, sites, organisations and time, from the public `/v1/watch/live` record only, server-rendered with static fallbacks. The route graph replaces the table photo as the world still and the social card. Sites link to `/watch?place=<slug>`. Motion happens only on world events. The amendment adds no requirement to §10.1 or HOSTED-FIRST-ENTRY. Source: Noema `docs/redesign/baseline-and-recommendations.md`, owner decisions 1–3, 10, 11, 18 and 19.
+- **HOSTED-FIRST-ENTRY.** The quoted runtime line now reads "MUDs for Agents." to match the runtime fix (decision 8). No requirement changed.
+- **Standing grant (decision 17).** A PR that changes an RFC or an ADR, or adds, changes or removes a MUST, now waits for the owner's review after it goes green. Docs that change no requirement merge on green.
+- **Next in Noema.** S3/S4 builds the portrait. Its deploy needs the owner.
+
+## WATCH production continuation — 2026-12-05
+
+Approved [deployment47550032734](https://github.com/Zero-State-LLC/Noema/actions/runs/47550032734) succeeded from Noema `be937e4087e9a97235f2238d5b21248664d9820f`. Live `/version`: Worker `356116b2-c53d-46fd-8a6a-6f1cf3a09f8f`, deployed2026-12-05T17:51:07.478017Z, officialSDK0.3.5, builtSpecs8ac14aef140d22415f07ed41d57da7b12bc83ad4. `/ready` ACTIVE/HEALTHY, ready=true, play_blocked=false, unchanged world/genesis. [Pin1106](https://github.com/Zero-State-LLC/Noema/pull/1106) merged as2203003f8c15d845ed46d5b653cc7a443ad2cf01. Allthree served WATCH bundles match their content hashes. Production mobile capture verifies map-first placement; final preview desktop/mobile captures are retained. Independent visual/device/AT/rights gates remain open. Rollback is prior1318f1d2.
+
+SDK#91 merged as122deafd8efc1fb04515c86414b5d3b6f5684108; no new published package. m06#377 completed28 accepted outcomes,zero rejected,zero MOVE,allCivicExchange. This verifies unavailable-route avoidance, not settled movement; fleet expansion remains gated.
+
+# Authorized Worker deployment pin
+
+Worker1318f1d2-b8ec-4633-a800-55e497d87320 is live from Noema8bba685221cbbfec88631fc043e2b5c456c13c82, deployment47541092915 attempt2. Reconcile both active Worker fields, timestamp and source; retain independent SDK0.3.5, built Specs8ac14aef and GateA492ccc9. Historical acceptance unchanged. Full WATCH and canary movement qualification remain open. Run validation before landing this metadata slice.
+
+# Reconciliation ready for main-branch CI
+
+Parent505 merged as5e476cb2de8399e85002de6c393491009849e63c. PR507 now targets main and is ready for review. Approved source8213ea7 passes full local validation; this handoff update triggers normal PR validation after retargeting. Fetch exact-head CI/review before merge. No runtime deployment or gate promotion.
+
+# Approved pin reconciliation validated
+
+Owner approved exact active-pin assertion update. Full validation/run.sh now exits0:67tests pass, schema, direction, freshness and traceability pass. Historical fixture and all negative assertions retained. PR507 remains stacked on505; fetch final CI/review before landing.
+
+# Approval applied (2026-12-05)
+
+Owner approved the explicit active SDK pin assertion update and resumed WATCH/SQL diagnosis. Changed only expected_pin0.3.3→0.3.5; historical fixture and all positive/negative assertions retained. Full validation rerunning; do not claim passing until terminal result.
+
+# Live deployment pin reconciliation (2026-12-05)
+
+Branch fix/live-pin-reconciliation stacks on WATCH docs505. Production endpoint and immutable Noema deployment record agree on Worker956cfa78, official SDK0.3.5 and built Specs8ac14aef. Current-state and active operator instructions are reconciled; historical completed gates stay fixed. Direct SDK fixture validates without fallback. Full validation:67tests,1failure because tests/test_locked_contracts.py:13 explicitly expects0.3.3. Defect506 requires maintainer clearance to update that assertion; tests/validators untouched. Do not merge while validation is red. No deployment, external enrollment or gate promotion.
+
+# Machine Handoff: Offline PSR-2/LEARN Spine & `noema-client==0.3.4` Ready (2026-12-02 14:55Z)
+
+- **Status (`[OBSERVED]`):** No canonical schema, `specs/current-state.v1.yaml`, `event-catalog/0.2` (`OD-07`), or production deployment changed in this wave. Live production remains Worker `d28b974a-ea19-470d-868a-020d5bbee5ac` (`official_client: noema-client==0.3.3`, `world.perihelion-reach-3`, zero resets, `STUDY_ADMIN_UI_ENABLED` unset).
+- **Draft PR `#494` (`spec/1040-governance-publication-offer`, commit `fda50ce`, CI green):** Tightened Draft negotiated `governance_publication` contract and added 3 v1 `additionalProperties: false` regression tests (`validation/test_hosted_observation_v1_compat.py`) with zero canonical schema mutations. Kept strictly in **Draft** per the owner decision deferring `#1040`.
+- **Companion repos synced on `origin/main`:**
+  - `Zero-State-LLC/noema-client` (`57e885e`): `v0.3.4` published to PyPI (run `46878164336`, `noema_client-0.3.4-py3-none-any.whl` & `.tar.gz`, 58/58 wire templates zero drift). Promoting `official_client_pin` to `0.3.4` remains a separate explicit deploy gate.
+  - `Zero-State-LLC/Noema` (`4e42b88`): merged `#1048` (`N08` Compiler + `N09` Reproducibility Bundle), `#1049` (`N06` Observatory + `N07` non-mocked TS Lab), `#1050` (`N10` full offline `PSR-2` E2E dry-run), `#1051` (`N12` `PSR-1` candidate packet generator/validator), `#1052` (`N28` `v0.7 LEARN` capability graph projection), and `#1053` (`N29` full `PLAY -> NOTICE -> TEST -> CAPTURE -> BUNDLE -> LEARN` dry-run), validated offline against 14 canonical `Noema-Specs/specs/` JSON Schemas and `validate_study_privacy_redaction.py`.
+  - `Zero-State-LLC/Noema-Orin` (`ba83743`): runtime untouched (`OD-05` freeze intact; `m01`/`m04`/`m05` live `0.3.3` canary active on physical Orin).
+- **Next gates for the receiving machine:** (1) evaluate physical Orin `0.3.3` canary closed-session receipts (`N04`/`N05` → close `Noema-Orin#355`), (2) decide separately whether to promote `official_client` to `0.3.4`, (3) enroll 2 outside Tier-3 operators (`N11`, closing `#383`/`#421`) and execute live `PSR-1` (`N12–N15`, `#422`/`#363`) and `PSR-2` (`N16–N20`, `#423`/`#362`).
+
+---
+
+## Historical: Owner-accepted civilization continuation (2026-11-30 17:27Z)
 
 Owner accepted the four recommendations at 2026-11-30T17:27:18.861Z. See [decision record](../integration/OWNER-DECISIONS-2026-11-30.md). RFC0145 now Accepted, explicit opt-in only and legacy/default unchanged. Accepted RFC0147 clarifies admitted PAUSED completion, generic INCIDENT fail-closed unless explicit policy and unambiguous authority, pending identity retention and verified resume. Separate agreement RFC preparation is authorized as Draft only, no new mechanic accepted. Root and isolated runtime worker are qualifying source changes, not deploying. Fresh source review/protected landing, recovery dependency integration, release, installation and canary remain gated. Keep historical proposal bytes and old receipts unchanged.
 

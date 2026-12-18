@@ -290,12 +290,13 @@
 - as_rebuild_event · function · L11199-L11206 — def as_rebuild_event(event: dict) -> dict
 - check_rfc_0128 · function · L11279-L11393 — def check_rfc_0128(Draft202012Validator) -> None
 - check_rfc_0146 · function · L11396-L11426 — def check_rfc_0146(Draft202012Validator) -> None
-- _normalize_contract_prose · function · L11429-L11432 — def _normalize_contract_prose(text: str) -> str
-- _read_required_contract_text · function · L11435-L11443 — def _read_required_contract_text(rel_path: str) -> str
-- _load_required_contract_json · function · L11446-L11454 — def _load_required_contract_json(rel_path: str)
-- extract_study_redaction_allowlist · function · L11457-L11514 — def extract_study_redaction_allowlist(doc_text: str) -> dict
-- scrub_study_value · function · L11536-L11541 — def scrub_study_value(value: str) -> str
-- evaluate_study_redaction_record · function · L11544-L11561 — def evaluate_study_redaction_record(payload_type: str, record: dict, allowlist: dict) -> dict
-- _check_observation_schemas · function · L11564-L11689 — def _check_observation_schemas(Draft202012Validator) -> None
-- check_wave2_wave4_contracts · function · L11692-L11917 — def check_wave2_wave4_contracts(Draft202012Validator=None) -> None
-- main · function · L11920-L12075 — def main() -> None
+- check_adr_015 · function · L11429-L11467 — def check_adr_015() -> None
+- _normalize_contract_prose · function · L11470-L11473 — def _normalize_contract_prose(text: str) -> str
+- _read_required_contract_text · function · L11476-L11484 — def _read_required_contract_text(rel_path: str) -> str
+- _load_required_contract_json · function · L11487-L11495 — def _load_required_contract_json(rel_path: str)
+- extract_study_redaction_allowlist · function · L11498-L11555 — def extract_study_redaction_allowlist(doc_text: str) -> dict
+- scrub_study_value · function · L11577-L11582 — def scrub_study_value(value: str) -> str
+- evaluate_study_redaction_record · function · L11585-L11602 — def evaluate_study_redaction_record(payload_type: str, record: dict, allowlist: dict) -> dict
+- _check_observation_schemas · function · L11605-L11730 — def _check_observation_schemas(Draft202012Validator) -> None
+- check_wave2_wave4_contracts · function · L11733-L11958 — def check_wave2_wave4_contracts(Draft202012Validator=None) -> None
+- main · function · L11961-L12117 — def main() -> None

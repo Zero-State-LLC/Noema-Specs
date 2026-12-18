@@ -701,6 +701,8 @@ Runtime MUST cover:
 
 ## 14. Deferred (not this upgrade)
 
+**Proposed exception.** [Progressive inspection](../specify/watch-progressive-inspection.md) scopes filtering to a selected public subject and playback to bounded public events. The following deferrals remain in force outside that proposal.
+
 - richer spectator filtering
 - story/thread grouping
 - audio / semantic sound
@@ -874,6 +876,8 @@ A is brightest. C carries a single diamond. B is medium fill. D is hollow. Lines
 **Status:** Specified. Presentation only. No new `watch-live/1.0` fields. No pin bump. No RFC.
 
 The §18.5 atlas already names `pulse_normal`, `pulse_notable`, `pulse_major`, and `exit_active`. This section makes their behavior normative so the public sketch reads as a living place rather than a still: ordinary public activity registers as a soft flicker, social activity as a stronger one, and rare world events as the single MAJOR ring. All motion remains event-born and self-extinguishing.
+
+The accepted [Chamber stage D8 amendment](../specify/watch-single-3d-stage.md) permits scoped ambient motion in the public 3D view while visible and with normal motion. The Phosphor rules below continue to govern the sketch.
 
 **Pulse collection (deterministic):**
 

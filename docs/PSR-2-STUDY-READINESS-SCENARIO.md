@@ -1,6 +1,6 @@
 # Population and Study Readiness — Gate PSR-2 Scenario Contract (hosted STUDY evidence readiness)
 
-**Status:** evidence contract for an unproven Gate. Window, K, and N **locked** (#381; Danny human-yes on merge, 2026-10-31); interim Research & Ethics Steward (`Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward)`) and PSR-2 consent basis **locked** (2026-12-02). **BLOCKED** until PSR-1 is COMPLETE and the natural-play evidence floors below are met. Not a runbook, not a COMPLETE claim, not a STUDY reopen, and not authority to deploy.
+**Status:** evidence contract for an unproven Gate (**deferred post-v1.0 `INDEPENDENT_EXTERNAL_VALIDATION` track** per [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) / `OD-09`; internal v1.0 `STUDY` pipeline qualification runs separately under `INTERNAL_CIVILIZATION_RESEARCH` on the isolated canonical TypeScript engine per [ADR-014](adr/0014-typescript-canonical-replay-and-research-engine.md) and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) with identical `ADR-002` redaction and evidence custody). Window, K, and N **locked** (#381; Danny human-yes on merge, 2026-10-31); interim Research & Ethics Steward (`Daniel Meyer (CTO, Zero State LLC — interim Research & Ethics Steward)`) and PSR-2 consent basis **locked** (2026-12-02). **BLOCKED** until PSR-1 is COMPLETE and the natural-play evidence floors below are met. Not a runbook, not a COMPLETE claim, not a STUDY reopen, and not authority to deploy.
 **Campaign:** [Population and Study Readiness](POPULATION-AND-STUDY-READINESS.md)
 **Machine baseline:** [`current-state.v1.yaml`](../specs/current-state.v1.yaml) (`hosted_study_pipeline: BLOCKED`, `surfaces.study_hosted: BLOCKED`)
 **Decision issues:** [#362](https://github.com/Zero-State-LLC/Noema-Specs/issues/362) (gate definition) · spec [#379](https://github.com/Zero-State-LLC/Noema-Specs/issues/379)
@@ -29,7 +29,7 @@ Observations outside this locked consent basis or lacking a Steward-registered d
 
 | Requirement | Value |
 |---|---|
-| Timing | Separate from, and after, the PSR-1 run. PSR-1's deliberate interventions (remints, Path 8) never count as natural play. |
+| Timing | **OBSERVED** · [ADR-0009, decision 3](adr/0009-psr1-and-study-promotion-evidence.md) requires harvesting natural-play evidence from the same PSR-1 cohort window. Review the resulting pack after PSR-1 completes. PSR-1's deliberate interventions (remints, Path 8) never count as natural play. |
 | Independence | Meets the strongest [Gate B independence tier](LCA2-GATE-B-PREPARATION.md#evidence-tiers): independently operated Controllers, distinct decision contexts, no shared planner. |
 | Interventions | None that script the outcome; any such intervention fails the window ([Gate E rule](LCA-GATE-E-SCENARIO.md)). Bounded, logged operator actions are allowed and marked. |
 | Window length | **Δcycle ≥24** (Deep Time progress, not hours). During it, **≥3** independently operated Players each make consequential acts, and **≥2** are present at the same moment in at least one labeled census window. Locked 2026-10-31 (#381). |
