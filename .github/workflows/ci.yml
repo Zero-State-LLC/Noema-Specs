@@ -11,6 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
+      with:
+        # A STUDY receipt can cite an earlier commit containing its cohort.
+        fetch-depth: 0
+        persist-credentials: false
     - name: Set up Python
       uses: actions/setup-python@v4
       with:
@@ -19,8 +23,14 @@ jobs:
     # Freshness is metadata-only here, not a live availability or gate-promotion check.
     - name: Validate specifications, direction, offline freshness, and Gate B traceability
       run: bash validation/run.sh
+    - name: Verify PSR-1 operator pins against current state
+      run: .venv/bin/python .agents/psr_pins.py
+    - name: Check draft topology commissioning conformance fixtures
+      run: bash conformance/topology-commissioning/validate.sh
     - name: Validate any committed PSR-1 / STUDY promotion receipts (ADR-0009)
       run: python3 tools/check_psr1_readiness.py --dir evidence/psr1-study
+    - name: Check external cohort custody and STUDY references
+      run: python3 .agents/psr_custody.py
     - name: Validate GC1-GC10 RFC proposal registry (ADR-0010)
       run: python3 tools/check_gc_proposals.py
     - name: Check the agent workflow state machine and its AGENTS.md block

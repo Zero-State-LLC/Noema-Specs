@@ -14,6 +14,12 @@ Near-term rule:
 
 The version roadmap below remains the architecture and research sequence. It does not outrank the active integration campaign for near-term implementation order.
 
+### Isolated study rehearsal · 2026-12-12
+
+**OBSERVED** · The [PSR-2 lineage check](handoff/NEXT.md#isolated-psr-2-lineage--2026-12-12) compares one candidate’s trajectory with the eligible events, consent references and packaged result. It uses the existing [Observation provenance](OBSERVATION.md#canonical-payload) and [PSR-2 eligibility ledger](PSR-2-STUDY-READINESS-SCENARIO.md#evidence-floors).
+
+**NOT_COMPUTABLE** · An isolated rehearsal cannot supply the [external cohort and Steward review](adr/0009-psr1-and-study-promotion-evidence.md#decision). The external milestone remains separate.
+
 ### Owner-accepted v1.0 internal acceptance realignment (`2026-12-03`)
 
 Owner decisions `OD-09` through `OD-11` ([OWNER-DECISIONS-2026-12-03.md](integration/OWNER-DECISIONS-2026-12-03.md)) and [ADR-015](adr/0015-internal-engineering-acceptance-and-scope-realignment.md) separate internal v1.0 engineering completion (`INTERNAL_HETEROGENEOUS_COHORT`, `INTERNAL_CIVILIZATION_RESEARCH`, [INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md](INTERNAL-COHORT-ACCEPTANCE-SCENARIO.md)) from genuine third-party external validation (`INDEPENDENT_EXTERNAL_VALIDATION`, deferred post-v1.0 with `ADR-0009` undiluted). `OD-10` and `OD-11` amend `OD-05` and `OD-07` to permit bounded Orin optimization/agency, WATCH observatory upgrades, and completion of existing civilization mechanics while preserving the freeze on unjustified semantic expansion.

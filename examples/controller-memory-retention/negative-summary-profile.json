@@ -1,0 +1,22 @@
+{
+  "profile_version": "controller-memory-retention/1",
+  "profile_id": "test.fixture.summary-exceeds-db",
+  "qualification_status": "fixture",
+  "hardware_class": "test-only synthetic profile",
+  "software_stack": "test fixture; not a deployment profile",
+  "measurement_ref": "fixture://controller-memory-retention/negative-summary",
+  "limits": {
+    "max_total_bytes": 1000000,
+    "max_database_bytes": 500000,
+    "max_wal_bytes": 100000,
+    "max_temp_bytes": 50000,
+    "max_record_count": 5000,
+    "max_summary_bytes": 200000,
+    "reserve_protected_bytes": 200000,
+    "reserve_receipt_bytes": 100000,
+    "max_operator_pin_count": 5,
+    "max_operator_pin_bytes": 250000,
+    "reserve_compaction_database_bytes": 100000,
+    "reserve_compaction_temp_bytes": 50000
+  }
+}

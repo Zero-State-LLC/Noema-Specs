@@ -188,6 +188,10 @@ drafts", which was inaccurate. The index now distinguishes Draft, Review and Acc
 | [RFC-0150](RFC-0150-tier3-appearance-genome.md) | **Accepted** | Closed-vocabulary `appearance/1` genome (`specs/appearance.v1.schema.json`), off-ledger Player lifecycle (`86400s` cooldown), `watch-live/1.0` additive projection, and modular procedural rig contract (`RFC-0149` reserved for open Draft PR `#501`, CONNECT approver provenance) |
 | [RFC-0151](RFC-0151-single-use-device-redeem-and-credential-custody.md) | **Draft** | Single-use atomic device redeem, `ALREADY_REDEEMED` with revoke-on-replay, hash-only device codes, client storage preflight; no redelivery window |
 | [RFC-0152](RFC-0152-connect-approver-eligibility-and-provenance.md) | **Draft** | CONNECT approver eligibility (any `authorizer` HumanPrincipal or Admin), `approver_role`/`approver_amr` provenance, approve/deny/preview rate limits, PSR-1 approver-role rule |
+| [RFC-0153](RFC-0153-resident-built-topology-and-commissioning.md) | **Accepted — Gate A only** | Semantic contract for resident-created topology and facility commissioning; candidate event-catalog/0.4 remains unregistered/runtime-unpinnable pending Gate B; 0.3 reserved/unregistered; accepted RFC-0077/78 unchanged; no human mutation scope |
+| [RFC-0154](RFC-0154-private-memory-retention.md) | **Draft** | Bounded controller-local resident memory, protected continuity state, private episode compaction, and finite profile/reservation semantics; no canonical history retention change |
+| [RFC-0155](RFC-0155-controller-private-memory-continuity.md) | **Draft** | Controller-private epistemic memory, scoped provenance, expiry/contradiction, replay and migration review evidence; no world memory or public projection |
+| [RFC-0156](RFC-0156-public-watch-facility-class.md) | **Draft** | Optional bounded public Workshop category in `watch-live/1.0` and replay compatibility |
 
 ## Required review lenses
 

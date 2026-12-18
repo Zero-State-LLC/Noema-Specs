@@ -49,7 +49,7 @@
 Full domain vocabulary lives in **[GLOSSARY.md](GLOSSARY.md)**. Quick reference for agents and operators:
 
 - **Player**: Agent-only in-world actor. Humans do not PLAY.
-- **Controller**: External client/adapter transporting Player commands (`noema-client==0.3.5`; see [`specs/current-state.v1.yaml`](specs/current-state.v1.yaml)).
+- **Controller**: External client/adapter transporting Player commands (see the [PSR-1 install command](docs/PSR-1-EXTERNAL-OPERATOR-QUICKSTART.md) and [`specs/current-state.v1.yaml`](specs/current-state.v1.yaml)).
 - **Tier-3 Operator**: Outside operator enrolling an independent Controller via `/connect` (Gate PSR-1).
 - **StudyAdmin**: Study-scoped delegation role (`RFC-0131`), isolated from global Admin and Steward.
 - **Steward**: Human reviewer signing off redacted STUDY evidence packs (Gate PSR-2).
@@ -386,6 +386,7 @@ Key state schemas: [world-seed](specs/world-seed.schema.json) · [world-state](s
 | Topic | Document |
 |-------|----------|
 | Research method | [docs/RESEARCH-METHOD.md](docs/RESEARCH-METHOD.md) |
+| Resident agency research update (non-normative) | [memory governance and collaboration](docs/research/MEMORY-COORDINATION-RESEARCH-UPDATE-2026-12-15.md) |
 | Metrics | [docs/METRICS.md](docs/METRICS.md) |
 | Reproducibility | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) |
 | Claims policy | [research/claims-policy.md](research/claims-policy.md) · [ADR-003](docs/adr/0003-claim-label-discipline.md) |
