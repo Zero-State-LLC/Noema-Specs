@@ -61,7 +61,8 @@ runtimes:
     live_source_commit: 0ee5b01de143aebe799752338c79cee1677d6a9a
     live_source_commit_evidence:
       claim_label: INFERRED
-      basis: inferred-main-at-deployed-at
+      basis: observed-deployment-checkout-and-worker-version
+      deployment_workflow_job: https://github.com/Zero-State-LLC/Noema/actions/runs/49995573708/job/154109297842
     # Prior readiness and version observation (2026-12-08T08:51:49Z). Earlier reconciliation:
     # docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md.
     official_client_pin: noema-client==0.3.7
@@ -70,8 +71,9 @@ runtimes:
     players_present: 3
     pin_note: >-
       GET /version identifies the running Worker. The capture for Noema-Specs#621 observed
-      7ce3aa72-0420-4752-835c-b84c13620c9a and its deployment time. The source SHA is inferred
-      from Noema origin/main at that time. Authoritative build provenance is unverified.
+      7ce3aa72-0420-4752-835c-b84c13620c9a and its deployment time. The archived deployment job
+      records the checkout SHA and the same Worker version in the Wrangler result and /version readback.
+      The source attribution uses that deployment trace. Cryptographic build attestation remains unverified.
       Prior recorded live was d841ac46-429e-4d23-8ec9-e3a9c95b84d2, deployed
       2026-12-08T08:51:11.434861Z from Noema source 8a84f7d4 (8a84f7d489255042b10e2f6f0d0cef83d8f7c294,
       Noema#1158; pin PR Noema#1159, deployment run 48023114063).
