@@ -126,6 +126,14 @@
       "superseded_by": "rfcs/RFC-0143-crime-producer-and-accountable-enforcement.md"
     },
     {
+      "id": "CURRENT-VOTE",
+      "gc": "GC10",
+      "gap_id": "WAIT_QUORUM",
+      "path": "rfcs/RFC-PROPOSAL-CURRENT-VOTE.md",
+      "seed_doc": "intent/2026-12-13-current-vote.md",
+      "status": "draft"
+    },
+    {
       "id": "GENERATION",
       "gc": "GC2",
       "gap_id": "BUILD_CONTRIBUTE",
