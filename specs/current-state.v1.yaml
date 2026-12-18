@@ -57,16 +57,22 @@ runtimes:
     required_endpoints: [/ready, /version]
     live_worker_version_id: 7ce3aa72-0420-4752-835c-b84c13620c9a
     live_deployed_at: 2026-12-17T06:53:38.226782Z
+    # Worker version and deployment time were OBSERVED in the GET /version capture for Specs#621.
     live_source_commit: 0ee5b01de143aebe799752338c79cee1677d6a9a
-    # OBSERVED 2026-12-08T08:51:49Z (live GET /version & /ready, deployed 2026-12-08T08:51:11.434861Z); prior 2026-12-05 record:
+    live_source_commit_evidence:
+      claim_label: INFERRED
+      basis: inferred-main-at-deployed-at
+    # Prior readiness and version observation (2026-12-08T08:51:49Z). Earlier reconciliation:
     # docs/evidence/LIVE-PIN-RECONCILIATION-2026-12-05.md.
     official_client_pin: noema-client==0.3.7
     # Retained readiness observation, not an enrollment or independent-Agent census.
     # See docs/evidence/P0-BASELINE-RECONCILIATION-2026-09-07.md.
     players_present: 3
     pin_note: >-
-      GET /version is the running Worker and is the only authority for this field.
-      Current live is d841ac46-429e-4d23-8ec9-e3a9c95b84d2, deployed
+      GET /version identifies the running Worker. The capture for Noema-Specs#621 observed
+      7ce3aa72-0420-4752-835c-b84c13620c9a and its deployment time. The source SHA is inferred
+      from Noema origin/main at that time. Authoritative build provenance is unverified.
+      Prior recorded live was d841ac46-429e-4d23-8ec9-e3a9c95b84d2, deployed
       2026-12-08T08:51:11.434861Z from Noema source 8a84f7d4 (8a84f7d489255042b10e2f6f0d0cef83d8f7c294,
       Noema#1158; pin PR Noema#1159, deployment run 48023114063).
       Built Specs 9ab9887a3732b7d7ae6dc6d298787ed7575b44bf (aligned with RFC-0150 and
