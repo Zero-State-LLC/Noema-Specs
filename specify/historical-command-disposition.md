@@ -50,7 +50,7 @@ It cannot be adopted before both.
       So the legacy and tempo paths already refuse the new form. Relaxing the column MUST keep those checks.
     - The versioned commit MUST use a split-out settlement body that is not granted to any caller. #618's decision and #617's lookup MUST accept the versioned form.
     - The Writer cannot stop a holder of its credential from settling the same command content as another intent: a legacy intent, or a versioned intent with another prepared genesis. That intent has its own identity. This contract decides it as not executed for the requested one. #618 forbids every hop to apply the versioned form through any other path, and requires the Worker to build the digest input from the validated envelope. This contract relies on both rules.
-  - **No deletion.** No receipt and no genesis use record is deleted or changed.
+  - **No deletion.** No receipt and no genesis use record is deleted or changed. No insert may update an existing use record either, for example through `ON CONFLICT DO UPDATE`.
   - **No restore past a switch.** The Writer is not restored to a point before a switch on which a served decision relied. A restore that rolls back such a switch is an incident. The deployment MUST stop serving this contract and fence the affected Worlds against settlement until an owner-authorized repair restores the switch.
 - Any future path that can write a receipt for a versioned intent MUST make the same decision under the same locks before it is deployed alongside this contract. Examples are a tempo carrier, an eventless binding and a repair tool.
 - A future receipt retention policy MUST keep the command identity and intent digest of every pruned versioned receipt. Otherwise the deployment MUST stop answering not executed for the affected Worlds.
@@ -167,7 +167,7 @@ These identifiers are proposed and unregistered. Registering them follows the RF
 | After not executed, these are tried: sending the envelope again; sending it after the Durable Object resynchronized to the successor; committing its versioned digest through the legacy command path; and a switch back to the origin | Genesis-not-current for both sends, `INVALID_COMMAND_RECEIPT` for the legacy commit, and `GENESIS_ALREADY_USED` for the switch. A later decision is still not executed. |
 | A head creation, adoption or repair that would name a used genesis other than the newest reserved one | Refused with `GENESIS_ALREADY_USED` and no change. |
 | A head repair that names a genesis the World has not used | It reserves that genesis as the newest. A later repair back to the genesis it replaced is refused, and an entry for that genesis stays not executed. |
-| The prepared genesis is the World's newest reserved one while the head names another, as an out-of-order backfill leaves the use records | Unresolved, without receipt reads. The readback before serving reports the World. |
+| The prepared genesis is the World's newest reserved one while the head names another, as an out-of-order backfill leaves the use records | Unresolved, without receipt reads. The readback before serving reports the World. Entries for that genesis stay unresolved until a switch or repair reserves a newer genesis. |
 | A versioned commit whose digest input repeats, omits or adds a top-level member | `INVALID_REQUEST` before any lock or write. |
 | A versioned commit whose digest input names the origin genesis, sent with the successor as its settlement candidate | Genesis-not-current. The Writer gates on the genesis inside the hashed input, never on a separately supplied one. |
 | After not executed, the same key is used under the successor genesis by another intent, versioned or legacy | Still not executed. |
@@ -200,7 +200,7 @@ It does not cover:
 
 The prototype builds the canonical digest input in SQL, as `jsonb` text. The runtime builds it in the Worker with `stableStringify`.
 
-The prototype also runs 20 mutants, and the matrix rejects each one. Thirteen give a wrong answer, or break a required property, the first time it is checked:
+The prototype also runs 21 mutants, and the matrix rejects each one. Thirteen give a wrong answer, or break a required property, the first time it is checked:
 - skipping the genesis use check
 - accepting another World's use record
 - reading the receipt first
@@ -217,12 +217,13 @@ The prototype also runs 20 mutants, and the matrix rejects each one. Thirteen gi
 
 The decision's newest-reserved check catches the last two directly. It answers unresolved where the matrix expects a final answer.
 
-Seven more mutants each turn an earlier final answer false, after the decision is asked again:
+Eight more mutants each turn an earlier final answer false, after the decision is asked again:
 - deciding while the origin is current, on a World whose head names a genesis that is not the newest reserved one
 - skipping the newest-reserved check, on use records written out of order
 - the legacy path accepting the versioned digest form
 - the versioned commit gating on a genesis other than the one in its hashed input
 - a head repair naming any used genesis
+- the switch reserving its target but no longer refusing a used one
 - no commit gate, through the resynchronized send
 - no genesis fence at all
 
