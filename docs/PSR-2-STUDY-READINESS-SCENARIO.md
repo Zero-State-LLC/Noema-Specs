@@ -29,7 +29,7 @@ Observations outside this locked consent basis or lacking a Steward-registered d
 
 | Requirement | Value |
 |---|---|
-| Timing | Separate from, and after, the PSR-1 run. PSR-1's deliberate interventions (remints, Path 8) never count as natural play. |
+| Timing | **OBSERVED** · [ADR-0009, decision 3](adr/0009-psr1-and-study-promotion-evidence.md) requires harvesting natural-play evidence from the same PSR-1 cohort window. Review the resulting pack after PSR-1 completes. PSR-1's deliberate interventions (remints, Path 8) never count as natural play. |
 | Independence | Meets the strongest [Gate B independence tier](LCA2-GATE-B-PREPARATION.md#evidence-tiers): independently operated Controllers, distinct decision contexts, no shared planner. |
 | Interventions | None that script the outcome; any such intervention fails the window ([Gate E rule](LCA-GATE-E-SCENARIO.md)). Bounded, logged operator actions are allowed and marked. |
 | Window length | **Δcycle ≥24** (Deep Time progress, not hours). During it, **≥3** independently operated Players each make consequential acts, and **≥2** are present at the same moment in at least one labeled census window. Locked 2026-10-31 (#381). |
