@@ -4,11 +4,12 @@
 
 **Intent:** [Historical command disposition](../intent/2026-12-17-historical-command-disposition.md).
 
-This draft builds on two open drafts:
-- [Noema-Specs #617](https://github.com/Zero-State-LLC/Noema-Specs/pull/617), scoped Controller receipt recovery, for historical custody and the Controller binding of receipts.
-- [Noema-Specs #618](https://github.com/Zero-State-LLC/Noema-Specs/pull/618), prepared genesis command admission, for the versioned form, the genesis authority and genesis reservation.
+This proposal depends on two drafts now on the main branch.
 
-It cannot be adopted before both.
+- [Scoped Controller receipt recovery](scoped-controller-receipt-recovery.md) (#617) defines historical custody and binds receipts to a Controller.
+- [Prepared genesis command admission](prepared-genesis-command-admission.md) (#618) defines the versioned form, genesis authority and reservation.
+
+Both proposals must be adopted before this one. Merging either draft does not authorize implementation.
 
 ## Journeys
 
