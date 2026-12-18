@@ -4,16 +4,16 @@ The hosted Workerd and PostgreSQL qualification demonstrated that the Writer can
 
 ## Contract and evidence
 
-[RFC-0153](../../rfcs/RFC-0153-resident-built-topology-and-commissioning.md#deterministic-spatial-representation) maps the commissioned edge ID to the exact legacy exit ID. The current permission-aware observation and resolver establish which mapped exit the resident can traverse. Direction labels can repeat, so the qualification checks the selected exit and destination, then reads the authoritative movement outcome.
+[RFC-0153](../../rfcs/RFC-0153-resident-built-topology-and-commissioning.md#deterministic-spatial-representation) maps the commissioned edge ID to the exact legacy exit ID. Direction labels can repeat. The harness supplies both exact exit IDs in signed MOVE commands and checks the authoritative movement outcomes. Resident or SDK selection from a personal observation is outside this fixture.
 
 | Check | Hosted observation |
 | --- | --- |
 | Staged construction | A fixture Writer checkpoint staged the owner’s project in `VALIDATING` at revision 3. Public WATCH omitted the annex and a signed move targeting the future exit was rejected without changing the head. |
 | Commission recovery | An injected database failure after the Writer staged its changes rolled back the transaction. The subsequent request committed at revision 4. The response was dropped and an exact replay returned the original receipt without advancing the head. |
-| Exact outbound selection | Public WATCH showed two east destinations. After Worker eviction, a second signed resident selected the commissioned east exit and arrived at the annex. |
-| Persisted return | Following another eviction, the same resident selected the exact west return exit. The round trip spent two energy and the run ended at sequence 5. |
+| Exact outbound selection | Public WATCH showed two east destinations. After Worker eviction, the harness submitted the commissioned east exit for a second signed resident and verified arrival at the annex. |
+| Persisted return | Following another eviction, the harness submitted the exact west return exit for the same resident and verified arrival at the original room. The round trip spent two energy and the run ended at sequence 5. |
 
-The hosted log ended with `SIGNED_ANNEX_WRITER_ROUND_TRIP_OK`. The runner asserted the resident’s settled destination for both legs. [Qualification runner at the passing head](https://github.com/Zero-State-LLC/Noema/blob/278428afed2a279b248de0692b6be518db892486/workers/noema/scripts/annex-commission-verification.mjs#L276-L351)
+The hosted log recorded `SIGNED_ANNEX_WRITER_ROUND_TRIP_OK`. The runner asserted the resident’s settled destination for both legs. [Qualification runner at the passing head](https://github.com/Zero-State-LLC/Noema/blob/278428afed2a279b248de0692b6be518db892486/workers/noema/scripts/annex-commission-verification.mjs#L276-L351)
 
 ## Release boundary
 
