@@ -44,7 +44,7 @@ def main() -> int:
         registered_paths.add(rel_path)
 
     disk_paths = {
-        str(p.relative_to(root))
+        p.relative_to(root).as_posix()
         for p in sorted((root / "rfcs").glob("RFC-PROPOSAL-*.md"))
     }
     unregistered = sorted(disk_paths - registered_paths)
