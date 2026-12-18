@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft public WATCH facility class extension",
+  "description": "Validation fragment for the proposed class on a public WATCH entity. The public snapshot contract still controls all other properties.",
+  "type": "object",
+  "properties": {
+    "facility_kind": {
+      "const": "workshop"
+    }
+  },
+  "if": {
+    "required": [
+      "facility_kind"
+    ]
+  },
+  "then": {
+    "required": [
+      "entity_type"
+    ],
+    "properties": {
+      "entity_type": {
+        "const": "INFRASTRUCTURE"
+      }
+    }
+  }
+}

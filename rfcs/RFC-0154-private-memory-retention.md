@@ -160,4 +160,3 @@ Before any runtime migration, disable the new profile and return to the previous
 - Which research capture paths may retain private memory, and under what consent, provenance, redaction, and retention rules?
 - What local operational alert and operator recovery interface exists in each supported deployment?
 - Should the later Gate B runtime integration consume the typed evidence store directly or first reconcile it with legacy memory retrieval? Typed retrieval had no runtime consumer at the pinned Orin source revision.
-
