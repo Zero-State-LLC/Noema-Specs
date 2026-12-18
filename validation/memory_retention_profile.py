@@ -47,4 +47,6 @@ def validate_profile(profile: dict[str, Any], *, deployment: bool = False) -> li
         errors.append("pin bytes must be zero when operator pins are disabled")
     if deployment and profile["qualification_status"] != "measured":
         errors.append("fixture profile cannot qualify a deployment")
+    if deployment and (limits["max_operator_pin_count"] or limits["max_operator_pin_bytes"]):
+        errors.append("deployment requires disabled operator pins until authorization is defined")
     return errors

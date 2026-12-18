@@ -31,6 +31,16 @@ class MemoryRetentionProfileTests(unittest.TestCase):
         profile = load_fixture("fixture-profile.json")
         self.assertTrue(any("fixture profile" in e for e in validate_profile(profile, deployment=True)))
 
+    def test_deployment_requires_both_pin_limits_to_be_zero(self):
+        profile = load_fixture("fixture-profile.json")
+        profile["qualification_status"] = "measured"
+        self.assertEqual(validate_profile(profile, deployment=True), [])
+        for count, size in ((1, 256), (1, 0), (0, 256)):
+            with self.subTest(count=count, size=size):
+                profile["limits"].update(max_operator_pin_count=count, max_operator_pin_bytes=size)
+                errors = validate_profile(profile, deployment=True)
+                self.assertTrue(any("deployment requires disabled operator pins" in e for e in errors))
+
     def test_missing_compaction_reserve_field_is_rejected(self):
         profile = load_fixture("fixture-profile.json")
         del profile["limits"]["reserve_compaction_temp_bytes"]

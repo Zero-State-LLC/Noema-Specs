@@ -62,7 +62,8 @@
           "minimum": 0
         },
         "max_total_bytes": {
-          "type": "integer",
+          "description": "Use null only when a missing or invalid profile leaves the cap unknown.",
+          "type": ["integer", "null"],
           "minimum": 1
         },
         "database_bytes": {
@@ -88,6 +89,20 @@
         "reserved_compaction_bytes": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "reason_code": { "enum": ["PROFILE_MISSING", "PROFILE_INVALID"] }
+    }
+  },
+  "else": {
+    "properties": {
+      "usage": {
+        "properties": {
+          "max_total_bytes": { "type": "integer" }
         }
       }
     }

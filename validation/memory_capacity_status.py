@@ -23,6 +23,7 @@ def validate_capacity_status(status: dict[str, Any]) -> list[str]:
     component_total = sum(usage[key] for key in ("database_bytes", "wal_bytes", "temp_bytes"))
     if usage["total_bytes"] != component_total:
         errors.append("total_bytes must equal database_bytes + wal_bytes + temp_bytes")
-    if usage["total_bytes"] > usage["max_total_bytes"]:
+    cap = usage["max_total_bytes"]
+    if cap is not None and usage["total_bytes"] > cap:
         errors.append("total_bytes exceeds max_total_bytes")
     return errors
