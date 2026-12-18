@@ -431,8 +431,8 @@
       "signature": null,
       "exported": true,
       "origin": "ast",
-      "body_hash": "c998c41993b655cd8d7375766343a5ae91ece4272ca5f584b12d0232c2a5616c",
-      "chars": 2111,
+      "body_hash": "47ee825930c1a5aa255118ff5bceaf0c33a498d12a2b7407ac84b80c7755d21f",
+      "chars": 2117,
       "summary_state": "pending",
       "summary": null,
       "crux": null
@@ -446,7 +446,7 @@
       "signature": "def main() -> int",
       "exported": true,
       "origin": "ast",
-      "body_hash": "77bb25f6e5d222854c03dbcc43066f16e0cfdca227f574b3bd5ee15014bf8260",
+      "body_hash": "f270d750765be827df5484beb92985976bda0ca736ce7e62cb1a83aa25f9cdde",
       "summary_state": "pending",
       "summary": null,
       "crux": null
